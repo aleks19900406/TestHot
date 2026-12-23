@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="2.2.2.EggTimersFinished">
+  <Group2D Name="PopUp">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 10;10}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Name="SemiTransparentBacground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color 0;0;0;0.8}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="ContentOverlayLayouter" BoundingRectangle="0;0;-1;-1">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 15;15;15;15}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="ContentBackground">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 333333}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/Text Value" Name="Text Value">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Style="{Ref /TextStyles/Base-regular}" dyn:BindableValueMinMax="Variant@/P3MenuBindingSource/EggTimers/ElapsedTimerIndex" dyn:FormatText="TextId:DAM_POP_TIMERS_ELAPSED">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>0</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+      <CompositeNode2D CompositeName="/Controls/EggTimerControls/StatusBarEggTimer" Name="StatusBarEggTimer">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Icon="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_TimersBmp}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.2.EggTimersFinished/Group2D:PopUp/Group2D:ContentOverlayLayouter/CompositeNode2D:StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.2.EggTimersFinished/Group2D:PopUp/Group2D:ContentOverlayLayouter/BehaviorCollection:Behaviors/Behavior:Any}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/Group2D:ContentOverlayLayouter/BehaviorCollection:Behaviors/Behavior:Transition Request</Ref>
+              <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/Group2D:ContentOverlayLayouter/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Any" dyn:Operation="Or">
+          <dyn:Conditions>
+            <Ref-Array>
+              <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/Group2D:ContentOverlayLayouter/BehaviorCollection:Behaviors/Behavior:Check Key Code Back</Ref>
+              <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/Group2D:ContentOverlayLayouter/BehaviorCollection:Behaviors/Behavior:Check Key Code Home</Ref>
+              <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/Group2D:ContentOverlayLayouter/BehaviorCollection:Behaviors/Behavior:Check Key Code Enter</Ref>
+              <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/Group2D:ContentOverlayLayouter/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+            </Ref-Array>
+          </dyn:Conditions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Code Back" dyn:KeyCode="Key_Back" />
+        <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Code Home" dyn:KeyCode="Key_Enter" />
+        <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Code Enter" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref ./2.2.2.EggTimersFinished}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./2.2.2.EggTimersFinished/Group2D:PopUp/RenderNode2D:SolidColorNode}" dyn:Color="{Color Available_Grellow}" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.2.EggTimersFinished/Group2D:PopUp/BehaviorCollection:Behaviors/Behavior:Any}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/BehaviorCollection:Behaviors/Behavior:Transition Request</Ref>
+            <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref ./2.2.2.EggTimersFinished}" />
+      <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Code Back" dyn:KeyCode="Key_Back" />
+      <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Any" dyn:Operation="Or">
+        <dyn:Conditions>
+          <Ref-Array>
+            <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/BehaviorCollection:Behaviors/Behavior:Check Key Code Back</Ref>
+            <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/BehaviorCollection:Behaviors/Behavior:Check Key Code Home</Ref>
+            <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/BehaviorCollection:Behaviors/Behavior:Check Key Code Enter</Ref>
+            <Ref>./2.2.2.EggTimersFinished/Group2D:PopUp/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+          </Ref-Array>
+        </dyn:Conditions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Code Home" dyn:KeyCode="Key_Enter" />
+      <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Code Enter" />
+      <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:Color="{Color Oven}" dyn:TargetNode="{Ref ./2.2.2.EggTimersFinished/Group2D:PopUp/RenderNode2D:SolidColorNode}" />
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" dyn:Highlighted="{Boolean False}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="1100" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsRenderingEnabled="True">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:Color="{Color 1;1;0;1}" dyn:TargetNode="{Ref ./2.2.2.EggTimersFinished/Group2D:PopUp/RenderNode2D:SolidColorNode}" />
+  </Scene2D.Behaviors>
+</Scene2D>

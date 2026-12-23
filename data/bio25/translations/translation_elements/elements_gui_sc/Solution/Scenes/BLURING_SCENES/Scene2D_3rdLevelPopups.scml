@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="3rdLevelPopups">
+  <Camera2D RenderTargetName="../AggregatorBackAndLayer1RT" IsColorClearEnabled="False" SequenceNumber="15000" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+    <Camera2D.ScriptComponentCollection>
+      <ScriptComponentCollection Name="ScriptComponents">
+        <ScriptComponent ScriptName="/Resources/BlurSinglePass/BlurSinglePass.lua" Name="ScriptComponent" dyn:Blur="{Ref /Resources/BlurSinglePass/BlurSinglePass}">
+          <ScriptComponent.Parameters>
+            <ScriptParam Name="Blur" Type="ObjectReference" RefType="Appearance">
+              <ScriptParam.Value>
+                <Ref>/Resources/BlurSinglePass/BlurSinglePass</Ref>
+              </ScriptParam.Value>
+            </ScriptParam>
+          </ScriptComponent.Parameters>
+        </ScriptComponent>
+      </ScriptComponentCollection>
+    </Camera2D.ScriptComponentCollection>
+    <Group2D Name="Group">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.ScriptComponentCollection>
+        <ScriptComponentCollection Name="ScriptComponents">
+          <ScriptComponent ScriptName="/Resources/BlurSinglePass/RenderingEnabledToBlurEnabled" Name="ScriptComponent" />
+        </ScriptComponentCollection>
+      </Group2D.ScriptComponentCollection>
+    </Group2D>
+  </Camera2D>
+  <RenderNode2D Name="PopUpBackground">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color PopUpBg}" dyn:Size="{Vector2 1280;400}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+</Scene2D>

@@ -1,0 +1,112 @@
+<root>
+    <resources>
+        <!--View dimensions-->
+        <integer name="view_width">768</integer>
+        <integer name="view_height">128</integer>
+        <!--Graphics dimensions-->
+        <integer name="dish_image_dim">95</integer>
+        <integer name="large_icon_dim">72</integer>
+        <!--Text dimensions-->
+        <integer name="large_font_height">45</integer>
+        <string name="some_string">blabla</string>
+    </resources>
+
+    <container name="header" x="0" y="0" width="@view_width" height="26">
+    </container>
+
+    <view name="blank">
+    </view>
+
+    <view name="auto_menu" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="26" width="@view_width" height="102">
+            <imbox name="image" x="20" y="4" width="@dish_image_dim" height="@dish_image_dim" />
+            <imbox name="icon" x="32" y="16" width="@large_icon_dim" height="@large_icon_dim" />
+            <textbox name="text" x="130" y="25" width="625" height="@large_font_height" />
+        </container>
+    </view>
+    <view name="auto_settings" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="26" width="@view_width" height="102">
+            <imbox name="image" x="67" y="4" width="@dish_image_dim" height="@dish_image_dim" />
+            <textbox name="weight" x="200" y="28" width="110" height="@large_font_height" />
+            <textbox name="level" x="390" y="28" width="160" height="@large_font_height" />
+            <textbox name="eta" x="580" y="28" width="120" height="@large_font_height" />
+        </container>
+    </view>
+    <view name="menu_transition" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="26" width="@view_width" height="102">
+            <imbox name="icon" x="222" y="15" width="@large_icon_dim" height="@large_icon_dim" />
+            <textbox name="text" x="328" y="28" width="427" height="@large_font_height" />
+        </container>
+    </view>
+    <view name="appliance_information" width="@view_width" height="@view_height">
+        <textbox name="sw_pb" x="390" y="64" width="41" height="18" />
+        <textbox name="sw_lb" x="293" y="64" width="82" height="18" />
+    </view>
+    <view name="pro_menu" width="@view_width" height="@view_height">
+        <textbox name="symbol" x="92" y="41" width="72" height="72" />
+        <textbox name="time_symbol" x="605" y="41" width="72" height="72" />
+        <textbox name="temp" x="355" y="60" width="60" height="32" />
+        <textbox name="power" x="355" y="60" width="60" height="32" />
+        <textbox name="power_max" x="345" y="60" width="80" height="32" />
+        <textbox name="time" x="580" y="60" width="100" height="30" />
+        <textbox name="text" x="0" y="0" width="600" height="24" />
+    </view>
+    <view name="plus_menu" width="@view_width" height="@view_height">
+        <textbox name="symbol" x="59" y="40" width="73" height="73" />
+        <textbox name="temp" x="245" y="60" width="65" height="35" />
+        <textbox name="power" x="435" y="62" width="65" height="32" />
+        <textbox name="power_max" x="435" y="62" width="65" height="32"/>
+        <textbox name="time" x="620" y="60" width="75" height="35" />
+    </view>
+    <view name="plus_menu_main" width="@view_width" height="@view_height">
+        <textbox name="icon_0" x="59" y="41" width="72" height="72" />
+        <textbox name="icon_1" x="252" y="41" width="72" height="72" />
+        <textbox name="icon_2" x="444" y="41" width="72" height="72" />
+        <textbox name="icon_3" x="636" y="41" width="72" height="72" />
+        <textbox name="icon_delay_off" x="92" y="41" width="72" height="72" />
+        <textbox name="icon_steam_0" x="92" y="41" width="72" height="72" />
+        <textbox name="icon_steam_1" x="347" y="41" width="72" height="72" />
+        <textbox name="icon_steam_2" x="604" y="41" width="72" height="72" />
+        <textbox name="text" x="0" y="0" width="600" height="24" />
+    </view>
+    <view name="cooking_info" width="@view_width" height="@view_height">
+        <textbox name="info_text" x="127" y="30" width="620" height="95" />
+        <textbox name="info_image" x="27" y="41" width="72" height="72" />
+    </view>
+    <view name="info_screen" width="@view_width" height="@view_height">
+        <textbox name="text" x="40" y="30" width="690" height="90" />
+    </view>
+    <view name="fast_preheat" width="@view_width" height="@view_height">
+        <textbox name="symbol" x="155" y="41" width="72" height="72" />
+        <textbox name="symbol_small" x="694" y="0" width="22" height="21" />
+        <textbox name="temp" x="545" y="60" width="65" height="31" />
+    </view>
+     <view name="favourites" width="@view_width" height="@view_height">
+        <textbox name="all" x="1" y="1" width="765" height="125" />
+        <textbox name="symbol" x="32" y="42" width="72" height="72" />
+        <textbox name="text" x="168" y="56" width="400" height="44" />
+    </view>
+    <view name="settings_menu" width="@view_width" height="@view_height">
+    </view>
+</root>
+
+<!--
+Rules (version 0.1):
+
+1. Root tag must be <root>.
+2. Root can contain every allowed building elements from (4), <view> element and <resources> element.
+3. Allowed XML elements: building elements (4), <view>, <resources> and its elements elements (9) and <template>
+4. Supported building elements are: <container>, <inbox>, <textbox>.
+    Any <template> inside <view> must point to one of them.
+5. Building elements inside <root> are not used if they have not been linked at.
+6. Linking is achieved with element <template>.
+    Its property "link" points to the name of linking element.
+7. <view> elements names must be unique.
+8. Building elements names must be unique inside each view.
+9. Resources elements should be either <integer> or <string>.
+10. Values inside <resources> element can be accessed by @"resource_name".
+11. All property values and string resources must be snake_case.
+-->

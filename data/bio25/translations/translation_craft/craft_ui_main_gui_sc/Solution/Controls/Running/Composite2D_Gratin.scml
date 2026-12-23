@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="Gratin">
+  <Group2D Name="Stack">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Icon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;1;0;0}" dyn:Collapsible="{Boolean True}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/RUNNING/SteamcicleBmp}" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Gratin/BehaviorCollection:Behaviors/Behavior:Color}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="Label">
+      <Group2D.Layout>
+        <BaseLineLayout Name="BaseLine" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 6;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Renderer="Bitmap" IsRenderingEnabled="True" Name="Text" Style="/TextStyles/Numbers_Large">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="SetLabel" dyn:Text="5" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Renderer="Bitmap" Name="Indiactor" Style="/TextStyles/P1_small">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 4;-12;0;0}" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="MIN" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Gratin/BehaviorCollection:Behaviors/Behavior:Color}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Gratin/Group2D:Stack/Group2D:Label/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetLabel" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Gratin/Group2D:Stack/Group2D:Label/TextNode2D:Indiactor/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Gratin/BehaviorCollection:Behaviors/Behavior:ShowGratin" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Gratin/BehaviorCollection:Behaviors/Behavior:Color" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Gratin/Group2D:Stack/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Gratin/Group2D:Stack/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Image" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./Gratin/Group2D:Stack/Group2D:Label/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetLabel" SourceProperty="Text" Name="Label" Description="Text that TextBehavior will change the Node to. Supports formatting for one variable that corresponds to the value TextProcessValueBehavior2D receives." />
+    <CompositePropertyDefinition SourceItem="./Gratin/Group2D:Stack/Group2D:Label/TextNode2D:Indiactor/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Indicator" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./Gratin/BehaviorCollection:Behaviors/Behavior:ShowGratin" SourceProperty="EnableRendering" Name="ShowGratin" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Gratin/BehaviorCollection:Behaviors/Behavior:Color" SourceProperty="Color" Name="Color" Description="The color which can be used from other Behaviors." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Color" dyn:Color="{Color Accent_Ambar}" />
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowGratin" />
+  </Composite2D.Behaviors>
+</Composite2D>

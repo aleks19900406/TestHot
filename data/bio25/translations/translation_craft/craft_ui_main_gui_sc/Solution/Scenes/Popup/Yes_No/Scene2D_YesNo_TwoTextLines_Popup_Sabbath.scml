@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="102" VerticalGuidelines="613;24;746" Name="YesNo_TwoTextLines_Popup_Sabbath">
+  <Camera2D RenderTargetName="/Popups" Viewport="0;0;-1;-1" SequenceNumber="3114" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OpaqueBg">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Scale="15.36;2.56" Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Overlay}" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="SceneLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Position="25;8.5" IsRenderingEnabled="True" Name="Background" BoundingRectangle="0;0;756;115">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 756;115}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_box_9Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D Position="24;60" Name="No">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 -1;-1}" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 25;20;0;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="BitmapNode">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/POPUPS/Icon_ui_CROSSBmp}" dyn:Color="{Color Oven}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <TextNode2D Name="TextNode" Style="/TextStyles/GothicRegular14" Text="TextId:UI_NO">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+          <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./YesNo_TwoTextLines_Popup_Sabbath/Group2D:OpaqueBg/Group2D:SceneLayout/Group2D:No/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior Name="Send Identifier Message" TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="Text_Choices">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;-50;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Renderer="Bitmap" IsTextLayoutingEnabled="True" MultiLine="False" TextAlignment="Auto" Name="TextNode_1" Style="/TextStyles/P1">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Bind Text" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:POP_SABBATH_START-NOW" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D Position="709;47" Name="Yes">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 -1;-1}" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;20;25;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="BitmapNode">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;0;0;-3}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/POPUPS/Icon_ui_OKBmp}" dyn:Color="{Color 0.384313732;0.917647064;0.20784314;1}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <TextNode2D Renderer="Bitmap" Name="TextNode" Style="/TextStyles/GothicRegular14" Text="TextId:UI_YES">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+          <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./YesNo_TwoTextLines_Popup_Sabbath/Group2D:OpaqueBg/Group2D:SceneLayout/Group2D:Yes/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior Name="Send Identifier Message" TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+</Scene2D>

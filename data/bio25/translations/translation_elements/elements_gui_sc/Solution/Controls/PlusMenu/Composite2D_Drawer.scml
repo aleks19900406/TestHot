@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="Drawer">
+  <Group2D Name="Drawer">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI -18;0;0;0}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Background">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 22;0;0;0}" dyn:StretchBehavior="Fill" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="SolidColor">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:DockSide="DockRight" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color BackGround}" dyn:Size="{Vector2 1;1}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D Name="Content">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 32;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Drawer/Index">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Drawer/Group2D:Drawer/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>0</UInt32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <RenderNode2D Name="Ribbon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 8;400}" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color GreyMiddle30}" dyn:Size="{Vector2 50;50}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Name="Mask">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MASKS/Icon_PlusMenu_Top-Bottom_MaskBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Black}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Drawer Control State" dyn:Enabled="{Boolean False}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D Name="Handle" IsRenderingEnabled="True">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI -50;0;0;0}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="CenterHandle">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1;1}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;3;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="../BindableButton" Name="BindableButton" Rotation="0.00" PivotPoint="16;16" PivotOffset="0;0">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="Content">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <RenderNode2D RenderOrderRank="1" IsRenderingEnabled="True" Name="HandleButton">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Color="{Color 1;0.7372549;0;1}" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_Plusmenu_PlusBmp}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Anchor2D>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetMarginActionBehavior" Name="Set Margin" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Rotate">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Drawer/Group2D:Handle/Group2D:CenterHandle/CompositeNode2D:BindableButton/BehaviorCollection:Behaviors/Behavior:Set Rotation</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>0.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RotateProcessValueBehavior" Name="Set Rotation" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="HandleGradient" IsRenderingEnabled="True">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MASKS/Icon_PlusMenu_VerticalMaskBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Black}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D Name="HandleFrame">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="UpperSpacer">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 0;0}" dyn:StretchBehavior="Fill" dyn:Size="{Vector2 8;12}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:FillColor="{Color Black}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <RenderNode2D Name="Ribbon">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 8;376}" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 0;0;0;0}" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color AmberDark}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <RenderNode2D Name="LowerSpacer">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 8;12}" dyn:MinimumSize="{Vector2 0;0}" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Black}" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="ContentAnchor" Node="./Drawer/Group2D:Drawer/Group2D:Content" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:State" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:SetState" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Drawer/Group2D:Drawer/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Drawer/Group2D:Handle/Group2D:CenterHandle/CompositeNode2D:BindableButton" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:SetState" SourceProperty="Variant" Name="SetState" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:State" SourceProperty="Variant" Name="State" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Drawer/Group2D:Drawer/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="SelectedIndex" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Drawer/Group2D:Handle/Group2D:CenterHandle/CompositeNode2D:BindableButton" SourceProperty="Clicked" Name="Clicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerProcessValueBehavior" Name="Disable" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Check Not Condition}" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Set Disabled</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:ResetRotation</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerProcessValueBehavior" Name="Enable" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Is Open}" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Set Enabled</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:SetRotationToCross</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetControlStateActionBehavior" Name="Set Enabled" dyn:TargetNode="{Ref ./Drawer/Group2D:Drawer}" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" />
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NotConditionBehavior" Name="Check Not Condition" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Is Open}" />
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ValueConditionBehavior" Name="Is Open" dyn:ConditionOperator="GreaterThan">
+      <dyn:ConditionValue>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.95</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetControlStateActionBehavior" Name="Set Disabled" dyn:TargetNode="{Ref ./Drawer/Group2D:Drawer}" dyn:State="Enabled" dyn:ChangeTo="{Boolean False}" dyn:EventDispatchStrategy="Broadcast" />
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:DrawerBehavior" Name="Drawer Behavior" dyn:Open="{Boolean False}" dyn:AppearDirection="Right">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:InterpolateProcessValueBehavior" Name="InterpolateValue" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 66.00}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Disable</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Enable</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:State</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="State">
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SetState">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:OnOpen</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:OnClose</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnClose" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:IsNotTrue}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Close</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnOpen" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:IsTrue}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Open</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsTrue" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:NotConditionBehavior" Name="IsNotTrue" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:IsTrue}" />
+    <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="Close" dyn:Action="Close" />
+    <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="Open" dyn:EventDispatchStrategy="Direct" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ResetRotation" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Drawer/Group2D:Handle/Group2D:CenterHandle/CompositeNode2D:BindableButton/BehaviorCollection:Behaviors/Behavior:Rotate}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetRotationToCross" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Drawer/Group2D:Handle/Group2D:CenterHandle/CompositeNode2D:BindableButton/BehaviorCollection:Behaviors/Behavior:Rotate}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>45.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

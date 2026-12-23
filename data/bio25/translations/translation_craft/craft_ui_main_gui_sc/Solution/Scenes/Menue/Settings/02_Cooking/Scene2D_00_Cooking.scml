@@ -1,0 +1,642 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="00_Cooking" HorizontalGuidelines="53">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="34" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Position="1;27" Name="List_custom_test" CompositeName="/Controls/ListControls/List_custom">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:AnimationDuration="{UInt32 100}" dyn:Focusable="{Boolean False}" dyn:ScrollbarVisibility="Visible" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 766;100}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ListContentGroupAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="Preheat" SymbolicName="BUTTON_SETTINGS_COOKING_PREHEAT" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/NotoSansMedium20" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="True" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 270;-1}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_COOKING_PREHEAT_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/NotoSansMedium20" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="True" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode" Trimming="Ellipsis">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" dyn:MaximumSize="{Vector2 430;-1}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/DefaultPreheat">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>TextId:SETTINGS_COOKING_PREHEAT_NO-PREHEAT</String>
+                        <String>TextId:SETTINGS_COOKING_PREHEAT_PREHEAT</String>
+                        <String>TextId:SETTINGS_COOKING_PREHEAT_FAST-PREHEAT</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" dyn:HorizontalAlignment="HRight" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/SettingsBindingSource/OvenHasHeaters" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/02_Cooking/00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat" Position="0;0" Name="PreheatLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/02_Cooking/00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Preheat}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Name="ProgramSettings" SymbolicName="BUTTON_SETTINGS_COOKING_PROGRAMSETTINGS" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/NotoSansMedium20" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="True" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" dyn:MaximumSize="{Vector2 370;-1}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_COOKING_COOKING-SETTINGS_TITLE" dyn:Trimming="Ellipsis" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/NotoSansMedium20" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="True" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode" Trimming="Ellipsis">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" dyn:MaximumSize="{Vector2 370;-1}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/CookingSettings">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>TextId:SETTINGS_COOKING_COOKING-SETTINGS_ORIGINAL</String>
+                        <String>TextId:SETTINGS_COOKING_COOKING-SETTINGS_LASTEST</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/02_Cooking/00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings" Position="0;0" Name="ProgramSettingsLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/02_Cooking/00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:ProgramSettings}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Data_Item" IsRenderingEnabled="True" Name="Microwave" SymbolicName="BUTTON_SETTINGS_COOKING_MICROWAVE">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_3="EnableRendering@/SettingsBindingSource/OvenHasMicrowave" dyn:FocusedColor="{Color White}" dyn:Enabled="{Boolean True}" dyn:ButtonMargin="{MarginI 0;0;0;1}" dyn:DataText="" dyn:EnableRendering="{Boolean True}" dyn:OptionText="TextId:HOME_MICROWAVE">
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+            <dyn:TransactionIdOnKey>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKey>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D Name="SteamReduction" SymbolicName="BUTTON_SETTINGS_COOKING_STEAMREDUCTION" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/NotoSansMedium20" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="True" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_COOKING_REMOVE-STEAM_TITLE" dyn:Trimming="Ellipsis" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/NotoSansMedium20" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="True" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode" Trimming="Ellipsis">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/RemoveSteamOnFinish">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>TextId:OFF_LOWERCASE</String>
+                        <String>TextId:ON_UPPERCASE</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/SettingsBindingSource/OvenHasSteamReduction" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/02_Cooking/00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction" Position="0;0" Name="SteamReductionLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/02_Cooking/00_Cooking/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:SteamReduction}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <CompositeNode2D Position="0;34" Name="Notifications" CompositeName="/Controls/ListControls/SpecificListItems/Text_Data_Item" SymbolicName="BUTTON_SETTINGS_COOKING_NOTIFICATIONS">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FocusedColor="{Color White}" dyn:ButtonMargin="{MarginI 0;0;0;1}" dyn:OptionText="TextId:SETTINGS_COOKING_REMINDERS_TITLE" dyn:DataText="">
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>2</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+            <dyn:TransactionIdOnKey>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>2</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKey>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D Name="Calibration" CompositeName="/Controls/ListControls/SpecificListItems/Text_Data_Item" SymbolicName="BUTTON_SETTINGS_COOKING_CALIBRATION" IsRenderingEnabled="True">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FocusedColor="{Color White}" dyn:ButtonMargin="{MarginI 0;0;0;1}" dyn:DataText="" dyn:EnableRendering="{Boolean True}" dyn:OptionText="TextId:SETTINGS_COOKING_CALIBRATION_TITLE" dyn:Enabled="{Boolean True}" dyn:BindableProperty_3="EnableRendering@/SettingsBindingSource/OvenHasHeaters">
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+            <dyn:TransactionIdOnKey>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKey>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D Name="WaterHardness" CompositeName="/Controls/ListControls/SpecificListItems/Text_Data_Item" SymbolicName="BUTTON_SETTINGS_COOKING_WATERHARDNESS">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FocusedColor="{Color White}" dyn:ButtonMargin="{MarginI 0;0;0;1}" dyn:OptionText="TextId:SETTINGS_COOKING_WATER-HARDNESS_TITLE" dyn:DataText="" dyn:EnableRendering="{Boolean False}">
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+            <dyn:TransactionIdOnKey>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKey>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 2;0;2;1}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

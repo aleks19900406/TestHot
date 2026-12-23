@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="PageIndicatorSimple">
+  <Group2D Name="StackLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="StackLayoutAnchor" Node="./PageIndicatorSimple/Group2D:StackLayout" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./PageIndicatorSimple/BehaviorCollection:Behaviors/Behavior:Page Indicator" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./PageIndicatorSimple/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="NumberOfPages" Name="NumberOfPages" Description="Total number of pages (you have to ensure that PageIndicator has at least this number of child elements)" SourceItem="./PageIndicatorSimple/BehaviorCollection:Behaviors/Behavior:Page Indicator" />
+    <CompositePropertyDefinition SourceProperty="ActivePageIndex" Name="ActivePageIndex" Description="Index of active page (range from 0 to NumberOfPages - 1)" SourceItem="./PageIndicatorSimple/BehaviorCollection:Behaviors/Behavior:Page Indicator" />
+    <CompositePropertyDefinition SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focused." SourceItem="./PageIndicatorSimple/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="Highlighted" Name="Highlighted" Description="If true, the controls state Highlighted is set to true." SourceItem="./PageIndicatorSimple/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." SourceItem="./PageIndicatorSimple/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Page Indicator" dyn:NumberOfPages="{Int32 0}" dyn:DecrementKeyCode="Key_None" dyn:IncrementKeyCode="Key_None" TemplateName="/#Config/Behavior:PageIndicatorBehavior" />
+    <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

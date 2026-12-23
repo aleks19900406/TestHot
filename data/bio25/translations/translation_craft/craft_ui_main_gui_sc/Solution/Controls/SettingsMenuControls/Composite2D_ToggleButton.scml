@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="ToggleButton">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D IsRenderingEnabled="True" Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;0;15;0}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Background">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI -15;0;-15;0}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ToggleSwitch_BackgroundBmp}" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="BgSetOnColor" dyn:Color="{Color 1;0.7372549;0;1}" dyn:Levels="{Byte 10}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="BgSetOffColor" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" dyn:Levels="{Byte 10}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="BgSetDisabledColor" dyn:Color="{Color 0.407843143;0.407843143;0.407843143;1}" dyn:Levels="{Byte 10}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI -12;0;-12;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Knob">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ToggleSwitch_SwitchBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="KnobSetOnColor" dyn:Color="{Color 1;1;1;1}" dyn:Levels="{Byte 10}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="KnobSetOffColor" dyn:Color="{Color 1;1;1;1}" dyn:Levels="{Byte 10}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="KnobSetDisabledColor" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" dyn:Levels="{Byte 10}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SliderBehavior" Name="Linear Slider" dyn:KnobNode="{Ref ./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:OverlayLayout}" dyn:BackgroundNode="{Ref ./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background}" />
+        <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="InterpolateValue" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 0.00}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Linear Slider</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="_Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Minimum>
+            <Optional IsSet="True" />
+          </dyn:Minimum>
+          <dyn:Maximum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant>
+                  <Variant.Value>
+                    <Float>10.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Maximum>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./ToggleButton/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ToggleButton/BehaviorCollection:Behaviors/Behavior:State" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ToggleButton/BehaviorCollection:Behaviors/Behavior:State" SourceProperty="Variant" Name="Value" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ToggleButton/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" Name="DisableControl">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:KnobSetDisabledColor</Ref>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:BgSetDisabledColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ToggleButton/BehaviorCollection:Behaviors/Behavior:SetOnColorIfOn</Ref>
+          <Ref>./ToggleButton/BehaviorCollection:Behaviors/Behavior:SetOffColorIfOff</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ToggleState" dyn:ChangeValue="Relative" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./ToggleButton/BehaviorCollection:Behaviors/Behavior:State}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetOnColorIfOn" dyn:Condition="{Ref ./ToggleButton/BehaviorCollection:Behaviors/Behavior:SelectedIsTrue}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:BgSetOnColor</Ref>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:KnobSetOnColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetOffColorIfOff" dyn:Condition="{Ref ./ToggleButton/BehaviorCollection:Behaviors/Behavior:SelectedIsFalse}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:BgSetOffColor</Ref>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:KnobSetOffColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="SelectedIsTrue" dyn:StateCondition="IsTrue" />
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="SelectedIsFalse" dyn:StateCondition="IsFalse" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ToggleButton/BehaviorCollection:Behaviors/Behavior:ToggleState</Ref>
+          <Ref>./ToggleButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="State">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:_Value</Ref>
+          <Ref>./ToggleButton/BehaviorCollection:Behaviors/Behavior:OnTrue</Ref>
+          <Ref>./ToggleButton/BehaviorCollection:Behaviors/Behavior:OnFalse</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnTrue" dyn:Condition="{Ref ./ToggleButton/BehaviorCollection:Behaviors/Behavior:IsTrue}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:BgSetOnColor</Ref>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:KnobSetOnColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsTrue" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnFalse" dyn:Condition="{Ref ./ToggleButton/BehaviorCollection:Behaviors/Behavior:IsFalse}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:BgSetOffColor</Ref>
+          <Ref>./ToggleButton/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:KnobSetOffColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsFalse" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+  </Composite2D.Behaviors>
+</Composite2D>

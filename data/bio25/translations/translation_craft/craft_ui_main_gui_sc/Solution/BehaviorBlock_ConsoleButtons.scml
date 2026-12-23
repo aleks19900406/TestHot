@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BehaviorBlock xmlns:dyn="dyn" Name="ConsoleButtons">
+  <BehaviorBlock.Behaviors>
+    <BehaviorGroup Name="Dependencies">
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/StatusBar/BarStatusScene}" />
+    </BehaviorGroup>
+  </BehaviorBlock.Behaviors>
+  <BehaviorBlock.BehaviorBlockPropertiesDef>
+    <BehaviorBlockPropertyDefinition SourceItem="/ConsoleButtons/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:Check Processed Value" SourceProperty="ConditionValue" Name="ConditionValue" Description="The condition value." />
+    <BehaviorBlockPropertyDefinition SourceItem="/ConsoleButtons/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:Transition Request" SourceProperty="RequestType" Name="RequestType" Description="Whether a node should be Activated or Deactivated by the transition. Currently running transitions on a node can be ended using the Finish transition type." />
+  </BehaviorBlock.BehaviorBlockPropertiesDef>
+</BehaviorBlock>

@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="MultiStateButton" OrderIndex="7" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/MultiStateButton.png" >
+	<Composite2D.Layout>
+		<OverlayLayout Name="Overlay" />
+	</Composite2D.Layout>
+	<Composite2D.LayoutCache>
+		<LayoutCache/>
+	</Composite2D.LayoutCache>
+	<Group2D Name="OverlayLayout" >
+		<Group2D.Layout>
+			<OverlayLayout Name="Overlay" />
+		</Group2D.Layout>
+		<Group2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 3;3;3;3}" dyn:StretchBehavior="Fill" />
+		</Group2D.LayoutProperties>
+		<RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode" >
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 1;1;1;1}" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+			</RenderNode2D.Effects>
+			<RenderNode2D.Behaviors>
+				<Behavior Name="SetNormalColor" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+				<Behavior Name="SetPressedColor" dyn:Color="{Color 0.4157;0.3294;1;1}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+				<Behavior Name="SetHoveredColor" dyn:Color="{Color 0.6353;0.6392;0.7922;1}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+				<Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./MultiStateButton/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+			</RenderNode2D.Behaviors>
+		</RenderNode2D>
+		<TextNode2D Text="Button" IsSnapToDevicePixelEnabled="True" Name="TextNode" Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans25" >
+			<TextNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Fill" />
+			</TextNode2D.LayoutProperties>
+			<TextNode2D.Effects>
+				<Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+			</TextNode2D.Effects>
+			<TextNode2D.Behaviors>
+				<Behavior Name="ProvideTextProperty" dyn:Style="{Ref //ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans25}" TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" />
+				<Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./MultiStateButton/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+			</TextNode2D.Behaviors>
+		</TextNode2D>
+		<Group2D.Behaviors>
+			<Behavior Name="SetDisabledColor" dyn:Color="{Color 0.419607848;0.419607848;0.419607848;1}" dyn:Levels="{Byte 1}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+			<Behavior Name="SetEnabledColor" dyn:Levels="{Byte 1}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+		</Group2D.Behaviors>
+	</Group2D>
+	<RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="False" Name="FocusNode" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Color="{Color 1;1;1;1}" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+		</RenderNode2D.Effects>
+		<RenderNode2D.Behaviors>
+			<Behavior Name="ProvideImageProperty" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Common/BorderFocusedBmp}" TemplateName="//ConstructionKit/#Config/Behavior:SetImageBehavior" />
+			<Behavior Name="EnableRendering" dyn:Visible="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ToggleActionBehavior" />
+			<Behavior Name="DisableRendering" TemplateName="//ConstructionKit/#Config/Behavior:ToggleActionBehavior" />
+			<Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./MultiStateButton/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+		</RenderNode2D.Behaviors>
+	</RenderNode2D>
+	<Composite2D.CompositeProperties>
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableStateMax" Description="Define bindings from data items in the model to bindable properties of this Control." SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:ControlValueProvider" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableText" Description="Define bindings from data items in the model to bindable properties of this Control." SourceItem="./MultiStateButton/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:ProvideTextProperty" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:ControlStateBehavior2D" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./MultiStateButton/RenderNode2D:FocusNode/BehaviorCollection:Behaviors/Behavior:ProvideImageProperty" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./MultiStateButton/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetDisabledColor" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedColor" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetHoveredColor" />
+		<CompositePropertyDefinition SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:ControlStateBehavior2D" />
+		<CompositePropertyDefinition SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focued." SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:ControlStateBehavior2D" />
+		<CompositePropertyDefinition SourceProperty="Variant" Name="CurrentState" Description="Current state of the MultiStateButton (starts with 0)." SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:ControlValueProvider" />
+		<CompositePropertyDefinition SourceProperty="Maximum" Name="MaximumState" Description="Maximum value of MultiStateButton (starts with 0)." SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:ControlValueProvider" />
+		<CompositePropertyDefinition SourceProperty="Text" Name="Text" Description="Text of the Button." SourceItem="./MultiStateButton/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:ProvideTextProperty" />
+		<CompositePropertyDefinition SourceProperty="Style" Name="TextStyle" Description="The Style that will be set to the Text Node." SourceItem="./MultiStateButton/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:ProvideTextProperty" />
+		<CompositePropertyDefinition SourceProperty="Images" Name="StateImages" Description="A list of images which should be available for selection." SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:SwitchImage" />
+		<CompositePropertyDefinition SourceProperty="Image" Name="FocusedImage" Description="Image which is transparent in the middle (border). Used for the control with the current focus. Frames the entire control (including text)" SourceItem="./MultiStateButton/RenderNode2D:FocusNode/BehaviorCollection:Behaviors/Behavior:ProvideImageProperty" />
+		<CompositePropertyDefinition SourceProperty="Color" Name="PressedColor" Description="The color which get multiplied to the current Button image to represent the Pressed State." SourceItem="./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedColor" />
+		<CompositePropertyDefinition SourceProperty="Color" Name="HoveredColor" Description="The color which get multiplied to the current Button image to represent the Hover State." SourceItem="./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetHoveredColor" />
+		<CompositePropertyDefinition SourceProperty="Color" Name="DisabledColor" Description="The color to set on the disabled Control." SourceItem="./MultiStateButton/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetDisabledColor" />
+		<CompositePropertyDefinition SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set on the affected nodes." SourceItem="./MultiStateButton/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+	</Composite2D.CompositeProperties>
+	<Composite2D.Behaviors>
+		<Behavior Name="Pressed" dyn:State="Pressed" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+		<Behavior Name="ControlStateBehavior2D" dyn:Highlighted="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+		<Behavior Name="OnClick" dyn:Condition="{Ref ./MultiStateButton/BehaviorCollection:Behaviors/Behavior:Click}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/BehaviorCollection:Behaviors/Behavior:SendValueRelative1</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</Behavior>
+		<Behavior Name="ControlValueProvider" dyn:IntervalHandling="Cycle" dyn:AcceptValueEvent="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ValueBehavior" >
+			<dyn:Receivers>
+				<Ref-Array>
+					<Ref>./MultiStateButton/BehaviorCollection:Behaviors/Behavior:SwitchImage</Ref>
+				</Ref-Array>
+			</dyn:Receivers>
+			<dyn:Minimum>
+				<Optional IsSet="True" >
+					<Optional.Value>
+						<Variant TypeName="UInt32" >
+							<Variant.Value>
+								<UInt32>0</UInt32>
+							</Variant.Value>
+						</Variant>
+					</Optional.Value>
+				</Optional>
+			</dyn:Minimum>
+			<dyn:Maximum>
+				<Optional IsSet="True" >
+					<Optional.Value>
+						<Variant TypeName="UInt32" >
+							<Variant.Value>
+								<UInt32>3</UInt32>
+							</Variant.Value>
+						</Variant>
+					</Optional.Value>
+				</Optional>
+			</dyn:Maximum>
+			<dyn:Variant>
+				<Variant TypeName="UInt32" >
+					<Variant.Value>
+						<UInt32>0</UInt32>
+					</Variant.Value>
+				</Variant>
+			</dyn:Variant>
+		</Behavior>
+		<Behavior Name="OnReleased" dyn:Condition="{Ref ./MultiStateButton/BehaviorCollection:Behaviors/Behavior:CheckControlState}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</Behavior>
+		<Behavior Name="OnPressed" dyn:Condition="{Ref ./MultiStateButton/BehaviorCollection:Behaviors/Behavior:Pressed}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</Behavior>
+		<Behavior Name="SwitchImage" dyn:TargetNode="{Ref ./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode}" TemplateName="//ConstructionKit/#Config/Behavior:SwitchImageProcessValueBehavior" >
+			<dyn:Images>
+				<Ref-Array>
+					<Ref>//ConstructionKit/ConstructionKit/Controls/Images/MultiStateButton/ButtonState1Bmp</Ref>
+					<Ref>//ConstructionKit/ConstructionKit/Controls/Images/MultiStateButton/ButtonState2Bmp</Ref>
+					<Ref>//ConstructionKit/ConstructionKit/Controls/Images/MultiStateButton/ButtonState3Bmp</Ref>
+					<Ref>//ConstructionKit/ConstructionKit/Controls/Images/MultiStateButton/ButtonState4Bmp</Ref>
+				</Ref-Array>
+			</dyn:Images>
+		</Behavior>
+		<Behavior Name="SendValueRelative1" dyn:ChangeValue="Relative" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./MultiStateButton/BehaviorCollection:Behaviors/Behavior:ControlValueProvider}" TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" >
+			<dyn:Value>
+				<Variant TypeName="UInt32" >
+					<Variant.Value>
+						<UInt32>1</UInt32>
+					</Variant.Value>
+				</Variant>
+			</dyn:Value>
+		</Behavior>
+		<Behavior Name="Click" TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" />
+		<BehaviorBlock Name="Hover" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Hover" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetHoveredColor</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</BehaviorBlock>
+		<BehaviorBlock Name="HoverLeave" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/HoverLeave" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/Group2D:OverlayLayout/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</BehaviorBlock>
+		<BehaviorBlock Name="Focus" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/RenderNode2D:FocusNode/BehaviorCollection:Behaviors/Behavior:EnableRendering</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</BehaviorBlock>
+		<BehaviorBlock Name="FocusLeave" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/RenderNode2D:FocusNode/BehaviorCollection:Behaviors/Behavior:DisableRendering</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</BehaviorBlock>
+		<Behavior Name="CheckControlState" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+		<BehaviorBlock Name="DisableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetDisabledColor</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</BehaviorBlock>
+		<BehaviorBlock Name="EnableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./MultiStateButton/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetEnabledColor</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</BehaviorBlock>
+		<Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Default" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+	</Composite2D.Behaviors>
+</Composite2D>

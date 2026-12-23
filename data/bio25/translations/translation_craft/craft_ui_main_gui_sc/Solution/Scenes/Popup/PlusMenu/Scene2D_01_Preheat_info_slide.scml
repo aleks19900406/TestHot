@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="01_Preheat_info_slide">
+  <Camera2D RenderTargetName="/Popups" SequenceNumber="3104" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera" ClearColor="0.1411765;0.1411765;0.1411765;0.5" IsSwapEnabled="True">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayouter" SymbolicName="CONTROL_PLUS_MENU_PREHEAT_INFO_SLIDE_SCENELAYOUTER">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="TransperentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.1;0.1;0.1;0.5}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="ContentOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 760;120}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="background">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="background">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 0;0;0;1}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="backgroundBorder">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/icon_border_R3Bmp}" dyn:Color="{Color 0.7;0.7;0.7;1}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <CompositeNode2D Name="PageIndicator_test" CompositeName="/Controls/PageIndicatorControls/PageIndicator_test">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:NumberOfPages="{Int32 3}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D Name="Slides">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Preheat" IsRenderingEnabled="True">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="IconOverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;-1}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="BitmapNode">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/PlusMenu/Icon_PreheatBmp}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 560;-1}" />
+              </Group2D.LayoutProperties>
+              <Group2D IsRenderingEnabled="True" Name="StackLayout_TMP">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;18;0;0}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D Name="Text_top" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Text="Preheat ~ 10 mins" dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D Name="Text_bottom" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text" PivotOffset="0;-4">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Text="This is the best way to preheat most foods." dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Group2D>
+              <TextNode2D Text="Preheat ~ 10 mins\nThis is the best way to preheat most foods." IsRenderingEnabled="False" Name="TextNode_TMP" Style="/TextStyles/H1" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D PivotOffset="0;5" IsRenderingEnabled="False" Name="Text" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:Text="Preheat ~ 10 mins\nThis is the best way to preheat most foods." dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+            </Group2D>
+          </Group2D>
+        </Group2D>
+        <Group2D Name="Fast_Preheat" IsRenderingEnabled="False">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="IconOverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;-1}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="BitmapNode">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/PlusMenu/Icon_PreheatBmp}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 560;-1}" />
+              </Group2D.LayoutProperties>
+              <Group2D IsRenderingEnabled="False" Name="StackLayout_TMP">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D Name="Text_top" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Text="Preheat ~ 10 mins" dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D Name="Text_bottom" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Text="This is the best way to preheat most foods." dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Group2D>
+              <TextNode2D Text="Preheat ~ 10 mins\nThis is the best way to preheat most foods." IsRenderingEnabled="False" Name="TextNode_TMP" Style="/TextStyles/H1" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D PivotOffset="0;5" IsRenderingEnabled="True" Name="Text" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:Text="Fast Preheat ~ 7 mins\nFast preheat is the quickest way to preheat" dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+            </Group2D>
+          </Group2D>
+        </Group2D>
+        <Group2D Name="NoPreheat" IsRenderingEnabled="False">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="IconOverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;-1}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="BitmapNode">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/PlusMenu/Icon_PreheatBmp}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 560;-1}" />
+              </Group2D.LayoutProperties>
+              <Group2D IsRenderingEnabled="False" Name="StackLayout_TMP">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D Name="Text_top" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Text="Preheat ~ 10 mins" dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D Name="Text_bottom" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Text="This is the best way to preheat most foods." dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Group2D>
+              <TextNode2D Text="Preheat ~ 10 mins\nThis is the best way to preheat most foods." IsRenderingEnabled="False" Name="TextNode_TMP" Style="/TextStyles/H1" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D PivotOffset="0;5" IsRenderingEnabled="True" Name="Text" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:Text="Off" dyn:TextStyle="{Ref /TextStyles/Base-bold}" dyn:TextAlignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+            </Group2D>
+          </Group2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:IntervalHandling="Cycle">
+            <dyn:Minimum>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32" />
+                </Optional.Value>
+              </Optional>
+            </dyn:Minimum>
+            <dyn:Maximum>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>2</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:Maximum>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Action On Value 0</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Action On Value 1</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Action On Value 2</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value 0" dyn:Condition="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide1</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide2</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide3</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide1" dyn:Visible="{Boolean True}" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:Preheat}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide2" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:Fast_Preheat}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide3" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:NoPreheat}" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value 1" dyn:Condition="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Check Processed Value_1}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide1_1</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide2_1</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide3_1</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Send Value As Event_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide1_1" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:Preheat}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide2_1" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:Fast_Preheat}" dyn:Visible="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide3_1" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:NoPreheat}" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value 2" dyn:Condition="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Check Processed Value_2}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide1_2</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide2_2</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:slide3_2</Ref>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/BehaviorCollection:Behaviors/Behavior:Send Value As Event_2</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide1_2" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:Preheat}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide2_2" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:Fast_Preheat}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="slide3_2" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides/Group2D:NoPreheat}" dyn:Visible="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:PageIndicator_test}" />
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_1" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:PageIndicator_test}">
+            <dyn:Value>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>1.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_2" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:PageIndicator_test}">
+            <dyn:Value>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>2.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_1" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>1</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_2" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>2</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="simple_button_left">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="button_icon" Scale="3;3">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/White_Dot}" dyn:Color="{Color 333333}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:simple_button_left/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:ChangeValue="Relative" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides}">
+            <dyn:Value>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>-1</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="simple_button_right">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Scale="3;3" Name="button_icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;5;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/White_Dot}" dyn:Color="{Color 333333}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:simple_button_right/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides}" dyn:ChangeValue="Relative">
+            <dyn:Value>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>1</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler Key Enter" dyn:Condition="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble">
+        <dyn:Value>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>5014</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler Key Next" dyn:Condition="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:move right</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key For Move" dyn:KeyCode="Key_Tab" />
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="move right" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides}" dyn:ChangeValue="Relative">
+        <dyn:Value>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>1</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler Key Prev" dyn:Condition="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Logic Condition And}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:move left</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Modifier" dyn:KeyCode="Key_Tab" dyn:KeyType="Modifier" dyn:Modifier="Key_Ctrl" />
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="move left" dyn:TargetNode="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Slides}" dyn:ChangeValue="Relative">
+        <dyn:Value>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>-1</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition And">
+        <dyn:Conditions>
+          <Ref-Array>
+            <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Key Modifier</Ref>
+            <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Key For Move</Ref>
+          </Ref-Array>
+        </dyn:Conditions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition">
+        <dyn:Conditions>
+          <Ref-Array>
+            <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Key For Move</Ref>
+            <Ref>./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Not Condition</Ref>
+          </Ref-Array>
+        </dyn:Conditions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:NotConditionBehavior" Name="Check Not Condition" dyn:Condition="{Ref ./01_Preheat_info_slide/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Key Modifier}" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

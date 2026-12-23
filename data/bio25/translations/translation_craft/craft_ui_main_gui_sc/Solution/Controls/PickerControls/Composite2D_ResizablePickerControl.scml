@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="ResizablePickerControl">
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Idle Size" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Scrolling Size" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Minimum" Name="Minimum" Description="Minimal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Maximum" Name="Maximum" Description="Maximal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Items" Name="Items" Description="The items property is used for binding of dynamic items. It can only be set via databinding. Only one visible list control should be bound to a fragment list in the model. Otherwise the list fragments in the model are not able to provide data for both list controls. Use a separate list model that is filled with the same data if such a use case is required." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="OperationMode" Name="OperationMode" Description="Operation mode of behavior, defining how to set picker values." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="ItemTypeId" Name="TemplateId" Description="The id of the template to use for items" />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="CurrentIndex" Name="CurrentIndex" Description="Currently selected index" />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="EnableRendering" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Idle Size" SourceProperty="Value" Name="UnfocusedValue" Description="The value that will be set to the Send Value as Event action." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Scrolling Size" SourceProperty="Value" Name="FocusedValue" Description="The value that will be set to the Send Value as Event action." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="CurrentValue" Name="CurrentValue" Description="Currently applied value." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Step" Name="Step" Description="Value step." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="ResizableItem" Name="ResizableItem" Description="Whether the item has a fix size or is resizable." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="ItemTransitionSpeed" Name="ItemTransitionSpeed" Description="The speed used to transition between items." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="MinSpeed" Name="MinSpeed" Description="Minimal rolling speed in pixels per second." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="DecelerationFactor" Name="DecelerationFactor" Description="Loss of rolling speed over time." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="ScrollDirection" Name="ScrollDirection" Description="The direction in which the PickerBehavior scrolls." />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="AscendingDirection" Name="AscendingDirection" Description="Increment direction to set as ascending or descending" />
+    <CompositePropertyDefinition SourceItem="./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="ItemSize" Name="ItemSize" Description="The size of the centered item." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+    <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemSize="{Vector2 50;50}" dyn:ResizableItem="{Boolean True}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:Focusable="{Boolean True}" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:MinSpeed="{Float 500.00}" dyn:DecelerationFactor="{Float 0.20}">
+      <dyn:CurrentValue>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>5.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:CurrentValue>
+      <dyn:Minimum>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>10.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Maximum>
+      <dyn:Step>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Step>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Idle Event Handler" dyn:Condition="{Ref ./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:IdlePickerCheckState}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Send Value When Idle</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value When Idle" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Idle Size}" dyn:DedicatedBehavior="{Ref ./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Size Value}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>70.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IdlePickerCheckState" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Scrolling Event Handler" dyn:Condition="{Ref ./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:ScrollingPickerCheckState}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Send Value When Scrolling</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value When Scrolling" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Scrolling Size}" dyn:DedicatedBehavior="{Ref ./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Size Value}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>330.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Size Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ResizablePickerControl/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>70</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SetSizeProcessValueBehavior" Name="Set Size" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="ScrollingPickerCheckState" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Idle Size" dyn:PropertyDataType="Value">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>90</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Scrolling Size" dyn:PropertyDataType="Value">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>270</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

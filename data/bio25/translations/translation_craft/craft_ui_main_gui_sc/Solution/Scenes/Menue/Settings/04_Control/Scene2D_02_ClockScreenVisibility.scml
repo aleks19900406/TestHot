@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="02_ClockScreenVisibility">
+  <Group2D Position="0;22" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;106}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="InfoButton" CompositeName="/Controls/ButtonControls/Button_margin_IconText">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:Identifier="{Ref ../On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton}" dyn:IdentifierClick="{Ref ../On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton}" dyn:Icon="{Ref /Resources/Bitmaps/ProgramScreen/Icon_infoBmp}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 60;46}" dyn:Margin="{MarginI 0;20;24;0}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior Name="Event Handler" dyn:Condition="{Ref ./02_ClockScreenVisibility/Group2D:OverlayLayout/CompositeNode2D:InfoButton/BehaviorCollection:Behaviors/Behavior:Check Click}" TemplateName="/#Config/Behavior:TriggerBehavior" />
+        <Behavior Name="Check Click" TemplateName="/#Config/Behavior:ClickConditionBehavior" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D Name="List_custom" CompositeName="/Controls/ListControls/List_custom">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:ScrollbarVisibility="Collapsed" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;105}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ListContentGroupAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="DontShow">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ShowEcoIcon="{Boolean True}" dyn:OptionText="TextId:SETTINGS_CONTROL_CLOCK_VISIBILITY_DONT_SHOW" dyn:BindableProperty_5="Variant@/SettingsBindingSource/ClockScreenVisibility">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="1minute" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ShowEcoIcon="{Boolean False}" dyn:OptionText="TextId:SETTINGS_CONTROL_TIMEOUT_1MINUTE" dyn:BindableProperty_5="Variant@/SettingsBindingSource/ClockScreenVisibility">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="5minutes" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:SETTINGS_CONTROL_TIMEOUT_5MINUTES" dyn:BindableProperty_5="Variant@/SettingsBindingSource/ClockScreenVisibility">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>2</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>2</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="10minutes" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:SETTINGS_CONTROL_TIMEOUT_10MINUTES" dyn:BottomLineVisibility="{Boolean True}" dyn:BindableProperty_5="Variant@/SettingsBindingSource/ClockScreenVisibility">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>3</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>3</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="30minutes" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:SETTINGS_CONTROL_TIMEOUT_30MINUTES" dyn:BottomLineVisibility="{Boolean True}" dyn:BindableProperty_5="Variant@/SettingsBindingSource/ClockScreenVisibility">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>4</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>4</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="60minutes" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:SETTINGS_CONTROL_TIMEOUT_60MINUTES" dyn:BottomLineVisibility="{Boolean True}" dyn:BindableProperty_5="Variant@/SettingsBindingSource/ClockScreenVisibility">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>5</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>5</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="always">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BottomLineVisibility="{Boolean False}" dyn:OptionText="TextId:SETTINGS_CONTROL_CLOCK_VISIBILITY_ALWAYS" dyn:BindableProperty_5="Variant@/SettingsBindingSource/ClockScreenVisibility">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>6</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>6</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Anchor2D>
+    </CompositeNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./02_ClockScreenVisibility/Group2D:OverlayLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

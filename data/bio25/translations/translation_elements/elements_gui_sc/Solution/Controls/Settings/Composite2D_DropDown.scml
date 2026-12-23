@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="DropDown">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="DockLayout">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;-1}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="TitleBar">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;68}" dyn:MinimumSize="{Vector2 100;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Value">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" />
+            </Group2D.LayoutProperties>
+          </Group2D>
+          <RenderNode2D IsRenderingEnabled="True" Name="Icon" Rotation="90.00">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 10;0;10;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ArrowBmp}" dyn:Color="{Color Amber}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Text="" Name="Title" Style="/Resources/Fonts/TITLE_Xsmall" IsTextLayoutingEnabled="True" TextAlignment="Left" WordWrap="True">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" dyn:Size="{Vector2 250;-1}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" TemplateName="/#Config/Behavior:TextBehavior" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Alignment="Left" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <RenderNode2D Name="RenderNode">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="SolidColorBrushColorBlend" dyn:Color="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushColorBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnClick" dyn:Condition="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Click}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:OpenWhenClosed</Ref>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CloseWhenOpened</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Click" dyn:ClickCount="SingleClick" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" Name="Select" dyn:ChangeValue="Absolute" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Selected}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="OpenWhenClosed" dyn:Condition="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IsClosed}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Select</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsClosed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./DropDown/Group2D:DockLayout/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:DrawerState}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="CloseWhenOpened" dyn:Condition="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IsOpened}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Deselect</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsOpened" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./DropDown/Group2D:DockLayout/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:DrawerState}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" Name="Deselect" dyn:ChangeValue="Absolute" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Selected}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected" dyn:BindableProperty="Variant@/Settings/ExpandedDrawer" dyn:AcceptValueEvent="{Boolean True}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IfSelected}">
+          <dyn:TrueActions>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:OpenDrawer</Ref>
+            </Ref-Array>
+          </dyn:TrueActions>
+          <dyn:FalseActions>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CloseDrawer</Ref>
+            </Ref-Array>
+          </dyn:FalseActions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IfSelected" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="OpenDrawer" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:Drawer}" dyn:Action="Open" />
+        <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="CloseDrawer" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:Drawer}" dyn:Action="Close" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Drawer">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockBottom" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="./SplitterSettingsDots" Name="SplitterSettingsDots">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D Name="Content">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:DrawerBehavior" Name="Drawer Behavior" dyn:Open="{Boolean False}" dyn:AppearDirection="Top">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:DrawerState</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="InterpolateValue" dyn:AnimationMode="TimeBased" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 10.00}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:TitleBar/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:InputMin>
+            <Optional IsSet="True" />
+          </dyn:InputMin>
+          <dyn:InputMax>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant>
+                  <Variant.Value>
+                    <Float>1.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMax>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DrawerState">
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:TitleBar/Group2D:OverlayLayout/Group2D:Value" Name="ValueAnchor" />
+    <AnchorDefinition Node="./DropDown/Group2D:DockLayout/Group2D:Drawer/Group2D:DockLayout/Group2D:Content" Name="ContentAnchor" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:TitleBar/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DropDown/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DropDown/Group2D:DockLayout/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior" SourceProperty="Open" Name="Open" Description="Shows the Drawer in its opened appearance." />
+    <CompositePropertyDefinition SourceItem="./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:TitleBar/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Title" Description="The Text that will be used for the DropDown title." />
+    <CompositePropertyDefinition SourceItem="./DropDown/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="Variant" Name="Enabled" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Select" SourceProperty="Value" Name="Value" Description="The value of the event which gets sent." />
+    <CompositePropertyDefinition SourceItem="./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IfSelected" SourceProperty="ConditionValue" Name="ConditionValue" Description="The condition value." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="SetValueDisabledColor" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:TitleBar/Group2D:OverlayLayout/Group2D:Value}" dyn:Color="{Color GreyLight}" TemplateName="/#Config/Behavior:ColorActionBehavior" dyn:Levels="{Byte 10}" />
+    <Behavior Name="DisableDrawerButton" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout}" dyn:State="Enabled" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+    <Behavior Name="CloseDrawer" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:Drawer}" dyn:Action="Close" TemplateName="/#Config/Behavior:DrawerActionBehavior" />
+    <Behavior Name="SetValueEnabledColor" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:TitleBar/Group2D:OverlayLayout/Group2D:Value}" dyn:Color="{Color Amber}" TemplateName="/#Config/Behavior:ColorActionBehavior" dyn:Levels="{Byte 10}" />
+    <Behavior Name="EnableDrawerButton" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout}" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+    <Behavior Name="Enabled" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:OnValueEnabled</Ref>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:OnValueDisabled</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="OnValueEnabled" dyn:Condition="{Ref ./DropDown/BehaviorCollection:Behaviors/Behavior:IsValueEnabled}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:SetValueEnabledColor</Ref>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:EnableDrawerButton</Ref>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:SetTitleEnabledColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="IsValueEnabled" dyn:ConditionOperator="Equal" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="OnValueDisabled" dyn:Condition="{Ref ./DropDown/BehaviorCollection:Behaviors/Behavior:IsValueDisabled}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:SetValueDisabledColor</Ref>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:CloseDrawer</Ref>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:DisableDrawerButton</Ref>
+          <Ref>./DropDown/BehaviorCollection:Behaviors/Behavior:SetTitleDisabledColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="IsValueDisabled" dyn:ConditionOperator="Equal" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="SetTitleDisabledColor" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:TitleBar/TextNode2D:Title}" dyn:Color="{Color GreyLight}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+    <Behavior Name="SetTitleEnabledColor" dyn:TargetNode="{Ref ./DropDown/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:TitleBar/TextNode2D:Title}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Appearance xmlns:dyn="dyn" IsTemplate="True" Name="BlurSinglePass" ShaderProgramName="./Ref_RefTexGaussianBlur">
+  <Appearance.RenderMode>
+    <RenderMode Name="PostProcessing" TemplateName="//ConstructionKit/ConstructionKit/Resources/RenderModes/PostProcessing" />
+  </Appearance.RenderMode>
+  <Appearance.UniformSetter>
+    <UniformSetter Name="PostProcessing" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/PostProcessing" dyn:u_Spread="{Float 0.00}">
+      <UniformSetter.Uniforms>
+        <Uniform Name="u_Spread">
+          <Uniform.Value>
+            <Float>0.00</Float>
+          </Uniform.Value>
+        </Uniform>
+      </UniformSetter.Uniforms>
+    </UniformSetter>
+  </Appearance.UniformSetter>
+</Appearance>

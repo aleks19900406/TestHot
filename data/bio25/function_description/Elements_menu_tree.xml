@@ -1,0 +1,595 @@
+ <!--touchSlide 
+    args: 1 # check device config
+    delay: 0.2 #wait until press or slide
+    scroll_direction: 0 #  1 is up/down 0 is left/right
+    scroll_rotate : 0 # 0 is right/down 1 is left/up
+    speed: normal # have 3 levels slow/normal/fast
+    repeat: 2 # repeat touchSlide/touchPress and button
+
+ -->
+<root version="1.0">
+    <!--DEFAULT-->
+    <tree model="M00" brand="DEFAULT">
+        <node name="root">
+            <node name="Standby" view="auto_menu">
+                <event group="touchPress" args= '20' delay="1" />
+                <event group="touchPress" args= '124' delay="1" />
+                <node name="SETTINGS" view="auto_menu">
+                    <event group="touchPress" args="21" delay="1"/>
+                    <node name="LANGUAGES" view="auto_menu">
+                        <event group="touchPress" instance="33" delay="0.3"/>
+                    </node>
+                </node>
+                <node name="HOME_STEAM" view="auto_menu">
+                    <event group="touchPress" args= '22' delay="1" />
+                </node>
+                <node name="HOME_COMBI1" view="auto_menu">
+                    <event group="touchPress" args= '23' delay="1" />
+                </node>
+                <node name="HOME_OVEN" view="auto_menu">
+                    <event group="touchPress" args= '24' delay="1" />
+                </node>
+                <node name="HOME_COMBI2" view="auto_menu">
+                    <event group="touchPress" args= '25' delay="1" />
+                </node>
+                <node name="HOME_MICROWAVE" view="auto_menu">
+                    <event group="touchPress" args= '26' delay="1" />
+                </node>
+                <node name="EXTRAS" view="auto_menu">
+                    <event group="touchPress" args="27" delay="1"/>
+                    <event group="touchSlide" args="1" delay="1" scroll_direction ="0" scroll_rotate="1" speed="fast" repeat= "1"/>
+                    <node name="EXTRAS_AUTO" view="auto_menu">
+                        <event group="touchPress" args="31" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_SAVED" view="auto_menu">
+                        <event group="touchPress" args="32" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_STAGE-COOKING" view="auto_menu">
+                        <event group="touchPress" args="34" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="1" speed="normal" repeat= "3"/>
+                        <node name="CLEANING_DESCALE" view="auto_menu">
+                            <event group="touchPress" args="81" delay="1"/>
+                        </node>
+                        <node name="CLEANING_STEAM-CLEAN" view="auto_menu">
+                            <event group="touchPress" args="82" delay="1"/>
+                        </node>
+                        <node name="CLEANING_PYRO" view="auto_menu">
+                            <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="0" speed="normal" repeat= "3"/>
+                            <event group="touchPress" args="83" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_CLEANING" view="auto_menu">
+                        <event group="touchPress" args="34" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="1" speed="normal" repeat= "3"/>
+                        <node name="CLEANING_PYRO" view="auto_menu">
+                            <event group="touchPress" args="81" delay="1"/>
+                        </node>
+                        <node name="CLEANING_AQUA-CLEAN_TITLE" view="auto_menu">
+                            <event group="touchPress" args="82" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_NONFOOD" view="auto_menu">
+                        <event group="touchPress" args="35" delay="1"/>
+                        <node name="SYSTEM_TITLE_PLATE_WARMING" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_OSHIBORI" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_HOT_STONES" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_STERILIZING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_WARMING" view="auto_menu">
+                        <event group="touchPress" args="36" delay="1"/>
+                        <node name="WARMING_PROGRAMS_REHEAT" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_KEEP_WARM" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_HOT_AIR_STEAM" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_PRESERVING" view="auto_menu">
+                        <event group="touchPress" args="37" delay="1"/>
+                        <node name="PRESERVING_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING_HERBS" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_CANNING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_PASTEURIZATION" view="auto_menu">
+                            <event group="touchPress" args="89" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_COOL" view="auto_menu">
+                        <event group="touchPress" args="38" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_DEFROST" view="auto_menu">
+                        <event group="touchPress" args="39" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="0" speed="normal" repeat= "3"/>
+                        <node name="DEFROST_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DEFROST_WITH_STEAM" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DEFROST_WITH_MICROWAVE" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree>
+    <!--P_MF_SS_MW_ALL_SD_45-->
+    <tree model="M46" brand="DEFAULT">
+        <node name="root">
+            <node name="Standby" view="auto_menu">
+                <event group="touchPress" args= '20' delay="1" />
+                <event group="touchPress" args= '124' delay="1" />
+                <node name="SETTINGS" view="auto_menu">
+                    <event group="touchPress" args="21" delay="1"/>
+                    <node name="LANGUAGES" view="auto_menu">
+                        <event group="touchPress" instance="33" delay="0.3"/>
+                    </node>
+                </node>
+                <node name="HOME_STEAM" view="auto_menu">
+                    <event group="touchPress" args= '22' delay="1" />
+                </node>
+                <node name="HOME_COMBI1" view="auto_menu">
+                    <event group="touchPress" args= '23' delay="1" />
+                </node>
+                <node name="HOME_OVEN" view="auto_menu">
+                    <event group="touchPress" args= '24' delay="1" />
+                </node>
+                <node name="HOME_COMBI2" view="auto_menu">
+                    <event group="touchPress" args= '25' delay="1" />
+                </node>
+                <node name="HOME_MICROWAVE" view="auto_menu">
+                    <event group="touchPress" args= '26' delay="1" />
+                </node>
+                <node name="EXTRAS" view="auto_menu">
+                    <event group="touchPress" args="27" delay="1"/>
+                    <event group="touchSlide" args="1" delay="1" scroll_direction ="0" scroll_rotate="1" speed="fast" repeat= "1"/>
+                    <node name="EXTRAS_AUTO" view="auto_menu">
+                        <event group="touchPress" args="31" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_SAVED" view="auto_menu">
+                        <event group="touchPress" args="32" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_STAGE-COOKING" view="auto_menu">
+                        <event group="touchPress" args="34" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="1" speed="normal" repeat= "3"/>
+                        <node name="CLEANING_DESCALE" view="auto_menu">
+                            <event group="touchPress" args="81" delay="1"/>
+                        </node>
+                        <node name="CLEANING_STEAM-CLEAN" view="auto_menu">
+                            <event group="touchPress" args="82" delay="1"/>
+                        </node>
+                        <node name="CLEANING_PYRO" view="auto_menu">
+                            <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="0" speed="normal" repeat= "3"/>
+                            <event group="touchPress" args="83" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_CLEANING" view="auto_menu">
+                        <event group="touchPress" args="34" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="1" speed="normal" repeat= "3"/>
+                        <node name="CLEANING_PYRO" view="auto_menu">
+                            <event group="touchPress" args="81" delay="1"/>
+                        </node>
+                        <node name="CLEANING_AQUA-CLEAN_TITLE" view="auto_menu">
+                            <event group="touchPress" args="82" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_NONFOOD" view="auto_menu">
+                        <event group="touchPress" args="35" delay="1"/>
+                        <node name="SYSTEM_TITLE_PLATE_WARMING" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_OSHIBORI" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_HOT_STONES" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_STERILIZING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_WARMING" view="auto_menu">
+                        <event group="touchPress" args="36" delay="1"/>
+                        <node name="WARMING_PROGRAMS_REHEAT" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_KEEP_WARM" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_HOT_AIR_STEAM" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_PRESERVING" view="auto_menu">
+                        <event group="touchPress" args="37" delay="1"/>
+                        <node name="PRESERVING_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING_HERBS" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_CANNING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_PASTEURIZATION" view="auto_menu">
+                            <event group="touchPress" args="89" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_COOL" view="auto_menu">
+                        <event group="touchPress" args="38" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_DEFROST" view="auto_menu">
+                        <event group="touchPress" args="39" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="0" speed="normal" repeat= "3"/>
+                        <node name="DEFROST_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DEFROST_WITH_STEAM" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DEFROST_WITH_MICROWAVE" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree>
+    <!--P_MF_SS_MW_PY_ALL_60-->
+    <tree model="M03" brand="DEFAULT">
+        <node name="root">
+            <node name="Standby" view="auto_menu">
+                <event group="touchPress" args= '20' delay="1" />
+                <event group="touchPress" args= '124' delay="1" />
+                <node name="SETTINGS" view="auto_menu">
+                    <event group="touchPress" args="21" delay="1"/>
+                    <node name="LANGUAGES" view="auto_menu">
+                        <event group="touchPress" instance="33" delay="0.3"/>
+                    </node>
+                </node>
+                <node name="HOME_STEAM" view="auto_menu">
+                    <event group="touchPress" args= '22' delay="1" />
+                </node>
+                <node name="HOME_COMBI1" view="auto_menu">
+                    <event group="touchPress" args= '23' delay="1" />
+                </node>
+                <node name="HOME_OVEN" view="auto_menu">
+                    <event group="touchPress" args= '24' delay="1" />
+                </node>
+                <node name="HOME_COMBI2" view="auto_menu">
+                    <event group="touchPress" args= '25' delay="1" />
+                </node>
+                <node name="HOME_MICROWAVE" view="auto_menu">
+                    <event group="touchPress" args= '26' delay="1" />
+                </node>
+                <node name="EXTRAS" view="auto_menu">
+                    <event group="touchPress" args="27" delay="1"/>
+                    <event group="touchSlide" args="1" delay="1" scroll_direction ="0" scroll_rotate="1" speed="fast" repeat= "1"/>
+                    <node name="EXTRAS_AUTO" view="auto_menu">
+                        <event group="touchPress" args="31" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_SAVED" view="auto_menu">
+                        <event group="touchPress" args="32" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_STAGE-COOKING" view="auto_menu">
+                        <event group="touchPress" args="34" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="1" speed="normal" repeat= "3"/>
+                        <node name="CLEANING_DESCALE" view="auto_menu">
+                            <event group="touchPress" args="81" delay="1"/>
+                        </node>
+                        <node name="CLEANING_STEAM-CLEAN" view="auto_menu">
+                            <event group="touchPress" args="82" delay="1"/>
+                        </node>
+                        <node name="CLEANING_PYRO" view="auto_menu">
+                            <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="0" speed="normal" repeat= "3"/>
+                            <event group="touchPress" args="83" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_CLEANING" view="auto_menu">
+                        <event group="touchPress" args="34" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="1" speed="normal" repeat= "3"/>
+                        <node name="CLEANING_PYRO" view="auto_menu">
+                            <event group="touchPress" args="81" delay="1"/>
+                        </node>
+                        <node name="CLEANING_AQUA-CLEAN_TITLE" view="auto_menu">
+                            <event group="touchPress" args="82" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_NONFOOD" view="auto_menu">
+                        <event group="touchPress" args="35" delay="1"/>
+                        <node name="SYSTEM_TITLE_PLATE_WARMING" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_OSHIBORI" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_HOT_STONES" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_STERILIZING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_WARMING" view="auto_menu">
+                        <event group="touchPress" args="36" delay="1"/>
+                        <node name="WARMING_PROGRAMS_REHEAT" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_KEEP_WARM" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_HOT_AIR_STEAM" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_PRESERVING" view="auto_menu">
+                        <event group="touchPress" args="37" delay="1"/>
+                        <node name="PRESERVING_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING_HERBS" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_CANNING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_PASTEURIZATION" view="auto_menu">
+                            <event group="touchPress" args="89" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_COOL" view="auto_menu">
+                        <event group="touchPress" args="38" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_DEFROST" view="auto_menu">
+                        <event group="touchPress" args="39" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="0" speed="normal" repeat= "3"/>
+                        <node name="DEFROST_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DEFROST_WITH_STEAM" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DEFROST_WITH_MICROWAVE" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree>
+    <!--P_MF_PY_ASKO_60-->
+    <tree model="M10" brand="DEFAULT">
+        <node name="root">
+            <node name="Standby" view="auto_menu">
+                <event group="touchPress" args= '20' delay="1" />
+                <event group="touchPress" args= '124' delay="1" />
+                <node name="SETTINGS" view="auto_menu">
+                    <event group="touchPress" args="21" delay="0.3"/>
+                    <node name="LANGUAGES" view="auto_menu">
+                        <event group="touchPress" instance="33" delay="0.3"/>
+                    </node>
+                </node>
+                <node name="HOME_OVEN" view="auto_menu">
+                    <event group="touchPress" args= '24' delay="0.3" />
+
+                </node>
+                <node name="EXTRAS" view="auto_menu">
+                    <event group="touchPress" args="27" delay="1"/>
+                    <event group="touchSlide" args="1" delay="1" scroll_direction ="0" scroll_rotate="1" speed="fast" repeat= "1"/>
+                    <node name="EXTRAS_AUTO" view="auto_menu">
+                        <event group="touchPress" args="31" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_SAVED" view="auto_menu">
+                        <event group="touchPress" args="32" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_STAGE-COOKING" view="auto_menu">
+                        <event group="touchPress" args="33" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_CLEANING" view="auto_menu">
+                        <event group="touchPress" args="34" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="1" speed="normal" repeat= "3"/>
+                        <node name="CLEANING_PYRO" view="auto_menu">
+                            <event group="touchPress" args="81" delay="1"/>
+                        </node>
+                        <node name="CLEANING_AQUA-CLEAN_TITLE" view="auto_menu">
+                            <event group="touchPress" args="82" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_NONFOOD" view="auto_menu">
+                        <event group="touchPress" args="35" delay="1"/>
+                        <node name="SYSTEM_TITLE_PLATE_WARMING" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_STERILIZING" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_HOT_STONES" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_WARMING" view="auto_menu">
+                        <event group="touchPress" args="36" delay="1"/>
+                        <node name="WARMING_PROGRAMS_REHEAT" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_KEEP_WARM" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_REHEAT_HOT_AIR" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_PRESERVING" view="auto_menu">
+                        <event group="touchPress" args="37" delay="1"/>
+                        <node name="PRESERVING_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING_HERBS" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_CANNING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_PASTEURIZATION" view="auto_menu">
+                            <event group="touchPress" args="89" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_COOL" view="auto_menu">
+                        <event group="touchPress" args="38" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_GRILLPROGRAMS" view="auto_menu">
+                        <event group="touchPress" args="38" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_GRILL" view="auto_menu">
+                        <event group="touchSlide" args="1" delay="1" scroll_direction ="0" scroll_rotate="0" speed="fast" repeat= "1"/>
+                        <event group="touchPress" args="37" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_DEFROST" view="auto_menu">
+                        <event group="touchSlide" args="1" delay="1" scroll_direction ="0" scroll_rotate="0" speed="fast" repeat= "1"/>
+                        <event group="touchPress" args="38" delay="1"/>
+                        <node name="DEFROST_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DEFROST_WITH_FAN" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree>
+    <!--P_MF_SS_ALL_45-->
+    <tree model="M17" brand="DEFAULT">
+        <node name="root">
+            <node name="Standby" view="auto_menu">
+                <event group="touchPress" args= '20' delay="1" />
+                <event group="touchPress" args= '124' delay="1" />
+                <node name="SETTINGS" view="auto_menu">
+                    <event group="touchPress" args="21" delay="0.3"/>
+                    <node name="LANGUAGES" view="auto_menu">
+                        <event group="touchPress" instance="33" delay="0.3"/>
+                    </node>
+                </node>
+                <node name="HOME_STEAM" view="auto_menu">
+                    <event group="touchPress" args= '23' delay="0.3" />
+                </node>
+                <node name="HOME_COMBI1" view="auto_menu">
+                    <event group="touchPress" args= '24' delay="1" />
+                </node>
+                <node name="HOME_OVEN" view="auto_menu">
+                    <event group="touchPress" args= '25' delay="0.3" />
+
+                </node>
+                <node name="EXTRAS" view="auto_menu">
+                    <event group="touchPress" args="27" delay="1"/>
+                    <event group="touchSlide" args="1" delay="1" scroll_direction ="0" scroll_rotate="1" speed="fast" repeat= "1"/>
+                    <node name="EXTRAS_AUTO" view="auto_menu">
+                        <event group="touchPress" args="31" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_SAVED" view="auto_menu">
+                        <event group="touchPress" args="32" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_STAGE-COOKING" view="auto_menu">
+                        <event group="touchPress" args="33" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_CLEANING" view="auto_menu">
+                        <event group="touchPress" args="34" delay="1"/>
+                        <event group="touchSlide" args="2" delay="1" scroll_direction ="1" scroll_rotate="1" speed="normal" repeat= "3"/>
+                        <node name="CLEANING_DESCALE" view="auto_menu">
+                            <event group="touchPress" args="81" delay="1"/>
+                        </node>
+                        <node name="CLEANING_STEAM" view="auto_menu">
+                            <event group="touchPress" args="82" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_NONFOOD" view="auto_menu">
+                        <event group="touchPress" args="35" delay="1"/>
+                        <node name="SYSTEM_TITLE_PLATE_WARMING" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_OSHIBORI" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_HOT_STONES" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_STERILIZING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_WARMING" view="auto_menu">
+                        <event group="touchPress" args="36" delay="1"/>
+                        <node name="WARMING_PROGRAMS_REHEAT" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_KEEP_WARM" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_REHEAT_ST" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_PRESERVING" view="auto_menu">
+                        <event group="touchPress" args="37" delay="1"/>
+                        <node name="PRESERVING_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING_HERBS" view="auto_menu">
+                            <event group="touchPress" args="87" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DRYING" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_CANNING" view="auto_menu">
+                            <event group="touchPress" args="88" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_PASTEURIZATION" view="auto_menu">
+                            <event group="touchPress" args="89" delay="1"/>
+                        </node>
+                    </node>
+                    <node name="EXTRAS_COOL" view="auto_menu">
+                        <event group="touchPress" args="38" delay="1"/>
+                    </node>
+                    <node name="EXTRAS_DEFROST" view="auto_menu">
+                        <event group="touchPress" args="39" delay="1"/>
+                        <node name="DEFROST_PROGRAMS" view="auto_menu">
+                            <event group="touchPress" args="85" delay="1"/>
+                        </node>
+                        <node name="SYSTEM_TITLE_DEFROST_WITH_STEAM" view="auto_menu">
+                            <event group="touchPress" args="86" delay="1"/>
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree>
+</root>

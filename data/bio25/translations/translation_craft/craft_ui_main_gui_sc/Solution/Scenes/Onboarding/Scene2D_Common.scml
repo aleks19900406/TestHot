@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Common">
+  <Group2D Name="SceneContainer" BoundingRectangle="0;0;-1;128">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" dyn:VerticalAlignment="VStretch" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Style="/TextStyles/Screenttle" Name="Title" Position="3;-9">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 2;-4;0;0}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Title" dyn:Text="TextId:SETTINGS_CONNECT_CONNECT_OVEN" dyn:BindableProperty="Text@/Onboarding/Title" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Position="668;98" Name="NextButton" SymbolicName="BUTTON_ONBOARDING_NEXT" Scale="0.990074;1">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:RenderIcon="{Boolean False}" dyn:IconColor="{Color Accent_Ambar}" dyn:Text="TextId:UI_NEXT" dyn:BindableProperty_18="EnableRendering@/Onboarding/NextButton/Visible" dyn:BindableProperty_19="Enabled@/Onboarding/NextButton/Enabled" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:BackgroundColorFocused="{Color Focus}" dyn:Enabled="{Boolean True}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;32}" dyn:HorizontalAlignment="HRight" dyn:VerticalAlignment="VBottom" dyn:MinimumSize="{Vector2 100;0}" dyn:Margin="{MarginI 0;0;4;0}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Position="0;98" Name="SkipButton" SymbolicName="BUTTON_ONBOARDING_SKIP">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:RenderIcon="{Boolean False}" dyn:IconColor="{Color Accent_Ambar}" dyn:Text="TextId:UI_SKIP" dyn:BindableProperty_18="EnableRendering@/Onboarding/SkipButton/Visible" dyn:BindableProperty_19="Enabled@/Onboarding/SkipButton/Enabled" dyn:Enabled="{Boolean True}" dyn:EnableRendering="{Boolean True}" dyn:PlaySoundOnClick="Cancel" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:BackgroundColorFocused="{Color 333333}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;32}" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:MinimumSize="{Vector2 100;0}" dyn:Margin="{MarginI 2;0;0;0}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/Popups" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsColorClearEnabled="True" SequenceNumber="50">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

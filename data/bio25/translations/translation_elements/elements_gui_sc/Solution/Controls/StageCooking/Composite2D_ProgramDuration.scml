@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="ProgramDuration">
+  <Group2D Name="StackLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;40}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Icon" IsRenderingEnabled="True">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Collapsible="{Boolean True}" dyn:Size="{Vector2 25;25}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 10;0;10;0}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DurationBmp}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:Color="{Color GreyMiddle}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="BaseLineLayout">
+      <Group2D.Layout>
+        <BaseLineLayout Name="BaseLine" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;-3;0;0}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D IsRenderingEnabled="False" Name="Hours">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color White}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Format String" dyn:Text="%02d:" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Alignment="Right" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          <Behavior Name="ShowHours" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+          <Behavior Name="HideHours" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Position="78;0" Name="Minutes">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color White}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Format String" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Small}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Position="78;0" Name="Seconds">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color White}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Format String" dyn:Text=":%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Small}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          <Behavior Name="HideSeconds" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+          <Behavior Name="ShowSeconds" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/NUMBER_Small" Text="+" Name="Uncertain">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:Color="{Color White}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowUncertain" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Position="270;8" Name="Unit" Style="/Resources/Fonts/UNIT_XXSmall">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 4;-6;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="SetUnitHM" dyn:Text="TextId:UNIT_HOUR_MINUTE" TemplateName="/#Config/Behavior:TextActionBehavior" />
+          <Behavior Name="SetUnitMS" dyn:Text="TextId:UNIT_MINUTE_SECOND" TemplateName="/#Config/Behavior:TextActionBehavior" />
+          <Behavior Name="Provide Text" dyn:Text="TextId:UNIT_MINUTE_SECOND" TemplateName="/#Config/Behavior:TextBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./ProgramDuration/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Uncertain/BehaviorCollection:Behaviors/Behavior:ShowUncertain" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ProgramDuration/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Time" Description="Time to show on the clock" />
+    <CompositePropertyDefinition SourceItem="./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Uncertain/BehaviorCollection:Behaviors/Behavior:ShowUncertain" SourceProperty="EnableRendering" Name="IsUncertain" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ProgramDuration/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+          <Ref>./ProgramDuration/BehaviorCollection:Behaviors/Behavior:WhenMoreThanAnHour</Ref>
+          <Ref>./ProgramDuration/BehaviorCollection:Behaviors/Behavior:WhenLessThanAnHour</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="Date Time" dyn:SecondsProcessValueBehavior="{Ref ./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:MinutesProcessValueBehavior="{Ref ./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:HoursProcessValueBehavior="{Ref ./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:TimeZoneCorrection="{Boolean False}" TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" dyn:IsDuration="{Boolean True}" />
+    <Behavior Name="WhenMoreThanAnHour" dyn:Condition="{Ref ./ProgramDuration/BehaviorCollection:Behaviors/Behavior:IfMoreThanAnHour}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:HideSeconds</Ref>
+          <Ref>./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:ShowHours</Ref>
+          <Ref>./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:SetUnitHM</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="WhenLessThanAnHour" dyn:Condition="{Ref ./ProgramDuration/BehaviorCollection:Behaviors/Behavior:IfLesThanAnHour}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:ShowSeconds</Ref>
+          <Ref>./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:HideHours</Ref>
+          <Ref>./ProgramDuration/Group2D:StackLayout/Group2D:BaseLineLayout/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:SetUnitMS</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="IfMoreThanAnHour" dyn:ConditionOperator="GreaterOrEqual" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+      <dyn:ConditionValue>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>600</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="IfLesThanAnHour" dyn:ConditionOperator="LowerThan" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+      <dyn:ConditionValue>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>600</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

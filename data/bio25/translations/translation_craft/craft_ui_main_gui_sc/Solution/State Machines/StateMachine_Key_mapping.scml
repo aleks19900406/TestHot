@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StateMachine xmlns:dyn="dyn" Name="Key_mapping">
+  <InitialState Name="InitialState" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="100;-25" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State Name="State" BackgroundColor="#FFF9F9F9">
+    <State.EditorLayouts>
+      <SMItemLayout Width="425" Height="400" Position="-75;75" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition Source="./Key_mapping/InitialState:InitialState" Target="./Key_mapping/State:State" Name="Transition" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.522658765;0.998492837" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.400462955;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Key_ESC" Source="./Key_mapping/State:State" Target="./Key_mapping/State:State" EventName="Key Event" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Escape" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5001</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0;0.0902777761" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.244791672" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-155;110" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-150;170" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Key_HOME" Source="./Key_mapping/State:State" Target="./Key_mapping/State:State" EventName="Key Event" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Home" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5002</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0;0.369791657" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.494791657" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-185;225" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-185;285" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Key_PAGE_UP" Source="./Key_mapping/State:State" Target="./Key_mapping/State:State" EventName="Key Event" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_PageUp" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5003</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.121527776" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="1;0.2638889" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="440;115" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="450;180" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Key_BACK" Source="./Key_mapping/State:State" Target="./Key_mapping/State:State" EventName="Key Event" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Back" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5004</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.350694448" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="1;0.489583343" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="430;215" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="430;255" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+</StateMachine>

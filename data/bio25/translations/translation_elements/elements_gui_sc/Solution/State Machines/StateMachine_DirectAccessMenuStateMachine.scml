@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StateMachine xmlns:dyn="dyn" Name="DirectAccessMenuStateMachine">
+  <InitialState Name="InitialState" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="75;50" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State Name="Closed" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior Name="SetStateClosed" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>0</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="50;200" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition Name="Transition" Source="./DirectAccessMenuStateMachine/InitialState:InitialState" Target="./DirectAccessMenuStateMachine/State:Closed" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.5;0.9969317" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.4831764;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <State Name="Opened" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior Name="SetStateOpened" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" dyn:TargetNode="{Ref /Scenes/DirectAccesMenu/Group2D:Handle}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="50;450" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition Name="Open" Source="./DirectAccessMenuStateMachine/State:Closed" Target="./DirectAccessMenuStateMachine/State:Opening" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior Name="ClickedOrChanged" dyn:Operation="Or" TemplateName="/#Config/Behavior:LogicConditionBehavior">
+            <dyn:Conditions>
+              <Ref-Array>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Open/BehaviorCollection:Behaviors/Behavior:ClickConditionBehavior</Ref>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Open/BehaviorCollection:Behaviors/Behavior:ValueChanged</Ref>
+              </Ref-Array>
+            </dyn:Conditions>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Configure And Play Animation" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:Animation="{Ref /Animations/DamExpand}" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:State Machine}" dyn:EventDispatchStrategy="DedicatedBehavior">
+            <dyn:Direction>
+              <Optional IsSet="True" />
+            </dyn:Direction>
+          </Behavior>
+        </BehaviorGroup>
+        <Behavior Name="ClickConditionBehavior" dyn:Sender="{Ref /Scenes/DirectAccesMenu/Group2D:Handle}" TemplateName="/#Config/Behavior:ClickConditionBehavior" />
+        <Behavior Name="ValueChanged" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>2</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0;0.476910353" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.337050349;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="5;275" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Close" Source="./DirectAccessMenuStateMachine/State:Opened" Target="./DirectAccessMenuStateMachine/State:Closing" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior Name="ClickedOrChanged" dyn:Operation="Or" TemplateName="/#Config/Behavior:LogicConditionBehavior">
+            <dyn:Conditions>
+              <Ref-Array>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Close/BehaviorCollection:Behaviors/Behavior:Clicked</Ref>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Close/BehaviorCollection:Behaviors/Behavior:Changed</Ref>
+              </Ref-Array>
+            </dyn:Conditions>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Configure And Play Animation" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:Animation="{Ref /Animations/DamExpand}" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:State Machine}" dyn:EventDispatchStrategy="DedicatedBehavior">
+            <dyn:Direction>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Backward</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Direction>
+            <dyn:Speed>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Float>1.00</Float>
+                </Optional.Value>
+              </Optional>
+            </dyn:Speed>
+          </Behavior>
+        </BehaviorGroup>
+        <Behavior Name="Clicked" dyn:Sender="{Ref /Scenes/DirectAccesMenu/Group2D:Handle}" TemplateName="/#Config/Behavior:ClickConditionBehavior" />
+        <Behavior Name="Changed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>-1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.4934483" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.525;1" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <State Name="Opening" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetStateOpening" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>2</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="-75;325" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="Closing" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetStateClosing" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>-1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="175;325" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition Name="ClosingFinished" Source="./DirectAccessMenuStateMachine/State:Closing" Target="./DirectAccessMenuStateMachine/State:Closed" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior Name="AnimationFinished" TemplateName="/#Config/Behavior:AnimationStateConditionBehavior" dyn:Sender="{Ref /Animations/DamExpand}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.55;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="1;0.536869" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OpeningFinished" Source="./DirectAccessMenuStateMachine/State:Opening" Target="./DirectAccessMenuStateMachine/State:Opened" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior Name="AnimationFinished" dyn:Sender="{Ref /Animations/DamExpand}" TemplateName="/#Config/Behavior:AnimationStateConditionBehavior" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.493055552;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.5534069" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="FastOpen" Source="./DirectAccessMenuStateMachine/State:Closed" Target="./DirectAccessMenuStateMachine/State:Opened" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior Name="Changed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>3</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Open" dyn:Animation="{Ref /Animations/DamExpand}" TemplateName="/#Config/Behavior:AnimationActionBehavior">
+            <dyn:Direction>
+              <Optional IsSet="True" />
+            </dyn:Direction>
+            <dyn:Speed>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Float>1,000.00</Float>
+                </Optional.Value>
+              </Optional>
+            </dyn:Speed>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.169537932;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.179531038;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="FastClose" Source="./DirectAccessMenuStateMachine/State:Opened" Target="./DirectAccessMenuStateMachine/State:Closed" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior Name="Changed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>-2</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Close" dyn:Animation="{Ref /Animations/DamExpand}" TemplateName="/#Config/Behavior:AnimationActionBehavior">
+            <dyn:Direction>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Backward</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Direction>
+            <dyn:Speed>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Float>1,000.00</Float>
+                </Optional.Value>
+              </Optional>
+            </dyn:Speed>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.76912415;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.799103439;1" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./DirectAccessMenuStateMachine/State:Opening" EventName="Clicked" Target="./DirectAccessMenuStateMachine/State:Closing" ConnectionType="Polyline" Name="Transition_1">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="ClickedOrChanged" dyn:Operation="Or">
+            <dyn:Conditions>
+              <Ref-Array>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Transition_1/BehaviorCollection:Behaviors/Behavior:Clicked</Ref>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Transition_1/BehaviorCollection:Behaviors/Behavior:Changed</Ref>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Transition_1/BehaviorCollection:Behaviors/Behavior:FocusLeave</Ref>
+              </Ref-Array>
+            </dyn:Conditions>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Configure And Play Animation" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:State Machine}" dyn:Animation="{Ref /Animations/DamExpand}">
+            <dyn:Action>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Resume</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Action>
+            <dyn:Direction>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Backward</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Direction>
+          </Behavior>
+        </BehaviorGroup>
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Clicked" dyn:Sender="{Ref /Scenes/DirectAccesMenu/Group2D:Handle}" />
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>-1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="FocusLeave" dyn:State="KeyboardFocused" dyn:StateCondition="ChangedToFalse" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.202439025" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.241463408" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./DirectAccessMenuStateMachine/State:Closing" EventName="Clicked" Target="./DirectAccessMenuStateMachine/State:Opening" ConnectionType="Polyline" Name="Transition_2">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="ClickedOrChanged" dyn:Operation="Or">
+            <dyn:Conditions>
+              <Ref-Array>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Transition_2/BehaviorCollection:Behaviors/Behavior:Clicked</Ref>
+                <Ref>./DirectAccessMenuStateMachine/StateTransition:Transition_2/BehaviorCollection:Behaviors/Behavior:Changed</Ref>
+              </Ref-Array>
+            </dyn:Conditions>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Configure And Play Animation" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:State Machine}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:Animation="{Ref /Animations/DamExpand}">
+            <dyn:Action>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Resume</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Action>
+            <dyn:Direction>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Forward</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Direction>
+          </Behavior>
+        </BehaviorGroup>
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Clicked" dyn:Sender="{Ref /Scenes/DirectAccesMenu/Group2D:Handle}" />
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>2</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0;0.683739841" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="1;0.7097561" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+</StateMachine>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="Scene_Debug">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="10012" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <TextNode2D Style="/TextStyles/NotoSansMedium20" Text="" IsTextLayoutingEnabled="True" Position="0;0" IsRenderingEnabled="True" Name="TextNode" WordWrap="True" IsAsyncPreRenderingEnabled="False" TextAlignment="Auto" BoundingRectangle="0;0;768;128" MultiLine="True">
+    <TextNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VStretch" dyn:StretchBehavior="None" />
+    </TextNode2D.LayoutProperties>
+    <TextNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </TextNode2D.Effects>
+    <TextNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Other/FCT_1" dyn:PropertyReference="Self" dyn:Text="" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Alignment="Auto" />
+    </TextNode2D.Behaviors>
+  </TextNode2D>
+  <Scene2D.Behaviors>
+    <Behavior Name="Provide Text" dyn:Text="ERROR" TemplateName="/#Config/Behavior:TextBehavior" />
+  </Scene2D.Behaviors>
+</Scene2D>

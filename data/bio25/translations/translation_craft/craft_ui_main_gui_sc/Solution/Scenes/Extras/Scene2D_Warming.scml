@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Warming">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="1403" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="0;0;-1;-1" IsRenderingEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout" BoundingRectangle="0;0;-1;-1">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;27;0;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="Icons_List" CompositeName="/Controls/ListControls/List_custom">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ListContentGroupAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="Warming_AP" CompositeName="/Controls/ExtrasControls/ExtrasElement" Position="5;0" SymbolicName="BUTTON_WARMING_AUTOPROGRAMS">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:TextNodeEnable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_AP/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_AP/Group2D:OverlayLayout/TextNode2D:Title}" dyn:IconImage="{Ref /Resources/Bitmaps/PROGRAMSELECTION/Icon_program_AUTOPROGRAMBmp}" dyn:IsEnabled="{Boolean True}" dyn:BgImage="{Ref /Resources/Bitmaps/OvenSystems/ReheatSystems/Tile_Reheat_MenuBmp}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/Warming/AP/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/Warming/AP/FocusedOrClicked">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Extras/Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Icons_List/Anchor2D:ListContentGroupAnchor/CompositeNode2D:Warming_AP" Position="0;0" Name="Warming_APLayout" dyn:TopSCObjectProp="{Ref /Scenes/Extras/Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Icons_List/Anchor2D:ListContentGroupAnchor/CompositeNode2D:Warming_AP}" />
+            </CompositeNode2D.EditorLayouts>
+          </CompositeNode2D>
+          <CompositeNode2D Name="Warming_KeepW" CompositeName="/Controls/ExtrasControls/ExtrasElement" SymbolicName="BUTTON_WARMING_KEEPWARM">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:TextNodeEnable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_KeepW/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_KeepW/Group2D:OverlayLayout/TextNode2D:Title}" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_keepwarm-83Bmp}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/Warming/KeepWarm/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/Warming/KeepWarm/FocusedOrClicked">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="Warming_ST" CompositeName="/Controls/ExtrasControls/ExtrasElement" SymbolicName="BUTTON_WARMING_STEAM">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:TextNodeEnable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_ST/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_ST/Group2D:OverlayLayout/TextNode2D:Title}" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_reheat_steamBmp}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/Warming/ST/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/Warming/ST/FocusedOrClicked">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>2</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="Warming_MW" CompositeName="/Controls/ExtrasControls/ExtrasElement" SymbolicName="BUTTON_WARMING_MICROWAVE">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:TextNodeEnable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_MW/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_MW/Group2D:OverlayLayout/TextNode2D:Title}" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_reheat_mwBmp}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/Warming/MW/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/Warming/MW/FocusedOrClicked">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ExtrasControls/ExtrasElement" Name="Warming_HA-ST" SymbolicName="BUTTON_WARMING_HOTAIRSTEAM">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_reheat_combisteamBmp}" dyn:TextNodeEnable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_HA-ST/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_HA-ST/Group2D:OverlayLayout/TextNode2D:Title}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/Warming/HA_ST/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/Warming/HA_ST/FocusedOrClicked">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>4</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ExtrasControls/ExtrasElement" Name="Warming_HA" SymbolicName="BUTTON_WARMING_HOTAIR">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_reheat_hotairBmp}" dyn:TextNodeEnable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_HA/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Warming/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_HA/Group2D:OverlayLayout/TextNode2D:Title}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/Warming/HA/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/Warming/HA/FocusedOrClicked" dyn:IsEnabled="{Boolean True}">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>5</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="Titles_List" CompositeName="/Controls/ListControls/List_custom">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;25}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ListContentGroupAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="Title_AP" IsRenderingEnabled="True">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout" IsRenderingEnabled="True">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/TextStyles/P2" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:EnableRendering="{Boolean True}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                  <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:WARMING_PROGRAMS_REHEAT" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/Warming/AP/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Title_KeepW">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/TextStyles/P2" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:EnableRendering="{Boolean False}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                  <Behavior Name="Provide Text" dyn:Style="{Ref /TextStyles/P2}" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:SYSTEM_TITLE_KEEP_WARM" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/Warming/KeepWarm/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Title_ST">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/TextStyles/P2" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:EnableRendering="{Boolean False}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                  <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:SYSTEM_TITLE_REHEAT_ST" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/Warming/ST/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Title_MW">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/TextStyles/P2" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:EnableRendering="{Boolean False}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                  <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:SYSTEM_TITLE_REHEAT_MW" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/Warming/MW/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Title_HA-ST">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/P2" Name="Title" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SYSTEM_TITLE_REHEAT_HOT_AIR_ST" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/Warming/HA_ST/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Title_HA">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/P2" Name="Title" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SYSTEM_TITLE_REHEAT_HOT_AIR" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/Warming/HA/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

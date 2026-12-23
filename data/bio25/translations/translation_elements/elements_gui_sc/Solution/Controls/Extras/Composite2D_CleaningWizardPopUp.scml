@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="CleaningWizardPopUp" CreateDefaultEventHandler="False">
+  <CompositeNode2D Name="WidePopUpFrame" CompositeName="../PopUps/WidePopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="WizardPopUpContent" CompositeName="./WizardPopUpContent">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Cleaning/Wizard/NextButton/Button/Clicked" dyn:BindableProperty_4="EnableRendering@/Cleaning/Wizard/NextButton/Button/Visible" dyn:BindableProperty_5="Text@/Cleaning/Wizard/NextButton/Label" dyn:BindableProperty_8="Text@/Cleaning/Wizard/Subtitle" dyn:BindableProperty_3="Variant@/Cleaning/Wizard/NextButton/Button/Enabled" dyn:ButtonVisible="{Boolean True}">
+            <dyn:ButtonClicked>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:ButtonClicked>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="Steps">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D.Behaviors>
+              <Behavior Name="Steps" TemplateName="/#Config/Behavior:ValueBehavior" dyn:BindableProperty="Variant@/Cleaning/Wizard/State">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:ContentAnchor/Group2D:Steps/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>2</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior Name="Arithmetic Operation" dyn:OutputType="UInt32Value" TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:ContentAnchor/Group2D:Steps/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Operand>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Operand>
+              </Behavior>
+              <Behavior Name="Render Child Nodes" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="FullContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D PivotOffset="0;-11" Name="Running">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 515;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Position="130;165" PivotOffset="0;-110" Name="Icon_Running_GraphicRightBmp" IsRenderingEnabled="True">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Running_GraphicRightBmp}" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D Position="0;165" PivotOffset="-154;-154" IsRenderingEnabled="True" Name="RunningGraphics">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <CompositeNode2D CompositeName="../Running/CircularTimeBar" Name="CircularTimeBar_new">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Duration@/ProgramManager/RunningScreen/CentralGraphics/TimeBar/Duration;Elapsed@/ProgramManager/RunningScreen/CentralGraphics/TimeBar/Elapsed" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <Group2D Position="104;104" Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="Icon">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:BindableProperty="Image@/ProgramManager/RunningScreen/CentralGraphics/CentralIcon/SystemIcon" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_INFO_145x145/Icon_ProgramInfo_26_PyrolysisBmp}" />
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+                <RenderNode2D Name="Pause">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_PauseBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Context" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/CentralGraphics/CentralIcon/Context">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" dyn:Levels="{Byte 0}" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior Name="Active" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/CentralGraphics/Active" TemplateName="/#Config/Behavior:ValueBehavior">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/BehaviorCollection:Behaviors/Behavior:OnValueChange</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior Name="OnValueChange" dyn:Condition="{Ref ./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/BehaviorCollection:Behaviors/Behavior:IsTrue}" TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior">
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/BehaviorCollection:Behaviors/Behavior:SetOpaque</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/BehaviorCollection:Behaviors/Behavior:SetTransparent</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                </Behavior>
+                <Behavior Name="IsTrue" dyn:ConditionOperator="Equal" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior Name="Set Alpha Value" TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" />
+                <Behavior Name="Opacity" TemplateName="/#Config/Behavior:ValueBehavior">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>1.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior Name="SetOpaque" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/BehaviorCollection:Behaviors/Behavior:Opacity}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+                  <dyn:Value>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>1.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior Name="SetTransparent" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/BehaviorCollection:Behaviors/Behavior:Opacity}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+                  <dyn:Value>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>0.60</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D Position="190;88" IsRenderingEnabled="True" Name="Right">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <CompositeNode2D Position="52;0" IsRenderingEnabled="True" Name="Duration" CompositeName="../Running/Duration">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/DurationDisplay/Value" dyn:BindableProperty_1="Variant@/ProgramManager/RunningScreen/DurationDisplay/Enabled">
+                    <dyn:Time>
+                      <Variant TypeName="Int32">
+                        <Variant.Value>
+                          <Int32>329</Int32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Time>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+                <CompositeNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramManager/RunningScreen/DurationDisplay/Visible" dyn:EnableRendering="{Boolean True}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+              <Group2D Position="0;87" IsRenderingEnabled="True" Name="EndTime">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <Group2D Position="0;15" Name="IconStartTime">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Name="Stop">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_Program_EndTime_stopBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <RenderNode2D Name="Clock">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_Program_EndTime_clockBmp}" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                </Group2D>
+                <CompositeNode2D Position="52;0" IsRenderingEnabled="True" Name="Time" CompositeName="../Running/Time">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/EndTimeDisplay/Value" dyn:BindableProperty_2="Variant@/ProgramManager/RunningScreen/EndTimeDisplay/Enabled" dyn:ShowFull24Hours="{Boolean True}">
+                      <dyn:Time>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>81000</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Time>
+                      <dyn:Enabled>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Enabled>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <Group2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramManager/RunningScreen/EndTimeDisplay/Visible" dyn:EnableRendering="{Boolean True}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                </Group2D.Behaviors>
+              </Group2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" dyn:BindableProperty="EnableRendering@/Cleaning/Wizard/IsRunning" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:EnableRendering="{Boolean True}" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Group2D IsRenderingEnabled="True" Name="PreRunOverlay">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;400}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Overlay">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="MVGRectBrush" dyn:LineWidth="{Float 4.00}" dyn:StrokeColor="{Color WhiteA10}" dyn:Size="{Vector2 992;352}" dyn:TopLeftRadius="{Float 13.00}" dyn:TopRightRadius="{Float 13.00}" dyn:BottomLeftRadius="{Float 13.00}" dyn:BottomRightRadius="{Float 13.00}" dyn:FillColor="{Color BlackA60}" dyn:PaintMode="Fill" TemplateName="/#Config/Effect:MVGRectBrush" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="Signation">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;54}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="TextId:WIZARDS_START-PROCESS-HINT" Name="TextNode" Style="/Resources/Fonts/TITLE_POPUP_Small">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 0;0;10;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 308;-1}" dyn:Margin="{MarginI 0;0;0;16}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Dots">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_DottedLine_cornersBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="EnableOverlay" dyn:EnableRendering="{Boolean False}" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/Cleaning/Wizard/IsAwaitingStartAction" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/Group2D:PreRunOverlay/BehaviorCollection:Behaviors/Behavior:EnableOverlay" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:ContentAnchor/Group2D:Steps/BehaviorCollection:Behaviors/Behavior:Steps" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent" SourceProperty="BindableProperty_6" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent" SourceProperty="BindableProperty_8" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent" SourceProperty="Title" Name="Title" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent" SourceProperty="Subtitle" Name="Subtitle" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:ContentAnchor/Group2D:Steps/BehaviorCollection:Behaviors/Behavior:Steps" SourceProperty="Variant" Name="ActiveStepIndex" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/Group2D:PreRunOverlay/BehaviorCollection:Behaviors/Behavior:EnableOverlay" SourceProperty="EnableRendering" Name="AwaytingStartAction" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="RunningActive" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/CompositeNode2D:CircularTimeBar_new" SourceProperty="ElapsedColor" Name="ElapsedColor" Description="The color to use for the elapsed stripes." />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/CompositeNode2D:CircularTimeBar_new" SourceProperty="RemainingColor" Name="RemainingColor" Description="The color to use for the remaining stripes." />
+    <CompositePropertyDefinition SourceItem="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:FullContentAnchor/Group2D:Running/Group2D:RunningGraphics/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="RunningIcon" Description="The image to set on the effect." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/CompositeNode2D:WizardPopUpContent/Anchor2D:ContentAnchor/Group2D:Steps" Name="StepsAnchor" />
+  </Composite2D.Anchors>
+</Composite2D>

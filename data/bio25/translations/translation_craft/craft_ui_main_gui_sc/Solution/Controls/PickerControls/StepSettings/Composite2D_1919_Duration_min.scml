@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1919_Duration_min">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;46}" dyn:StretchBehavior="Fill" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="ButtonImage">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushBlend" dyn:Image="{Ref }" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Set ButtonImage ScrollingFocused" dyn:Image="{Ref }" />
+        <Behavior Name="Set ButtonImage IdleNotFocused" dyn:Image="{Ref }" />
+        <Behavior Name="Set ButtonImage IdleFocused" dyn:Image="{Ref }" />
+        <Behavior Name="Set ButtonImage ScrollingNotFocused" dyn:Image="{Ref }" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D IsRenderingEnabled="True" Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;46}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D IsRenderingEnabled="False" Name="BitmapNode">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;3;0}" dyn:Collapsible="{Boolean True}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior Name="Provide Image" dyn:Image="{Ref }" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <TextNode2D Text="" IsRenderingEnabled="True" Name="Value">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Format String" dyn:BindableProperty="Text@/TextEntry/Text" dyn:Text="%d" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Text="Text" Name="unit">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;8;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Text" dyn:Text="W" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior Name="Provide Color" />
+        <Behavior Name="Set Scrolling Text Color" dyn:Color="{Color Black}" dyn:Levels="{Byte 1}" />
+        <Behavior Name="Set Idle Text Color" dyn:Levels="{Byte 1}" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="IsFocused">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior Name="Handle Control State" />
+    <Behavior Name="Value">
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>1000</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <BehaviorBlock Name="Focus" />
+    <BehaviorBlock Name="FocusLeave" />
+    <Behavior Name="Scrolling Picker" dyn:State="Scrolling" />
+    <Behavior Name="AND ScrollingNotFocused" />
+    <Behavior Name="Set Is Focused" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref }">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior Name="Set Not Focused" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref }">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior Name="Check Not Focused" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref }">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="AND ScrollingFocused" />
+    <Behavior Name="Scrolling Picker_Focused" dyn:State="Scrolling" />
+    <Behavior Name="Check Focused" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref }">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="AND IdleNotFocused" />
+    <Behavior Name="Check Not Focused_Idle" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref }">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="AND IdleFocused" />
+    <Behavior Name="Check Focused_Idle" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref }">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="Idle Picker" dyn:State="Idle" />
+    <Behavior Name="OnPicker Idle Focused" dyn:Condition="{Ref }" />
+    <Behavior Name="OnPicker Idle NOT Focused" dyn:Condition="{Ref }" />
+    <Behavior Name="OnPicker Scrolling Focused" dyn:Condition="{Ref }" />
+    <Behavior Name="OnPicker Scrolling NOT Focused" dyn:Condition="{Ref }" />
+  </Composite2D.Behaviors>
+</Composite2D>

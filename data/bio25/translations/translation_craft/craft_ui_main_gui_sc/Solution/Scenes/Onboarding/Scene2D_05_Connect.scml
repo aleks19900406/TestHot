@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="05_Connect">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" ClearColor="Black" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/SettingsMenuControls/TextButtonWithTimeoutState" IsRenderingEnabled="True" Name="ConnectButton" SymbolicName="BUTTON_ONBOARDING_CONNECTION_SETUP">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/SettingsBindingSource/ConectPairUnpairOvenTimeout" dyn:TimeoutText="" dyn:MainText="TextId:SETTINGS_CONNECT_TITLE" dyn:BindableProperty_1="Variant@/SettingsBindingSource/ConnectionSetupStatus" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <TextNode2D Text="TextId:SETTINGS_CONNECT_APP_DESC" Position="400;-9" Name="Description" Description="Text Node: can be used to display a text by using a selected font." Style="/P3_small">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;8;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CloudApp">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./05_Connect/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>0</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+            <dyn:Texts>
+              <String-Array>
+                <String>TextId:SETTINGS_CONNECT_OVEN_WI-FI_CONNECT_DESC</String>
+                <String>TextId:SETTINGS_CONNECT_OVEN_WI-FI_CONNECT_DESC_AIJIA</String>
+              </String-Array>
+            </dyn:Texts>
+          </Behavior>
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="PinYinSuggestion" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" Name="PinYinSuggestion">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;40}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;0;15;0}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="Text" Renderer="Bitmap" Name="Index" Style="/Resources/Fonts/Chinese font">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;5;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Color="{Color GreyMiddle}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d." />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Index" dyn:AcceptValueEvent="{Boolean False}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./PinYinSuggestion/Group2D:PinYinSuggestion/Group2D:StackLayout/TextNode2D:Index/BehaviorCollection:Behaviors/Behavior:Normalize</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Normalize" dyn:OutputType="UInt32Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./PinYinSuggestion/Group2D:PinYinSuggestion/Group2D:StackLayout/TextNode2D:Index/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Operand>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Operand>
+          </Behavior>
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Text="好" Renderer="Bitmap" Name="Suggestion" Style="/Resources/Fonts/Chinese font">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%s" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+    <RenderNode2D IsSnapToDevicePixelEnabled="False" Name="Overlay">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" dyn:CachedLayout="{Boolean False}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./PinYinSuggestion/Group2D:PinYinSuggestion/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="Interpolate Value" dyn:AnimationMode="TimeBased" dyn:InterpolationTime="{UInt32 200}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./PinYinSuggestion/Group2D:PinYinSuggestion/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="OverlayColor" dyn:Color="{Color KeyboardBg}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/AutoPrograms/PinYinSuggestion/Group2D:PinYinSuggestion" Position="0;0" Name="PinYinSuggestionLayout" dyn:TopSCObjectProp="{Ref /Controls/AutoPrograms/PinYinSuggestion/Group2D:PinYinSuggestion}" />
+    </Group2D.EditorLayouts>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PinYinSuggestion/BehaviorCollection:Behaviors/Behavior:Input Text Suggestion</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPress">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PinYinSuggestion/BehaviorCollection:Behaviors/Behavior:SendPressed</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnRelease">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PinYinSuggestion/BehaviorCollection:Behaviors/Behavior:SendReleased</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendPressed" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./PinYinSuggestion/Group2D:PinYinSuggestion/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendReleased" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./PinYinSuggestion/Group2D:PinYinSuggestion/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}" />
+    <Behavior TemplateName="/#Config/Behavior:InputTextSuggestionBehavior" Name="Input Text Suggestion">
+      <dyn:IdentifierReceivers>
+        <Ref-Array>
+          <Ref>./PinYinSuggestion/Group2D:PinYinSuggestion/Group2D:StackLayout/TextNode2D:Index/BehaviorCollection:Behaviors/Behavior:Index</Ref>
+        </Ref-Array>
+      </dyn:IdentifierReceivers>
+      <dyn:TextReceivers>
+        <Ref-Array>
+          <Ref>./PinYinSuggestion/Group2D:PinYinSuggestion/Group2D:StackLayout/TextNode2D:Suggestion/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+        </Ref-Array>
+      </dyn:TextReceivers>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

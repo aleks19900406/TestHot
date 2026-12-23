@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Startup" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene" >
+	<Camera2D Name="DocumentView" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Camera2D:DocumentView" RenderTargetName="/RenderTarget/DisplayRenderTarget" Viewport="0;0;-1;-1" SequenceNumber="99" IsRenderingInDisplayDesignEnabled="True" IsColorClearEnabled="False" IsSwapEnabled="False" >
+		<Camera2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Camera2D:DocumentView/LayoutProperties:LayoutProperties" />
+		</Camera2D.LayoutProperties>
+	</Camera2D>
+	<Group2D Name="Startup" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup" >
+		<Group2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/LayoutProperties:LayoutProperties" />
+		</Group2D.LayoutProperties>
+		<RenderNode2D PivotPoint="385;289" Name="Aurora" Position="0;-210" IsRenderingEnabled="True" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/PSD/Startup/Startup_Aurora/Aurora}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+		<RenderNode2D Name="BCGR" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:BCGR" Position="0;0" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:BCGR/LayoutProperties:LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect Name="BitmapBrushColorBlend" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:BCGR/EffectCollection:Effects/Effect:BitmapBrushColorBlend" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:Asko" Name="Asko" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:Asko/LayoutProperties:LayoutProperties" Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:Asko/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:A" Name="A" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:A/LayoutProperties:LayoutProperties" Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:A/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+		</RenderNode2D.Effects>
+		<RenderNode2D.KnownTemplateNodes>
+			<String>:Effects</String>
+		</RenderNode2D.KnownTemplateNodes>
+	</RenderNode2D>
+	<RenderNode2D Name="Slogan" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:Slogan" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:Slogan/LayoutProperties:LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect Name="BitmapBrushColorBlend" TemplateName="/Resources/PSD/Startup/ImportedScenes/Startup_Scene/Group2D:Startup/RenderNode2D:Slogan/EffectCollection:Effects/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<Group2D.KnownTemplateNodes>
+			<String>RenderNode2D:BCGR</String>
+			<String>RenderNode2D:Slogan</String>
+			<String>RenderNode2D:Logo</String>
+			<String>RenderNode2D:Asko</String>
+			<String>RenderNode2D:A</String>
+		</Group2D.KnownTemplateNodes>
+	</Group2D>
+	<Scene2D.KnownTemplateNodes>
+		<String>Camera2D:DocumentView</String>
+		<String>Group2D:Startup</String>
+	</Scene2D.KnownTemplateNodes>
+</Scene2D>

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Sabbath">
+  <Camera2D RenderTargetName="../01.Layer1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="210;0;1070;-1" IsColorClearEnabled="False" SequenceNumber="1">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout" Position="-210;50">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;-1}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Style="/Resources/Fonts/INFO_Medium" Name="TextNode" Text="TextId:SABBATH-MODE_WISH">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;150;0}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+    </TextNode2D>
+    <CompositeNode2D CompositeName="/Controls/Sabbath/Remaining" Position="382;62" Name="Remaining">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Settings/Modes/SabbathMode/SabbathActive/Value" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+  </Group2D>
+  <RenderNode2D Name="MVGPathNode" Position="0;200" IsRenderingEnabled="False">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:MVGPathBrush" Name="MVGPathBrush" dyn:Segments="{Byte-Array 6}" dyn:Data="{Float-Array 1070}" dyn:LineWidth="{Float 2.00}" dyn:StrokeColor="{Color WhiteA50}" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Name="DockLayout" Position="1;200">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1068;200}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="SystemBox">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 267;-1}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Sabbath/System" Name="System">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SystemIcon="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_1_HotAirBmp}" dyn:BindableProperty_1="Image@/Settings/Modes/SabbathMode/SabbathActive/OvenProgramInfo/Icon/Icon" dyn:BindableProperty_2="Text@/Settings/Modes/SabbathMode/SabbathActive/OvenProgramInfo/Title">
+            <dyn:Background>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>1</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Background>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D Name="TemperatureBox">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 267;-1}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Sabbath/Setpoint" Name="Setpoint">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Settings/Modes/SabbathMode/SabbathActive/Setpoint">
+            <dyn:Setpoint>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>180</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Setpoint>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D Name="StartTimeBox">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 267;-1}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Sabbath/TimeBox" Name="TimeBox" IsRenderingEnabled="True">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="Variant@/Settings/Modes/SabbathMode/StartOvenProgram/WeekDay" dyn:BindableProperty_1="Variant@/Settings/Modes/SabbathMode/StartOvenProgram/TimeInSecond" dyn:TimeZoneCorrection="{Boolean False}">
+            <dyn:IsEnd>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:IsEnd>
+            <dyn:DayIndex>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>4</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:DayIndex>
+            <dyn:Time>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>64600</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Time>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;40;0;0}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D Name="EndTimeBox">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 267;-1}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Sabbath/TimeBox" Name="TimeBox">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="Variant@/Settings/Modes/SabbathMode/EndOvenProgram/WeekDay" dyn:BindableProperty_1="Variant@/Settings/Modes/SabbathMode/EndOvenProgram/TimeInSecond" dyn:TimeZoneCorrection="{Boolean False}">
+            <dyn:DayIndex>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>5</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:DayIndex>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;40;0;0}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" dyn:TargetNode="{Ref ./Sabbath/Group2D:DockLayout}" />
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="FinishedRunning" dyn:BindableProperty="Variant@/Settings/Modes/SabbathMode/SabbathActive/ProgramFinished">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Sabbath/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMax="{Float 0.30}" dyn:OutputMin="{Float 1.00}">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Sabbath/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool" />
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node_1" dyn:BindableProperty="EnableRendering@/Settings/Modes/SabbathMode/OvenProgram/Enabled" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D Name="Home_HorizontalStripe">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1070;400}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="0;0" Name="SolidColorNode_1" Description="Solid Color Node: can be used to display a colored form.">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color WhiteA30}" dyn:Size="{Vector2 1050;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/HOME/Sabbath/Group2D:Home_HorizontalStripe" Position="0;0" Name="Home_HorizontalStripeLayout" dyn:TopSCObjectProp="{Ref /Scenes/HOME/Sabbath/Group2D:Home_HorizontalStripe}" />
+    </Group2D.EditorLayouts>
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+  </Group2D>
+  <CompositeNode2D CompositeName="/Controls/SceneTitle" Position="30;15" Name="SceneTitle">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_MODES_SABBATH_TITLE" dyn:Image="{Ref /Resources/Bitmaps/OTHER/FUNCTION_TITLE_40x40/Icon_FunctionTitle_SabbathModeBmp}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Highlighted="{Boolean True}" dyn:Selected="{Boolean True}" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+</Scene2D>

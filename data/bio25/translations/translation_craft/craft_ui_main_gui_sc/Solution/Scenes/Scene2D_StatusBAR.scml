@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="StatusBAR" >
+	<Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="True" Name="Camera" Viewport="0;0;-1;25" IsColorClearEnabled="False" SequenceNumber="90" >
+		<Camera2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</Camera2D.LayoutProperties>
+	</Camera2D>
+	<RenderNode2D Position="717;2" Name="Remote_StartBmp" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BarStatus/Remote_StartBmp}" dyn:Color="{Color White}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D Position="742;3" Name="TankBmp_1" IsRenderingEnabled="False" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/BarStatus/TankBmp}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D Position="742;16" Name="Tank1Bmp" IsRenderingEnabled="True" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BarStatus/Tank1Bmp}" dyn:Color="{Color 0.243137255;0.6039216;0.6431373;1}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D Position="742;10" Name="Tank2Bmp" IsRenderingEnabled="True" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BarStatus/Tank2Bmp}" dyn:Color="{Color 0.329411775;0.7764706;0.8235294;1}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D Position="742;3" Name="Tank3Bmp" IsRenderingEnabled="True" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BarStatus/Tank3Bmp}" dyn:Color="{Color 0.345098048;0.9019608;0.9607843;1}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/DigitalClock" Position="4;-4" Name="DigitalClock" >
+		<CompositeNode2D.CompositeProperties>
+			<CompositeProperties Name="CompositeProperties" dyn:ShowFull24Hours="{Boolean True}" dyn:ShowSeconds="{Boolean False}" >
+	<dyn:Time>
+		<Variant TypeName="Bool" >
+			<Variant.Value>
+				<Boolean>False</Boolean>
+			</Variant.Value>
+		</Variant>
+	</dyn:Time>
+</CompositeProperties>
+		</CompositeNode2D.CompositeProperties>
+		<CompositeNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</CompositeNode2D.LayoutProperties>
+	</CompositeNode2D>
+</Scene2D>

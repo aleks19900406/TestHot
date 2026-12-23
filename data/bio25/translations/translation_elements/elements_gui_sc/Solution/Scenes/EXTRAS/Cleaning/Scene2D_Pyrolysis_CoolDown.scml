@@ -1,0 +1,650 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Pyrolysis_CoolDown">
+  <Camera2D RenderTargetName="../../03.Layer3" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="12014" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="CleaningWizardPopUp">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="WidePopUpFrame">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Position="0;0" Name="Container">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;400}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Margin">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="Frame">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:MVGRectBrush" Name="MVGRectBrush" dyn:LineWidth="{Float 4.00}" dyn:StrokeColor="{Color WhiteA50}" dyn:Size="{Vector2 996;356}" dyn:TopLeftRadius="{Float 15.00}" dyn:TopRightRadius="{Float 15.00}" dyn:BottomLeftRadius="{Float 15.00}" dyn:BottomRightRadius="{Float 15.00}" dyn:PaintMode="Stroke" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <Group2D Name="WizardPopUpContent">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Position="0;0" Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;15;15;15}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="Title">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;-10;0;0}" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="BitmapNode">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" />
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Name="TitleText">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:CLEANING_PYRO_TITLE" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <Group2D Name="StackLayout">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Horizontal" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text=" | " Name="Pipe">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                    </TextNode2D.Effects>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Name="Subtitle">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Cleaning/Wizard/Subtitle" dyn:Text="" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Cleaning/Wizard/Subtitle">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:Title/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:SetSubtitleVisibility</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Variant>
+                        <Variant TypeName="String" />
+                      </dyn:Variant>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SetSubtitleVisibility" dyn:Condition="{Ref ./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:Title/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                      <dyn:TrueActions>
+                        <Ref-Array>
+                          <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:Title/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+                        </Ref-Array>
+                      </dyn:TrueActions>
+                      <dyn:FalseActions>
+                        <Ref-Array>
+                          <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:Title/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Show</Ref>
+                        </Ref-Array>
+                      </dyn:FalseActions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEmpty" dyn:ConditionOperator="Equal">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="String" />
+                      </dyn:ConditionValue>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide" />
+                    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show" dyn:Visible="{Boolean True}" />
+                  </Group2D.Behaviors>
+                </Group2D>
+              </Group2D>
+              <CompositeNode2D CompositeName="/Controls/Button/HighlightableButton" Position="154;265" IsRenderingEnabled="True" Name="NextButton">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_3="EnableRendering@/Cleaning/Wizard/NextButton/Button/Visible" dyn:BindableProperty_4="Variant@/Cleaning/Wizard/NextButton/Button/Enabled" dyn:Visible="{Boolean True}" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" />
+                </CompositeNode2D.LayoutProperties>
+                <Anchor2D Name="ContentAnchor">
+                  <Anchor2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Anchor2D.LayoutProperties>
+                  <CompositeNode2D CompositeName="/Controls/Button/TextContent" Name="TextContent">
+                    <CompositeNode2D.CompositeProperties>
+                      <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/Cleaning/Wizard/NextButton/Label" dyn:Text="TextId:BUTTON_NEXT" dyn:TextStyle="{Ref /Resources/Fonts/LABELSUB_Small}" dyn:Color="{Color Black}" />
+                    </CompositeNode2D.CompositeProperties>
+                    <CompositeNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </CompositeNode2D.LayoutProperties>
+                    <CompositeNode2D.EditorLayouts>
+                      <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+                    </CompositeNode2D.EditorLayouts>
+                  </CompositeNode2D>
+                </Anchor2D>
+                <CompositeNode2D.Behaviors>
+                  <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/CompositeNode2D:NextButton/BehaviorCollection:Behaviors/Behavior:SetClicked</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetClicked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/CompositeNode2D:NextButton/BehaviorCollection:Behaviors/Behavior:Clicked}">
+                    <dyn:Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked" dyn:BindableProperty="Variant@/Cleaning/Wizard/NextButton/Button/Clicked">
+                    <dyn:Variant>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+              <Group2D Name="MainText">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;40;0;0}" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="StackLayout">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Vertical" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Text">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 370;-1}" dyn:Margin="{MarginI 0;10;0;80}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Cleaning/Wizard/IsRunningFinished">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:MainText/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:Variant>
+                          <Variant TypeName="Bool">
+                            <Variant.Value>
+                              <Boolean>False</Boolean>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Variant>
+                      </Behavior>
+                      <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                        <dyn:Texts>
+                          <String-Array>
+                            <String>TextId:EXTRAS_COOL_TITLE</String>
+                            <String>TextId:CLEANING_PROCESS-COMPLETE</String>
+                          </String-Array>
+                        </dyn:Texts>
+                      </Behavior>
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/T23_PopupInfo" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="DoorLocked">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 370;-1}" dyn:Margin="{MarginI 0;10;0;10}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Red}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Cleaning/Wizard/IsDoorLocked">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:MainText/Group2D:StackLayout/TextNode2D:DoorLocked/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:Variant>
+                          <Variant TypeName="Bool">
+                            <Variant.Value>
+                              <Boolean>False</Boolean>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Variant>
+                      </Behavior>
+                      <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                        <dyn:Texts>
+                          <String-Array>
+                            <String></String>
+                            <String>TextId:CLEANING_PYRO_DOOR-LOCKED</String>
+                          </String-Array>
+                        </dyn:Texts>
+                      </Behavior>
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+              </Group2D>
+              <Group2D PivotOffset="0;-11" Name="RightSide">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 515;0;0;0}" />
+                </Group2D.LayoutProperties>
+                <Group2D Position="0;165" PivotOffset="0;0" IsRenderingEnabled="True" Name="Background">
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Position="160;0" Rotation="180.00" PivotOffset="-258;-105" IsRenderingEnabled="True" Name="Icon_Running_GraphicRightBmp">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretchCenter" dyn:HorizontalAlignment="HStretchCenter" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Running_GraphicLeftBmp}" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <CompositeNode2D CompositeName="/Controls/Running/CircularCoolBar" Position="7;0" PivotOffset="-105;-105" Scale="1;1" Name="CoolingRing">
+                    <CompositeNode2D.CompositeProperties>
+                      <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/CentralGraphics/ValueBar/Value">
+                        <dyn:Value>
+                          <Variant TypeName="Float">
+                            <Variant.Value>
+                              <Float>0.75</Float>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Value>
+                      </CompositeProperties>
+                    </CompositeNode2D.CompositeProperties>
+                    <CompositeNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </CompositeNode2D.LayoutProperties>
+                    <CompositeNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramManager/RunningScreen/CentralGraphics/ValueBar/Visible" dyn:EnableRendering="{Boolean True}" />
+                    </CompositeNode2D.Behaviors>
+                  </CompositeNode2D>
+                  <RenderNode2D IsRenderingEnabled="True" Name="Cooling" Position="7;0" PivotOffset="-46;-46">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretchCenter" dyn:HorizontalAlignment="HStretchCenter" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:GlFlipBitmapBrushBlend" Name="GlFlipBitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_44_FastCoolBmp}" dyn:FlipH="{Boolean True}" />
+                    </RenderNode2D.Effects>
+                    <RenderNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CoolingIcon">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:RightSide/Group2D:Background/RenderNode2D:Cooling/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:Variant>
+                          <Variant TypeName="UInt8">
+                            <Variant.Value>
+                              <Byte>2</Byte>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Variant>
+                      </Behavior>
+                      <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image">
+                        <dyn:Images>
+                          <Ref-Array>
+                            <Ref>/Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_44_FastCoolBmp</Ref>
+                          </Ref-Array>
+                        </dyn:Images>
+                      </Behavior>
+                    </RenderNode2D.Behaviors>
+                  </RenderNode2D>
+                </Group2D>
+                <Group2D Position="200;95" IsRenderingEnabled="True" Name="Temperatures">
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <Group2D Name="DockLayout">
+                    <Group2D.Layout>
+                      <DockPanelLayout Name="DockPanel" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Group2D.LayoutProperties>
+                    <Group2D Name="Group">
+                      <Group2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </Group2D.LayoutProperties>
+                      <Group2D Position="0;0" Name="ActualTemp">
+                        <Group2D.Layout>
+                          <StackLayout Arrangement="Vertical" Name="Stack" />
+                        </Group2D.Layout>
+                        <Group2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" />
+                        </Group2D.LayoutProperties>
+                        <Group2D Position="0;87" Name="LowerValue">
+                          <Group2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                          </Group2D.LayoutProperties>
+                          <Group2D Position="29;0" Name="RunningValueDisplay">
+                            <Group2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" />
+                            </Group2D.LayoutProperties>
+                            <Group2D Name="Colorized" BoundingRectangle="0;0;-1;-1">
+                              <Group2D.LayoutProperties>
+                                <LayoutProperties Name="LayoutProperties" />
+                              </Group2D.LayoutProperties>
+                              <Group2D Position="0;0" Name="OverlayLayout">
+                                <Group2D.Layout>
+                                  <OverlayLayout Name="Overlay" />
+                                </Group2D.Layout>
+                                <Group2D.LayoutProperties>
+                                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 82;-1}" dyn:HorizontalAlignment="HRight" />
+                                </Group2D.LayoutProperties>
+                                <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" IsTextLayoutingEnabled="True" TextAlignment="Right" Position="-29;0" Name="Reading" Description="Text Node: can be used to display a text by using a selected font." Text="67">
+                                  <TextNode2D.LayoutProperties>
+                                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 82;-1}" />
+                                  </TextNode2D.LayoutProperties>
+                                  <TextNode2D.Effects>
+                                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                                  </TextNode2D.Effects>
+                                  <TextNode2D.Behaviors>
+                                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Right" />
+                                  </TextNode2D.Behaviors>
+                                </TextNode2D>
+                              </Group2D>
+                              <Group2D Position="83;0" Name="Unit">
+                                <Group2D.Layout>
+                                  <OverlayLayout Name="Overlay" />
+                                </Group2D.Layout>
+                                <Group2D.LayoutProperties>
+                                  <LayoutProperties Name="LayoutProperties" />
+                                </Group2D.LayoutProperties>
+                                <Group2D Name="DegreeGroup">
+                                  <Group2D.Layout>
+                                    <StackLayout Arrangement="Horizontal" Name="Stack" />
+                                  </Group2D.Layout>
+                                  <Group2D.LayoutProperties>
+                                    <LayoutProperties Name="LayoutProperties" />
+                                  </Group2D.LayoutProperties>
+                                  <TextNode2D Style="/Resources/Fonts/UNIT_XLarge_Celsius" Text="°" Position="0;5" Name="Degree" Description="Text Node: can be used to display a text by using a selected font.">
+                                    <TextNode2D.LayoutProperties>
+                                      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-9;0;0}" />
+                                    </TextNode2D.LayoutProperties>
+                                    <TextNode2D.Effects>
+                                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                                    </TextNode2D.Effects>
+                                  </TextNode2D>
+                                  <TextNode2D Style="/Resources/Fonts/LABEL_XSmall" Text="C" Position="0;5" Scale="1.1;1.1" Name="Celsius" Description="Text Node: can be used to display a text by using a selected font.">
+                                    <TextNode2D.LayoutProperties>
+                                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;2;0;0}" />
+                                    </TextNode2D.LayoutProperties>
+                                    <TextNode2D.Effects>
+                                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                                    </TextNode2D.Effects>
+                                  </TextNode2D>
+                                </Group2D>
+                                <Group2D.Behaviors>
+                                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                                </Group2D.Behaviors>
+                              </Group2D>
+                              <Group2D.Layout>
+                                <StackLayout Arrangement="Horizontal" Name="Stack" />
+                              </Group2D.Layout>
+                            </Group2D>
+                          </Group2D>
+                          <Group2D.Behaviors>
+                            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramManager/RunningScreen/LowerLeftValueDisplay/Visible" dyn:EnableRendering="{Boolean True}" />
+                            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/LowerLeftValueDisplay/Value" dyn:AcceptValueEvent="{Boolean False}">
+                              <dyn:Receivers>
+                                <Ref-Array>
+                                  <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:RightSide/Group2D:Temperatures/Group2D:DockLayout/Group2D:Group/Group2D:ActualTemp/Group2D:LowerValue/Group2D:RunningValueDisplay/Group2D:Colorized/Group2D:OverlayLayout/TextNode2D:Reading/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                                </Ref-Array>
+                              </dyn:Receivers>
+                              <dyn:Variant>
+                                <Variant TypeName="Float">
+                                  <Variant.Value>
+                                    <Float>67.00</Float>
+                                  </Variant.Value>
+                                </Variant>
+                              </dyn:Variant>
+                            </Behavior>
+                            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Unit" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/LowerLeftValueDisplay/Unit" dyn:AcceptValueEvent="{Boolean False}">
+                              <dyn:Receivers>
+                                <Ref-Array>
+                                  <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:RightSide/Group2D:Temperatures/Group2D:DockLayout/Group2D:Group/Group2D:ActualTemp/Group2D:LowerValue/Group2D:RunningValueDisplay/Group2D:Colorized/Group2D:Unit/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                                </Ref-Array>
+                              </dyn:Receivers>
+                              <dyn:Minimum>
+                                <Optional IsSet="True">
+                                  <Optional.Value>
+                                    <Variant TypeName="UInt8">
+                                      <Variant.Value>
+                                        <Byte>1</Byte>
+                                      </Variant.Value>
+                                    </Variant>
+                                  </Optional.Value>
+                                </Optional>
+                              </dyn:Minimum>
+                              <dyn:Maximum>
+                                <Optional IsSet="True">
+                                  <Optional.Value>
+                                    <Variant TypeName="UInt8">
+                                      <Variant.Value>
+                                        <Byte>3</Byte>
+                                      </Variant.Value>
+                                    </Variant>
+                                  </Optional.Value>
+                                </Optional>
+                              </dyn:Maximum>
+                              <dyn:Variant>
+                                <Variant TypeName="UInt8">
+                                  <Variant.Value>
+                                    <Byte>1</Byte>
+                                  </Variant.Value>
+                                </Variant>
+                              </dyn:Variant>
+                            </Behavior>
+                          </Group2D.Behaviors>
+                          <Group2D.EditorLayouts>
+                            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:Running/Group2D:Temperatures/Group2D:DockLayout/Group2D:Group/Group2D:Lower_1/Group2D:LowerValue" Position="0;0" Name="LowerValueLayout" dyn:TopSCObjectProp="{Ref /Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:Running/Group2D:Temperatures/Group2D:DockLayout/Group2D:Group/Group2D:Lower_1/Group2D:LowerValue}" />
+                          </Group2D.EditorLayouts>
+                        </Group2D>
+                      </Group2D>
+                      <Group2D Position="0;72" Name="SetPoint">
+                        <Group2D.Layout>
+                          <StackLayout Arrangement="Vertical" Name="Stack" />
+                        </Group2D.Layout>
+                        <Group2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" />
+                        </Group2D.LayoutProperties>
+                        <Group2D Position="0;87" Name="LowerValue">
+                          <Group2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                          </Group2D.LayoutProperties>
+                          <Group2D Position="29;0" Name="RunningValueDisplay">
+                            <Group2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" />
+                            </Group2D.LayoutProperties>
+                            <Group2D Name="Colorized">
+                              <Group2D.LayoutProperties>
+                                <LayoutProperties Name="LayoutProperties" />
+                              </Group2D.LayoutProperties>
+                              <Group2D Position="0;0" Name="OverlayLayout">
+                                <Group2D.Layout>
+                                  <OverlayLayout Name="Overlay" />
+                                </Group2D.Layout>
+                                <Group2D.LayoutProperties>
+                                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 83;-1}" />
+                                </Group2D.LayoutProperties>
+                                <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" IsTextLayoutingEnabled="True" TextAlignment="Right" Position="-29;0" Name="Reading" Description="Text Node: can be used to display a text by using a selected font.">
+                                  <TextNode2D.LayoutProperties>
+                                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:VerticalAlignment="VStretchCenter" />
+                                  </TextNode2D.LayoutProperties>
+                                  <TextNode2D.Effects>
+                                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyMiddle}" />
+                                  </TextNode2D.Effects>
+                                  <TextNode2D.Behaviors>
+                                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Right" />
+                                  </TextNode2D.Behaviors>
+                                </TextNode2D>
+                              </Group2D>
+                              <Group2D Position="83;0" Name="Unit">
+                                <Group2D.Layout>
+                                  <OverlayLayout Name="Overlay" />
+                                </Group2D.Layout>
+                                <Group2D.LayoutProperties>
+                                  <LayoutProperties Name="LayoutProperties" />
+                                </Group2D.LayoutProperties>
+                                <Group2D Name="DegreeGroup">
+                                  <Group2D.Layout>
+                                    <StackLayout Arrangement="Horizontal" Name="Stack" />
+                                  </Group2D.Layout>
+                                  <Group2D.LayoutProperties>
+                                    <LayoutProperties Name="LayoutProperties" />
+                                  </Group2D.LayoutProperties>
+                                  <TextNode2D Style="/Resources/Fonts/UNIT_XLarge_Celsius" Text="°" Position="0;5" Name="Degree" Description="Text Node: can be used to display a text by using a selected font.">
+                                    <TextNode2D.LayoutProperties>
+                                      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-9;0;0}" />
+                                    </TextNode2D.LayoutProperties>
+                                    <TextNode2D.Effects>
+                                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyMiddle}" />
+                                    </TextNode2D.Effects>
+                                  </TextNode2D>
+                                  <TextNode2D Style="/Resources/Fonts/LABEL_XSmall" Text="C" Position="0;5" Scale="1.1;1.1" Name="Celsius" Description="Text Node: can be used to display a text by using a selected font.">
+                                    <TextNode2D.LayoutProperties>
+                                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;2;0;0}" />
+                                    </TextNode2D.LayoutProperties>
+                                    <TextNode2D.Effects>
+                                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyMiddle}" />
+                                    </TextNode2D.Effects>
+                                  </TextNode2D>
+                                </Group2D>
+                                <Group2D.Behaviors>
+                                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                                </Group2D.Behaviors>
+                              </Group2D>
+                              <Group2D.Layout>
+                                <StackLayout Arrangement="Horizontal" Name="Stack" />
+                              </Group2D.Layout>
+                            </Group2D>
+                          </Group2D>
+                          <Group2D.Behaviors>
+                            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramManager/RunningScreen/LowerLeftValueDisplay/SetpointVisible" dyn:EnableRendering="{Boolean True}" />
+                            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:AcceptValueEvent="{Boolean False}">
+                              <dyn:Receivers>
+                                <Ref-Array>
+                                  <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:RightSide/Group2D:Temperatures/Group2D:DockLayout/Group2D:Group/Group2D:SetPoint/Group2D:LowerValue/Group2D:RunningValueDisplay/Group2D:Colorized/Group2D:OverlayLayout/TextNode2D:Reading/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                                </Ref-Array>
+                              </dyn:Receivers>
+                              <dyn:Variant>
+                                <Variant TypeName="Int32">
+                                  <Variant.Value>
+                                    <Int32>50</Int32>
+                                  </Variant.Value>
+                                </Variant>
+                              </dyn:Variant>
+                            </Behavior>
+                            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Unit" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/LowerLeftValueDisplay/Unit" dyn:AcceptValueEvent="{Boolean False}">
+                              <dyn:Receivers>
+                                <Ref-Array>
+                                  <Ref>./Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:RightSide/Group2D:Temperatures/Group2D:DockLayout/Group2D:Group/Group2D:SetPoint/Group2D:LowerValue/Group2D:RunningValueDisplay/Group2D:Colorized/Group2D:Unit/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                                </Ref-Array>
+                              </dyn:Receivers>
+                              <dyn:Minimum>
+                                <Optional IsSet="True">
+                                  <Optional.Value>
+                                    <Variant TypeName="UInt8">
+                                      <Variant.Value>
+                                        <Byte>1</Byte>
+                                      </Variant.Value>
+                                    </Variant>
+                                  </Optional.Value>
+                                </Optional>
+                              </dyn:Minimum>
+                              <dyn:Maximum>
+                                <Optional IsSet="True">
+                                  <Optional.Value>
+                                    <Variant TypeName="UInt8">
+                                      <Variant.Value>
+                                        <Byte>3</Byte>
+                                      </Variant.Value>
+                                    </Variant>
+                                  </Optional.Value>
+                                </Optional>
+                              </dyn:Maximum>
+                              <dyn:Variant>
+                                <Variant TypeName="UInt8">
+                                  <Variant.Value>
+                                    <Byte>1</Byte>
+                                  </Variant.Value>
+                                </Variant>
+                              </dyn:Variant>
+                            </Behavior>
+                          </Group2D.Behaviors>
+                          <Group2D.EditorLayouts>
+                            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:Running/Group2D:Temperatures/Group2D:DockLayout/Group2D:Group/Group2D:Lower/Group2D:Setting/Group2D:LowerValue" Position="0;0" Name="LowerValueLayout" dyn:TopSCObjectProp="{Ref /Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame/Group2D:Container/Group2D:Margin/Group2D:WizardPopUpContent/Group2D:Content/Group2D:Running/Group2D:Temperatures/Group2D:DockLayout/Group2D:Group/Group2D:Lower/Group2D:Setting/Group2D:LowerValue}" />
+                          </Group2D.EditorLayouts>
+                        </Group2D>
+                      </Group2D>
+                    </Group2D>
+                  </Group2D>
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                </Group2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+                </Group2D.Behaviors>
+              </Group2D>
+            </Group2D>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:WizardPopUpContent" Position="0;0" Name="WizardPopUpContentLayout" dyn:TopSCObjectProp="{Ref /Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:WizardPopUpContent}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+        </Group2D>
+      </Group2D>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame" Position="0;0" Name="WidePopUpFrameLayout" dyn:TopSCObjectProp="{Ref /Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp/Group2D:WidePopUpFrame}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp" Position="0;0" Name="CleaningWizardPopUpLayout" dyn:TopSCObjectProp="{Ref /Scenes/EXTRAS/Cleaning/Pyrolysis_CoolDown/Group2D:CleaningWizardPopUp}" />
+    </Group2D.EditorLayouts>
+  </Group2D>
+</Scene2D>

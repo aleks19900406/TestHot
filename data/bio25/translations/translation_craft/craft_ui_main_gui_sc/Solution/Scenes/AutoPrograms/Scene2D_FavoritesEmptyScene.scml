@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="FavoritesEmptyScene">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="1" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Position="0;27" BoundingRectangle="0;0;-1;-1" Name="OverlayLayout" SymbolicName="FavoritesEmptyScene">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;101}" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 0;0;0;0}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsRenderingEnabled="True" Name="transparentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Overlay}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Handle Control State" dyn:Focusable="{Boolean False}" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+        <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D BoundingRectangle="0;0;-1;-1" Name="LeftLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Size="{Vector2 330;-1}" dyn:Margin="{MarginI 0;5;0;0}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Renderer="Bitmap" IsTextLayoutingEnabled="True" MultiLine="True" WordWrap="True" TextAlignment="Left" Trimming="None" IsAsyncPreRenderingEnabled="False" IsSnapToDevicePixelEnabled="False" Name="TextNode" Style="/TextStyles/NotoSansMedium20" Text="TextId:FAVORITE_EMPTY_DESCRIPTION">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 30;0;0;0}" dyn:Collapsible="{Boolean False}" dyn:CachedLayout="{Boolean False}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+    <Group2D BoundingRectangle="0;0;0;0" Name="RightLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 300;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 155;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="PlusBitmap">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 10;-25;10;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_info_plus_menuBmp}" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="ArrowBitmap">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-25;10;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 130;90}" dyn:Margin="{MarginI 0;0;0;0}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <Group2D BoundingRectangle="0;0;87;72" Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="SaveBitmap">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 44;-1}" dyn:Margin="{MarginI 0;15;0;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_addfavBmp}" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <TextNode2D BoundingRectangle="0;0;-1;-1" Name="TextNode" Style="/TextStyles/NotoSansMedium20" Text="TextId:PLUSMENU_FAVORITE">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-4;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </TextNode2D.Effects>
+            </TextNode2D>
+          </Group2D>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+    <CompositeNode2D CompositeName="/Controls/PickerControls/StepSettings/2222_StepQuantity" Name="2222_StepQuantity" IsRenderingEnabled="False">
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+  </Group2D>
+</Scene2D>

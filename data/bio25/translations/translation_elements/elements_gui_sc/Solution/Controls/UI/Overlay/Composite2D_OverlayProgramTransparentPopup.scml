@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="OverlayProgramTransparentPopup" CreateDefaultEventHandler="False">
+  <Group2D Name="BackgroundBlur">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Blend">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="205;18" RenderOrderRank="127" Name="OverlayDialog">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;21;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Position="704;180" Name="Okay" CompositeName="../../NavigationButton">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:ButtonName="OK" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;35;0}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior Name="ButtonOkay" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D Position="30;180" Name="Cancel" CompositeName="../../NavigationButton">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:ButtonName="CANCEL" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 35;250;-35;-249}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior Name="ButtonCancel" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <Group2D RenderOrderRank="-1" Name="FillAndBorder">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1050;367}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D RenderOrderRank="-1" Name="Icon_PopUp_FillBmp">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_PopUp_FillBmp}" dyn:Color="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D RenderOrderRank="127" Name="Icon_PopUp_BorderBmp">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_PopUp_BorderBmp}" dyn:Color="{Color 0.1882353;0.1882353;0.1882353;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="Children" Node="./OverlayProgramTransparentPopup/Group2D:BackgroundBlur/Group2D:OverlayDialog" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./OverlayProgramTransparentPopup/Group2D:BackgroundBlur/Group2D:OverlayDialog/CompositeNode2D:Okay/BehaviorCollection:Behaviors/Behavior:ButtonOkay" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./OverlayProgramTransparentPopup/Group2D:BackgroundBlur/Group2D:OverlayDialog/CompositeNode2D:Cancel/BehaviorCollection:Behaviors/Behavior:ButtonCancel" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./OverlayProgramTransparentPopup/Group2D:BackgroundBlur/Group2D:OverlayDialog/CompositeNode2D:Okay/BehaviorCollection:Behaviors/Behavior:ButtonOkay" SourceProperty="EnableRendering" Name="ShowOKButton" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./OverlayProgramTransparentPopup/Group2D:BackgroundBlur/Group2D:OverlayDialog/CompositeNode2D:Cancel/BehaviorCollection:Behaviors/Behavior:ButtonCancel" SourceProperty="EnableRendering" Name="ShowCancelButton" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

@@ -1,0 +1,685 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="DirectAccesMenu" HorizontalGuidelines="-12">
+  <Camera2D Name="DocumentView" RenderTargetName="./02.Layer2" IsRenderingInDisplayDesignEnabled="False" SequenceNumber="5100" IsColorClearEnabled="False" Viewport="210;0;860;80">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Top Icons">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Size="{Vector2 -1;-1}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="DockLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;50}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout" Position="304;12" BoundingRectangle="0;0;-1;-1" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="None" dyn:Size="{Vector2 860;-1}" dyn:VerticalAlignment="VStretch" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="SolidColorNode">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:GradientMagnitude="{Float 0.40}" dyn:GradientDirection="{Vector2 0;0.5}" dyn:NegativeColor="{Color Black}" dyn:PositiveColor="{Color 0;0;0;0.01}" dyn:GradientCenter="{Vector2 0.5;0.72}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="UniformToFill" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/DirectAccessMenu/DamButton" Name="Settings" SymbolicName="BUTTON_DAM_SETTINGS">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:EnableRendering="{Boolean True}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/CompositeNode2D:Settings/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                      <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/CompositeNode2D:Settings/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+                <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/DirectAccessMenu/DamToggleButton" Name="Lock">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/DirectAccessMenu/LockButton/State" dyn:BindableProperty_3="Variant@/Status/DisplayLocked" dyn:Enabled="{Boolean True}" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_LockBmp}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;2;0;0}" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/CompositeNode2D:Lock/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/DirectAccessMenu/DamToggleButton" Name="Light">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/DirectAccessMenu/LightButton/Toggle/State" dyn:BindableProperty="Enabled@/DirectAccessMenu/LightButton/Toggle/Enabled" dyn:BindableProperty_3="Variant@/Status/CavityLightStatus">
+                      <dyn:State>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:State>
+                      <dyn:ActualState>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ActualState>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;4;0;0}" />
+                  </CompositeNode2D.LayoutProperties>
+                  <CompositeNode2D.Behaviors>
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/CompositeNode2D:Light/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </BehaviorBlock>
+                    <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+                  </CompositeNode2D.Behaviors>
+                </CompositeNode2D>
+              </Group2D>
+              <RenderNode2D Name="SolidColorNode">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="UniformToFill" dyn:Margin="{MarginI 0;2;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color 1;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:OverlayLayout/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:OverlayLayout/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:Value}">
+                    <dyn:Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/DirectAccessMenu/LightButton/Clicked">
+                    <dyn:Variant>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+            </Group2D>
+            <RenderNode2D Name="Spacer">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 80;44}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 80;44}" dyn:FillColor="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <CompositeNode2D CompositeName="/Controls/DirectAccessMenu/DamToggleButton" Name="RemoteStart">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_RemoteStartBmp}" dyn:BindableProperty_1="Variant@/DirectAccessMenu/RemoteButton/State" dyn:Enabled="{Boolean True}" dyn:BindableProperty_3="Variant@/Status/RemoteStartEnabled" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;4;0;0}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D Name="KitchenTimers" SymbolicName="BUTTON_DAM_TIMER">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 130;40}" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="TouchRegion">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 1;1;1;0}" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D Name="Representation">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Position="0;0" Name="TimersIcon">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                    <RenderNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_EggtimerBmp}" />
+                      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/RenderNode2D:TimersIcon/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+                      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/RenderNode2D:TimersIcon/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                      <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color IconColor}" />
+                    </RenderNode2D.Behaviors>
+                  </RenderNode2D>
+                  <Group2D Name="DurationDisplay">
+                    <Group2D.Layout>
+                      <StackLayout Arrangement="Horizontal" Name="Stack" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Group2D.LayoutProperties>
+                    <RenderNode2D Position="0;0" IsRenderingEnabled="True" Name="SettingsKey">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 0;0;4;0}" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                      </RenderNode2D.Effects>
+                      <RenderNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_EggtimerBmp}" />
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/Group2D:DurationDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/Group2D:DurationDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color White}" />
+                      </RenderNode2D.Behaviors>
+                    </RenderNode2D>
+                    <CompositeNode2D CompositeName="/Controls/EggTimers/DurationDisplay" IsRenderingEnabled="True" Name="DurationDisplay">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Timers/DAM_Display/Value" dyn:RenderIcon="{Boolean False}" dyn:HStyle="{Ref /Resources/Fonts/UNIT_Small}" dyn:MStyle="{Ref /Resources/Fonts/UNIT_Small}" dyn:SStyle="{Ref /Resources/Fonts/UNIT_Small}" dyn:FStyle="{Ref /Resources/Fonts/UNIT_XXSmall}" dyn:FormatMargin="{MarginI 0;19;0;0}" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                      <CompositeNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+                      </CompositeNode2D.Behaviors>
+                    </CompositeNode2D>
+                  </Group2D>
+                  <Group2D Name="EndTimeDisplay">
+                    <Group2D.Layout>
+                      <StackLayout Arrangement="Horizontal" Name="Stack" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Group2D.LayoutProperties>
+                    <RenderNode2D Position="0;0" IsRenderingEnabled="True" Name="SettingsKey">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 0;0;4;0}" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                      </RenderNode2D.Effects>
+                      <RenderNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_EggtimerBmp}" />
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color 1;1;1;1}" />
+                      </RenderNode2D.Behaviors>
+                    </RenderNode2D>
+                    <Group2D IsRenderingEnabled="True" Name="DurationDisplay">
+                      <Group2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+                      </Group2D.LayoutProperties>
+                      <Group2D Name="StackLayout">
+                        <Group2D.Layout>
+                          <StackLayout Arrangement="Horizontal" Name="Stack" />
+                        </Group2D.Layout>
+                        <Group2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                        </Group2D.LayoutProperties>
+                        <RenderNode2D Scale="0.6;0.6" IsRenderingEnabled="True" Name="DurationIcon">
+                          <RenderNode2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MaximumSize="{Vector2 68;-1}" dyn:Margin="{MarginI 0;0;10;0}" dyn:Collapsible="{Boolean True}" />
+                          </RenderNode2D.LayoutProperties>
+                          <RenderNode2D.Effects>
+                            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DurationBmp}" dyn:Color="{Color GreyMiddle}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                          </RenderNode2D.Effects>
+                          <RenderNode2D.Behaviors>
+                            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+                          </RenderNode2D.Behaviors>
+                        </RenderNode2D>
+                        <Group2D IsRenderingEnabled="True" Name="HourMinuteLayout">
+                          <Group2D.Layout>
+                            <StackLayout Arrangement="Horizontal" Name="Stack" />
+                          </Group2D.Layout>
+                          <Group2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;67}" dyn:MaximumSize="{Vector2 123;-1}" />
+                          </Group2D.LayoutProperties>
+                          <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" IsRenderingEnabled="True" Name="Hours">
+                            <TextNode2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+                            </TextNode2D.LayoutProperties>
+                            <TextNode2D.Effects>
+                              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+                            </TextNode2D.Effects>
+                            <TextNode2D.Behaviors>
+                              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowHours" dyn:Visible="{Boolean True}" />
+                              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideHours" dyn:Visible="{Boolean False}" />
+                              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Hours" dyn:Text="%02d:" dyn:Style="{Ref /Resources/Fonts/UNIT_Small}" dyn:Alignment="Right" />
+                            </TextNode2D.Behaviors>
+                          </TextNode2D>
+                          <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Position="78;0" Name="Minutes">
+                            <TextNode2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+                            </TextNode2D.LayoutProperties>
+                            <TextNode2D.Effects>
+                              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+                            </TextNode2D.Effects>
+                            <TextNode2D.Behaviors>
+                              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Minutes" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/UNIT_Small}" />
+                            </TextNode2D.Behaviors>
+                          </TextNode2D>
+                        </Group2D>
+                      </Group2D>
+                      <Group2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+                        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Timers/DAM_Display/Value">
+                          <dyn:Receivers>
+                            <Ref-Array>
+                              <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/Group2D:DurationDisplay/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+                            </Ref-Array>
+                          </dyn:Receivers>
+                          <dyn:Variant>
+                            <Variant TypeName="Int32">
+                              <Variant.Value>
+                                <Int32>600</Int32>
+                              </Variant.Value>
+                            </Variant>
+                          </dyn:Variant>
+                        </Behavior>
+                        <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time" dyn:MinutesProcessValueBehavior="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/Group2D:DurationDisplay/Group2D:StackLayout/Group2D:HourMinuteLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Minutes}" dyn:HoursProcessValueBehavior="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/Group2D:DurationDisplay/Group2D:StackLayout/Group2D:HourMinuteLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Hours}" />
+                      </Group2D.Behaviors>
+                      <Group2D.EditorLayouts>
+                        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:Whatthefuckisthisfuckingshit/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/Group2D:DurationDisplay" Position="0;0" Name="DurationDisplayLayout" dyn:TopSCObjectProp="{Ref /Scenes/DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:Whatthefuckisthisfuckingshit/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/Group2D:DurationDisplay}" />
+                      </Group2D.EditorLayouts>
+                    </Group2D>
+                    <Group2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="EndTimeColor" />
+                    </Group2D.Behaviors>
+                  </Group2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DisplayMode" dyn:BindableProperty="Variant@/Timers/DAM_Display/Type" dyn:AcceptValueEvent="{Boolean False}">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Variant>
+                        <Variant TypeName="UInt8">
+                          <Variant.Value>
+                            <Byte>0</Byte>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 3.00}">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:InputMin>
+                        <Optional IsSet="True">
+                          <Optional.Value>
+                            <Variant TypeName="UInt8" />
+                          </Optional.Value>
+                        </Optional>
+                      </dyn:InputMin>
+                      <dyn:InputMax>
+                        <Optional IsSet="True">
+                          <Optional.Value>
+                            <Variant TypeName="UInt8">
+                              <Variant.Value>
+                                <Byte>2</Byte>
+                              </Variant.Value>
+                            </Variant>
+                          </Optional.Value>
+                        </Optional>
+                      </dyn:InputMax>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                  </Group2D.Behaviors>
+                </Group2D>
+              </Group2D>
+              <Group2D.Behaviors>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+                <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/BehaviorCollection:Behaviors/Behavior:IsPressed}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/RenderNode2D:TimersIcon/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="IsPressed">
+                  <dyn:Type>
+                    <Optional IsSet="True" />
+                  </dyn:Type>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleas" dyn:Condition="{Ref ./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/BehaviorCollection:Behaviors/Behavior:IsReleased}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:KitchenTimers/Group2D:OverlayLayout/Group2D:Representation/RenderNode2D:TimersIcon/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="IsReleased">
+                  <dyn:Type>
+                    <Optional IsSet="True">
+                      <Optional.Value>
+                        <String>Released</String>
+                      </Optional.Value>
+                    </Optional>
+                  </dyn:Type>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+              </Group2D.Behaviors>
+              <Group2D.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:Whatthefuckisthisfuckingshit" Position="0;0" Name="WhatthefuckisthisfuckingshitLayout" dyn:TopSCObjectProp="{Ref /Scenes/DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/Group2D:Whatthefuckisthisfuckingshit}" />
+              </Group2D.EditorLayouts>
+            </Group2D>
+            <CompositeNode2D CompositeName="/Controls/DirectAccessMenu/DamToggleButton" Name="WaterTank" SymbolicName="BUTTON_DAM_WATER_TANK">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Enabled@/DirectAccessMenu/WaterTankButton/Enabled" dyn:BindableProperty_1="Variant@/DirectAccessMenu/WaterTankButton/State" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_WaterTankBmp}" dyn:BindableProperty_3="Variant@/Status/WaterTankEjected" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 0;6;0;0}" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Status/Configuration/HasWaterTank" dyn:EnableRendering="{Boolean True}" />
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/CompositeNode2D:WaterTank/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+          </Group2D>
+          <RenderNode2D Name="Border">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </RenderNode2D.LayoutProperties>
+          </RenderNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="MenuAlpha">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./DirectAccesMenu/Group2D:Top Icons/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="MenuRender" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.KnownTemplateNodes>
+      <String>RenderNode2D:Background</String>
+      <String>RenderNode2D:LightKey</String>
+      <String>Group2D:Handle</String>
+      <String>RenderNode2D:SettingsKey</String>
+      <String>RenderNode2D:EggTimer</String>
+      <String>RenderNode2D:Border</String>
+      <String>RenderNode2D:KeyLockKey</String>
+      <String>RenderNode2D:RemoteStartKey</String>
+      <String>RenderNode2D:WaterTankKey</String>
+    </Group2D.KnownTemplateNodes>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="VPos" dyn:DispatchStrategy="Direct">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./DirectAccesMenu/Group2D:Top Icons/BehaviorCollection:Behaviors/Behavior:Set Position</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>-50.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:PositionProcessValueBehavior" Name="Set Position" dyn:TranslationAxis2D="AxisY" />
+    </Group2D.Behaviors>
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+  </Group2D>
+  <Group2D Name="Handle" Position="392;0">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 75;44}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VTop" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="HandleDrawing">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 44;44}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Right" Rotation="0.00">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 28;5}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="HandleRight">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 16;-1}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 16;5}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Rotation">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./DirectAccesMenu/Group2D:Handle/Group2D:HandleDrawing/Group2D:Right/BehaviorCollection:Behaviors/Behavior:Set Rotation</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RotateProcessValueBehavior" Name="Set Rotation" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="Left" Rotation="0.00">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 28;5}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="HandleLeft">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 16;-1}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 16;5}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Rotation">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./DirectAccesMenu/Group2D:Handle/Group2D:HandleDrawing/Group2D:Left/BehaviorCollection:Behaviors/Behavior:Set Rotation</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RotateProcessValueBehavior" Name="Set Rotation" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ColorRightNum">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./DirectAccesMenu/Group2D:Handle/Group2D:HandleDrawing/BehaviorCollection:Behaviors/Behavior:Switch Color</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ColorLeftNum">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./DirectAccesMenu/Group2D:Handle/Group2D:HandleDrawing/BehaviorCollection:Behaviors/Behavior:Switch Color_1</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchColorProcessValueBehavior" Name="Switch Color" dyn:TargetNode="{Ref ./DirectAccesMenu/Group2D:Handle/Group2D:HandleDrawing/Group2D:Right/RenderNode2D:HandleRight}">
+          <dyn:Colors>
+            <Color-Array>
+              <Color>AmberAlphaMed</Color>
+              <Color>Amber</Color>
+            </Color-Array>
+          </dyn:Colors>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchColorProcessValueBehavior" Name="Switch Color_1" dyn:TargetNode="{Ref ./DirectAccesMenu/Group2D:Handle/Group2D:HandleDrawing/Group2D:Left/RenderNode2D:HandleLeft}">
+          <dyn:Colors>
+            <Color-Array>
+              <Color>AmberAlphaMed</Color>
+              <Color>Amber</Color>
+            </Color-Array>
+          </dyn:Colors>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <RenderNode2D Name="SolidColorNode" Position="601;40">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Size="{Vector2 75;44}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 180;43}" dyn:FillColor="{Color 1;1;1;0}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D.KnownTemplateNodes>
+      <String>RenderNode2D:Handle 1</String>
+      <String>RenderNode2D:Handle 2</String>
+      <String>RenderNode2D:Handle 3</String>
+      <String>RenderNode2D:Handle 4</String>
+      <String>RenderNode2D:Handle 5</String>
+    </Group2D.KnownTemplateNodes>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DamState" dyn:BindableProperty="Variant@/DirectAccessMenu/Menu/State" dyn:BroadcastProcessValueEvent="{Boolean True}" dyn:DispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:State Machine}">
+        <dyn:Variant>
+          <Variant TypeName="Int8">
+            <Variant.Value>
+              <SByte>0</SByte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:StateMachineBehavior" Name="State Machine" dyn:StateMachine="{Ref /State Machines/DirectAccessMenuStateMachine}" />
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:Set Position</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>-12.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:PositionProcessValueBehavior" Name="Set Position" dyn:TranslationAxis2D="AxisY" />
+    </Group2D.Behaviors>
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+  </Group2D>
+  <Scene2D.KnownTemplateNodes>
+    <String>Camera2D:DocumentView</String>
+    <String>Group2D:Top Icons</String>
+  </Scene2D.KnownTemplateNodes>
+</Scene2D>

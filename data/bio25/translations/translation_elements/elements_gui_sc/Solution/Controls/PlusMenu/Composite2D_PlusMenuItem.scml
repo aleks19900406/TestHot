@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="PlusMenuItem" CreateDefaultEventHandler="False">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 190;100}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Background">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="BackgroundColor" dyn:Color="{Color Transparent}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="ShowBackground" dyn:Color="{Color GreyDark}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="HideBackground" dyn:Color="{Color Transparent}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D IsRenderingEnabled="True" Name="StartEnd">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="IconFrame">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:Set Scale</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.75</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" Name="Set Scale" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 1;1}" />
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetIconScale100">
+              <dyn:Value>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>1.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetIconScale75">
+              <dyn:Value>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.75</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconSelectedColor" dyn:Color="{Color 1;0.7372549;0;1}" dyn:Levels="{Byte 10}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconNormalColor" dyn:Levels="{Byte 10}" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconSetColor" dyn:Levels="{Byte 10}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D Name="SelectedIconFrame" IsRenderingEnabled="False">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideSelectedIcon" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowSelectedIcon" dyn:Visible="{Boolean True}" />
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="TitleFrame">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideTitle" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowTitle" dyn:Visible="{Boolean True}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnSelected" dyn:Condition="{Ref ./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:Selected}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:SetIconScale100</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:SetIconSelectedColor</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:TitleFrame/BehaviorCollection:Behaviors/Behavior:HideTitle</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:SelectedIconFrame/BehaviorCollection:Behaviors/Behavior:HideSelectedIcon</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:ShowBackground</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Selected" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnDeselected" dyn:Condition="{Ref ./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:Deselected}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:SetIconScale75</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:SetIconNormalColor</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:TitleFrame/BehaviorCollection:Behaviors/Behavior:ShowTitle</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:HideBackground</Ref>
+          <Ref>./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:IfSet</Ref>
+          <Ref>./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:IfNotSet</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Deselected" dyn:StateCondition="ChangedToFalse" />
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="IfSet" dyn:Condition="{Ref ./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:IsSet}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:SetIconSetColor</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:SelectedIconFrame/BehaviorCollection:Behaviors/Behavior:ShowSelectedIcon</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Set">
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:OnSet</Ref>
+          <Ref>./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:OnNotSet</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsSet" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:Set}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnSet" dyn:Condition="{Ref ./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:IsSetAndDeselected}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:SetIconSetColor</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:SelectedIconFrame/BehaviorCollection:Behaviors/Behavior:ShowSelectedIcon</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="IfNotSet" dyn:Condition="{Ref ./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:IsNotSet}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:SetIconNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsNotSet" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref ./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:Set}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnNotSet" dyn:Condition="{Ref ./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:IsNotSetAndDeselected}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame/BehaviorCollection:Behaviors/Behavior:SetIconNormalColor</Ref>
+          <Ref>./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:SelectedIconFrame/BehaviorCollection:Behaviors/Behavior:HideSelectedIcon</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="IsSetAndDeselected">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:IsSet</Ref>
+          <Ref>./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:Deselected</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="IsNotSetAndDeselected">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:IsNotSet</Ref>
+          <Ref>./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:Deselected</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:Set" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./PlusMenuItem/BehaviorCollection:Behaviors/Behavior:Set" SourceProperty="Variant" Name="IsSet" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:IconFrame" Name="IconAnchor" />
+    <AnchorDefinition Node="./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:OverlayLayout/Group2D:SelectedIconFrame" Name="SelectedIconAnchor" />
+    <AnchorDefinition Node="./PlusMenuItem/Group2D:OverlayLayout/Group2D:StartEnd/Group2D:TitleFrame" Name="TextAnchor" />
+  </Composite2D.Anchors>
+</Composite2D>

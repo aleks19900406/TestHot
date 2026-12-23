@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="03_Notifications">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="224" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Name="Settings3List" Position="24;13">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="TempReachedNotificationElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" dyn:BindableProperty="EnableRendering@/Status/Configuration/HasMicrowave" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Settings/TitledToggleButton" Name="TitledToggleButton">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_COOKING_REMINDERS_REACHED_TITLE" dyn:BindableProperty="Variant@/Settings/Cooking/Reminder/TemperatureReminder/State">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Scale="1.001873;0.984516" Name="Infotab_1">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_COOKING_REMINDERS_REACHED_DESC" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Status/Configuration/PreheatAvailable" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="AlmostFinishedNotificationElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean False}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/DropDown_String" Name="AlmostFinishedNotificationDropdown">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Open="{Boolean False}" dyn:Title="TextId:SETTINGS_COOKING_REMINDERS_ALMOST-FINISHED_TITLE" dyn:BindableProperty="Text@/Settings/Cooking/Reminder/FinishReminderItems/Text" dyn:Text="5:00 minutes">
+                <dyn:ConditionValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>231</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>231</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="Group">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="InfoTabElement">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="ContentAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Scale="1.001873;0.984516" Name="Infotab">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_COOKING_REMINDERS_ALMOST-FINISHED_DESC" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                  <Anchor2D Name="SplitterAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItemSmall" Name="SplitterSettingsItemSmall">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" IsRenderingEnabled="True" Name="Reminder0">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Settings/Cooking/Reminder/FinishReminderItems/Selected" dyn:SplitterVisible="{Boolean True}" dyn:Text="TextId:SETTINGS_COOKING_REMINDERS_ALMOST-FINISHED_OPTION-NO" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" IsRenderingEnabled="True" Name="Reminder1">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Settings/Cooking/Reminder/FinishReminderItems/Selected" dyn:SplitterVisible="{Boolean True}" dyn:Text="TextId:SETTINGS_COOKING_REMINDERS_ALMOST-FINISHED_OPTION-1">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                      <dyn:Value>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" IsRenderingEnabled="True" Name="Reminder2">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Settings/Cooking/Reminder/FinishReminderItems/Selected" dyn:SplitterVisible="{Boolean True}" dyn:Text="TextId:SETTINGS_COOKING_REMINDERS_ALMOST-FINISHED_OPTION-2-5">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>3</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                      <dyn:Value>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>3</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" IsRenderingEnabled="True" Name="Reminder3">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Settings/Cooking/Reminder/FinishReminderItems/Selected" dyn:SplitterVisible="{Boolean False}" dyn:Text="TextId:SETTINGS_COOKING_REMINDERS_ALMOST-FINISHED_OPTION-5">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>5</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                      <dyn:Value>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>5</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Group2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

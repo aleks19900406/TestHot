@@ -1,0 +1,519 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Clock" CreateDefaultEventHandler="False">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="561;88" Name="Analog">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D PivotOffset="0;0" Name="ClockRing" PivotPoint="178;178">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Clock_CircleBmp}" dyn:Color="{Color WhiteA30}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <RenderNode2D Rotation="60.00" PivotPoint="67;181" IsRenderingEnabled="False" Name="HourArmMask">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:Image="{Ref /Resources/Bitmaps/clock_arm_maskBmp}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="HourArmMap" dyn:OutputMax="{Float 720.00}" dyn:OutputType="Int32Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:Analog/RenderNode2D:HourArmMask/BehaviorCollection:Behaviors/Behavior:HourArmRotation</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>120</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RotateProcessValueBehavior" Name="HourArmRotation" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <RenderNode2D Name="HourArmRing" PivotPoint="178;178">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Clock_CircleBmp}" dyn:Color="{Color Amber}" dyn:MaskNode="{Ref ./Clock/Group2D:OverlayLayout/Group2D:Analog/RenderNode2D:HourArmMask}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Mask="{Ref /Resources/Bitmaps/clock_arm_maskBmp}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <RenderNode2D PivotPoint="67;181" IsRenderingEnabled="False" Name="MinuteArmMask">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:Image="{Ref /Resources/Bitmaps/clock_arm_maskBmp}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="MinuteArmMap" dyn:OutputMax="{Float 360.00}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:Analog/RenderNode2D:MinuteArmMask/BehaviorCollection:Behaviors/Behavior:MinuteArmRotation</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>60</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RotateProcessValueBehavior" Name="MinuteArmRotation" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <RenderNode2D Name="MinuteArmRing" PivotPoint="178;178">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Clock_CircleBmp}" dyn:Color="{Color White}" dyn:MaskNode="{Ref ./Clock/Group2D:OverlayLayout/Group2D:Analog/RenderNode2D:MinuteArmMask}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Mask="{Ref /Resources/Bitmaps/clock_arm_maskBmp}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:AlignPivotBehavior" Name="Align Pivot" />
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="DockLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="LeftSpacer">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 50;-1}" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+        <Group2D Name="Clock" Position="87;76">
+          <Group2D.Layout>
+            <BaseLineLayout Name="BaseLine" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_XXLarge" Text="Text" Name="hour_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="HourText" dyn:Text="%02d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_XXLarge}" dyn:Alignment="Right" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_XXLarge" Text="Text" Name="minute_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="MinuteText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XXLarge}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D Name="RightSpacer">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 50;-1}" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 0;0;0;12}" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans25" Text="Text" Name="am_pm">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="AmPmText" dyn:Text="" dyn:Style="{Ref /Resources/Fonts/LABEL_XSmall_Light}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="Date">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VStretch" dyn:Margin="{MarginI 0;220;0;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Position="45;154" Name="DayMonthYear" BoundingRectangle="0;0;-1;-1">
+          <Group2D.Layout>
+            <BaseLineLayout Name="BaseLine" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" dyn:MinimumSize="{Vector2 0;0}" dyn:Size="{Vector2 -1;-1}" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="day_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="DMY_DayText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="•" Name="dot1" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="month_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="DMY_MonthText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="•" Name="dot2" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Position="144;0" Name="year_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="DMY_YearText" dyn:Text="%04d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D Position="45;154" BoundingRectangle="0;0;-1;-1" Name="MonthDayYear">
+          <Group2D.Layout>
+            <BaseLineLayout Name="BaseLine" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:StretchBehavior="None" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="month_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="MDY_MonthText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="•" Name="dot1" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="day_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="MDY_DayText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="•" Name="dot2" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Position="144;0" Name="year_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="MDY_YearText" dyn:Text="%04d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D Position="45;154" BoundingRectangle="0;0;-1;-1" Name="YearMonthDay">
+          <Group2D.Layout>
+            <BaseLineLayout Name="BaseLine" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:StretchBehavior="None" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Position="144;0" Name="year_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="YMD_YearText" dyn:Text="%04d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="•" Name="dot1" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="month_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="YMD_MonthText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="•" Name="dot2" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="day_text" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="YMD_DayText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected" dyn:AcceptValueEvent="{Boolean False}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>0</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Day">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:DayMonthYear/TextNode2D:day_text/BehaviorCollection:Behaviors/Behavior:DMY_DayText</Ref>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:MonthDayYear/TextNode2D:day_text/BehaviorCollection:Behaviors/Behavior:MDY_DayText</Ref>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:YearMonthDay/TextNode2D:day_text/BehaviorCollection:Behaviors/Behavior:YMD_DayText</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Month">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:DayMonthYear/TextNode2D:month_text/BehaviorCollection:Behaviors/Behavior:DMY_MonthText</Ref>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:MonthDayYear/TextNode2D:month_text/BehaviorCollection:Behaviors/Behavior:MDY_MonthText</Ref>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:YearMonthDay/TextNode2D:month_text/BehaviorCollection:Behaviors/Behavior:YMD_MonthText</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Year">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:DayMonthYear/TextNode2D:year_text/BehaviorCollection:Behaviors/Behavior:DMY_YearText</Ref>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:MonthDayYear/TextNode2D:year_text/BehaviorCollection:Behaviors/Behavior:MDY_YearText</Ref>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/Group2D:YearMonthDay/TextNode2D:year_text/BehaviorCollection:Behaviors/Behavior:YMD_YearText</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:OutputType="UInt8Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Operand>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>1</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Operand>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="DateColor" dyn:Color="{Color GreyLight}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Clock/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int64">
+          <Variant.Value>
+            <Int64>0</Int64>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="MinuteDispatcher">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Clock/Group2D:OverlayLayout/Group2D:Analog/RenderNode2D:MinuteArmMask/BehaviorCollection:Behaviors/Behavior:MinuteArmMap</Ref>
+          <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/Group2D:Clock/TextNode2D:minute_text/BehaviorCollection:Behaviors/Behavior:MinuteText</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="HourDispatcher">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/Group2D:Clock/TextNode2D:hour_text/BehaviorCollection:Behaviors/Behavior:HourText</Ref>
+          <Ref>./Clock/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time" dyn:MinutesProcessValueBehavior="{Ref ./Clock/BehaviorCollection:Behaviors/Behavior:MinuteDispatcher}" dyn:HoursProcessValueBehavior="{Ref ./Clock/BehaviorCollection:Behaviors/Behavior:HourDispatcher}" dyn:AMPMTextBehavior="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/Group2D:RightSpacer/TextNode2D:am_pm/BehaviorCollection:Behaviors/Behavior:AmPmText}" dyn:AMText="AM" dyn:PMText="PM" dyn:BindableProperty="ShowFull24Hours@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:DaysProcessValueBehavior="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Day}" dyn:MonthsProcessValueBehavior="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Month}" dyn:YearsProcessValueBehavior="{Ref ./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Year}" />
+    <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMax="{Float 120.00}" dyn:OutputType="Int32Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Clock/Group2D:OverlayLayout/Group2D:Analog/RenderNode2D:HourArmMask/BehaviorCollection:Behaviors/Behavior:HourArmMap</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:InputMin>
+        <Optional IsSet="True" />
+      </dyn:InputMin>
+      <dyn:InputMax>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>24.00</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMax>
+    </Behavior>
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Clock/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Clock/BehaviorCollection:Behaviors/Behavior:Date Time" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Clock/Group2D:OverlayLayout/Group2D:Analog/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Clock/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Time" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Clock/BehaviorCollection:Behaviors/Behavior:Date Time" SourceProperty="ShowFull24Hours" Name="ShowFull24Hours" Description="If true, hours will be shown from 0-23, otherwise in AM/PM format." />
+    <CompositePropertyDefinition SourceItem="./Clock/Group2D:OverlayLayout/Group2D:Analog/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="ShowAnalog" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Clock/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="ShowDate" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

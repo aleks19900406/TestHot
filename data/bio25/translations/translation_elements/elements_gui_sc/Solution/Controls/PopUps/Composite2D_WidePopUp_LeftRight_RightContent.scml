@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="WidePopUp_LeftRight_RightContent" CreateDefaultEventHandler="False">
+  <TextNode2D Name="TextNode" Style="/Resources/Fonts/TITLE_POPUP_Small" IsTextLayoutingEnabled="True">
+    <TextNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" />
+    </TextNode2D.LayoutProperties>
+    <TextNode2D.Effects>
+      <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+    </TextNode2D.Effects>
+    <TextNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Alignment="Left" />
+    </TextNode2D.Behaviors>
+  </TextNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./WidePopUp_LeftRight_RightContent/CompositeNode2D:Info" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./WidePopUp_LeftRight_RightContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./WidePopUp_LeftRight_RightContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Title" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./WidePopUp_LeftRight_RightContent/CompositeNode2D:Info" SourceProperty="Text" Name="Info" Description="The Text that will be set to the Text Node." />
+  </Composite2D.CompositeProperties>
+  <CompositeNode2D Name="Info" CompositeName="../Setting2Info">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:MinimumSize="{Vector2 0;0}" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+  <Composite2D.Layout>
+    <StackLayout Arrangement="Vertical" Name="Stack" />
+  </Composite2D.Layout>
+</Composite2D>

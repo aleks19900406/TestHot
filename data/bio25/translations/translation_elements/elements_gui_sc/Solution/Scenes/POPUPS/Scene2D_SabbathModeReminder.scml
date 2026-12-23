@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SabbathModeReminder">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="12010" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="CleaningWizardPopUp">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="WidePopUpFrame" CompositeName="/Controls/PopUps/WidePopUpFrame">
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ContentAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <Group2D Position="0;0" Name="Content">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;15;15;15}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="No" CompositeName="/Controls/Button/BindableHighlightableIconButton" RenderOrderRank="127">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color Red}" dyn:Label="TextId:BUTTON_CANCEL" dyn:Enabled="{Boolean True}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D Name="StartIcon">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 90;-117;0;0}" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="BitmapNode" Scale="0.7;0.7">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Sabbath_BigBmp}" dyn:Color="{Color 1;0.6902;0;0.64199996}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/LISTITEM_LABEL_Small" Name="TextNode" Text="TextId:SABBATH-MODE_REMINDER_START-AT">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D CompositeName="/Controls/Running/Time" Name="Time">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Settings/Modes/SabbathMode/StartSabbathMode/TimeInSecond">
+                    <dyn:Time>
+                      <Variant TypeName="Int32">
+                        <Variant.Value>
+                          <Int32>66600</Int32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Time>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;-15;0;0}" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <DockPanelLayout Name="DockPanel" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;40;0;0}" dyn:HorizontalAlignment="HRight" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;-10;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/Resources/Fonts/TITLE_POPUP_Small" Text="TextId:SABBATH-MODE_REMINDER_TITLE">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+            </Group2D>
+            <TextNode2D Name="TextNode" Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" TextAlignment="Right" WordWrap="True">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 700;-1}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior Name="InfoText" TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior">
+                  <dyn:Texts>
+                    <String-Array>
+                      <String>TextId:SABBATH-MODE_REMINDER_DESC</String>
+                    </String-Array>
+                  </dyn:Texts>
+                </Behavior>
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Child Nodes" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+      </Anchor2D>
+    </CompositeNode2D>
+    <Group2D IsRenderingEnabled="True" Name="PreRunOverlay">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;400}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Signation">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;54}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="TextId:POP_REMOTE-START_PRESS-START" Name="TextNode" Style="/Resources/Fonts/TITLE_POPUP_Small">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 0;0;10;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 308;-1}" dyn:Margin="{MarginI 0;0;0;16}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="Dots">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_DottedLine_cornersBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="EnableOverlay" dyn:EnableRendering="{Boolean True}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/POPUPS/SabbathModeReminder/Group2D:CleaningWizardPopUp" Position="0;0" Name="CleaningWizardPopUpLayout" dyn:TopSCObjectProp="{Ref /Scenes/POPUPS/SabbathModeReminder/Group2D:CleaningWizardPopUp}" />
+    </Group2D.EditorLayouts>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior Name="Variant" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./SabbathModeReminder/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:Content/Group2D:Content/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:InfoText</Ref>
+          <Ref>./SabbathModeReminder/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>1</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="Arithmetic Operation" dyn:OutputType="UInt8Value" TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./SabbathModeReminder/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:Content/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Operand>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>1</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Operand>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

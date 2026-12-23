@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="WaterLeftoverDetected">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="270;0;740;-1" IsColorClearEnabled="False" SequenceNumber="17000" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="SmallPopUpFrame" CompositeName="/Controls/PopUps/SmallPopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" Name="Title" Style="/Resources/Fonts/TITLE_POPUP_Small" Text="TextId:POPUP_STEAM_WATER_DETECTED_TITLE">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;25;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/T23_PopupInfo" Text="TextId:POPUP_STEAM_WATER_DETECTED_DESC" IsTextLayoutingEnabled="True" WordWrap="True" Name="Info">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 30;0;30;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyMiddle}" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="No">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color Red}" dyn:Label="TextId:BUTTON_CANCEL" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Button/WaterTankButton" Name="WaterTankButton">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockBottom" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

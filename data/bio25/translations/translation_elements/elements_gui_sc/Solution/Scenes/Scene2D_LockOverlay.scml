@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="LockOverlay">
+  <Camera2D RenderTargetName="./04.Layer4" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsColorClearEnabled="False" SequenceNumber="17999">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <RenderNode2D Name="SolidColorNode">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 1280;400}" dyn:FillColor="{Color Transparent}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./LockOverlay/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:TriggerPopUp</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:PopUpRequestActionBehavior" Name="TriggerPopUp" dyn:PopUpId="Unlock" />
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+</Scene2D>

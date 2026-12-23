@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="00_Connect">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="34" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Position="1;27" Name="List_custom_test" CompositeName="/Controls/ListControls/List_custom">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:AnimationDuration="{UInt32 100}" dyn:Focusable="{Boolean False}" dyn:ScrollbarVisibility="Visible" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 766;100}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ListContentGroupAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="Connectlife" CompositeName="/Controls/ListControls/SpecificListItems/Text_Data_Item" SymbolicName="BUTTON_SETTINGS_CONNECT_CONNECTLIFE">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FocusedColor="{Color White}" dyn:ButtonMargin="{MarginI 0;0;0;1}" dyn:OptionText="TextId:SETTINGS_CONNECT_CONNECTLIFE" dyn:DataText="">
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+            <dyn:TransactionIdOnKey>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKey>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Data_Item" IsRenderingEnabled="True" Name="ConnectOven" SymbolicName="BUTTON_SETTINGS_CONNECT_CONNECTOVEN">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FocusedColor="{Color White}" dyn:ButtonMargin="{MarginI 0;0;0;1}" dyn:DataText="" dyn:EnableRendering="{Boolean True}" dyn:OptionText="TextId:SETTINGS_CONNECT_CONNECT_OVEN">
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+            <dyn:TransactionIdOnKey>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKey>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D Name="ConnectUser" CompositeName="/Controls/ListControls/SpecificListItems/Text_Data_Item" IsRenderingEnabled="True" SymbolicName="BUTTON_SETTINGS_CONNECT_CONNECTUSER">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FocusedColor="{Color White}" dyn:ButtonMargin="{MarginI 0;0;0;1}" dyn:OptionText="TextId:SETTINGS_CONNECT_USER" dyn:DataText="" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty_3="EnableRendering@/SettingsBindingSource/ConnectionStatus">
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+            <dyn:TransactionIdOnKey>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKey>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

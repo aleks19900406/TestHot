@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="12_Status">
+  <Camera2D RenderTargetName="../01.Layer1" IsColorClearEnabled="False" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="1" ClearColor="Black">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 600;-1}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="WiFi">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="Stanje Wi-Fi:" TextAlignment="Center" Name="Label" Style="/Resources/Fonts/TITLE_Small">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="V redu" TextAlignment="Center" Name="Value">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+      </Group2D>
+      <Group2D Name="Proximity">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="Senzor bližine:" TextAlignment="Center" Name="Label">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="V redu" TextAlignment="Center" Name="Value">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+      <Group2D Name="AmbientLight">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="Senzor svetlobe:" TextAlignment="Center" Name="Label">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="V redu" TextAlignment="Center" Name="Value">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+      <Group2D Name="CavityFan">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="Stanje pečniškega ventilatorja:" TextAlignment="Center" Name="Label">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="V redu" TextAlignment="Center" Name="Value">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+      <Group2D Name="VentialtionFlapActuator">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="Stanje aktuatorja lopute dimnika:" TextAlignment="Center" Name="Label">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="V redu" TextAlignment="Center" Name="Value">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="DoubleColorVerticalButton">
+  <Group2D Name="StackLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="TopOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="TopNormalColor" dyn:Color="{Color GreyLight}" />
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="TopPressedColor" dyn:Color="{Color Amber}" />
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="TopDisabledColor" dyn:Color="{Color WhiteA50}" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="BottomOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="BottomDisabledColor" dyn:Color="{Color WhiteA50}" />
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="BottomPressedColor" dyn:Color="{Color Amber}" />
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="BottomNormalColor" dyn:Color="{Color White}" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+        <dyn:Type>
+          <Optional IsSet="True" />
+        </dyn:Type>
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./DoubleColorVerticalButton/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+            <Ref>./DoubleColorVerticalButton/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color_1</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopPressedColor}" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnReleased">
+        <dyn:Type>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>Released</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Type>
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./DoubleColorVerticalButton/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color_2</Ref>
+            <Ref>./DoubleColorVerticalButton/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color_3</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_1" dyn:TargetNode="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomPressedColor}" />
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_2" dyn:TargetNode="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopNormalColor}" />
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_3" dyn:TargetNode="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomNormalColor}" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./DoubleColorVerticalButton/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color_4</Ref>
+            <Ref>./DoubleColorVerticalButton/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color_5</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" Name="DisableControl">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./DoubleColorVerticalButton/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color_6</Ref>
+            <Ref>./DoubleColorVerticalButton/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color_7</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_4" dyn:TargetNode="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopNormalColor}" />
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_5" dyn:TargetNode="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomNormalColor}" />
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_6" dyn:TargetNode="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopDisabledColor}" />
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_7" dyn:TargetNode="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomDisabledColor}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout" Name="TopAnchor" />
+    <AnchorDefinition Node="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout" Name="BottomAnchor" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopNormalColor" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopPressedColor" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopDisabledColor" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomDisabledColor" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomPressedColor" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomNormalColor" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopNormalColor" SourceProperty="Color" Name="TopNormalColor" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopPressedColor" SourceProperty="Color" Name="TopPressedColor" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:TopOverlayLayout/BehaviorCollection:Behaviors/Behavior:TopDisabledColor" SourceProperty="Color" Name="TopDisabledColor" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomDisabledColor" SourceProperty="Color" Name="BottomDisabledColor" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomNormalColor" SourceProperty="Color" Name="BottomNormalColor" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./DoubleColorVerticalButton/Group2D:StackLayout/Group2D:BottomOverlayLayout/BehaviorCollection:Behaviors/Behavior:BottomPressedColor" SourceProperty="Color" Name="BottomPressedColor" Description="The color which can be used from other Behaviors." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="DeleteProgram">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="270;0;740;-1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="17000" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="SmallPopUpFrame" CompositeName="/Controls/PopUps/SmallPopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Name="Title" Style="/Resources/Fonts/BaseRegular" Text="TextId:POP_DELETE-PROGRAM">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Name="DockLayout">
+          <Group2D.Layout>
+            <DockPanelLayout Name="DockPanel" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockBottom" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="No" CompositeName="/Controls/Button/BindableHighlightableIconButton">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color Red}" dyn:Label="TextId:BUTTON_NO" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="Yes" CompositeName="/Controls/Button/BindableHighlightableIconButton">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:IconColor="{Color Green}" dyn:Label="TextId:BUTTON_YES" dyn:BindableProperty_5="Variant@/PopUps/ConfirmButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/ConfirmButton/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockLeft" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./DeleteProgram/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:DockLayout/CompositeNode2D:Yes/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Save/Drawer/DeleteConfirm/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Group2D>
+        <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="ProgramName" Style="/Resources/Fonts/BaseRegular" Text="">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 20;10;20;15}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="Program" dyn:BindableProperty="Text@/PlusMenu/Save/Drawer/ProgramName" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

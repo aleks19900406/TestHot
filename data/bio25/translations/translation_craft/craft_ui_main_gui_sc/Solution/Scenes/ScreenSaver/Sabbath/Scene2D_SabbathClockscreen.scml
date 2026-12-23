@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SabbathClockscreen">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="40" ClearColor="Transparent">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Layout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 30;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="SabbathStart">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Position="19;46" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Style="/TextStyles/P1_small" Text="TextId:SABBATH_STARTS-AT">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Name="Time">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;2;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_SabbathBmp}" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <TextNode2D Style="/TextStyles/P1_small" Text="TextId:SABBATH_STARTS-AT" Position="19;46" Name="SabbathStart" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Accent_Ambar}" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="18:00 Friday" dyn:BindableProperty="Text@/SettingsBindingSource/SabbathMode/StartSabbath/Value" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <RenderNode2D Name="Delimiter">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MaximumSize="{Vector2 420;-1}" dyn:Margin="{MarginI 0;4;0;4}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/POPUPS/Icon_popupwindow_lineBmp}" dyn:Color="{Color 333333}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D Name="OvenProgramStart">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-8;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/P1_small" Position="19;46" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Text="TextId:SABBATH_PROGRAM_STARTS">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Name="Time">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/TextStyles/P1_small" Text="TextId:SABBATH_STARTS-AT" Position="19;46" Name="TimeOP" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="19:00 Friday" dyn:BindableProperty="Text@/SettingsBindingSource/SabbathMode/StartOP/Value" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/SettingsBindingSource/SabbathMode/OPIsOn" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D Name="DateTime">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;100;0}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/TextStyles/GothicRegular14" Text="Text" TextAlignment="Center" Position="0;-7" Name="Date" Description="Text Node: can be used to display a text by using a selected font.">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="Wednesday 15 April" dyn:Alignment="Center" dyn:BindableProperty="Text@/SettingsBindingSource/ClockSceneDateString" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D Name="Clock">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="Text" TextAlignment="Center" Position="0;-7" Name="HH" Description="Text Node: can be used to display a text by using a selected font." Style="/Controls/ButtonControls/ButtonLabelRegular">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format HH String" dyn:Text="%02d:" dyn:Style="{Ref /TextStyles/BigDisplay}" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/TextStyles/Base-bold" Text="Text" TextAlignment="Center" Position="0;-7" Name="MM" Description="Text Node: can be used to display a text by using a selected font.">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="Wednesday 15 April" dyn:Alignment="Center" />
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%02d" dyn:Style="{Ref /TextStyles/BigDisplay}" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Clock/RawValue">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./SabbathClockscreen/Group2D:Layout/Group2D:DateTime/Group2D:Clock/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>13600</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time" dyn:MinutesProcessValueBehavior="{Ref ./SabbathClockscreen/Group2D:Layout/Group2D:DateTime/Group2D:Clock/TextNode2D:MM/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:HoursProcessValueBehavior="{Ref ./SabbathClockscreen/Group2D:Layout/Group2D:DateTime/Group2D:Clock/TextNode2D:HH/BehaviorCollection:Behaviors/Behavior:Format HH String}" dyn:TimeZoneCorrection="{Boolean False}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

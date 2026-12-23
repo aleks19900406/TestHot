@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="AddRemoveMoist">
+  <Group2D Position="0;0" Name="Unit_1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 210;68}" dyn:Margin="{MarginI 2;0;2;0}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="state">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Action On AC_0 and EN_0</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Action On AC_0 and EN_1</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Action On AC_1 and EN_1</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Action On AC_1 and EN_0</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On AC_0 and EN_0" dyn:Condition="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate/BehaviorCollection:Behaviors/Behavior:Disable button</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/BehaviorCollection:Behaviors/Behavior:Disable Editable Content</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:NonEditable/BehaviorCollection:Behaviors/Behavior:Disable NonEditable Content</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/RenderNode2D:background/BehaviorCollection:Behaviors/Behavior:Set Color Background Disabled</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Color Icon Disabled</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Enabled is False" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEnabled/BehaviorCollection:Behaviors/Behavior:Enabled}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition">
+          <dyn:Conditions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Enabled is False</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Activated is False</Ref>
+            </Ref-Array>
+          </dyn:Conditions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Activated is False" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Activated}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On AC_0 and EN_1" dyn:Condition="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Check Logic Condition_1}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate/BehaviorCollection:Behaviors/Behavior:Enable Button</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/BehaviorCollection:Behaviors/Behavior:Disable Editable Content</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:NonEditable/BehaviorCollection:Behaviors/Behavior:Disable NonEditable Content</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/RenderNode2D:background/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Color Icon Enabled</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On AC_1 and EN_1" dyn:Condition="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Check Logic Condition_2}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate/BehaviorCollection:Behaviors/Behavior:Disable button</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/BehaviorCollection:Behaviors/Behavior:Enable Editable content</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:NonEditable/BehaviorCollection:Behaviors/Behavior:Disable NonEditable Content</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/RenderNode2D:background/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Color Icon Enabled</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On AC_1 and EN_0" dyn:Condition="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Check Logic Condition_3}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate/BehaviorCollection:Behaviors/Behavior:Disable button</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/BehaviorCollection:Behaviors/Behavior:Disable Editable Content</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:NonEditable/BehaviorCollection:Behaviors/Behavior:Enable NonEditable content</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/RenderNode2D:background/BehaviorCollection:Behaviors/Behavior:Set Color Background Disabled</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Color Icon Disabled</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition_1">
+          <dyn:Conditions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Enabled is True</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Activated is False</Ref>
+            </Ref-Array>
+          </dyn:Conditions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition_2">
+          <dyn:Conditions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Enabled is True</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Activated is True</Ref>
+            </Ref-Array>
+          </dyn:Conditions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition_3">
+          <dyn:Conditions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Enabled is False</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:state/BehaviorCollection:Behaviors/Behavior:Activated is True</Ref>
+            </Ref-Array>
+          </dyn:Conditions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Enabled is True" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEnabled/BehaviorCollection:Behaviors/Behavior:Enabled}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Activated is True" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Activated}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="StateEditable">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Editable">
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="StateEnabled">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Enabled" dyn:DedicatedBehavior="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Send Value As Event}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEnabled/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Action On Value_3</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEnabled/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="GreaterOrEqual">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_1" dyn:ConditionOperator="LowerOrEqual">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:state}">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="StateActivated">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Activated" dyn:DedicatedBehavior="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Send Value As Event}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Action On Value_3</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:state}">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="GreaterOrEqual">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value_3" dyn:Condition="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEnabled/BehaviorCollection:Behaviors/Behavior:Check Processed Value_1}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEnabled/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <RenderNode2D IsRenderingEnabled="True" Name="background">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 120;50}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 333333}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Enabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./AddRemoveMoist/Group2D:Unit_1/BehaviorCollection:Behaviors/Behavior:Background color Enabled}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Disabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./AddRemoveMoist/Group2D:Unit_1/BehaviorCollection:Behaviors/Behavior:Background color Disabled}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <CompositeNode2D Name="button_activate" CompositeName="../ButtonControls/Button_core_Toggle_logic" SymbolicName="BUTTON_ADDREMOVEMOIST_STAGEX">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0;0;0;0}" dyn:BackgroundColorEnabled="{Color 242426FF}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 120;50}" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ContentOverlayLayoutAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable button" dyn:TargetNode="{Ref ./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate}" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Button" dyn:TargetNode="{Ref ./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate}" dyn:Visible="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set State Enable To True" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set State Enable To False" dyn:State="Enabled" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <Group2D IsRenderingEnabled="True" Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Icon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/PLUS_SETTINGS_PROGRAM_SCREEN/Icon_plussetting_+steamBmp}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Icon Enabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./AddRemoveMoist/Group2D:Unit_1/BehaviorCollection:Behaviors/Behavior:Color Icon Enabled}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Icon Disabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./AddRemoveMoist/Group2D:Unit_1/BehaviorCollection:Behaviors/Behavior:Color Icon Disabled}" />
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/PLUS_SETTINGS_PROGRAM_SCREEN/Icon_plussetting_+steamBmp}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D IsRenderingEnabled="True" Name="Editable">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D IsRenderingEnabled="True" Name="Group">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;220}" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1920}" dyn:ItemSize="{Vector2 120;50}" TemplateName="/#Config/Behavior:PickerBehavior" dyn:PeripheralItemScale="{Float 1.00}">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>60</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>86000</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>60</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <CompositeNode2D Name="button_deactivate" CompositeName="../ButtonControls/Button_core_Toggle_logic">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0;0;0;0}" dyn:BackgroundColorEnabled="{Color 0;0;0;0}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ContentOverlayLayoutAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <RenderNode2D Name="Icon_cancle">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 8;8;8;8}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_CROSSBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Editable" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Editable Content" dyn:TargetNode="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Editable content" dyn:TargetNode="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable}" dyn:Visible="{Boolean True}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D IsRenderingEnabled="True" Name="NonEditable">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="../PickerControls/StepSettings/1920_Duration24h_h_m" Name="1920_Duration24h_h_m">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Size="{Vector2 -1;50}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:Color="{Color 9B9B9B}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D Name="OverlayLayout_1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="Icon_cancle">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 8;8;8;8}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_CROSSBmp}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./AddRemoveMoist/Group2D:Unit_1/BehaviorCollection:Behaviors/Behavior:Color Icon Disabled}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable NonEditable Content" dyn:TargetNode="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:NonEditable}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable NonEditable content" dyn:TargetNode="{Ref ./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:NonEditable}" dyn:Visible="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color Accent_Ambar}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color NonEdit" dyn:Color="{Color Oven}" dyn:Levels="{Byte 3}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color Disabled" dyn:Color="{Color Black}" />
+      <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color Enabled" dyn:Color="{Color 333333}" />
+      <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Button Picker Disabled" dyn:Color="{Color 797979}" />
+      <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Color Icon Disabled" dyn:Color="{Color 9B9B9B}" />
+      <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Color Icon Enabled" dyn:Color="{Color White}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Activated" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEnabled/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate" SourceProperty="BindableProperty_4" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/CompositeNode2D:button_deactivate" SourceProperty="BindableProperty_4" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEditable/BehaviorCollection:Behaviors/Behavior:Editable" SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:NonEditable/Group2D:OverlayLayout/CompositeNode2D:1920_Duration24h_h_m" SourceProperty="BindableProperty" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEnabled/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="Variant" Name="StateEnabled" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StateActivated/BehaviorCollection:Behaviors/Behavior:Activated" SourceProperty="Variant" Name="StateActivated" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StateEditable/BehaviorCollection:Behaviors/Behavior:Editable" SourceProperty="Variant" Name="StateEditable" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="CurrentIndex" Name="CurrentIndex" Description="Currently selected index" />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="CurrentValue" Name="CurrentValue" Description="Currently applied value." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Minimum" Name="Minimum" Description="Minimal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Maximum" Name="Maximum" Description="Maximal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Step" Name="Step" Description="Value step." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Gaps" Name="Gaps" Description="List of Vector2 elements that specify exclusion gaps." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="EnableAddButton" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/CompositeNode2D:button_activate" SourceProperty="ToggleLogicValue" Name="AddButton" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:Editable/CompositeNode2D:button_deactivate" SourceProperty="ToggleLogicValue" Name="RemoveButton" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="SteamIcon" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./AddRemoveMoist/Group2D:Unit_1/Group2D:StackLayout/Group2D:NonEditable/Group2D:OverlayLayout/CompositeNode2D:1920_Duration24h_h_m" SourceProperty="Value" Name="NonEditValue" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

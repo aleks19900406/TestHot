@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="ItemLine" CreateDefaultEventHandler="False">
+  <CompositeNode2D Position="0;0" Name="Line" CompositeName="./Line">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="TypeAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <TextNode2D Style="/Resources/Fonts/LABEL_Small" Name="Type" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 180;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Alignment="Left" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Anchor2D>
+    <Anchor2D Name="DonenessAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <TextNode2D Name="Doneness" Style="/Resources/Fonts/LABEL_Small">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:WordWrap="{Boolean False}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Anchor2D>
+    <Anchor2D Name="TargetTemperatureAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <TextNode2D Text="TextId:AUTO_PROGRAM_INTENSITY-DONENESS_RARE" Name="Temperature" Style="/Resources/Fonts/LABEL_Small">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 10;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ItemLine/CompositeNode2D:Line/Anchor2D:TargetTemperatureAnchor/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior Name="Format String" dyn:Text="%d°C" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Anchor2D>
+    <Anchor2D Name="RestingDurtionAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="TextId:AUTO_PROGRAM_INTENSITY-DONENESS_RARE" Name="Doneness-min" Style="/Resources/Fonts/LABEL_Small">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DonenessMin">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/TextNode2D:Doneness-min/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/LABEL_Small" Text="TextId:AUTO_PROGRAM_INTENSITY-DONENESS_RARE" Name="Doneness-max">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DonenessMax">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/TextNode2D:Doneness-max/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text=" - %d" />
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowMax" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/LABEL_Small" Text="TextId:CORE_TEMP_GUIDE_MINUTE" Name="Min">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 4;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowDuration" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Anchor2D>
+    <Anchor2D Name="ServingTemperatureAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <TextNode2D Text="TextId:AUTO_PROGRAM_INTENSITY-DONENESS_RARE" Name="Temperature" Style="/Resources/Fonts/LABEL_Small">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;30;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ItemLine/CompositeNode2D:Line/Anchor2D:ServingTemperatureAnchor/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior Name="Format String" dyn:Text="%d°C" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Anchor2D>
+    <Anchor2D Name="SplitterAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./ItemLine/CompositeNode2D:Line/Anchor2D:SplitterAnchor" Name="SplitterAnchor" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:TypeAnchor/TextNode2D:Type/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:DonenessAnchor/TextNode2D:Doneness/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:TargetTemperatureAnchor/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/TextNode2D:Doneness-min/BehaviorCollection:Behaviors/Behavior:DonenessMin" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:ServingTemperatureAnchor/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/TextNode2D:Doneness-max/BehaviorCollection:Behaviors/Behavior:DonenessMax" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/TextNode2D:Doneness-max/BehaviorCollection:Behaviors/Behavior:ShowMax" SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:ShowDuration" SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:TypeAnchor/TextNode2D:Type/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Type" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:DonenessAnchor/TextNode2D:Doneness/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Doneness" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:TargetTemperatureAnchor/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Temperature" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/TextNode2D:Doneness-min/BehaviorCollection:Behaviors/Behavior:DonenessMin" SourceProperty="Variant" Name="RestingMin" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/TextNode2D:Doneness-max/BehaviorCollection:Behaviors/Behavior:DonenessMax" SourceProperty="Variant" Name="RestingMax" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/TextNode2D:Doneness-max/BehaviorCollection:Behaviors/Behavior:ShowMax" SourceProperty="EnableRendering" Name="HideMaxResting" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:ServingTemperatureAnchor/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="ServingTemperature" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemLine/CompositeNode2D:Line/Anchor2D:RestingDurtionAnchor/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:ShowDuration" SourceProperty="EnableRendering" Name="ShowDuration" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

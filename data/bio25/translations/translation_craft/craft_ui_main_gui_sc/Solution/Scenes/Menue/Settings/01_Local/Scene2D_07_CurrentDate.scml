@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" VerticalGuidelines="62" Name="07_CurrentDate">
+  <Group2D Position="0;28" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;100}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="DayGroup">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="DayPicker">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;131}" dyn:Margin="{MarginI 0;-42;0;-43}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 2002}" dyn:ItemSize="{Vector2 100;50}" TemplateName="/#Config/Behavior:PickerBehavior" dyn:BindableProperty="CurrentValue@/SettingsBindingSource/Date/Day;Maximum@/SettingsBindingSource/Date/MaxDay" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}" dyn:Focusable="{Boolean False}">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>2</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>31</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+              <dyn:HidingNodes>
+                <Ref-Array>
+                  <Ref>./07_CurrentDate/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:DayGroup/TextNode2D:DayText</Ref>
+                </Ref-Array>
+              </dyn:HidingNodes>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Renderer="Bitmap" Name="DayText" Style="/TextStyles/P2" Text="TextId:DATE_DAY">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend">
+              <dyn:Color>
+                <Color>9B9B9B</Color>
+              </dyn:Color>
+            </Effect>
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+      <TextNode2D Text=" / " Renderer="Bitmap" Name="Slash" Style="/TextStyles/H1">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;-10;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D Name="MonthGroup">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="MonthPicker">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 102;134}" dyn:Margin="{MarginI 0;-44;-2;-44}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 2002}" dyn:ItemSize="{Vector2 100;50}" TemplateName="/#Config/Behavior:PickerBehavior" dyn:BindableProperty="CurrentValue@/SettingsBindingSource/Date/Month" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>2</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>12</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+              <dyn:HidingNodes>
+                <Ref-Array>
+                  <Ref>./07_CurrentDate/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:MonthGroup/TextNode2D:MonthText</Ref>
+                </Ref-Array>
+              </dyn:HidingNodes>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Renderer="Bitmap" Name="MonthText" Style="/TextStyles/P2" Text="TextId:DATE_MONTH">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend">
+              <dyn:Color>
+                <Color>9B9B9B</Color>
+              </dyn:Color>
+            </Effect>
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+      <TextNode2D Style="/TextStyles/H1" Text=" / " Renderer="Bitmap" Name="Slash_1">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;-10;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D Name="YearGroup">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="YearPicker">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;133}" dyn:Margin="{MarginI 0;-43;0;-44}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 2002}" dyn:ItemSize="{Vector2 100;50}" dyn:BindableProperty="CurrentValue@/SettingsBindingSource/Date/Year" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>2</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>2025</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>2150</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+              <dyn:HidingNodes>
+                <Ref-Array>
+                  <Ref>./07_CurrentDate/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:YearGroup/TextNode2D:YearText</Ref>
+                </Ref-Array>
+              </dyn:HidingNodes>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Style="/TextStyles/P2" Renderer="Bitmap" Name="YearText" Text="TextId:DATE_YEAR">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

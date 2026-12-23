@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="00_MAIN">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="210;60;1070;340" IsColorClearEnabled="False" SequenceNumber="201" IsRenderingInDisplayDesignEnabled="False" Name="CleaningCamera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Container">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 440;340}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 3;320}" dyn:Margin="{MarginI 0;0;9;0}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Stripe">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_ScrollbarBmp}" dyn:Color="{Color GreyMiddle}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D Name="Margin">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;0;30;10}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Setting2Info" Name="Info">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:CLEANING_DESC" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+  </Group2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="464;13" Name="Settings3List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Extras/CleanningButton" Name="Descale" SymbolicName="BUTTON_CLEANING_DESCALE">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Visible="{Boolean True}" dyn:SplitterVisible="{Boolean True}" dyn:BindableProperty_3="EnableRendering@/Cleaning/Menu/Descale/Visible" dyn:BindableProperty_7="EnableRendering@/Cleaning/Menu/Descale/SplitterVisible" dyn:Info="TextId:CLEANING_DESCALE_DESC" dyn:BindableProperty_4="Variant@/Cleaning/Menu/Descale/Duration" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Extras/CleanningButton" Name="SteamClean" Position="0;145" SymbolicName="BUTTON_CLEANING_STEAM_CLEAN">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Visible="{Boolean True}" dyn:SplitterVisible="{Boolean True}" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_25_SteamCleanBmp}" dyn:Label="TextId:CLEANING_STEAM-CLEAN_TITLE" dyn:BindableProperty_3="EnableRendering@/Cleaning/Menu/SteamClean/Visible" dyn:BindableProperty_7="EnableRendering@/Cleaning/Menu/SteamClean/SplitterVisible" dyn:Info="TextId:CLEANING_STEAM-CLEAN_DESC" dyn:BindableProperty_4="Variant@/Cleaning/Menu/SteamClean/Duration" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Extras/CleanningButton" Name="Pyrolysis" SymbolicName="BUTTON_CLEANING_PYROLYSIS">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Visible="{Boolean True}" dyn:SplitterVisible="{Boolean True}" dyn:Label="TextId:CLEANING_PYRO_TITLE" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_26_PyrolysisBmp}" dyn:BackgroundColor="{Color OvenAMed}" dyn:BindableProperty_3="EnableRendering@/Cleaning/Menu/Pyrolysis/Visible" dyn:BindableProperty_7="EnableRendering@/Cleaning/Menu/Pyrolysis/SplitterVisible" dyn:Info="TextId:CLEANING_PYRO_DESC" dyn:BindableProperty_4="Variant@/Cleaning/Menu/Pyrolysis/Duration" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Extras/CleanningButton" Name="AquaClean" SymbolicName="BUTTON_CLEANING_AQUA_CLEAN">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Visible="{Boolean True}" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_23_AquaCleanBmp}" dyn:SplitterVisible="{Boolean True}" dyn:Label="TextId:CLEANING_AQUA-CLEAN_TITLE" dyn:BindableProperty_3="EnableRendering@/Cleaning/Menu/AquaClean/Visible" dyn:BindableProperty_7="EnableRendering@/Cleaning/Menu/AquaClean/SplitterVisible" dyn:Info="TextId:CLEANING_AQUA-CLEAN_DESC" dyn:BindableProperty_4="Variant@/Cleaning/Menu/AquaClean/Duration" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Extras/CleanningButton" Name="MicrowaveClean" SymbolicName="BUTTON_CLEANING_MICROWAVE_CLEAN">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Visible="{Boolean True}" dyn:SplitterVisible="{Boolean True}" dyn:BackgroundColor="{Color MicrowAMed}" dyn:Label="TextId:CLEANING_MICROWAVE-CLEAN_TITLE" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_24_MicrowaveCleanBmp}" dyn:BindableProperty_3="EnableRendering@/Cleaning/Menu/MicrowaveClean/Visible" dyn:BindableProperty_7="EnableRendering@/Cleaning/Menu/MicrowaveClean/SplitterVisible" dyn:Info="TextId:CLEANING_MICROWAVE-CLEAN_DESC" dyn:BindableProperty_4="Variant@/Cleaning/Menu/MicrowaveClean/Duration" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior" />
+  </Scene2D.Behaviors>
+</Scene2D>

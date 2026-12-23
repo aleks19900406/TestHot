@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SetCoreTemperature_PopupValidation">
+  <Camera2D RenderTargetName="../../04.Layer4" IsColorClearEnabled="False" SequenceNumber="15150" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="PopupDialogBase" CompositeName="/Controls/UI/DialogPopup/PopupDialogBase">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Children">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="TitleInfo">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="" IsTextLayoutingEnabled="True" TextAlignment="Left" Name="Title" Style="/Resources/Fonts/TITLE_POPUP_Small">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean False}" dyn:VerticalAlignment="VCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="TitleText" dyn:Text="Core temperature must be between " dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" TemplateName="/#Config/Behavior:TextBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D Name="DockLayout">
+          <Group2D.Layout>
+            <BaseLineLayout Name="BaseLine" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 80;-4;80;0}" dyn:VerticalAlignment="VCenter" dyn:StretchBehavior="None" dyn:LayoutDirection="LeftToRightDirection" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text="" IsTextLayoutingEnabled="True" TextAlignment="Left" Name="MinValue">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="MinValue" dyn:BindableProperty="Variant@/ProgramManager/ProgramSettings/CoreTemperaturePicker/Picker/MinimumValue">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetCoreTemperature_PopupValidation/CompositeNode2D:PopupDialogBase/Anchor2D:Children/Group2D:TitleInfo/Group2D:DockLayout/TextNode2D:MinValue/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d°C" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text="" IsTextLayoutingEnabled="True" TextAlignment="Left" Name="And">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean False}" dyn:Margin="{MarginI 8;0;8;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="TitleText" dyn:Text="TextId:UI_GENERAL_AND" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text="" IsTextLayoutingEnabled="True" TextAlignment="Left" Name="MaxValue">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="MaxValue" dyn:BindableProperty="Variant@/ProgramManager/ProgramSettings/CoreTemperaturePicker/Picker/MaximumValue">
+                <dyn:Variant>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetCoreTemperature_PopupValidation/CompositeNode2D:PopupDialogBase/Anchor2D:Children/Group2D:TitleInfo/Group2D:DockLayout/TextNode2D:MaxValue/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d°C" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="Buttonbar">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Position="57;247" Name="CancelButton" CompositeName="/Controls/NavigationButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:ButtonName="CLOSE" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 0;0;0;-25}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior Name="HasCancel" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+            <Behavior Name="Send Value As Event" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./SetCoreTemperature_PopupValidation/CompositeNode2D:PopupDialogBase/Anchor2D:Children/Group2D:Buttonbar/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior Name="Set Position" dyn:TranslationAxis2D="AxisY" TemplateName="/#Config/Behavior:PositionProcessValueBehavior" />
+      <Behavior Name="Set Alpha Value" TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" />
+      <Behavior Name="Position" TemplateName="/#Config/Behavior:ValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./SetCoreTemperature_PopupValidation/CompositeNode2D:PopupDialogBase/BehaviorCollection:Behaviors/Behavior:Set Position</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>0.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior Name="Alpha" TemplateName="/#Config/Behavior:ValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./SetCoreTemperature_PopupValidation/CompositeNode2D:PopupDialogBase/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>1.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+</Scene2D>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SabbathModeStart">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="270;0;740;-1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="17000" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="SmallPopUpFrame" CompositeName="/Controls/PopUps/SmallPopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Name="Title" Style="/Resources/Fonts/BaseRegular" Text="TextId:POP_START-SABBATH-NOW_TITLE" IsTextLayoutingEnabled="True" WordWrap="True">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Name="DockLayout">
+          <Group2D.Layout>
+            <DockPanelLayout Name="DockPanel" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockBottom" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="No" CompositeName="/Controls/Button/BindableHighlightableIconButton">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color Red}" dyn:Label="TextId:BUTTON_NO" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="Yes" CompositeName="/Controls/Button/BindableHighlightableIconButton">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:IconColor="{Color Green}" dyn:Label="TextId:BUTTON_YES" dyn:BindableProperty_5="Variant@/PopUps/ConfirmButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/ConfirmButton/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="After" IsRenderingEnabled="False">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_AfterThisProgramBmp}" dyn:IconColor="{Color GreyLight}" dyn:Label="TextId:BUTTON_AFTER-THIS-PROGRAM" dyn:BindableProperty_5="Variant@/PopUps/FeatureButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/FeatureButton/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:DockSide="DockLeft" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="Info" Style="/Resources/Fonts/INFO_Medium" Text="TextId:POP_START-SABBATH-NOW_DESC" IsRenderingEnabled="False">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="Info_New" Text="TextId:POP_START-SABBATH-DELAYEED_DESC">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

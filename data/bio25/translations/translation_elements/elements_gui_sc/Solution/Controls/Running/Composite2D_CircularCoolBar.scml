@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="CircularCoolBar" CreateDefaultEventHandler="False">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsSnapToDevicePixelEnabled="False" Position="0;0" IsRenderingEnabled="True" Name="ValueBar" Rotation="180.00" PivotPoint="105;105">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="GlBitmapBrushColorMaskBlend" dyn:AlphaBlendFactorDst="One" TemplateName="//ConstructionKit/#Config/Effect:GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Running_TempGraphic_CircleBmp}" dyn:Color="{Color Red}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:Filter="BilinearFilter" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Name="Start" Position="0;1" PivotPoint="6;104" Rotation="0.00">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Running_TempGraphic_EndBmp}" dyn:Color="{Color Red}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Filter="BilinearFilter" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Position="0;1" Rotation="0.00" PivotPoint="6;104" Name="End">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="BilinearFilter" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Running_TempGraphic_EndBmp}" dyn:Color="{Color Red}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RotateProcessValueBehavior" Name="Set Rotation" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:AlignPivotBehavior" Name="Align Pivot" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./CircularCoolBar/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True" />
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>1.00</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float -180.00}" dyn:OutputMax="{Float 180.00}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./CircularCoolBar/BehaviorCollection:Behaviors/Behavior:Circular Slider Behavior</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:InputMin>
+        <Optional IsSet="True" />
+      </dyn:InputMin>
+      <dyn:InputMax>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>1.00</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMax>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:CircularSliderBehavior" Name="Circular Slider Behavior" dyn:MinimumAngle="{Float -180.00}" dyn:MaximumAngle="{Float 180.00}" dyn:ImageNode="{Ref ./CircularCoolBar/Group2D:Group/RenderNode2D:ValueBar}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./CircularCoolBar/Group2D:Group/RenderNode2D:End/BehaviorCollection:Behaviors/Behavior:Set Rotation</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+      <dyn:MinimumValue>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:MinimumValue>
+      <dyn:MaximumValue>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>360.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:MaximumValue>
+      <dyn:StepSize>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.01</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:StepSize>
+    </Behavior>
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./CircularCoolBar/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CircularCoolBar/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Value" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

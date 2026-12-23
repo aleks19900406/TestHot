@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Step" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" IsRenderingEnabled="True" Name="Box">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 752;65}" dyn:Margin="{MarginI 5;5;5;5}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsRenderingEnabled="True" Name="FocusFrame">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI -2;-2;-2;-2}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Highlighted" dyn:EnableRendering="{Boolean False}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D IsRenderingEnabled="True" Name="StepBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color Black}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="Data">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:LayoutDirection="LeftToRightDirection" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="ArrangeBox">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:Size="{Vector2 76;65}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="Up" CompositeName="./Step_MoveUpDown">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="./Step_MoveUpDown" Name="Down" Rotation="180.00">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="RenderArrows" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="RemoveBox">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 76;-1}" dyn:DockSide="DockRight" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="../SingleColorPushButtonBase" Name="RemoveButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color GreyLight}" dyn:PressedColor="{Color Amber}" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean False}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ContainerAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <RenderNode2D Name="Icon">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_STAGE_COOKING/Icon_Program_StageRemoveBmp}" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+          </Anchor2D>
+          <CompositeNode2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Step/Group2D:Box/Group2D:Data/Group2D:RemoveBox/CompositeNode2D:RemoveButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  <Ref>./Step/Group2D:Box/Group2D:Data/Group2D:RemoveBox/CompositeNode2D:RemoveButton/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Step/BehaviorCollection:Behaviors/Behavior:StepIndex}" dyn:EventDispatchStrategy="DedicatedBehavior">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>0</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="EditButton">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Size="{Vector2 -1;-1}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color Transparent}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/RenderNode2D:EditButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:PropertyReference="Other" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:PropertyProvider="{Ref ./Step/BehaviorCollection:Behaviors/Behavior:StepIndex}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="IndexBox">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 58;-1}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D IsRenderingEnabled="True" Name="Index" Style="/Resources/Fonts/NUMBER_Medium">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Index">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IndexBox/TextNode2D:Index/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>0</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Group2D>
+          <Group2D Name="IconBox">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 90;-1}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="SystemIcon">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Scale="0.65;0.65" Name="Scale">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+                </Group2D.LayoutProperties>
+                <Group2D Scale="1;1" Name="OverlayLayout" Description="Overlay Layout: Arranges objects by laying them out on top of each other or by aligning the nodes according to their general layout properties.">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 90;90}" />
+                  </Group2D.LayoutProperties>
+                  <Group2D Name="Background">
+                    <Group2D.Layout>
+                      <OverlayLayout Name="Overlay" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 80;80}" />
+                    </Group2D.LayoutProperties>
+                    <RenderNode2D Name="UnknownBg">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color WhiteA20}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <RenderNode2D Name="OvenBg">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <RenderNode2D Name="MicrowaveBg">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color MicrowALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <RenderNode2D Name="CombiMicrowaveBg">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:GlLinearGradientBitmapBrushBlend" Name="GlLinearGradientBitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color MicrowALow}" dyn:NegativeColor="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <RenderNode2D Name="SteamBg">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color SteamALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <RenderNode2D Name="CombiSteamBg">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:GlLinearGradientBitmapBrushBlend" Name="GlLinearGradientBitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color SteamALow}" dyn:NegativeColor="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <Group2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Background">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IconBox/Group2D:SystemIcon/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:Variant>
+                          <Variant TypeName="UInt8">
+                            <Variant.Value>
+                              <Byte>0</Byte>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Variant>
+                      </Behavior>
+                      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderSystemIconBackground" dyn:OperationMode="SingleNode" />
+                      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 6.00}" dyn:OutputType="UInt8Value">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IconBox/Group2D:SystemIcon/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:RenderSystemIconBackground</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:InputMin>
+                          <Optional IsSet="True">
+                            <Optional.Value>
+                              <Variant TypeName="UInt8" />
+                            </Optional.Value>
+                          </Optional>
+                        </dyn:InputMin>
+                        <dyn:InputMax>
+                          <Optional IsSet="True">
+                            <Optional.Value>
+                              <Variant TypeName="UInt8">
+                                <Variant.Value>
+                                  <Byte>5</Byte>
+                                </Variant.Value>
+                              </Variant>
+                            </Optional.Value>
+                          </Optional>
+                        </dyn:InputMax>
+                      </Behavior>
+                    </Group2D.Behaviors>
+                  </Group2D>
+                  <RenderNode2D Scale="0.8;0.8" Name="Icon">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                    <RenderNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_1_HotAirBmp}" />
+                    </RenderNode2D.Behaviors>
+                  </RenderNode2D>
+                </Group2D>
+              </Group2D>
+            </Group2D>
+          </Group2D>
+          <Group2D Name="TemperatureBox">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 120;-1}" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Name="Temperature" CompositeName="./ValueDisplay">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties">
+                  <dyn:Value>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>160</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                  <dyn:Unit>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>1</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Unit>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="TemperatureEnabled" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+            <Group2D Name="Intensity">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="" Name="Value">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-4;0;-10}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/Group2D:Intensity/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Int32">
+                        <Variant.Value>
+                          <Int32>0</Int32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/LABEL_XSmall_Light" Text="TextId:PROGRAM_GRILL-PLATE_INTENSITY" Name="Label" IsTextLayoutingEnabled="True" Trimming="Ellipsis">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="EnableIntensity" dyn:EnableRendering="{Boolean False}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D Name="PowerSteamBox">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 132;-1}" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Name="Power" CompositeName="./ValueDisplay">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties">
+                  <dyn:Value>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>1000</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                  <dyn:Unit>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>2</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Unit>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="PowerEnabled" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="./ValueDisplay" Name="Steam">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties">
+                  <dyn:Value>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>40</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                  <dyn:Unit>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>3</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Unit>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="SteamEnabled" dyn:EnableRendering="{Boolean False}" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+          </Group2D>
+          <Group2D Name="EndBox">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 140;-1}" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Position="10;7" Name="Probe" Scale="0.75;0.75">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_CoreTemperatureBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <CompositeNode2D CompositeName="./ValueDisplay" Name="CoreTemperature">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties">
+                    <dyn:Value>
+                      <Variant TypeName="Int32">
+                        <Variant.Value>
+                          <Int32>75</Int32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                    <dyn:Unit>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>1</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Unit>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="CoreTemperatureEnabled" dyn:EnableRendering="{Boolean False}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <CompositeNode2D Name="Duration" CompositeName="./Duration">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties">
+                  <dyn:Time>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>1800</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Time>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean False}" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="DurationEnabled" dyn:EnableRendering="{Boolean True}" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+          </Group2D>
+          <Group2D Name="AlarmBox">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="Icon_Program_StageAlarmAlarmBmp" Scale="0.5;0.5">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 3;0;3;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_STAGE_COOKING/Icon_Program_StageAlarmAlarmBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+          </Group2D>
+          <Group2D Name="PauseBox">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="Icon_Program_StageAlarmPauseBmp" Scale="0.5;0.5">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 3;0;3;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_STAGE_COOKING/Icon_Program_StageAlarmPauseBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+          </Group2D>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+    <RenderNode2D IsRenderingEnabled="True" Name="DisabledOverlay">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color BlackA60}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IndexBox/TextNode2D:Index/BehaviorCollection:Behaviors/Behavior:Index" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EndBox/Group2D:OverlayLayout/CompositeNode2D:CoreTemperature" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PowerSteamBox/CompositeNode2D:Power" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/CompositeNode2D:Temperature" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EndBox/CompositeNode2D:Duration" SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EndBox/CompositeNode2D:Duration/BehaviorCollection:Behaviors/Behavior:DurationEnabled" SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/CompositeNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:TemperatureEnabled" SourceProperty="BindableProperty" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PowerSteamBox/CompositeNode2D:Power/BehaviorCollection:Behaviors/Behavior:PowerEnabled" SourceProperty="BindableProperty" Name="BindableProperty_9" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PowerSteamBox/CompositeNode2D:Steam/BehaviorCollection:Behaviors/Behavior:SteamEnabled" SourceProperty="BindableProperty" Name="BindableProperty_10" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PowerSteamBox/CompositeNode2D:Steam" SourceProperty="BindableProperty" Name="BindableProperty_11" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EndBox/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CoreTemperatureEnabled" SourceProperty="BindableProperty" Name="BindableProperty_12" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/BehaviorCollection:Behaviors/Behavior:StepIndex" SourceProperty="BindableProperty" Name="BindableProperty_13" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IconBox/Group2D:SystemIcon/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Background" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IconBox/Group2D:SystemIcon/Group2D:Scale/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PauseBox/RenderNode2D:Icon_Program_StageAlarmPauseBmp/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_14" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:AlarmBox/RenderNode2D:Icon_Program_StageAlarmAlarmBmp/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_15" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/RenderNode2D:FocusFrame/BehaviorCollection:Behaviors/Behavior:Highlighted" SourceProperty="BindableProperty" Name="BindableProperty_18" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/Group2D:StackLayout/CompositeNode2D:Up" SourceProperty="BindableProperty_3" Name="BindableProperty_19" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/Group2D:StackLayout/CompositeNode2D:Down" SourceProperty="BindableProperty_3" Name="BindableProperty_20" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/Group2D:StackLayout/CompositeNode2D:Up" SourceProperty="BindableProperty" Name="BindableProperty_16" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/Group2D:StackLayout/CompositeNode2D:Down" SourceProperty="BindableProperty" Name="BindableProperty_17" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:RemoveBox/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_23" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/BehaviorCollection:Behaviors/Behavior:RenderArrows" SourceProperty="BindableProperty" Name="BindableProperty_21" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="BindableProperty" Name="BindableProperty_22" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/Group2D:Intensity/BehaviorCollection:Behaviors/Behavior:EnableIntensity" SourceProperty="BindableProperty" Name="BindableProperty_24" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/Group2D:Intensity/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_25" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IndexBox/TextNode2D:Index/BehaviorCollection:Behaviors/Behavior:Index" SourceProperty="Variant" Name="Index" Description="Step index" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IconBox/Group2D:SystemIcon/Group2D:Scale/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="SystemIcon" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:IconBox/Group2D:SystemIcon/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Background" SourceProperty="Variant" Name="SystemType" Description="System background type
+1 - oven
+2 - microwave
+3 - combi microwave
+4 - steam
+5 - combi steam" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/CompositeNode2D:Temperature" SourceProperty="Value" Name="Temperature" Description="Oven cavity temperature." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/CompositeNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:TemperatureEnabled" SourceProperty="EnableRendering" Name="TemperatureEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/Group2D:Intensity/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Intensity" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:TemperatureBox/Group2D:Intensity/BehaviorCollection:Behaviors/Behavior:EnableIntensity" SourceProperty="EnableRendering" Name="IntensityEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PowerSteamBox/CompositeNode2D:Power" SourceProperty="Value" Name="Power" Description="Microwave power." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PowerSteamBox/CompositeNode2D:Power/BehaviorCollection:Behaviors/Behavior:PowerEnabled" SourceProperty="EnableRendering" Name="PowerEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PowerSteamBox/CompositeNode2D:Steam" SourceProperty="Value" Name="Humidity" Description="Steam percentage." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PowerSteamBox/CompositeNode2D:Steam/BehaviorCollection:Behaviors/Behavior:SteamEnabled" SourceProperty="EnableRendering" Name="HumidityEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EndBox/Group2D:OverlayLayout/CompositeNode2D:CoreTemperature" SourceProperty="Value" Name="CoreTemperature" Description="Core temperature, measured by meat probe." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EndBox/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CoreTemperatureEnabled" SourceProperty="EnableRendering" Name="CoreTemperatureEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EndBox/CompositeNode2D:Duration" SourceProperty="Time" Name="Duration" Description="Step duration." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EndBox/CompositeNode2D:Duration/BehaviorCollection:Behaviors/Behavior:DurationEnabled" SourceProperty="EnableRendering" Name="DurationEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:AlarmBox/RenderNode2D:Icon_Program_StageAlarmAlarmBmp/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="AlarmAtEndEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:PauseBox/RenderNode2D:Icon_Program_StageAlarmPauseBmp/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="PauseAtEndEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/BehaviorCollection:Behaviors/Behavior:StepIndex" SourceProperty="Value" Name="RemoveOrEditIndex" Description="Index that will be sent to `RemoveIndexValueBehavior`.
+MUST BE ONE LESS THAN `Index`!!!" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:RemoveBox/CompositeNode2D:RemoveButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event" SourceProperty="DedicatedBehavior" Name="RemoveAtIndexValueBehavior" Description="The dedicated process value behavior that will receive the change value event." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:OverlayLayout/RenderNode2D:EditButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event" SourceProperty="DedicatedBehavior" Name="EditAtIndexValueBehavior" Description="The dedicated process value behavior that will receive the change value event." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/Group2D:StackLayout/CompositeNode2D:Up" SourceProperty="Clicked" Name="ArrowUpClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/Group2D:StackLayout/CompositeNode2D:Up" SourceProperty="Enabled" Name="ArrowUpEnabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/Group2D:StackLayout/CompositeNode2D:Down" SourceProperty="Clicked" Name="ArrowDownClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/Group2D:StackLayout/CompositeNode2D:Down" SourceProperty="Enabled" Name="ArrowDownEnabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./Step/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="Variant" Name="Enabled" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/RenderNode2D:FocusFrame/BehaviorCollection:Behaviors/Behavior:Highlighted" SourceProperty="EnableRendering" Name="Highlighted" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:RemoveBox/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="RemoveVisible" Description="If true, rendering is enabled for Remove Box" />
+    <CompositePropertyDefinition SourceItem="./Step/Group2D:Box/Group2D:Data/Group2D:ArrangeBox/BehaviorCollection:Behaviors/Behavior:RenderArrows" SourceProperty="EnableRendering" Name="ArrowsVisible" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="StepIndex" dyn:PropertyDataType="Value">
+      <dyn:Value>
+        <Variant TypeName="Int8">
+          <Variant.Value>
+            <SByte>0</SByte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Enabled">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Step/BehaviorCollection:Behaviors/Behavior:OnEnabledChange</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnEnabledChange" dyn:Condition="{Ref ./Step/BehaviorCollection:Behaviors/Behavior:IsEnabled}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./Step/BehaviorCollection:Behaviors/Behavior:HideOverlay</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./Step/BehaviorCollection:Behaviors/Behavior:ShowOverlay</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideOverlay" dyn:TargetNode="{Ref ./Step/Group2D:Box/RenderNode2D:DisabledOverlay}" />
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEnabled" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowOverlay" dyn:TargetNode="{Ref ./Step/Group2D:Box/RenderNode2D:DisabledOverlay}" dyn:Visible="{Boolean True}" />
+  </Composite2D.Behaviors>
+</Composite2D>

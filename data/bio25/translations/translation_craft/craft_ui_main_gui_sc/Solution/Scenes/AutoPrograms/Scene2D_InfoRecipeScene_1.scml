@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="InfoRecipeScene_1">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" ClearColor="0;0;0;1">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayout" SymbolicName="InfoRecipeScene1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" dyn:Margin="{MarginI 10;10;10;10}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="background">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="background">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Size="{Vector2 -1;-1}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 0;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D Name="LeftLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 0;0}" dyn:Size="{Vector2 100;-1}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D BoundingRectangle="0;0;-1;-1" Name="LeftArrowBitmap" Rotation="180.00">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 10;0;10;0}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./InfoRecipeScene_1/Group2D:SceneLayout/Group2D:LeftLayout/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:ChangeValue="Relative" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./InfoRecipeScene_1/Group2D:SceneLayout/Group2D:CenterLayout/BehaviorCollection:Behaviors/Behavior:Value}">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>-1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="CenterLayout" BoundingRectangle="0;0;-1;-1">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 702;112}" dyn:Margin="{MarginI 33;8;33;8}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="1">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;112}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 130;0}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="RecipeBitmap">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_autoprog_category_POULTRYBmp}" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_autoprog_category_RICEBmp}" SymbolicName="INFO_RECIPE_IMAGE_PROVIDER_1" dyn:BindableProperty="Image@/AutoPrograms/FourthLevel/Info/InstructionsIcon" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="OverlayLayout_1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 562;-1}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/ListControls/List_custom" Name="List_custom">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 -1;112}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ListContentGroupAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-regular" Text="In a bowl, combine the beef, minced garlic, and Worcestershire sauce, Season with salt and pepper. Form a meat patty with a thickness of 2 cm. Place it onto a greased grid." IsTextLayoutingEnabled="True" MultiLine="True" WordWrap="True" IsSnapToDevicePixelEnabled="False" Name="TextNode" Renderer="Surface">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 528;-1}" dyn:Margin="{MarginI 5;0;0;0}" dyn:Collapsible="{Boolean False}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="In a bowl, combine the beef, minced garlic, and Worcestershire sauce, Season with salt and pepper. Form a meat patty with a thickness of 2 cm. Place it onto a greased grid." dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:BindableProperty="Text@/AutoPrograms/FourthLevel/Info/InstructionsText" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="2">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;112}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 130;0}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="RecipeBitmap">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_autoprog_category_POULTRYBmp}" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_autoprog_category_RICEBmp}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="OverlayLayout_1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 562;-1}" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/TextStyles/Base-regular" Text="In a bowl, combine the beef, minced garlic, and Worcestershire sauce, Season with salt and pepper. Form a meat patty with a thickness of 2 cm. Place it onto a greased grid." Renderer="Surface" IsTextLayoutingEnabled="True" MultiLine="True" WordWrap="True" TextAlignment="Left" IsSnapToDevicePixelEnabled="False" Name="TextNode">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 528;-1}" dyn:Margin="{MarginI 5;0;0;0}" dyn:Collapsible="{Boolean False}" dyn:CachedLayout="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Alignment="Auto" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Text="Baking Tray Or Oven Rack" dyn:BindableProperty="Text@/AutoPrograms/FourthLevel/Info/AccessoriesText" dyn:Style="{Ref /TextStyles/Base-regular}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="3">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 702;112}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout_1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 702;-1}" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/TextStyles/NotoSansMedium20" Renderer="Bitmap" IsTextLayoutingEnabled="True" MultiLine="True" WordWrap="True" TextAlignment="Left" Trimming="None" IsAsyncPreRenderingEnabled="False" IsSnapToDevicePixelEnabled="False" Name="TextNode1">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 702;-1}" dyn:Margin="{MarginI 5;0;0;0}" dyn:Collapsible="{Boolean False}" dyn:CachedLayout="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Alignment="Auto" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Text="INGREDIENTS" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <CompositeNode2D CompositeName="/Controls/ListControls/List_custom" BoundingRectangle="0;0;-1;74" Name="List_custom">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;30;0;0}" dyn:MaximumSize="{Vector2 -1;81}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ListContentGroupAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-regular" Text="In a bowl, combine the beef, minced garlic, and Worcestershire sauce, Season with salt and pepper. Form a meat patty with a thickness of 2 cm. Place it onto a greased grid." Renderer="Surface" IsTextLayoutingEnabled="True" MultiLine="True" WordWrap="True" IsSnapToDevicePixelEnabled="False" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 528;-1}" dyn:Margin="{MarginI 5;-8;0;0}" dyn:Collapsible="{Boolean False}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/AutoPrograms/FourthLevel/Info/Ingredients" dyn:Text="In a bowl, combine the beef, minced garlic, and Worcestershire sauce, Season with salt and pepper. Form a meat patty with a thickness of 2 cm. Place it onto a greased grid." dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Alignment="Center" dyn:Style="{Ref /TextStyles/Base-regular}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:IntervalHandling="Cycle">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./InfoRecipeScene_1/Group2D:SceneLayout/Group2D:CenterLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Minimum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>1</SByte>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Minimum>
+          <dyn:Maximum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>3</SByte>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Maximum>
+          <dyn:Variant>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>3</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="RightLayout" PivotPoint="0;0">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;128}" dyn:Margin="{MarginI 668;0;0;0}" dyn:HorizontalAlignment="HStretch" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="RightArrowBitmap" BoundingRectangle="0;0;-1;-1">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;10;0}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./InfoRecipeScene_1/Group2D:SceneLayout/Group2D:RightLayout/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./InfoRecipeScene_1/Group2D:SceneLayout/Group2D:CenterLayout/BehaviorCollection:Behaviors/Behavior:Value}" dyn:ChangeValue="Relative">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:SwipeConditionBehavior" Name="Swipe Gesture">
+        <dyn:Direction>
+          <Optional>
+            <Optional.Value>
+              <String>Right</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Direction>
+        <dyn:Type>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>Swiping</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Type>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

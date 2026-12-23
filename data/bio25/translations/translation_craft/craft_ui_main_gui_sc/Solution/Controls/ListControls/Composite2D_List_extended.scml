@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="List_extended" OrderIndex="6" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/ControlSymbol_ListV.png">
+  <Group2D RenderOrderRank="1" Name="ListContentGroup">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+  </Group2D>
+  <CompositeNode2D Name="Scrollbar" CompositeName="//ConstructionKit/ConstructionKit/Controls/Scrollbar">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <CompositeNode2D.Behaviors>
+      <Behavior Name="Event Bridge" dyn:TargetNode="{Ref ./List_extended}" TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="ListContentGroupAnchor" Node="./List_extended/Group2D:ListContentGroup" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="HandleKeyboardEvents" Name="HandleKeyboardEvents" Description="Makes the behavior react to KeyboardFocusNavigation events." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="ScrollDirection" Name="ScrollDirection" Description="The direction in which the List scrolls." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="AnimationDuration" Name="AnimationDuration" Description="Duration of the scrolling animation." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="DecelerationFactor" Name="DecelerationFactor" Description="Loss of flick animation speed over time." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="MaxSpeedPerFlick" Name="MaxSpeedPerFlick" Description="Maximum amount of speed each flick motion adds to the flick animation." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="MinSpeedPerFlick" Name="MinSpeedPerFlick" Description="Minimum speed required to count a touch gesture as a flick and start or continue the flick animation." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="MinMovementToScrolling" Name="MinMovementToScrolling" Description="Minimum distance a touch gesture needs to move to start a scrolling animation." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="MaxTouchSampleAge" Name="MaxTouchSampleAge" Description="Maximum age in miliseconds of touch movement speed counted towards generating flick animation speed." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="HandleMinimumSize" Name="ScrollbarHandleMinimumSize" Description="The minimum height (for vertical scrollbar) or minimum width (for horizontal scrollbar) of the handle in pixels." SourceItem="./List_extended/CompositeNode2D:Scrollbar" />
+    <CompositePropertyDefinition SourceProperty="ScrollbarVisibility" Name="ScrollbarVisibility" Description="Configure the visibility of the scrollbar. By default it is set to Automatic which will determine the visibility based on the actual content." SourceItem="./List_extended/CompositeNode2D:Scrollbar" />
+    <CompositePropertyDefinition SourceProperty="MinMovementToScrolling" Name="ScrollbarMinMovementToScrolling" Description="Minimum distance a touch gesture needs to move to start scrolling." SourceItem="./List_extended/CompositeNode2D:Scrollbar" />
+    <CompositePropertyDefinition SourceProperty="Items" Name="Items" Description="The items property is used for binding of dynamic items. It can only be set via databinding. Only one visible list control should be bound to a fragment list in the model. Otherwise the list fragments in the model are not able to provide data for both list controls. Use a separate list model that is filled with the same data if such a use case is required." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:ListBehavior" />
+    <CompositePropertyDefinition SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set." SourceItem="./List_extended/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="HandleControlState" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="ListBehavior" TemplateName="//ConstructionKit/#Config/Behavior:ListBehavior" />
+    <Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

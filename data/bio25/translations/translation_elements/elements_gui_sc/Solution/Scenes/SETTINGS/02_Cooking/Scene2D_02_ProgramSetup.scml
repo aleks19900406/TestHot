@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="02_ProgramSetup">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="223" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="24;13" Name="Settings3List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="DefaultSettingsElement" CompositeName="/Controls/Settings/SettingsListElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/DropDown_String" Name="DefaultSettingsDropdown">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Open="{Boolean False}" dyn:Title="TextId:SETTINGS_COOKING_DEFAULT_COOKING-SETTINGS_TITLE" dyn:BindableProperty="Text@/Settings/Cooking/Default/DefaultSettingsItems/DefaultSettingsString" dyn:Text="Default">
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>221</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+                <dyn:ConditionValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>221</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="Group">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="InfoTabElement">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="ContentAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Scale="1.001873;0.984516" Name="Infotab">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_COOKING_DEFAULT_COOKING-SETTINGS_DESC" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                  <Anchor2D Name="SplitterAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <Group2D Name="Group_1">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Vertical" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <CompositeNode2D CompositeName="/Controls/SelectBox" Name="SelectBox">
+                    <CompositeNode2D.CompositeProperties>
+                      <CompositeProperties Name="CompositeProperties" />
+                    </CompositeNode2D.CompositeProperties>
+                    <CompositeNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </CompositeNode2D.LayoutProperties>
+                    <Anchor2D Name="Content">
+                      <Anchor2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </Anchor2D.LayoutProperties>
+                      <Group2D Name="Group">
+                        <Group2D.Layout>
+                          <StackLayout Arrangement="Vertical" Name="Stack" />
+                        </Group2D.Layout>
+                        <Group2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" />
+                        </Group2D.LayoutProperties>
+                        <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" Name="DefaultSettingsDefault">
+                          <CompositeNode2D.CompositeProperties>
+                            <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" dyn:Text="TextId:SETTINGS_COOKING_DEFAULT_COOKING-SETTINGS_ORIGINAL" dyn:BindableProperty_1="Variant@/Settings/Cooking/Default/DefaultSettingsItems/Selected" />
+                          </CompositeNode2D.CompositeProperties>
+                          <CompositeNode2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                          </CompositeNode2D.LayoutProperties>
+                        </CompositeNode2D>
+                        <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" Name="DefaultSettingsLastUsed">
+                          <CompositeNode2D.CompositeProperties>
+                            <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean False}" dyn:Text="TextId:SETTINGS_COOKING_DEFAULT_COOKING-SETTINGS_LATEST" dyn:BindableProperty_1="Variant@/Settings/Cooking/Default/DefaultSettingsItems/Selected">
+                              <dyn:ConditionValue>
+                                <Variant TypeName="Int32">
+                                  <Variant.Value>
+                                    <Int32>1</Int32>
+                                  </Variant.Value>
+                                </Variant>
+                              </dyn:ConditionValue>
+                              <dyn:Value>
+                                <Variant TypeName="Int32">
+                                  <Variant.Value>
+                                    <Int32>1</Int32>
+                                  </Variant.Value>
+                                </Variant>
+                              </dyn:Value>
+                            </CompositeProperties>
+                          </CompositeNode2D.CompositeProperties>
+                          <CompositeNode2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HStretch" />
+                          </CompositeNode2D.LayoutProperties>
+                        </CompositeNode2D>
+                      </Group2D>
+                    </Anchor2D>
+                  </CompositeNode2D>
+                </Group2D>
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+              </Group2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="SplitterSettingsItem" CompositeName="/Controls/Settings/SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="MwKeyDurationElement" CompositeName="/Controls/Settings/SettingsListElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean False}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="TextNode">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;10;10;0}" dyn:MaximumSize="{Vector2 260;-1}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 1;0.7372549;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:BindableProperty="Text@/Settings/Cooking/Default/QuickStartItems/DisplayString" dyn:Alignment="Right" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <CompositeNode2D Name="Settings3Button" CompositeName="/Controls/Settings/Settings3Button" BoundingRectangle="0;0;551;55" SymbolicName="BUTTON_SC_QUICK_START">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_COOKING_DEFAULT_QUICK-START_TITLE" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 551;55}" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./02_ProgramSetup/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:MwKeyDurationElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/CompositeNode2D:Settings3Button/BehaviorCollection:Behaviors/Behavior:Check Click}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./02_ProgramSetup/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:MwKeyDurationElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/CompositeNode2D:Settings3Button/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="SplitterSettingsItem" CompositeName="/Controls/Settings/SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Status/Configuration/HasMicrowave" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="08_Date">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="213" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Container">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 630;340}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Margin">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;10;20;10}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="DayPicker" CompositeName="/Controls/Picker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Date/DayPicker/Value;Minimum@/Settings/General/TimeDate/Date/DayPicker/MinimumValue;Maximum@/Settings/General/TimeDate/Date/DayPicker/MaximumValue;Step@/Settings/General/TimeDate/Date/DayPicker/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1005}" dyn:ItemSize="{Vector2 120;80}">
+              <dyn:CurrentValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="MonthPicker" CompositeName="/Controls/Picker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Date/MonthPicker/Value;Minimum@/Settings/General/TimeDate/Date/MonthPicker/MinimumValue;Maximum@/Settings/General/TimeDate/Date/MonthPicker/MaximumValue;Step@/Settings/General/TimeDate/Date/MonthPicker/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1005}" dyn:ItemSize="{Vector2 120;80}">
+              <dyn:CurrentValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="YearPicker" CompositeName="/Controls/Picker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Date/YearPicker/Value;Minimum@/Settings/General/TimeDate/Date/YearPicker/MinimumValue;Maximum@/Settings/General/TimeDate/Date/YearPicker/MaximumValue;Step@/Settings/General/TimeDate/Date/YearPicker/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1008}" dyn:ItemSize="{Vector2 120;80}">
+              <dyn:CurrentValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

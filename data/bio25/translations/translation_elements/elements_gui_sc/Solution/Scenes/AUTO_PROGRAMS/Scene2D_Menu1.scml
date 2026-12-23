@@ -1,0 +1,1084 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Menu1">
+  <Camera2D RenderTargetName="../01.Layer1" IsColorClearEnabled="False" SequenceNumber="185" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="210;60;1070;340">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:CachedLayout="{Boolean True}" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="RootLayout" Position="50;0">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;340}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/List" Name="List">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ElementsAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <Group2D Name="SearchResults">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 0;0;15;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Position="2.5;2" Name="FilterBar" RenderOrderRank="1">
+            <Group2D.Layout>
+              <DockPanelLayout Name="DockPanel" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 956;40}" dyn:LayoutDirection="AutomaticDirection" dyn:Margin="{MarginI 0;2;0;15}" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Name="FavoriteToggle" CompositeName="/Controls/AutoPrograms/SearchBarButton">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BgPropertyReference="Other" dyn:OverlayPropertyReference="Other" dyn:Visible="{Boolean True}" dyn:BgColorProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/BehaviorCollection:Behaviors/Behavior:BackgroundColor}" dyn:OverlayColorProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/BehaviorCollection:Behaviors/Behavior:ButtonOverlayColor}" dyn:BindableProperty="Variant@/RecipesMenu/Search/SearchFavorites">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/CompositeNode2D:FavoriteToggle/Anchor2D:ContentAnchor/RenderNode2D:FavoritesImage/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Selected>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Selected>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:Size="{Vector2 71;-1}" dyn:Margin="{MarginI 4;0;4;0}" />
+              </CompositeNode2D.LayoutProperties>
+              <Anchor2D Name="ContentAnchor">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+                <RenderNode2D Name="FavoritesImage" Position="15;2">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image">
+                      <dyn:Images>
+                        <Ref-Array>
+                          <Ref>/Resources/Bitmaps/AUTO_PROGRAMS/AUTO_PROGRAMS_BUTTON_ICONS_31x31/Icon_AutoPrograms_NotFavoriteBmp</Ref>
+                          <Ref>/Resources/Bitmaps/AUTO_PROGRAMS/AUTO_PROGRAMS_BUTTON_ICONS_31x31/Icon_AutoPrograms_FavoriteBmp</Ref>
+                        </Ref-Array>
+                      </dyn:Images>
+                    </Behavior>
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+              </Anchor2D>
+            </CompositeNode2D>
+            <Group2D Name="PinYinSuggestions">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:Collapsible="{Boolean True}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="PinYinVisibility" IsRenderingEnabled="False">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Size="{Vector2 450;-1}" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="WidthSetter" IsRenderingEnabled="False">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/pin_yin_suggestions_maskBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Transparent}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <RenderNode2D Name="Background">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:BackgroundColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="BackgroundColor" dyn:Color="{Color KeyboardBg}" />
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+                <Group2D Name="List">
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <Group2D Name="Elements">
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Group2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_1">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_2">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_3">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_4">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_5">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_6">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_7">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_8">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_9">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_10">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_11">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_12">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_13">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_14">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_15">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_16">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_17">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_18">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_19">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_20">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_21">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_22">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_23">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_24">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_25">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_26">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_27">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_28">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_29">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_30">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_31">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/AutoPrograms/PinYinSuggestion" IsRenderingEnabled="False" Name="PinYinSuggestion_32">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <Group2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:GlMaskBlendPropertySetterBehavior" Name="GlMaskBlend Property Setter" dyn:MaskNode="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility}" dyn:Mask="{Ref /Resources/Dummies/pin_yin_suggestions_maskBmp}" />
+                    </Group2D.Behaviors>
+                  </Group2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ListBehavior" Name="List Behavior" dyn:ScrollDirection="Horizontal" dyn:Items="" />
+                    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+                  </Group2D.Behaviors>
+                  <Group2D.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/Group2D:List" Position="0;0" Name="ListLayout" dyn:TopSCObjectProp="{Ref /Scenes/AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/Group2D:List}" />
+                  </Group2D.EditorLayouts>
+                </Group2D>
+                <Group2D.Behaviors>
+                  <BehaviorGroup Name="PinYinVisibilityControl">
+                    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnChinese" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:IsChinese}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:Show</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnNotChinese" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:IsCultureEventAndNotChinese}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                  </BehaviorGroup>
+                  <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show" dyn:Visible="{Boolean True}" />
+                  <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide" />
+                  <Behavior TemplateName="/#Config/Behavior:CultureEventFilterConditionBehavior" Name="IsCultureEvent" />
+                  <Behavior TemplateName="/#Config/Behavior:CultureChangeConditionBehavior" Name="IsChineseSimplified" dyn:Locale="zh_CN" />
+                  <Behavior TemplateName="/#Config/Behavior:CultureChangeConditionBehavior" Name="IsChineseTraditional" dyn:Locale="zh_TW" />
+                  <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="IsChinese" dyn:Operation="Or">
+                    <dyn:Conditions>
+                      <Ref-Array>
+                        <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:IsChineseSimplified</Ref>
+                        <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:IsChineseTraditional</Ref>
+                      </Ref-Array>
+                    </dyn:Conditions>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="IsCultureEventAndNotChinese">
+                    <dyn:Conditions>
+                      <Ref-Array>
+                        <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:IsCultureEvent</Ref>
+                        <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:Check Not Condition</Ref>
+                      </Ref-Array>
+                    </dyn:Conditions>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:NotConditionBehavior" Name="Check Not Condition" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/BehaviorCollection:Behaviors/Behavior:IsChinese}" />
+                </Group2D.Behaviors>
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowPinYinSuggestions" dyn:Visible="{Boolean True}" />
+                <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HidePinYinSuggestions" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <RenderNode2D Name="Spacer">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:Size="{Vector2 798;-1}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Width">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/RenderNode2D:Spacer/BehaviorCollection:Behaviors/Behavior:SetWidth</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:NodeSizeProcessValueBehavior" Name="SetWidth" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="SearchBar" Position="3;0">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:Margin="{MarginI 4;0;4;0}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="Background">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:BackgroundColor}" />
+                  <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="BackgroundColor" dyn:Color="{Color KeyboardBg}" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <Group2D Name="DockLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/AutoPrograms/SearchBarButton" Name="SearchToggle" RenderOrderRank="2">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Visible="{Boolean True}" dyn:BgPropertyReference="Self" dyn:BgColorProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/BehaviorCollection:Behaviors/Behavior:BackgroundColor}" dyn:OverlayPropertyReference="Other" dyn:BgColor="{Color Transparent}" dyn:OverlayColorProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/BehaviorCollection:Behaviors/Behavior:ButtonOverlayColor}" dyn:BindableProperty="Variant@/RecipesMenu/Search/Active">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:OnValueChange</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 71;-1}" dyn:DockSide="DockRight" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="ContentAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <Group2D Name="Icon">
+                      <Group2D.Layout>
+                        <OverlayLayout Name="Overlay" />
+                      </Group2D.Layout>
+                      <Group2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </Group2D.LayoutProperties>
+                      <RenderNode2D Name="SearchImage">
+                        <RenderNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+                        </RenderNode2D.LayoutProperties>
+                        <RenderNode2D.Effects>
+                          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/OTHER/KEYBOARD/Icon_Keyboard_SearchBmp}" />
+                        </RenderNode2D.Effects>
+                      </RenderNode2D>
+                      <RenderNode2D Name="CancelImage">
+                        <RenderNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Uniform" />
+                        </RenderNode2D.LayoutProperties>
+                        <RenderNode2D.Effects>
+                          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                        </RenderNode2D.Effects>
+                      </RenderNode2D>
+                      <Group2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderIcon" dyn:OperationMode="SingleNode" />
+                        <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="MapIcon" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="Int32Value">
+                          <dyn:InputMin>
+                            <Optional IsSet="True">
+                              <Optional.Value>
+                                <Variant TypeName="Bool" />
+                              </Optional.Value>
+                            </Optional>
+                          </dyn:InputMin>
+                          <dyn:InputMax>
+                            <Optional IsSet="True">
+                              <Optional.Value>
+                                <Variant TypeName="Bool">
+                                  <Variant.Value>
+                                    <Boolean>True</Boolean>
+                                  </Variant.Value>
+                                </Variant>
+                              </Optional.Value>
+                            </Optional>
+                          </dyn:InputMax>
+                          <dyn:Receivers>
+                            <Ref-Array>
+                              <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/Anchor2D:ContentAnchor/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:RenderIcon</Ref>
+                            </Ref-Array>
+                          </dyn:Receivers>
+                        </Behavior>
+                        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Icon">
+                          <dyn:Receivers>
+                            <Ref-Array>
+                              <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/Anchor2D:ContentAnchor/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:MapIcon</Ref>
+                            </Ref-Array>
+                          </dyn:Receivers>
+                          <dyn:Variant>
+                            <Variant TypeName="Bool">
+                              <Variant.Value>
+                                <Boolean>False</Boolean>
+                              </Variant.Value>
+                            </Variant>
+                          </dyn:Variant>
+                        </Behavior>
+                      </Group2D.Behaviors>
+                    </Group2D>
+                  </Anchor2D>
+                  <CompositeNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnValueChange" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:IsSearching}">
+                      <dyn:TrueActions>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:ShowTextInput</Ref>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:FocusTextInput</Ref>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/BehaviorCollection:Behaviors/Behavior:ShowPinYinSuggestions</Ref>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:HideSpacer</Ref>
+                          <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:ShowKeyboard</Ref>
+                        </Ref-Array>
+                      </dyn:TrueActions>
+                      <dyn:FalseActions>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:HideTextInput</Ref>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/BehaviorCollection:Behaviors/Behavior:HidePinYinSuggestions</Ref>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:ShowSpacer</Ref>
+                          <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:HideKeyboard</Ref>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:SetEmptyInputText</Ref>
+                        </Ref-Array>
+                      </dyn:FalseActions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsSearching" dyn:ConditionOperator="Equal">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="HideSpacer" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/RenderNode2D:Spacer/BehaviorCollection:Behaviors/Behavior:Width}" />
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ShowSpacer" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/RenderNode2D:Spacer/BehaviorCollection:Behaviors/Behavior:Width}">
+                      <dyn:Value>
+                        <Variant TypeName="Float">
+                          <Variant.Value>
+                            <Float>798.00</Float>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetEmptyInputText" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:Edit Text}">
+                      <dyn:Value>
+                        <Variant TypeName="String" />
+                      </dyn:Value>
+                    </Behavior>
+                  </CompositeNode2D.Behaviors>
+                </CompositeNode2D>
+                <Group2D BoundingRectangle="0;0;-1;-1" Name="InputFieldKB">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:MinimumSize="{Vector2 400;0}" />
+                  </Group2D.LayoutProperties>
+                  <Group2D Name="OverlayLayout">
+                    <Group2D.Layout>
+                      <OverlayLayout Name="Overlay" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" />
+                    </Group2D.LayoutProperties>
+                    <RenderNode2D Name="SolidColorNode">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:FillColor="{Color Transparent}" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/Text" Name="Placeholder" Position="5;4">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:TextColor="{Color 0.6039216;0.6039216;0.6039216;1}" dyn:Text="TextId:AUTO_PROGRAM_SEARCH_PLACEHOLDER" dyn:TextStyle="{Ref /Resources/Fonts/INFO_Medium}" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 5;4;5;4}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <Group2D Name="Group" Position="5;4">
+                      <Group2D.Layout>
+                        <OverlayLayout Name="Overlay" />
+                      </Group2D.Layout>
+                      <Group2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 5;4;5;4}" />
+                      </Group2D.LayoutProperties>
+                      <Group2D Name="OverlayLayout">
+                        <Group2D.Layout>
+                          <OverlayLayout Name="Overlay" />
+                        </Group2D.Layout>
+                        <Group2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" />
+                        </Group2D.LayoutProperties>
+                        <TextNode2D Style="/Resources/Fonts/Chinese font" Text="" Renderer="Glyph" IsTextLayoutingEnabled="False" IsRenderingEnabled="False" Name="TextNode" Position="0;13.5">
+                          <TextNode2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" />
+                          </TextNode2D.LayoutProperties>
+                          <TextNode2D.Effects>
+                            <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                          </TextNode2D.Effects>
+                          <TextNode2D.Behaviors>
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color 0;0;0;1}" dyn:PropertyProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="NormalColorProvider" dyn:Color="{Color Amber}" />
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" />
+                          </TextNode2D.Behaviors>
+                        </TextNode2D>
+                        <Group2D Name="Group" IsRenderingEnabled="False">
+                          <Group2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:StretchBehavior="None" />
+                          </Group2D.LayoutProperties>
+                          <Group2D Name="OverlayLayout">
+                            <Group2D.Layout>
+                              <OverlayLayout Name="Overlay" />
+                            </Group2D.Layout>
+                            <Group2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" />
+                            </Group2D.LayoutProperties>
+                            <RenderNode2D Name="SolidColorNode">
+                              <RenderNode2D.LayoutProperties>
+                                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                              </RenderNode2D.LayoutProperties>
+                              <RenderNode2D.Effects>
+                                <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 1;1}" dyn:FillColor="{Color WhiteA30}" />
+                              </RenderNode2D.Effects>
+                            </RenderNode2D>
+                          </Group2D>
+                          <Group2D Name="DockLayout">
+                            <Group2D.Layout>
+                              <DockPanelLayout Name="DockPanel" />
+                            </Group2D.Layout>
+                            <Group2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" />
+                            </Group2D.LayoutProperties>
+                            <RenderNode2D IsRenderingEnabled="False" Name="RenderNode">
+                              <RenderNode2D.LayoutProperties>
+                                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" dyn:DockSide="DockLeft" />
+                              </RenderNode2D.LayoutProperties>
+                            </RenderNode2D>
+                          </Group2D>
+                          <Group2D.Behaviors>
+                            <Behavior TemplateName="/#Config/Behavior:GroupResizeProcessValueBehavior" Name="Set Size" />
+                          </Group2D.Behaviors>
+                        </Group2D>
+                        <Group2D Name="DockLayout" IsRenderingEnabled="True">
+                          <Group2D.Layout>
+                            <DockPanelLayout Name="DockPanel" />
+                          </Group2D.Layout>
+                          <Group2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" />
+                          </Group2D.LayoutProperties>
+                          <RenderNode2D Scale="0.735649;0.735649" Name="CaretNode" Position="0.057404;-1.580804">
+                            <RenderNode2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:StretchBehavior="None" dyn:DockSide="DockRight" dyn:Margin="{MarginI -2;0;-2;0}" />
+                            </RenderNode2D.LayoutProperties>
+                            <RenderNode2D.Effects>
+                              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Amber}" dyn:Size="{Vector2 4;36}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                            </RenderNode2D.Effects>
+                            <RenderNode2D.Behaviors>
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchBehavior" Name="Interval Switch" dyn:State="Blinking" dyn:OnTimeMs="{UInt32 500}" dyn:OffTimeMs="{UInt32 500}" />
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Check Interval Switch}">
+                                <dyn:Actions>
+                                  <Ref-Array>
+                                    <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Enable Rendering</Ref>
+                                  </Ref-Array>
+                                </dyn:Actions>
+                              </Behavior>
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler_1" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Check Interval Switch_1}">
+                                <dyn:Actions>
+                                  <Ref-Array>
+                                    <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Enable Rendering_1</Ref>
+                                  </Ref-Array>
+                                </dyn:Actions>
+                              </Behavior>
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Interval Switch" />
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Interval Switch_1" dyn:VisualizationState="Off" />
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering_1" />
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:Visible="{Boolean True}" />
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Inputfield/CaretBmp}" />
+                              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" />
+                            </RenderNode2D.Behaviors>
+                          </RenderNode2D>
+                          <RenderNode2D IsRenderingEnabled="False" Name="RenderNode">
+                            <RenderNode2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" dyn:DockSide="DockLeft" />
+                            </RenderNode2D.LayoutProperties>
+                          </RenderNode2D>
+                          <Group2D.Behaviors>
+                            <Behavior TemplateName="/#Config/Behavior:GroupResizeProcessValueBehavior" Name="Set Size" dyn:Mode="Absolute" />
+                          </Group2D.Behaviors>
+                        </Group2D>
+                      </Group2D>
+                    </Group2D>
+                  </Group2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowTextInput" dyn:Visible="{Boolean True}" />
+                    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideTextInput" />
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="Open" dyn:KeyboardNode="{Ref ./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/Group2D:Content/Group2D:StackLayout/Group2D:KeyboardLayout/CompositeNode2D:Keyboard}" dyn:AutoHideKeyboard="{Boolean False}" dyn:Layout="lowercase1" />
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:CaretBehavior" Name="Caret" dyn:CaretNode="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode}" dyn:IntervalSwitchBehavior="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Interval Switch}">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:Map Value normalized</Ref>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                    </Behavior>
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NormalizedMapProcessValueBehavior" Name="Map Value normalized">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+                          <Ref>./Menu1/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                    </Behavior>
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EditTextBehavior" Name="Edit Text" dyn:BindableProperty="InputText@/RecipesMenu/Search/Value" dyn:TextNode="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/TextNode2D:TextNode}" dyn:Placeholder="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/CompositeNode2D:Placeholder}" dyn:SetValueOnEnter="{Boolean False}" dyn:SetValueOnEachChange="{Boolean True}" dyn:JustDigits="{Boolean False}" dyn:InputText="Hello world!!!" dyn:MaxTextLength="{UInt16 30}" dyn:SuggestionsNode="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/Group2D:List/Group2D:Elements}">
+                      <dyn:OnChangeReceivers>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:ToggleSearchImage</Ref>
+                        </Ref-Array>
+                      </dyn:OnChangeReceivers>
+                    </Behavior>
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/CompositeNode2D:Placeholder}" />
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Default" />
+                    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ToggleSearchImage" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                      <dyn:TrueActions>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:SetMagnifierSearchIcon</Ref>
+                        </Ref-Array>
+                      </dyn:TrueActions>
+                      <dyn:FalseActions>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:SetCancelSearchIcon</Ref>
+                        </Ref-Array>
+                      </dyn:FalseActions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEmpty" dyn:ConditionOperator="Equal">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="String" />
+                      </dyn:ConditionValue>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetMagnifierSearchIcon" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/Anchor2D:ContentAnchor/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Icon}">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetCancelSearchIcon" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/Anchor2D:ContentAnchor/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Icon}">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="FocusTextInput" />
+                    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnFocus" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:ShowKeyboard</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsFocused" dyn:State="KeyboardFocused" />
+                  </Group2D.Behaviors>
+                  <Group2D.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/AUTO_PROGRAMS/Menu1/Group2D:RootStackLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:KeyboardInput/Group2D:SearchBar/Group2D:InputFieldKB" Position="0;0" Name="InputFieldKBLayout" dyn:TopSCObjectProp="{Ref /Scenes/AUTO_PROGRAMS/Menu1/Group2D:RootStackLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:KeyboardInput/Group2D:SearchBar/Group2D:InputFieldKB}" />
+                  </Group2D.EditorLayouts>
+                </Group2D>
+              </Group2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="BackgroundColor" dyn:Color="{Color KeyboardBg}" />
+              <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="ButtonOverlayColor" dyn:Color="{Color KeyboardBg}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Results">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/INFO_Medium" Text="TextId:AUTO_PROGRAM_NO-RESULTS" Name="NoResults">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HCenter" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideSplitter" />
+                <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowSplitter" dyn:Visible="{Boolean True}" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="Results">
+              <Group2D.Layout>
+                <GridLayout RowCount="64" ColumnCount="3" ColumnWidths="-1;-1;-1" Name="Grid">
+                  <GridLayout.RowHeights>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                  </GridLayout.RowHeights>
+                </GridLayout>
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:GridAutoArrangement="GridAutoArrangementHorizontal" dyn:HorizontalAlignment="HLeft" dyn:CachedLayout="{Boolean True}" dyn:Size="{Vector2 960;-1}" />
+              </Group2D.LayoutProperties>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:DynamicNodesForListBehavior" Name="DynamicNodesForList" dyn:ItemTypeId="{UInt32 3003}" dyn:BindableProperty="Items@/RecipesMenu/Search/Items">
+                  <dyn:NItemsReceivers>
+                    <Ref-Array>
+                      <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:Results/Group2D:Results/BehaviorCollection:Behaviors/Behavior:RenderSplitterOnNItemsChange</Ref>
+                    </Ref-Array>
+                  </dyn:NItemsReceivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="RenderSplitterOnNItemsChange" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:Results/Group2D:Results/BehaviorCollection:Behaviors/Behavior:HasItems}">
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:Results/TextNode2D:NoResults/BehaviorCollection:Behaviors/Behavior:ShowSplitter</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:Results/TextNode2D:NoResults/BehaviorCollection:Behaviors/Behavior:HideSplitter</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="HasItems">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>0</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <RenderNode2D Name="Splitter" IsRenderingEnabled="True">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 0;10;0;10}" dyn:HorizontalAlignment="HCenter" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_InfoTab_DottedLineBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/RecipesMenu/Search/ResultsVisible" dyn:EnableRendering="{Boolean False}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Categories" Position="483;0">
+            <Group2D.Layout>
+              <GridLayout RowCount="8" ColumnCount="2" ColumnWidths="-1;-1" Name="Grid">
+                <GridLayout.RowHeights>
+                  <Float>-1.00</Float>
+                  <Float>-1.00</Float>
+                  <Float>-1.00</Float>
+                  <Float>-1.00</Float>
+                  <Float>-1.00</Float>
+                  <Float>-1.00</Float>
+                  <Float>-1.00</Float>
+                  <Float>-1.00</Float>
+                </GridLayout.RowHeights>
+              </GridLayout>
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:GridAutoArrangement="GridAutoArrangementHorizontal" dyn:HorizontalAlignment="HLeft" dyn:CachedLayout="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:DynamicNodesForListBehavior" Name="DynamicNodesForList" dyn:ItemTypeId="{UInt32 3000}" dyn:BindableProperty="Items@/RecipesMenu/Level1/Items" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnFocus" dyn:Condition="{Ref ./Menu1/Group2D:RootLayout/CompositeNode2D:List/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:HideKeyboard</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsFocused" dyn:State="KeyboardFocused" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+  </Group2D>
+  <Group2D Name="KeyboardDrawer" Position="0;122">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1070;218}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Drawer">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Content">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:Size="{Vector2 1070;20}" dyn:NegativeColor="{Color 0;0.0392156877;0.0392156877;0}" dyn:GradientDirection="{Vector2 0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:PositiveColor="{Color BlackA80}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <Group2D Name="KeyboardLayout" Position="0;20">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="SolidColorNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color BlackA80}" dyn:Size="{Vector2 1070;198}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <CompositeNode2D CompositeName="/Controls/Keyboard_en/Keyboard" Name="Keyboard" Position="152.5;0">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 765;198}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Drawer Control State" dyn:Enabled="{Boolean False}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerProcessValueBehavior" Name="Disable" dyn:Condition="{Ref ./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Check Not Condition}" dyn:ConsumeEvent="{Boolean False}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Set Disabled</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerProcessValueBehavior" Name="Enable" dyn:Condition="{Ref ./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Is Open}" dyn:ConsumeEvent="{Boolean False}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Set Enabled</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetControlStateActionBehavior" Name="Set Enabled" dyn:TargetNode="{Ref ./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/Group2D:Content}" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NotConditionBehavior" Name="Check Not Condition" dyn:Condition="{Ref ./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Is Open}" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ValueConditionBehavior" Name="Is Open" dyn:ConditionOperator="GreaterThan">
+          <dyn:ConditionValue>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.95</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetControlStateActionBehavior" Name="Set Disabled" dyn:TargetNode="{Ref ./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/Group2D:Content}" dyn:State="Enabled" dyn:ChangeTo="{Boolean False}" dyn:EventDispatchStrategy="Broadcast" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:DrawerBehavior" Name="Drawer Behavior" dyn:Open="{Boolean False}" dyn:AppearDirection="Bottom" dyn:DragEnabled="{Boolean False}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:KeyboardVisibilityStatus</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:InterpolateProcessValueBehavior" Name="InterpolateValue" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 66.00}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Disable</Ref>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Enable</Ref>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TrackPositionProcessValueBehavior" Name="Drag on Track to Value" dyn:OnKnobDragOnly="{Boolean True}" dyn:UseExclusiveMode="{Boolean False}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" />
+        <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="ShowKeyboard" dyn:Action="Open" />
+        <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="HideKeyboard" dyn:Action="Close" />
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:IsFalse}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:HideKeyboard</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ValueConditionBehavior" Name="IsFalse" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="KeyboardVisibilityStatus" dyn:BindableProperty="Variant@/RecipesMenu/Search/KeyboardVisible">
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Menu1/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/AUTO_PROGRAMS/Menu1/Group2D:Drawer" Position="0;0" Name="DrawerLayout" dyn:TopSCObjectProp="{Ref /Scenes/AUTO_PROGRAMS/Menu1/Group2D:Drawer}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <TextNode2D Style="/Resources/Fonts/BaseRegular" Position="34;74" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." IsRenderingEnabled="False" Text="Text">
+    <TextNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </TextNode2D.LayoutProperties>
+    <TextNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+    </TextNode2D.Effects>
+    <TextNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%f" />
+    </TextNode2D.Behaviors>
+  </TextNode2D>
+</Scene2D>

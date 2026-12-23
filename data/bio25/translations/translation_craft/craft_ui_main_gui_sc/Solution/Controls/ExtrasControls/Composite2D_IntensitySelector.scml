@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="IntensitySelector">
+  <Group2D Name="Margin">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 225;40}" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="0;0" Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 3;3;3;3}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Background">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedColor" dyn:Color="{Color 0.309803933;0.309803933;0.309803933;1}" dyn:UseForChildNodes="{Boolean False}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" dyn:UseForChildNodes="{Boolean False}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color 242426FF}" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyProvider="{Ref ./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:NormalColor}" dyn:PropertyReference="Other" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D IsRenderingEnabled="True" Name="Duration">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 5;0;0;0}" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 32;-1}" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+        <TextNode2D Text="" IsRenderingEnabled="True" Name="Hours" Style="/TextStyles/GothicRegular32">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="FormatHours" dyn:Text="%d:" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="" IsRenderingEnabled="True" Name="Minutes" Style="/TextStyles/GothicRegular32">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="FormatMinutes" dyn:Text="%02d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="h:s" Name="Unit" Style="/TextStyles/GothicRegular14">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 5;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="h:m" TemplateName="/#Config/Behavior:TextBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D Name="Icon">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 10;0;0;0}" dyn:VerticalAlignment="VCenter" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Low">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 3;0;3;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PYRO_INTENSITY/Icon_pyro_intensity_minBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Accent_Ambar}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="Mid">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 3;0;3;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PYRO_INTENSITY/Icon_pyro_intensity_mediumBmp}" dyn:Color="{Color BBBBBB}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchColorProcessValueBehavior" Name="SwitchMidColor">
+              <dyn:Colors>
+                <Color-Array>
+                  <Color>BBBBBB</Color>
+                  <Color>Accent_Ambar</Color>
+                  <Color>Accent_Ambar</Color>
+                </Color-Array>
+              </dyn:Colors>
+            </Behavior>
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <RenderNode2D Name="High">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 3;0;3;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PYRO_INTENSITY/Icon_pyro_intensity_highBmp}" dyn:Color="{Color BBBBBB}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchColorProcessValueBehavior" Name="SwitchHighColor">
+              <dyn:Colors>
+                <Color-Array>
+                  <Color>BBBBBB</Color>
+                  <Color>BBBBBB</Color>
+                  <Color>Accent_Ambar</Color>
+                </Color-Array>
+              </dyn:Colors>
+            </Behavior>
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>0</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/Group2D:Icon/RenderNode2D:Mid/BehaviorCollection:Behaviors/Behavior:SwitchMidColor</Ref>
+                <Ref>./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/Group2D:Icon/RenderNode2D:High/BehaviorCollection:Behaviors/Behavior:SwitchHighColor</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock" dyn:MinutesProcessValueBehavior="{Ref ./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/Group2D:Duration/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:HoursProcessValueBehavior="{Ref ./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/Group2D:Duration/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" dyn:ShowSeconds="{Boolean False}" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:IntervalHandling="Cycle">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./IntensitySelector/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt32" />
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>86400</UInt32>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+      <dyn:Variant>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>15300</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./IntensitySelector/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./IntensitySelector/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Time" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./IntensitySelector/Group2D:Margin/Group2D:OverlayLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Intensity" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

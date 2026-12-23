@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="Picker">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="ButtonPrevious">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VTop" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;15}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Picker/Group2D:OverlayLayout/RenderNode2D:ButtonPrevious/BehaviorCollection:Behaviors/Behavior:Send Scrollable Event</Ref>
+              <Ref>./Picker/Group2D:OverlayLayout/RenderNode2D:ButtonPrevious/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref ./Picker/Group2D:OverlayLayout/Group2D:Picker_core}" dyn:Value="{Float -1.00}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./Picker/Group2D:OverlayLayout/RenderNode2D:ButtonPrevious}" dyn:Color="{Color Accent_Grellow}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Name="ButtonNext">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;15}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Picker/Group2D:OverlayLayout/RenderNode2D:ButtonNext/BehaviorCollection:Behaviors/Behavior:Send Scrollable Event</Ref>
+              <Ref>./Picker/Group2D:OverlayLayout/RenderNode2D:ButtonNext/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref ./Picker/Group2D:OverlayLayout/Group2D:Picker_core}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./Picker/Group2D:OverlayLayout/RenderNode2D:ButtonNext}" dyn:Color="{Color Accent_Ambar}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="Picker_core">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;128}" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:NextItemNode="{Ref ./Picker/Group2D:OverlayLayout/RenderNode2D:ButtonNext}" dyn:PreviousItemNode="{Ref ./Picker/Group2D:OverlayLayout/RenderNode2D:ButtonPrevious}" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1000}" dyn:ItemSize="{Vector2 40;60}">
+          <dyn:CurrentValue>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>5</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:CurrentValue>
+          <dyn:Minimum>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Minimum>
+          <dyn:Maximum>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>10</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Maximum>
+          <dyn:Step>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Step>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="OperationMode" Name="OperationMode" Description="Operation mode of behavior, defining how to set picker values." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="CurrentIndex" Name="CurrentIndex" Description="Currently selected index" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Items" Name="Items" Description="The items property is used for binding of dynamic items. It can only be set via databinding. Only one visible list control should be bound to a fragment list in the model. Otherwise the list fragments in the model are not able to provide data for both list controls. Use a separate list model that is filled with the same data if such a use case is required." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="CurrentValue" Name="CurrentValue" Description="Currently applied value." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Minimum" Name="Minimum" Description="Minimal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Maximum" Name="Maximum" Description="Maximal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Step" Name="Step" Description="Value step." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="UpdateWhileScrolling" Name="UpdateWhileScrolling" Description="Whether to perform an index/value change also while scrolling." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="ItemTypeId" Name="ItemTypeId" Description="The size of the centered item." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="ItemSize" Name="ItemSize" Description="The size of the centered item." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="PeripheralItemScale" Name="PeripheralItemScale" Description="The scale of peripheral items." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="DecelerationFactor" Name="DecelerationFactor" Description="Loss of rolling speed over time." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Picker_core/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="HidingNodes" Name="HidingNodes" Description="List of nodes that needs to be hidden when the picker goes to scrolling mode." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+  </Composite2D.Behaviors>
+</Composite2D>

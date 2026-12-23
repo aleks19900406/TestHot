@@ -1,0 +1,67 @@
+connections:
+  lb:
+    type: primitive
+    parameters:
+      baudrate: 2000000
+      setup: ""
+      teardown: ""
+  pb:
+    type: primitive
+    parameters:
+      baudrate: 115200
+
+entities:
+  display:
+  - connection: lb
+    grab: "\\xce"
+    width: 768
+    height: 128
+    depth: 2
+    dpi: 130
+    type: "565"
+  encoder:
+  - connection: lb
+    control:
+      left: "\\xda"
+      right: "\\xdb"
+      push: "\\xdc"
+  button:
+  - connection: lb
+    control:
+      push: "\\xd0"
+  - connection: lb
+    control:
+      push: "\\xd1"
+  - connection: lb
+    control:
+      push: "\\xd2"
+  - connection: lb
+    control:
+      push: "\\xd3"
+  - connection: lb
+    control:
+      push: "\\xd4"
+  - connection: lb
+    control:
+      push: "\\xd5"
+  - connection: lb
+    control:
+      push: "\\xd6"
+  - connection: lb
+    control:
+      push: "\\xd7"
+  selector:
+  - connection: lb
+    control: 
+    - null
+
+extra:
+  lb_reset:
+    connection: lb
+    command: "\\xb0"
+  change_language:
+    connection: lb
+    command: "\\xb3"
+  pb_reset:
+    connection: pb
+    command: "br\\r"

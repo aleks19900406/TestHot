@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SubChartState xmlns:dyn="dyn" Name="InfoSupport" Description="System settings subchart" BackgroundColor="#FFF9F9F9">
+  <InitialState Name="SettingsSystemInit" Description="Initial State" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="650;400" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State Name="UserManual" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/01_UserManual}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:UserManualElement/Anchor2D:ContentAnchor/CompositeNode2D:UserManualButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/01_UserManual/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/01_UserManual}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:UserManualElement/Anchor2D:ContentAnchor/CompositeNode2D:UserManualButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="775;400" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="ApplianceInfo" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/03_ApplianceInfo}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:InfoElement/Anchor2D:ContentAnchor/CompositeNode2D:InfoButton}" dyn:ChangeTo="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/03_ApplianceInfo/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/03_ApplianceInfo}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:InfoElement/Anchor2D:ContentAnchor/CompositeNode2D:InfoButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="1075;400" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="LicenseAgreement" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/04_LicenceAgreement}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:LicenseElement/Anchor2D:ContentAnchor/CompositeNode2D:LicenseButton}" dyn:ChangeTo="{Boolean True}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/04_LicenceAgreement}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:LicenseElement/Anchor2D:ContentAnchor/CompositeNode2D:LicenseButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="1225;400" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="Support" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/02_Support}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:SupportElement/Anchor2D:ContentAnchor/CompositeNode2D:SupportButton}" dyn:ChangeTo="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/02_Support/CompositeNode2D:Settings3List}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/02_Support}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:SupportElement/Anchor2D:ContentAnchor/CompositeNode2D:SupportButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="925;400" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <SubChartState.Behaviors>
+    <BehaviorGroup Name="OnEntry">
+      <Behavior TemplateName="/#Config/Behavior:TextActionBehavior" Name="SetBreadcrumbSettingGroup" dyn:TargetNode="{Ref /Scenes/SETTINGS/Breadcrumb/Group2D:Settings_Title_2ndLayer/TextNode2D:SettingGroup}" dyn:Text="TextId:SETTINGS_INFO-SUPPORT_TITLE">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="390;50" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateSettingGroup" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN}">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="390;255" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateBreadcrumb" dyn:Identifier="{Ref /Scenes/SETTINGS/Breadcrumb}">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="390;438" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateInnerLayerMask" dyn:Identifier="{Ref /Scenes/SETTINGS/23LayerMask}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:TargetNode="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/CompositeNode2D:BackButton}" dyn:Visible="{Boolean True}">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="390;621" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" dyn:TreatAnimationDurationZeroAsNotSet="{Boolean False}" dyn:TargetNode="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List}">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="390;782" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:InvalidateViewActionBehavior" Name="Invalidate View Action Behavior" dyn:Scene="{Ref /Scenes/NavigationCorner}" />
+    </BehaviorGroup>
+    <BehaviorGroup Name="OnExit">
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateSettingGroup" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN}">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="390;1075" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateBreadcrumb" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/Breadcrumb}">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="390;1258" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateInnerLayerMask" dyn:Identifier="{Ref /Scenes/SETTINGS/23LayerMask}" dyn:RequestType="Deactivate" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:TargetNode="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/CompositeNode2D:BackButton}">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="390;1441" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+    </BehaviorGroup>
+  </SubChartState.Behaviors>
+  <SubChartState.EditorLayouts>
+    <SMItemLayout Width="100" Height="50" Position="600;525" Name="StateMachineItemLayout" />
+    <SMItemLayout Width="775" Height="250" LayoutType="Internal" Position="625;225" Name="StateMachineItemLayout" />
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Position="50;756.5" Name="InfoSupportLayout" dyn:TopSCObjectProp="{Ref /State Machines/SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport}" />
+  </SubChartState.EditorLayouts>
+</SubChartState>

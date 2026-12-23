@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="ItemActivatableBase">
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase" SourceProperty="BindableProperty_1" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase" SourceProperty="BindableProperty_2" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/RenderNode2D:Checkmark/BehaviorCollection:Behaviors/Behavior:Active" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:ColorIndex" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase" SourceProperty="BindableProperty_3" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase" SourceProperty="Clicked" Name="Clicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase" SourceProperty="Visible" Name="Visible" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase" SourceProperty="Selected" Name="Selected" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/RenderNode2D:Checkmark/BehaviorCollection:Behaviors/Behavior:Active" SourceProperty="EnableRendering" Name="Active" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/RenderNode2D:Checkmark/BehaviorCollection:Behaviors/Behavior:Margin" SourceProperty="Margin" Name="CheckmarkMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:ColorIndex" SourceProperty="Variant" Name="ColorIndex" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+  <CompositeNode2D CompositeName="./ItemBase" Name="PlusMenuItemBase">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="UnselectedAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="Content">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ColorIndex">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:OnDisabled</Ref>
+                <Ref>./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:OnEnabled</Ref>
+                <Ref>./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:OnActive</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>0</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnDisabled" dyn:Condition="{Ref ./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Is0}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:SetDisabledColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetDisabledColor" dyn:Color="{Color GreyDark}" dyn:Levels="{Byte 2}" />
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Is0" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>0</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnEnabled" dyn:Condition="{Ref ./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Is1}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:SetEnabledColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Is1" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>1</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnActive" dyn:Condition="{Ref ./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Is2}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content/BehaviorCollection:Behaviors/Behavior:SetActiveColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetEnabledColor" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 2}" />
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Is2" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>2</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetActiveColor" dyn:Levels="{Byte 2}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <RenderNode2D Name="Checkmark">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_PlusMenu_CheckmarkBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Amber}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Margin" dyn:Margin="{MarginI 70;40;0;0}" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Active" dyn:EnableRendering="{Boolean False}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+    </Anchor2D>
+    <Anchor2D Name="SelectedAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:SelectedAnchor" Name="SelectedAnchor" />
+    <AnchorDefinition Node="./ItemActivatableBase/CompositeNode2D:PlusMenuItemBase/Anchor2D:UnselectedAnchor/Group2D:Content" Name="UnselectedAnchor" />
+  </Composite2D.Anchors>
+</Composite2D>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Line" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" Name="StackLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;6;0;6}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Type">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="Doneness">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 290;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="TargetTemperature">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 170;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="RestingDurtion">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 130;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="ServingTemperature">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 140;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./Line/Group2D:StackLayout/Group2D:StackLayout/Group2D:Type" Name="TypeAnchor" />
+    <AnchorDefinition Node="./Line/Group2D:StackLayout/Group2D:StackLayout/Group2D:Doneness" Name="DonenessAnchor" />
+    <AnchorDefinition Node="./Line/Group2D:StackLayout/Group2D:StackLayout/Group2D:TargetTemperature" Name="TargetTemperatureAnchor" />
+    <AnchorDefinition Node="./Line/Group2D:StackLayout/Group2D:StackLayout/Group2D:RestingDurtion" Name="RestingDurtionAnchor" />
+    <AnchorDefinition Node="./Line/Group2D:StackLayout/Group2D:StackLayout/Group2D:ServingTemperature" Name="ServingTemperatureAnchor" />
+    <AnchorDefinition Node="./Line/Group2D:StackLayout" Name="SplitterAnchor" />
+  </Composite2D.Anchors>
+</Composite2D>

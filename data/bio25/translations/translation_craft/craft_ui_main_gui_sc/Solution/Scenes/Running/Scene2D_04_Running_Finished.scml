@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="118;60;91" Name="04_Running_Finished">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="133" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="True" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="FoodFinished" BoundingRectangle="0;0;768;128" SymbolicName="BUTTON_FINISH_OVERLAY">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="IConsumeFocus" Rotation="0.168808" SymbolicName="BUTTON_RUNNING_FINISHED_EMPTYFOCUS" IsRenderingEnabled="False">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="FoodFinishedMenu" Position="11;60.5">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 11;12;-1;-12}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="SaveOrFavor" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText_Transparent" Position="486;72" Name="SaveButton" SymbolicName="BUTTON_FINISH_SAVE" IsRenderingEnabled="True">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Icon="{Ref /Resources/Bitmaps/RUNNING/SAVEBmp}" dyn:ContentColorFocused="{Color Accent_Ambar}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 80;-1}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VStretch" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText_Transparent" Position="486;72" Name="FavButton" Scale="0.9;0.9" SymbolicName="BUTTON_FINISH_FAVORITE" IsRenderingEnabled="True">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_addfavBmp}" dyn:ContentColorFocused="{Color Accent_Ambar}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 80;-1}" dyn:VerticalAlignment="VStretch" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/RunningBindingSource/Finish/ProgramSourceType">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:FoodFinishedMenu/Group2D:SaveOrFavor/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>1</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/RunningBindingSource/Finish/ProgramSourceType" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText_Transparent" Position="486;72" Name="FastCoolButton" SymbolicName="BUTTON_FINISH_FASTCOOL">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Icon="{Ref /Resources/Bitmaps/RUNNING/FASTCOOlBmp}" dyn:ContentColorFocused="{Color Accent_Ambar}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 80;-1}" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/HomeScreenBindingSource/HomeScreenList/FastCool/Enabled" dyn:EnableRendering="{Boolean True}" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText_Transparent" Position="486;72" Name="KeepWarmButton" SymbolicName="BUTTON_FINISH_KEEPWARM">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Icon="{Ref /Resources/Bitmaps/RUNNING/KEEPWARMBmp}" dyn:ContentColorFocused="{Color Accent_Ambar}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 80;-1}" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/Warming/KeepWarm/Enabled" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText_Transparent" Position="486;72" Name="SteamReductionButton" SymbolicName="BUTTON_FINISH_STEAMRED">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Icon="{Ref /Resources/Bitmaps/RUNNING/STEAM REDUCTIONBmp}" dyn:ContentColorFocused="{Color Accent_Ambar}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 80;-1}" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/RunningBindingSource/Finish/SteamRedEnabled" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D Name="CenterIllustration">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="FoodFinishedBmp">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;9;0;-9}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/RUNNING/FoodFinishedBmp}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D RenderOrderRank="127" Name="ExtraStart" IsRenderingEnabled="True">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;12;10;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Button_EXTRASTART" SymbolicName="BUTTON_RUN_ADDITIONAL_STEP">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;5;0;-5}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout_1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.07058824;0.07058824;0.07058824;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Background color when Focused}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Enabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Selected" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Background color when Selected}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Active and Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color 333333}" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" />
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Button Image" dyn:Image="{Ref /Resources/Bitmaps/ProgramScreen/Icon_start_buttonBmp}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="ContentOverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 0;5;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/P2" Renderer="Bitmap" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="+" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 8;0;0;5}" />
+                  <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/TextStyles/P2" Renderer="Bitmap" Name="MinutesValue">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 8;0;0;5}" />
+                  <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/RunningBindingSource/Finish/AddStepMinutes">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/TextNode2D:MinutesValue/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>5</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/TextStyles/GothicBold28" Renderer="Bitmap" Name="Minutes">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;5;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Style="{Ref /TextStyles/GothicRegular14}" dyn:Text="TextId:UI_MIN" />
+                  <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D IsRenderingEnabled="True" Name="Icon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 8;0;8;0}" />
+                  <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/ProgramScreen/Start_Play_WhiteBmp}" />
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+                  <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedColor" dyn:PropertyReference="Other" dyn:Color="{Color Accent_Ambar}" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Content color when Focused}" dyn:Levels="{Byte 2}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color 1;1;1;1}" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" dyn:Levels="{Byte 2}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color Focus_Ambar}" dyn:Levels="{Byte 2}" />
+              <Behavior TemplateName="/#Config/Behavior:AlignmentBehavior" Name="Provide Alignment" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetSelectedColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Content color when Selected}" dyn:Levels="{Byte 2}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Active" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Content color when Active}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Check Pressed}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnRelesead" dyn:Condition="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Check Released}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="Check Pressed">
+            <dyn:Type>
+              <Optional IsSet="True" />
+            </dyn:Type>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="Check Released">
+            <dyn:Type>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Released</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Type>
+          </Behavior>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:MarkFocused</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:MarkUnfocused</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Enabled" dyn:Color="{Color 242426FF}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Focused" dyn:Color="{Color Accent_Ambar}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Active and Focused" dyn:Color="{Color Available_Ambar}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Selected" dyn:Color="{Color White}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Enabled" dyn:Color="{Color Accent_Ambar}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Focused" dyn:Color="{Color 0;0;0;1}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Selected" dyn:Color="{Color 0;0;0;1}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Active" dyn:Color="{Color Focus_Ambar}" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key Enter" dyn:Condition="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="AnyClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" dyn:IdType="Touch" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsFocused" dyn:DispatchStrategy="Direct">
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkFocused" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkUnfocused" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Running/04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART" Position="0;0" Name="Button_EXTRASTARTLayout" dyn:TopSCObjectProp="{Ref /Scenes/Running/04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/Group2D:Button_EXTRASTART}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/BehaviorCollection:Behaviors/Behavior:Check Right Pressed}" />
+        <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Right Pressed" dyn:KeyCode="Key_RightArrow" />
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler_1" dyn:Condition="{Ref ./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}" />
+        <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Tab Pressed" dyn:KeyCode="Key_Tab" />
+        <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition">
+          <dyn:Conditions>
+            <Ref-Array>
+              <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/BehaviorCollection:Behaviors/Behavior:Check Tab Pressed</Ref>
+              <Ref>./04_Running_Finished/Group2D:FoodFinished/Group2D:ExtraStart/BehaviorCollection:Behaviors/Behavior:Check Modifier_None Input</Ref>
+            </Ref-Array>
+          </dyn:Conditions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Modifier_None Input" dyn:KeyType="Modifier" />
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/RunningBindingSource/Finish/ExtendEnabled" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./04_Running_Finished/Group2D:FoodFinished/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

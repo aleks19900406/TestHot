@@ -1,0 +1,512 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="Button_margin_Toggle_1">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D.Behaviors>
+      <Behavior Name="focus_state" TemplateName="/#Config/Behavior:ValueBehavior">
+        <dyn:Minimum>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt32" />
+            </Optional.Value>
+          </Optional>
+        </dyn:Minimum>
+        <dyn:Maximum>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:Maximum>
+        <dyn:Variant>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>0</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1750;3633" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D IsRenderingEnabled="True" Name="OverlayLayout_1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="True" Name="Background">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:Size="{Vector2 10;10}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Provide Color" dyn:Color="{Color 0.07058824;0.07058824;0.07058824;0}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Name="BitmapNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:Color="{Color 242426FF}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Set Color Background Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Focused}" TemplateName="/#Config/Behavior:ColorActionBehavior">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2770;2787.5" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+        <Behavior Name="Set Color Background Selected" dyn:PropertyReference="Other" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="Set Color Background Active and Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color 333333}" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+        <Behavior Name="Set Color Background Enabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" TemplateName="/#Config/Behavior:ColorActionBehavior">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1410;2502" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="ContentOverlayLayout">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Icon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+          <Behavior Name="Set Selected Image" TemplateName="/#Config/Behavior:ImageActionBehavior">
+            <Behavior.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;1521" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+            </Behavior.EditorLayouts>
+          </Behavior>
+          <Behavior Name="Set Unselected Image" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider Unselected Image}" TemplateName="/#Config/Behavior:ImageActionBehavior">
+            <Behavior.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;2114" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+            </Behavior.EditorLayouts>
+          </Behavior>
+          <Behavior Name="Provide unselected Image" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider Unselected Image}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+          <Behavior Name="Property Provider Unselected Image" dyn:PropertyDataType="Image" TemplateName="/#Config/Behavior:PropertyProviderBehavior">
+            <Behavior.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1410;2114" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+            </Behavior.EditorLayouts>
+          </Behavior>
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color Focus_Ambar}" dyn:Levels="{Byte 3}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedColor" dyn:PropertyReference="Other" dyn:Color="{Color Accent_Ambar}" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Focused}" dyn:Levels="{Byte 3}">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2770;3073" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:AlignmentBehavior" Name="Provide Alignment" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedAndActiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Active}" dyn:Levels="{Byte 3}" />
+        <Behavior Name="SetSelectedColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Selected}" dyn:Levels="{Byte 3}" TemplateName="/#Config/Behavior:ColorActionBehavior">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;1726" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" dyn:Levels="{Byte 3}">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1410;2981.5" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetPressedColor" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Enabled" SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Focused" SourceProperty="BindableProperty" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused" SourceProperty="BindableProperty" Name="BindableProperty_9" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Selected" SourceProperty="BindableProperty" Name="BindableProperty_10" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Enabled" SourceProperty="BindableProperty" Name="BindableProperty_11" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Focused" SourceProperty="BindableProperty" Name="BindableProperty_12" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Selected" SourceProperty="BindableProperty" Name="BindableProperty_13" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Active" SourceProperty="BindableProperty" Name="BindableProperty_14" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Selected Image" SourceProperty="BindableProperty" Name="BindableProperty_15" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider Unselected Image" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/BehaviorBlock:SetSelectState" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor" SourceProperty="Color" Name="NormalColor" Description="The color to set on normal state." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetPressedColor" SourceProperty="Color" Name="PressedColor" Description="The color to set when pressed." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor" SourceProperty="Color" Name="FocusColor" Description="The color to set when focused." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="Color" Name="BackgroundColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:Provide Margin" SourceProperty="Margin" Name="ButtonMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Margin" SourceProperty="Margin" Name="IconMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:Provide Alignment" SourceProperty="HorizontalAlignment" Name="HorizontalAlignment" Description="Provides property to set the Horizontal Alignment (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:Provide Alignment" SourceProperty="VerticalAlignment" Name="VerticalAlignment" Description="Provides property to set the Vertical Alignment (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="Color" Name="ButtonColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Enabled" SourceProperty="Color" Name="BackgroundColorEnabled" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Focused" SourceProperty="Color" Name="BackgroundColorFocused" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Selected" SourceProperty="Color" Name="BackgroundColorSelected" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused" SourceProperty="Color" Name="BackgroundColorActiveFocuesd" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Enabled" SourceProperty="Color" Name="ContentColorEnabled" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Focused" SourceProperty="Color" Name="ContentColorFocused" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Selected" SourceProperty="Color" Name="ContentColorSelected" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Content color when Active" SourceProperty="Color" Name="ContentColorActive" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Selected Image" SourceProperty="Image" Name="OnImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider Unselected Image" SourceProperty="Image" Name="OffImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/BehaviorBlock:SetSelectState" SourceProperty="Value" Name="EnabledStatus" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Send Value on Click to StateMachine" SourceProperty="Value" Name="TransactionIdOnClick" Description="The value of the event which gets sent." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Send Value on KeyEnter to StateMachine" SourceProperty="Value" Name="TransactionIdOnKeyEnter" Description="The value of the event which gets sent." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;50" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:If selected</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:else</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:set focus state to active</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <BehaviorBlock.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF325AA0" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;299" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </BehaviorBlock.EditorLayouts>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:If not selected</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:set focus state to unactive</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <BehaviorBlock.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF325AA0" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;438" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </BehaviorBlock.EditorLayouts>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Enabled" dyn:Color="{Color 333333}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1750;2502" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Focused" dyn:Color="{Color 707070}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="3110;2912" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Active and Focused" dyn:Color="{Color Available_Ambar}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;577" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Selected" dyn:Color="{Color White}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;738" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Enabled" dyn:Color="{Color White}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1750;3300" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Focused" dyn:Color="{Color White}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="3110;3073" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Selected">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1410;1726" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Active" dyn:Color="{Color Accent_Ambar}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;899" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Selected" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Changed To True}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Selected Image</Ref>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetSelectedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;1565" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Or Condition" dyn:Operation="Or">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Changed To True</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Changed To False</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;1199" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Changed To True" dyn:StateCondition="ChangedToTrue">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;1360" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Changed To False" dyn:StateCondition="ChangedToFalse">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;1953" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/SetSelectState" Name="SetSelectState">
+      <BehaviorBlock.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF325AA0" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;1060" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </BehaviorBlock.EditorLayouts>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnStateChange" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Or Condition}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Selected</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Unselected</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;2568" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Unselected" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Changed To False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Unselected Image</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:if focused</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:if not focused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;2945" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value on Click to State Machine" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;4120" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value on Key to State Machine" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;4347" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="If selected" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Check Control State Is True}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="3110;2729" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Check Control State Is True" dyn:StateCondition="IsTrue">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="3450;2729" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="else" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Check Control State Is False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2430;2923" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="If not selected" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Check Control State Is False}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1750;2923" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Check Control State Is False" dyn:StateCondition="IsFalse">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2090;2934" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="set focus state to active" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Button_margin_Toggle_1/Group2D:Group/BehaviorCollection:Behaviors/Behavior:focus_state}">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>1</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2090;3461" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="set focus state to unactive" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Button_margin_Toggle_1/Group2D:Group/BehaviorCollection:Behaviors/Behavior:focus_state}">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2090;3688" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="if focused" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:focus active}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;2319" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="focus active" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./Button_margin_Toggle_1/Group2D:Group/BehaviorCollection:Behaviors/Behavior:focus_state}">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>1</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2090;3915" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="if not focused" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:focus is not active}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+          <Ref>./Button_margin_Toggle_1/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;3219.5" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="focus is not active" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./Button_margin_Toggle_1/Group2D:Group/BehaviorCollection:Behaviors/Behavior:focus_state}">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1410;3688" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="On Click" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Check Click}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Send Value on Click to StateMachine</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;4779" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="AnyClick">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;4574" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="On Key Enter" dyn:Condition="{Ref ./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Send Value on KeyEnter to StateMachine</Ref>
+          <Ref>./Button_margin_Toggle_1/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="390;5361" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF994D58" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;5167" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value on Click to StateMachine" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;4757" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value on KeyEnter to StateMachine" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;5328" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;5006" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" dyn:IdType="Knob">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="730;5577" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+  </Composite2D.Behaviors>
+  <Composite2D.EditorLayouts>
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="50;2993" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+  </Composite2D.EditorLayouts>
+</Composite2D>

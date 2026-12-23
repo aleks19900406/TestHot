@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="64" VerticalGuidelines="384" Name="Menu_screen" >
+	<Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="True" Name="Camera" IsColorClearEnabled="False" SequenceNumber="98" >
+		<Camera2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</Camera2D.LayoutProperties>
+	</Camera2D>
+	<RenderNode2D Position="25;8.5" Name="Background_Popup_Menu" IsRenderingEnabled="True" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Background_Popup_Menu}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<Group2D Name="Icons" Position="82.5;40" IsRenderingEnabled="True" >
+		<Group2D.Layout>
+			<StackLayout Arrangement="Horizontal" Name="Stack" />
+		</Group2D.Layout>
+		<Group2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</Group2D.LayoutProperties>
+		<RenderNode2D Position="92;46" Name="Icon_P3MENU_RemoteStartBmp" >
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;63;0}" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_RemoteStartBmp}" />
+			</RenderNode2D.Effects>
+		</RenderNode2D>
+		<RenderNode2D Position="182;0" Name="Icon_P3MENU_LightBmp" >
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;63;0}" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_LightBmp}" />
+			</RenderNode2D.Effects>
+		</RenderNode2D>
+		<RenderNode2D Position="360;38" Name="Icon_P3MENU_OpenTankBmp" >
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;63;0}" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_OpenTankBmp}" />
+			</RenderNode2D.Effects>
+		</RenderNode2D>
+		<RenderNode2D Position="484;34" Name="Icon_P3MENU_TimersBmp" >
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;63;0}" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_TimersBmp}" />
+			</RenderNode2D.Effects>
+		</RenderNode2D>
+		<RenderNode2D Position="273;35" Name="Icon_P3MENU_LockBmp" >
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;63;0}" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_LockBmp}" />
+			</RenderNode2D.Effects>
+		</RenderNode2D>
+		<RenderNode2D Position="603;30" Name="Icon_P3MENU_SettingsBmp" >
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_SettingsBmp}" />
+			</RenderNode2D.Effects>
+		</RenderNode2D>
+	</Group2D>
+	<CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/Text" Name="Text" Position="90;82" >
+		<CompositeNode2D.CompositeProperties>
+			<CompositeProperties Name="CompositeProperties" dyn:Text="TextId:e8115fe7-2c16-40b7-8beb-2038cb7607ac" dyn:TextStyle="{Ref /TextStyles/P2}" />
+		</CompositeNode2D.CompositeProperties>
+		<CompositeNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</CompositeNode2D.LayoutProperties>
+	</CompositeNode2D>
+	<Group2D Position="52;11" Name="StackLayout" IsRenderingEnabled="False" >
+		<Group2D.Layout>
+			<StackLayout Arrangement="Horizontal" Name="Stack" />
+		</Group2D.Layout>
+		<Group2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</Group2D.LayoutProperties>
+		<CompositeNode2D CompositeName="/Controls/P3_Menu_Button" Position="53;17" Name="Button_MenuP3" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:Text="TextId:e8115fe7-2c16-40b7-8beb-2038cb7607ac" />
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Menu_screen/Group2D:StackLayout/CompositeNode2D:Button_MenuP3/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/P3_Menu_Button" Position="228;36" Name="Button_MenuP1" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_LightBmp}" dyn:Text="TextId:228d8c90-4708-4202-bb33-fe36976b0c52" />
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Menu_screen/Group2D:StackLayout/CompositeNode2D:Button_MenuP1/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/P3_Menu_Button" Position="370;40" Name="Button_MenuP2" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_OpenTankBmp}" dyn:Text="TextId:9e10e6d8-7dab-41ba-8ea5-2fe9eb480f0e" />
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Menu_screen/Group2D:StackLayout/CompositeNode2D:Button_MenuP2/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/P3_Menu_Button" Position="623;21" Name="Button_MenuP5" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_TimersBmp}" dyn:Text="TextId:a51dd975-f246-4f33-bbe2-7e66a140337a" />
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Menu_screen/Group2D:StackLayout/CompositeNode2D:Button_MenuP5/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/P3_Menu_Button" Position="479;3" Name="Button_MenuP4" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_LockBmp}" dyn:Text="TextId:3834e9ab-1477-4021-a3cd-cab10591d1e9" />
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Menu_screen/Group2D:StackLayout/CompositeNode2D:Button_MenuP4/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/P3_Menu_Button" Position="479;3" Name="Button_MenuP6" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_SettingsBmp}" dyn:Text="TextId:06b0505b-379e-42e8-83a8-6d0c19170da9" />
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Menu_screen/Group2D:StackLayout/CompositeNode2D:Button_MenuP6/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+	</Group2D>
+	<Scene2D.Behaviors>
+		<Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" />
+	</Scene2D.Behaviors>
+</Scene2D>

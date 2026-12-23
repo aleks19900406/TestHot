@@ -1,0 +1,41 @@
+<root version="1.0">
+    <tree model="M01" brand="ASKO-ATAG">
+        <node name="root">
+            <event key="defrost_menu" group="selector" instance="0" method="move_to" args="0" action="jump" target="/MenuDefrost" />
+            <event key="auto_menu" group="selector" instance="0" method="move_to" args="1" action="jump" target="/MenuAuto" />
+            <event key="fast_preheat" group="selector" instance="0" method="move_to" args="2" action="jump" target="/MenuFast_preheat" />
+            <event key="Oven" group="selector" instance="0" action="jump" method="move_to" args="3" target="/MenuOven" />
+            <event key="standby" group="selector" instance="0" action="jump" method="move_to" args="4" target="/Standby" />
+            <event key="ECO_menu" group="selector" instance="0" action="jump" method="move_to" args="5" target="/MenuECO" />
+            <event key="Plate_warming" group="selector" instance="0" action="jump" method="move_to" args="6" target="/MenuPlate_warming" />
+            <event key="warming_menu" group="selector" instance="0" action="jump" method="move_to" args="7" target="/MenuWarming" />
+            <event key="Cleaning_menu" group="selector" instance="0" action="jump" method="move_to" args="8" target="/MenuCleaning" />
+
+            <node name="MenuDefrost" view="auto_menu"></node>
+            <node name="MenuAuto" view="auto_menu">
+                <event key="child" group="wait" instance="0" method="wait" args="2" action="child" />
+                <subtree content="recipes" />
+            </node>
+            <node name="MenuFast_preheat" view="auto_menu"></node>
+            <node name="MenuOven" view="auto_menu"></node>
+            <node name="Standby" view="auto_menu"></node>
+            <node name="MenuECO" view="auto_menu"></node>
+            <node name="MenuPlate_warming" view="auto_menu"></node>
+            <node name="MenuWarming" view="auto_menu"></node>
+            <node name="MenuCleaning" view="auto_menu"></node>
+        </node>
+    </tree>
+    <tree model="M02-M03-M04-M05-M06-M07-M08-M09" brand="ASKO-ATAG">
+        <node name="root">
+            <event key="standby" group="selector" instance="0" action="jump" method="move_to" args="4" target="/Standby" />
+            <node name = "Standby" view="auto_menu">
+                <event key="auto_menu" group="selector" instance="0" method="move_to" args="1" action="jump" target="/MenuAuto" />
+            </node>
+            <node name="MenuAuto" view="auto_menu">
+                <!--<event key="next" input="encoder" instance="'right'" action="next" />-->
+                <event key="child" group="wait" instance="0" method="wait" args="2" action="child" />
+                <subtree content="recipes" />
+            </node>
+        </node>
+    </tree>
+</root>

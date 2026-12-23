@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="TimeCounting">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="270;0;740;-1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="17000" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="SmallPopUpFrame" CompositeName="/Controls/PopUps/SmallPopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <RenderNode2D Position="224;64" Name="Background">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color WhiteA20}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="SwitchBackgroundImage">
+            <dyn:Images>
+              <Ref-Array>
+                <Ref>/Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_AlmostFinished_BackgroundBmp</Ref>
+                <Ref>/Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_EggTimer_BackgroundBmp</Ref>
+              </Ref-Array>
+            </dyn:Images>
+          </Behavior>
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout_1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Name="Title" Style="/Resources/Fonts/BaseRegular" IsRenderingEnabled="True">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchTitleText">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:POP_RUNNING_ALMOST-FINISHED</String>
+                    <String>TextId:KITCHEN-TIMER_ELAPSED</String>
+                    <String>TextId:KITCHEN-TIMER_ELAPSED</String>
+                    <String>TextId:KITCHEN-TIMER_ELAPSED</String>
+                  </String-Array>
+                </dyn:Texts>
+              </Behavior>
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/Text Value" Name="Text Value" IsRenderingEnabled="True">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:FormatText="TextId:KITCHEN-TIMER_ELAPSED" dyn:Style="{Ref /Resources/Fonts/BaseRegular}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VTop" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <CompositeNode2D Name="HighlightableIconButton" CompositeName="/Controls/Button/BindableHighlightableIconButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color GreyLight}" dyn:Label="TextId:BUTTON_WATERTANK_CLOSE" dyn:LabelColor="{Color GreyLight}" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;110}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Running/Duration" Position="52;0" IsRenderingEnabled="True" Name="ProgramRemainingTime">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Color="{Color Amber}" dyn:DisabledColor="{Color AmberAlphaMed}" dyn:CenterAlign="{Boolean True}" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/ProgramRemainingTime">
+                  <dyn:Time>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>300</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Time>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Running/Duration" Position="52;0" IsRenderingEnabled="True" Name="EggTimerDuration">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Timers/ElapsedPopup/Value" dyn:Color="{Color Amber}" dyn:DisabledColor="{Color AmberAlphaMed}" dyn:CenterAlign="{Boolean True}">
+                  <dyn:Time>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>1077</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Time>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="ShowDurationDisplay" dyn:OperationMode="SingleNode" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" Name="Label" Style="/Resources/Fonts/INFO_Medium">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Size="{Vector2 -1;-1}" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchLableText">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:POP_TIME-LEFT</String>
+                    <String>TextId:POP_TIME-ELAPSED</String>
+                  </String-Array>
+                </dyn:Texts>
+              </Behavior>
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Position="78;0" Name="Plus" Text="+">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;165;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" dyn:Color="{Color Amber}" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowPlus" dyn:Visible="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HidePlus" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Variant" dyn:BindableProperty="Variant@/PopUps/Layer3/Variant">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./TimeCounting/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout_1/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:SwitchTitleText</Ref>
+          <Ref>./TimeCounting/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+          <Ref>./TimeCounting/BehaviorCollection:Behaviors/Behavior:Value</Ref>
+          <Ref>./TimeCounting/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./TimeCounting/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./TimeCounting/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/TextNode2D:Plus/BehaviorCollection:Behaviors/Behavior:ShowPlus</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./TimeCounting/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/TextNode2D:Plus/BehaviorCollection:Behaviors/Behavior:HidePlus</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./TimeCounting/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/TextNode2D:Label/BehaviorCollection:Behaviors/Behavior:SwitchLableText</Ref>
+          <Ref>./TimeCounting/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SwitchBackgroundImage</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt8" />
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="GreaterOrEqual">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>1</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ForwardValueBehavior" Name="Forward Value" dyn:TargetNode="{Ref ./TimeCounting/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout_1/CompositeNode2D:Text Value}" />
+    <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./TimeCounting/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          <Ref>./TimeCounting/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ShowDurationDisplay</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Operand>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Operand>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

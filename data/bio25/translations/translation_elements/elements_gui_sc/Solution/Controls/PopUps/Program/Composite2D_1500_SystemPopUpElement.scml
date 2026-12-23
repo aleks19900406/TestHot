@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="1500_SystemPopUpElement" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" Name="DockLayout">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Scale" IsRenderingEnabled="True">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" />
+      </Group2D.LayoutProperties>
+      <Group2D Scale="1;1" Name="OverlayLayout" Description="Overlay Layout: Arranges objects by laying them out on top of each other or by aligning the nodes according to their general layout properties.">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 90;90}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Background">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 82;82}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="UnselectedBg">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color WhiteA20}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="selected_system_frameBmp">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/Program/selected_system_frameBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D Name="SelectedBackground">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="UnknownBg">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color WhiteA20}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <RenderNode2D Name="OvenBg">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <RenderNode2D Name="MicrowaveBg">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color MicrowALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <RenderNode2D Name="CombiMicrowaveBg">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:GlLinearGradientBitmapBrushBlend" Name="GlLinearGradientBitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color MicrowALow}" dyn:NegativeColor="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <RenderNode2D Name="SteamBg">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color SteamALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <RenderNode2D Name="CombiSteamBg">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:GlLinearGradientBitmapBrushBlend" Name="GlLinearGradientBitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color SteamALow}" dyn:NegativeColor="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Background" dyn:BindableProperty="Variant@/SystemPickerEntry/Type">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./1500_SystemPopUpElement/Group2D:DockLayout/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/Group2D:OverlayLayout/Group2D:SelectedBackground/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>0</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderSystemIconBackground" dyn:OperationMode="SingleNode" />
+                <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 6.00}" dyn:OutputType="UInt8Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./1500_SystemPopUpElement/Group2D:DockLayout/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/Group2D:OverlayLayout/Group2D:SelectedBackground/BehaviorCollection:Behaviors/Behavior:RenderSystemIconBackground</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:InputMin>
+                    <Optional IsSet="True">
+                      <Optional.Value>
+                        <Variant TypeName="UInt8" />
+                      </Optional.Value>
+                    </Optional>
+                  </dyn:InputMin>
+                  <dyn:InputMax>
+                    <Optional IsSet="True">
+                      <Optional.Value>
+                        <Variant TypeName="UInt8">
+                          <Variant.Value>
+                            <Byte>5</Byte>
+                          </Variant.Value>
+                        </Variant>
+                      </Optional.Value>
+                    </Optional>
+                  </dyn:InputMax>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./1500_SystemPopUpElement/Group2D:DockLayout/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value">
+              <dyn:InputMin>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <Variant TypeName="Bool" />
+                  </Optional.Value>
+                </Optional>
+              </dyn:InputMin>
+              <dyn:InputMax>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </Optional.Value>
+                </Optional>
+              </dyn:InputMax>
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./1500_SystemPopUpElement/Group2D:DockLayout/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetSelectedBackground" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1500_SystemPopUpElement/Group2D:DockLayout/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Selected}">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetNormalBackground" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1500_SystemPopUpElement/Group2D:DockLayout/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Selected}">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <RenderNode2D Scale="0.8;0.8" Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:BindableProperty="Image@/SystemPickerEntry/Icon" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+      </Group2D>
+    </Group2D>
+    <TextNode2D IsTextLayoutingEnabled="True" MultiLine="True" WordWrap="True" LineHeight="0" Position="100;18" Name="TextNode" Style="/Resources/Fonts/LABELSUB_XSmall" TextAlignment="Left">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:MaximumSize="{Vector2 165;-1}" dyn:Margin="{MarginI 2;0;0;0}" dyn:DockSide="DockLeft" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="" dyn:Style="{Ref /Resources/Fonts/LABELSUB_XSmall}" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Trimming="None" dyn:BindableProperty="Text@/SystemPickerEntry/Name" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetSelectedColor" dyn:Color="{Color Amber}" dyn:UseForChildNodes="{Boolean False}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:UseForChildNodes="{Boolean False}" dyn:Color="{Color GreyLight}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1500_SystemPopUpElement/BehaviorCollection:Behaviors/Behavior:SetSelected</Ref>
+          <Ref>./1500_SystemPopUpElement/BehaviorCollection:Behaviors/Behavior:Pop Up Request</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetSelected" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./1500_SystemPopUpElement/BehaviorCollection:Behaviors/Behavior:MyIndexProperty}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1500_SystemPopUpElement/BehaviorCollection:Behaviors/Behavior:SelectedIndex}" />
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="MyIndexProperty" dyn:BindableProperty="Value@/SystemPickerEntry/Index" dyn:PropertyDataType="Value">
+      <dyn:Value>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SelectedIndex" dyn:BindableProperty="Variant@/ProgramManager/ProgramSettings/SystemPicker/Index">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1500_SystemPopUpElement/BehaviorCollection:Behaviors/Behavior:OnSelectedIndexChange</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnSelectedIndexChange" dyn:Condition="{Ref ./1500_SystemPopUpElement/BehaviorCollection:Behaviors/Behavior:AmISelected}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./1500_SystemPopUpElement/Group2D:DockLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:SetSelectedColor</Ref>
+          <Ref>./1500_SystemPopUpElement/Group2D:DockLayout/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:SetSelectedBackground</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./1500_SystemPopUpElement/Group2D:DockLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+          <Ref>./1500_SystemPopUpElement/Group2D:DockLayout/Group2D:Scale/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:SetNormalBackground</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="AmISelected" dyn:OperationMode="CompareProcessedValueWithExternalValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1500_SystemPopUpElement/BehaviorCollection:Behaviors/Behavior:MyIndexValue}" />
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="MyIndexValue" dyn:BindableProperty="Variant@/SystemPickerEntry/Index" dyn:AcceptValueEvent="{Boolean False}">
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:DynamicControlStateBehavior" Name="Handle Dynamic Control State" dyn:Focusable="{Boolean False}" />
+    <Behavior TemplateName="/#Config/Behavior:PopUpRequestActionBehavior" Name="Pop Up Request" dyn:PopUpId="SystemSelection" dyn:Action="Dismiss" />
+  </Composite2D.Behaviors>
+</Composite2D>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="01.Layer1Scene2D">
+  <RenderNode2D Name="BackgroundBitmapNode">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" dyn:Image="{Ref ./00.BackgroundRT}" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <RenderNode2D Name="Layer1BitmapNode" RenderOrderRank="1">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref ./01.Layer1}" dyn:AlphaBlendFactorDst="InverseSourceAlpha" dyn:ColorBlendFactorSrc="One" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Camera2D RenderTargetName="./AggregatorBackAndLayer1RT" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="True" Name="Camera" IsColorClearEnabled="False" SequenceNumber="4999">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

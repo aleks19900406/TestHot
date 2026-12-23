@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="01_ConnectLife">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="301" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="DockLayout">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 551;-1}" dyn:VerticalAlignment="VTop" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="AijiaIcon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 0;10;0;0}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_Logo_AijiaBmp}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideAijiaIcon" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowAijiaIcon" dyn:Visible="{Boolean True}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <TextNode2D IsTextLayoutingEnabled="True" Name="Text" Text="TextId:SETTINGS_CONNECT-APP_DESC-1" Style="/Resources/Fonts/TITLE_Xsmall">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 20;10;20;15}" dyn:DockSide="DockRight" dyn:HorizontalAlignment="HLeft" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Title text" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Text="TextId:SETTINGS_CONNECT-APP_DESC-1" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color White}" />
+          <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 40;130;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="QrCode">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;20;0}" dyn:StretchBehavior="None" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="SetConnectLifeQr" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/QR_ConnectLifeBmp}" />
+            <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="SetAijiaQr" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/QR_AjijaBmp}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="ConnectLifeIcon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;16}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_Logo_ConnectLifeBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowConnectLifeIcon" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideConnectLifeIcon" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <CompositeNode2D CompositeName="/Controls/Settings/Setting3InfoDot" Name="Infotab1">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_CONNECT-APP_DESC-2" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 400;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Settings/Setting3InfoDot" Name="Infotab2">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_CONNECT-APP_DESC-3" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 400;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Settings/Setting3InfoDot" Name="Infotab3">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_CONNECT-APP_DESC-4" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 400;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <BehaviorBlock TemplateBlockName="/BuildingBlocks/RemoteAppChangeAction" Name="RemoteAppChangeAction" dyn:BindableProperty="Variant@/Status/Configuration/RemoteApp">
+      <dyn:OnAijia>
+        <Ref-Array>
+          <Ref>./01_ConnectLife/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout/RenderNode2D:QrCode/BehaviorCollection:Behaviors/Behavior:SetAijiaQr</Ref>
+          <Ref>./01_ConnectLife/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:AijiaIcon/BehaviorCollection:Behaviors/Behavior:ShowAijiaIcon</Ref>
+          <Ref>./01_ConnectLife/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/RenderNode2D:ConnectLifeIcon/BehaviorCollection:Behaviors/Behavior:HideConnectLifeIcon</Ref>
+        </Ref-Array>
+      </dyn:OnAijia>
+      <dyn:OnConnectLife>
+        <Ref-Array>
+          <Ref>./01_ConnectLife/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout/RenderNode2D:QrCode/BehaviorCollection:Behaviors/Behavior:SetConnectLifeQr</Ref>
+          <Ref>./01_ConnectLife/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:StackLayout/RenderNode2D:ConnectLifeIcon/BehaviorCollection:Behaviors/Behavior:ShowConnectLifeIcon</Ref>
+          <Ref>./01_ConnectLife/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:AijiaIcon/BehaviorCollection:Behaviors/Behavior:HideAijiaIcon</Ref>
+        </Ref-Array>
+      </dyn:OnConnectLife>
+      <dyn:RemoteApp>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:RemoteApp>
+    </BehaviorBlock>
+  </Scene2D.Behaviors>
+</Scene2D>

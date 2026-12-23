@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Wizard" CreateDefaultEventHandler="False">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="0;0" RenderOrderRank="-128" Name="Steps">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected" dyn:BindableProperty="Variant@/ExtrasBindingSource/CleaningWizard/CleaningStepIndex" dyn:AcceptValueEvent="{Boolean False}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Wizard/Group2D:OverlayLayout/Group2D:Steps/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>0</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 10.00}" dyn:OutputType="UInt8Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Wizard/Group2D:OverlayLayout/Group2D:Steps/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:InputMin>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="UInt8" />
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMin>
+          <dyn:InputMax>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>9</Byte>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMax>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Position="19;5" RenderOrderRank="127" Name="ButtonLeft">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 2;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Wizard-leftBmp">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/Wizard-leftBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+        <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Wizard/Group2D:OverlayLayout/Group2D:ButtonLeft/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Position="695;3" RenderOrderRank="127" Name="ButtonRight">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;3;0}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Wizard-rightBmp">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/Wizard-rightBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+        <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Wizard/Group2D:OverlayLayout/Group2D:ButtonRight/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+      </Group2D.Behaviors>
+    </Group2D>
+    <CompositeNode2D CompositeName="./StepIndicator" Name="StepIndicator">
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Wizard/Group2D:OverlayLayout/Group2D:Steps/BehaviorCollection:Behaviors/Behavior:Selected" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Wizard/Group2D:OverlayLayout/Group2D:ButtonLeft/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Wizard/Group2D:OverlayLayout/Group2D:ButtonRight/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Wizard/Group2D:OverlayLayout/Group2D:Steps/BehaviorCollection:Behaviors/Behavior:Selected" SourceProperty="Variant" Name="SelectedIndex" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Wizard/Group2D:OverlayLayout/Group2D:ButtonLeft/BehaviorCollection:Behaviors/Behavior:Send Identifier Message" SourceProperty="Identifier" Name="LeftButtonIdentifier" Description="The node to be used as an event identifier" />
+    <CompositePropertyDefinition SourceItem="./Wizard/Group2D:OverlayLayout/Group2D:ButtonRight/BehaviorCollection:Behaviors/Behavior:Send Identifier Message" SourceProperty="Identifier" Name="RightButtonIdentifierIdentifier" Description="The node to be used as an event identifier" />
+    <CompositePropertyDefinition SourceItem="./Wizard/Group2D:OverlayLayout/Group2D:ButtonLeft/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="LeftButtonVisible" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Wizard/Group2D:OverlayLayout/Group2D:ButtonRight/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="RightButtonVisible" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./Wizard/Group2D:OverlayLayout/Group2D:Steps" Name="StepsAnchor" />
+  </Composite2D.Anchors>
+</Composite2D>

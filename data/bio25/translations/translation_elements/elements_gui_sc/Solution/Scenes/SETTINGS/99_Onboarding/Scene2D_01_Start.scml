@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="01_Start">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="211" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Content">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 630;340}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D PivotPoint="117;32" Name="Icon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Brand" dyn:BindableProperty="Variant@/Status/Configuration/Brand">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./01_Start/Group2D:Content/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>0</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image">
+          <dyn:Images>
+            <Ref-Array>
+              <Ref>/Resources/Bitmaps/SETTINGS/Icon_Logo_ASKOBmp</Ref>
+              <Ref>/Resources/Bitmaps/SETTINGS/Icon_Logo_ATAGBmp</Ref>
+            </Ref-Array>
+          </dyn:Images>
+        </Behavior>
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+  </Group2D>
+</Scene2D>

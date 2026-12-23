@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="04_Timeformat">
+  <Group2D Position="0;22" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;106}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="List_custom" CompositeName="/Controls/ListControls/List_custom">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:AnimationDuration="{UInt32 100}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 766;105}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ListContentGroupAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <CompositeNode2D Name="24hr" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_24H" dyn:BindableProperty_5="Variant@/SettingsBindingSource/TimeFormat">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="12hr" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_12H" dyn:BottomLineVisibility="{Boolean False}" dyn:BindableProperty_5="Variant@/SettingsBindingSource/TimeFormat">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>0</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>0</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Anchor2D>
+    </CompositeNode2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

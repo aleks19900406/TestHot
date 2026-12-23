@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="Scrollbar_custom" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/Icon_Scrollbar.png">
+  <RenderNode2D Name="Background">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Scrollbar/Track_2x2Bmp}" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Group2D RenderOrderRank="1" IsRenderingEnabled="False" Name="PrevItem">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="VerticalPrevItem" CompositeName="//ConstructionKit/ConstructionKit/Controls/Button">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:NormalImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowUpNormalBmp}" dyn:PressedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowUpPressedBmp}" dyn:FocusedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowUpFocusedBmp}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="Content">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior Name="IsVerticalPrevItemPressed" dyn:State="Pressed" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D RenderOrderRank="1" IsRenderingEnabled="False" Name="HorizontalPrevItem" CompositeName="//ConstructionKit/ConstructionKit/Controls/Button">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:NormalImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowLeftNormalBmp}" dyn:PressedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowLeftPressedBmp}" dyn:FocusedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowLeftFocusedBmp}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="Content">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior Name="IsHorizontalPrevItemPressed" dyn:State="Pressed" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="EnableVerticalPrevItem" dyn:Index="{Float 1.00}" dyn:OperationMode="SingleNode" TemplateName="//ConstructionKit/#Config/Behavior:SwitchActionBehavior" />
+      <Behavior Name="EnableHorizontalPrevItem" dyn:Index="{Float 2.00}" dyn:OperationMode="SingleNode" TemplateName="//ConstructionKit/#Config/Behavior:SwitchActionBehavior" />
+      <Behavior Name="StartPrevItemTimer" dyn:Delay="{UInt32 500}" TemplateName="//ConstructionKit/#Config/Behavior:TimerActionBehavior" />
+      <Behavior Name="RepeatPrevItemTimer" dyn:Delay="{UInt32 100}" TemplateName="//ConstructionKit/#Config/Behavior:TimerActionBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D RenderOrderRank="1" IsRenderingEnabled="False" Name="NextItem">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="VerticalNextItem" CompositeName="//ConstructionKit/ConstructionKit/Controls/Button">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:NormalImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowDownNormalBmp}" dyn:PressedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowDownPressedBmp}" dyn:FocusedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowDownFocusedBmp}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="Content">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior Name="IsVerticalNextItemPressed" dyn:State="Pressed" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D RenderOrderRank="1" IsRenderingEnabled="False" Name="HorizontalNextItem" CompositeName="//ConstructionKit/ConstructionKit/Controls/Button">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:NormalImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowRightNormalBmp}" dyn:PressedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowRightPressedBmp}" dyn:FocusedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ArrowRightFocusedBmp}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="Content">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior Name="IsHorizontalNextItemPressed" dyn:State="Pressed" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="EnableVerticalNextItem" dyn:Index="{Float 1.00}" dyn:OperationMode="SingleNode" TemplateName="//ConstructionKit/#Config/Behavior:SwitchActionBehavior" />
+      <Behavior Name="EnableHorizontalNextItem" dyn:Index="{Float 2.00}" dyn:OperationMode="SingleNode" TemplateName="//ConstructionKit/#Config/Behavior:SwitchActionBehavior" />
+      <Behavior Name="StartNextItemTimer" dyn:Delay="{UInt32 500}" TemplateName="//ConstructionKit/#Config/Behavior:TimerActionBehavior" />
+      <Behavior Name="RepeatNextItemTimer" dyn:Delay="{UInt32 100}" TemplateName="//ConstructionKit/#Config/Behavior:TimerActionBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <CompositeNode2D RenderOrderRank="1" Name="PrevPage" CompositeName="//ConstructionKit/ConstructionKit/Controls/Button">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:NormalImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ScrollbarBackgroundBmp}" dyn:PressedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ScrollbarBackgroundBmp}" dyn:FocusedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ScrollbarBackgroundBmp}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Content">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior Name="IsPrevPagePressed" dyn:State="Pressed" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+      <Behavior Name="StartPrevPageTimer" dyn:Delay="{UInt32 500}" TemplateName="//ConstructionKit/#Config/Behavior:TimerActionBehavior" />
+      <Behavior Name="RepeatPrevPageTimer" dyn:Delay="{UInt32 100}" TemplateName="//ConstructionKit/#Config/Behavior:TimerActionBehavior" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+  <CompositeNode2D RenderOrderRank="1" Name="NextPage" CompositeName="//ConstructionKit/ConstructionKit/Controls/Button">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:NormalImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ScrollbarBackgroundBmp}" dyn:PressedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ScrollbarBackgroundBmp}" dyn:FocusedImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Scrollbar/ScrollbarBackgroundBmp}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Content">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior Name="IsNextPagePressed" dyn:State="Pressed" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+      <Behavior Name="StartNextPageTimer" dyn:Delay="{UInt32 500}" TemplateName="//ConstructionKit/#Config/Behavior:TimerActionBehavior" />
+      <Behavior Name="RepeatNextPageTimer" dyn:Delay="{UInt32 100}" TemplateName="//ConstructionKit/#Config/Behavior:TimerActionBehavior" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+  <CompositeNode2D RenderOrderRank="2" Name="Thumb" CompositeName="//ConstructionKit/ConstructionKit/Controls/Button">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Focusable="{Boolean False}" dyn:NormalImage="{Ref /Resources/Bitmaps/Scrollbar/Bar_2x2Bmp}" dyn:PressedImage="{Ref /Resources/Bitmaps/Scrollbar/Bar_2x2Bmp}" dyn:FocusedImage="{Ref /Resources/Bitmaps/Scrollbar/Bar_2x2Bmp}" dyn:HoveredColor="{Color 1;1;1;1}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Content">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="ScrollDirection" Name="ScrollDirection" Description="The direction in which the ListBehavior2D scrolls." SourceItem="./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:ScrollbarBehavior" />
+    <CompositePropertyDefinition SourceProperty="HandleMinimumSize" Name="HandleMinimumSize" Description="The minimum height (for vertical scrollbar) or minimum width (for horizontal scrollbar) of the handle in pixels." SourceItem="./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:ScrollbarBehavior" />
+    <CompositePropertyDefinition SourceProperty="ScrollbarVisibility" Name="ScrollbarVisibility" Description="Configure the visibility of the scrollbar. By default it is set to Automatic which will determine the visibility based on the actual content." SourceItem="./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:ScrollbarBehavior" />
+    <CompositePropertyDefinition SourceProperty="MinMovementToScrolling" Name="MinMovementToScrolling" Description="Minimum distance a touch gesture needs to move to start scrolling." SourceItem="./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:ScrollbarBehavior" />
+    <CompositePropertyDefinition SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set on the affected nodes." SourceItem="./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focused." SourceItem="./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:HandleControlState" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="HandleControlState" dyn:Enabled="{Boolean False}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="ScrollbarBehavior" TemplateName="//ConstructionKit/#Config/Behavior:ScrollbarBehavior" />
+    <BehaviorGroup Name="OnDirectionChanged">
+      <Behavior Name="OnHorizontal" dyn:Condition="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:Horizontal}" dyn:ConsumeEvent="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./Scrollbar_custom/Group2D:NextItem/BehaviorCollection:Behaviors/Behavior:EnableHorizontalNextItem</Ref>
+            <Ref>./Scrollbar_custom/Group2D:PrevItem/BehaviorCollection:Behaviors/Behavior:EnableHorizontalPrevItem</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior Name="OnVertical" dyn:Condition="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:Vertical}" dyn:ConsumeEvent="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./Scrollbar_custom/Group2D:NextItem/BehaviorCollection:Behaviors/Behavior:EnableVerticalNextItem</Ref>
+            <Ref>./Scrollbar_custom/Group2D:PrevItem/BehaviorCollection:Behaviors/Behavior:EnableVerticalPrevItem</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+    </BehaviorGroup>
+    <BehaviorBlock Name="OnPressed" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:OnPrevItem</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:OnNextItem</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:OnPrevPage</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:OnNextPage</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock Name="OnTimer" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:OnRepeatPrevItem</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:OnRepeatNextItem</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:OnRepeatPrevPage</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:OnRepeatNextPage</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior Name="Horizontal" dyn:ScrollDirection="Horizontal" TemplateName="//ConstructionKit/#Config/Behavior:ScrollDirectionConditionBehavior" />
+    <Behavior Name="Vertical" TemplateName="//ConstructionKit/#Config/Behavior:ScrollDirectionConditionBehavior" />
+    <Behavior Name="IsPrevItemPressed" dyn:Operation="Or" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/Group2D:PrevItem/CompositeNode2D:VerticalPrevItem/BehaviorCollection:Behaviors/Behavior:IsVerticalPrevItemPressed</Ref>
+          <Ref>./Scrollbar_custom/Group2D:PrevItem/CompositeNode2D:HorizontalPrevItem/BehaviorCollection:Behaviors/Behavior:IsHorizontalPrevItemPressed</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="IsNextItemPressed" dyn:Operation="Or" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/Group2D:NextItem/CompositeNode2D:VerticalNextItem/BehaviorCollection:Behaviors/Behavior:IsVerticalNextItemPressed</Ref>
+          <Ref>./Scrollbar_custom/Group2D:NextItem/CompositeNode2D:HorizontalNextItem/BehaviorCollection:Behaviors/Behavior:IsHorizontalNextItemPressed</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="IsRepeatPrevItem" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsPrevItemTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsPrevItemPressed</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="IsRepeatNextItem" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsNextItemTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsNextItemPressed</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="IsRepeatPrevPage" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsPrevPageTimer</Ref>
+          <Ref>./Scrollbar_custom/CompositeNode2D:PrevPage/BehaviorCollection:Behaviors/Behavior:IsPrevPagePressed</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="IsRepeatNextPage" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsNextPageTimer</Ref>
+          <Ref>./Scrollbar_custom/CompositeNode2D:NextPage/BehaviorCollection:Behaviors/Behavior:IsNextPagePressed</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="IsNextItemTimer" dyn:Sender="{Ref ./Scrollbar_custom/Group2D:NextItem}" TemplateName="//ConstructionKit/#Config/Behavior:TimerConditionBehavior" />
+    <Behavior Name="IsPrevItemTimer" dyn:Sender="{Ref ./Scrollbar_custom/Group2D:PrevItem}" TemplateName="//ConstructionKit/#Config/Behavior:TimerConditionBehavior" />
+    <Behavior Name="IsPrevPageTimer" dyn:Sender="{Ref ./Scrollbar_custom/CompositeNode2D:PrevPage}" TemplateName="//ConstructionKit/#Config/Behavior:TimerConditionBehavior" />
+    <Behavior Name="IsNextPageTimer" dyn:Sender="{Ref ./Scrollbar_custom/CompositeNode2D:NextPage}" TemplateName="//ConstructionKit/#Config/Behavior:TimerConditionBehavior" />
+    <Behavior Name="PrevItem" dyn:Value="{Float -1.00}" TemplateName="//ConstructionKit/#Config/Behavior:ScrollableEventActionBehavior">
+      <dyn:Direction>
+        <Optional>
+          <Optional.Value>
+            <String>Vertical</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Direction>
+    </Behavior>
+    <Behavior Name="NextItem" TemplateName="//ConstructionKit/#Config/Behavior:ScrollableEventActionBehavior">
+      <dyn:Direction>
+        <Optional>
+          <Optional.Value>
+            <String>Vertical</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Direction>
+    </Behavior>
+    <Behavior Name="PrevPage" dyn:Type="RelativePagewise" dyn:Value="{Float -1.00}" TemplateName="//ConstructionKit/#Config/Behavior:ScrollableEventActionBehavior">
+      <dyn:Direction>
+        <Optional>
+          <Optional.Value>
+            <String>Vertical</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Direction>
+    </Behavior>
+    <Behavior Name="NextPage" dyn:Type="RelativePagewise" TemplateName="//ConstructionKit/#Config/Behavior:ScrollableEventActionBehavior">
+      <dyn:Direction>
+        <Optional>
+          <Optional.Value>
+            <String>Vertical</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Direction>
+    </Behavior>
+    <Behavior Name="OnPrevItem" dyn:Condition="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsPrevItemPressed}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/Group2D:PrevItem/BehaviorCollection:Behaviors/Behavior:StartPrevItemTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:PrevItem</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnNextItem" dyn:Condition="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsNextItemPressed}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/Group2D:NextItem/BehaviorCollection:Behaviors/Behavior:StartNextItemTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:NextItem</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnPrevPage" dyn:Condition="{Ref ./Scrollbar_custom/CompositeNode2D:PrevPage/BehaviorCollection:Behaviors/Behavior:IsPrevPagePressed}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/CompositeNode2D:PrevPage/BehaviorCollection:Behaviors/Behavior:StartPrevPageTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:PrevPage</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnNextPage" dyn:Condition="{Ref ./Scrollbar_custom/CompositeNode2D:NextPage/BehaviorCollection:Behaviors/Behavior:IsNextPagePressed}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/CompositeNode2D:NextPage/BehaviorCollection:Behaviors/Behavior:StartNextPageTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:NextPage</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnRepeatPrevItem" dyn:Condition="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsRepeatPrevItem}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/Group2D:PrevItem/BehaviorCollection:Behaviors/Behavior:RepeatPrevItemTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:PrevItem</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnRepeatNextItem" dyn:Condition="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsRepeatNextItem}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/Group2D:NextItem/BehaviorCollection:Behaviors/Behavior:RepeatNextItemTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:NextItem</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnRepeatPrevPage" dyn:Condition="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsRepeatPrevPage}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/CompositeNode2D:PrevPage/BehaviorCollection:Behaviors/Behavior:RepeatPrevPageTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:PrevPage</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnRepeatNextPage" dyn:Condition="{Ref ./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:IsRepeatNextPage}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Scrollbar_custom/CompositeNode2D:NextPage/BehaviorCollection:Behaviors/Behavior:RepeatNextPageTimer</Ref>
+          <Ref>./Scrollbar_custom/BehaviorCollection:Behaviors/Behavior:NextPage</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

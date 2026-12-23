@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Button_margin_base_TextIcon">
+  <CompositeNode2D Position="0;0" Name="Button_margin_base" CompositeName="../Button_margin_base">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:ButtonImage="{Ref /Resources/Bitmaps/ProgramScreen/Icon_start_buttonBmp}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentOverlayLayoutAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="TextIcon" CompositeName="../TextIcon">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior Name="Event Handler" dyn:Condition="{Ref ./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/BehaviorCollection:Behaviors/Behavior:Check Click}" TemplateName="/#Config/Behavior:TriggerBehavior" />
+      <Behavior Name="Check Click" TemplateName="/#Config/Behavior:ClickConditionBehavior" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_3" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_6" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_7" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_8" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_9" Name="BindableProperty_9" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_10" Name="BindableProperty_10" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_11" Name="BindableProperty_11" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_12" Name="BindableProperty_12" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_13" Name="BindableProperty_13" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_14" Name="BindableProperty_14" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BindableProperty_4" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="BindableProperty_1" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="BindableProperty_3" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="BindableProperty_2" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BackgroundColor" Name="BackgroundColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="ButtonMargin" Name="ButtonMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="HorizontalAlignment" Name="HorizontalAlignment" Description="Provides property to set the Horizontal Alignment (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="VerticalAlignment" Name="VerticalAlignment" Description="Provides property to set the Vertical Alignment (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="ButtonColor" Name="ButtonColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BackgroundColorEnabled" Name="BackgroundColorEnabled" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BackgroundColorFocused" Name="BackgroundColorFocused" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BackgroundColorSelected" Name="BackgroundColorSelected" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="BackgroundColorActiveFocuesd" Name="BackgroundColorActiveFocuesd" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="ContentColorEnabled" Name="ContentColorEnabled" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="ContentColorFocused" Name="ContentColorFocused" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="ContentColorSelected" Name="ContentColorSelected" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="ContentColorActive" Name="ContentColorActive" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base" SourceProperty="ButtonImage" Name="ButtonImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="TextStyle" Name="TextStyle" Description="The Style that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="IconImage" Name="IconImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="TextMargin" Name="TextMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="DefaultTextColor" Name="DefaultTextColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Button_margin_base_TextIcon/CompositeNode2D:Button_margin_base/Anchor2D:ContentOverlayLayoutAnchor/CompositeNode2D:TextIcon" SourceProperty="DefaultImageColor" Name="DefaultImageColor" Description="The color to set." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

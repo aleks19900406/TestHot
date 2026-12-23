@@ -1,0 +1,934 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StateMachine xmlns:dyn="dyn" Name="SettingsStateMachine" IsGlobal="True">
+  <InitialState Name="InitialState" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="75;50" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State Name="Inactive" BackgroundColor="#FFF9F9F9">
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="50;200" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition Source="./SettingsStateMachine/InitialState:InitialState" Target="./SettingsStateMachine/State:Inactive" Name="Transition" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.5;0.9969317" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.51;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Activate" Source="./SettingsStateMachine/State:Inactive" Target="./SettingsStateMachine/SubChartState:Active" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyConditionBehavior" Name="OpenSettings" dyn:KeyCode="Key_S" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.194444448;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.152777776;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Inactivate" Source="./SettingsStateMachine/SubChartState:Active" Target="./SettingsStateMachine/State:Inactive" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyConditionBehavior" Name="CloseSettings" dyn:KeyCode="Key_T" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.8125;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.7847222;1" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:General" Name="Main2General" Description="Transition from settings main to settings general" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:GeneralElement/Anchor2D:ContentAnchor/CompositeNode2D:GeneralButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.0989992544;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.458333343;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking" Name="Main2Cooking" Description="Transition from settings main to settings my oven" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:CookingElement/Anchor2D:ContentAnchor/CompositeNode2D:CookingButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.161616161;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.3726852;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes" Name="Main2Modes" Description="Transition from settings main to settings modes" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:ModesElement/Anchor2D:ContentAnchor/CompositeNode2D:ModesButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.234848484;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.458333343;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" Name="Main2Control" Description="Transition from settings main to settings control" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:ControlElement/Anchor2D:ContentAnchor/CompositeNode2D:ControlButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.3956229;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.508487642;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Display" Name="Main2Display" Description="Transition from settings main to settings display" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:DisplayElement/Anchor2D:ContentAnchor/CompositeNode2D:DisplayButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.473063976;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.4236111;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Sound" Name="Main2Sound" Description="Transition from settings main to settings sound" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:SoundElement/Anchor2D:ContentAnchor/CompositeNode2D:SoundButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.543771;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.5069444;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Light" Name="Main2Light" Description="Transition from settings main to settings light" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:LightElement/Anchor2D:ContentAnchor/CompositeNode2D:LightButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.6237374;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.476851851;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity" Name="Main2Connectivity" Description="Transition from settings main to settings connectivity" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:ConnectivityElement/Anchor2D:ContentAnchor/CompositeNode2D:ConnectivityButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.7744108;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.4722222;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Name="Main2System" Description="Transition from settings main to settings system" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:InfoSupportElement/Anchor2D:ContentAnchor/CompositeNode2D:InfoSupportButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.9096818;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.479166657;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:General/InitialState:OnSettingsGeneralInit" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:General/State:Language" Name="SettingsGeneralInit" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.5" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.5" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:General" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:General/State:Language" Name="OnSettingsLanguageClick" Description="Transition from any general setting to settings language" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/01_LanguageTime/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:LanguageElement/Anchor2D:ContentAnchor/CompositeNode2D:LanguageButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.2580645;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.52;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:General" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:General/State:TimeAndDate" Name="OnSettingsTimeAndDateClick" Description="Transition from any general setting to settings time and date" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/01_LanguageTime/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeAndDateElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeAndDateButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.5522581;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.463131458;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.463131458;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.5522581;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking/State:Preheat" Name="OnPreheatClick" Description="Transition from any my oven setting to preheat" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:PreheatElement/Anchor2D:ContentAnchor/CompositeNode2D:PreheatButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.2382893;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.4767677;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking/State:ProgramSetting" Name="OnProgramSettingsClick" Description="Transition from any my oven setting to program settings" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ProgramSettingsElement/Anchor2D:ContentAnchor/CompositeNode2D:ProgramSettingsButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.349345684;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.455263168;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking/State:Automation" Name="OnAutomationClick" Description="Transition from any my oven setting to automation settings" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:AutomationElement/Anchor2D:ContentAnchor/CompositeNode2D:AutomationButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.573740542;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.5;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking/State:Notifications" Name="OnNotificationsClick" Description="Transition from any my oven setting to almost finish notification" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:NotificationsElement/Anchor2D:ContentAnchor/CompositeNode2D:NotificationsButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.4622049;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.49;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes/InitialState:SettingsModesInit" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes/State:NightMode" Name="OnSettingsModesInit" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.9986055;0.5071742" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.4898305" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes/State:NightMode" Name="OnNightModeClick" Description="Transition from any modes setting to settings night mode" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/03_Modes/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:NightModeElement/Anchor2D:ContentAnchor/CompositeNode2D:NightModeButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.479928851;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.451536655;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" LayoutType="Internal" Position="0.451536655;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout LayoutType="Internal" Position="0.459603667;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" LayoutType="Internal" Position="0.451536655;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout LayoutType="Internal" Position="0.344766259;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.451536655;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.479928851;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes/State:EcoMode" Name="OnEcoModeClick" Description="Transition from any modes setting to settings eco mode" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/03_Modes/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:EcoModeElement/Anchor2D:ContentAnchor/CompositeNode2D:EcoModeButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.283790648;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.483333319;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.483333319;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.283790648;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes/State:SabbathMode" Name="OnSabbathModeClick" Description="Transition from any modes setting to settings sabbath mode" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/03_Modes/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:SabbathModeElement/Anchor2D:ContentAnchor/CompositeNode2D:SabbathModeButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.646875;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.4187234;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Modes/State:DemoMode" Name="OnDemoModeClick" Description="Transition from any modes setting to settings demo mode" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/03_Modes/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:DemoModeElement/Anchor2D:ContentAnchor/CompositeNode2D:DemoModeButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.8333333;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.425;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/State:Camera" Name="OnCameraClick" Description="Transition from any control setting to settings camera" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:CameraElement/Anchor2D:ContentAnchor/CompositeNode2D:CameraButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.162962958;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.354166657;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.354166657;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.162962958;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/State:Proximity" Name="OnProximityClick" Description="Transition from any control setting to settings proximity" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ProximitySensorElement/Anchor2D:ContentAnchor/CompositeNode2D:ProximitySensorButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.449735463;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.5;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.5;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.449735463;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/State:TimeOut" Name="OnTimeOutClick" Description="Transition from any control setting to settings time until clock screen" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeOutElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeOutButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.7100529;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.4513889;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.4513889;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.7100529;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Display/InitialState:OnSettingsDisplayInit" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Display/State:Visibility" Name="SettingsDisplayInit" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.5" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.52" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Display" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Display/State:Visibility" Name="OnVisibilityClick" Description="" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/05_Display/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:VisibilityElement/Anchor2D:ContentAnchor/CompositeNode2D:VisibilityButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.273846149;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.48;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.48;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.273846149;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Display" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Display/State:Backgrounds" Name="OnBackgroundsClick" Description="" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/05_Display/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:BackgroundsElement/Anchor2D:ContentAnchor/CompositeNode2D:BackgroundsButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.745833337;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.479166657;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Sound/InitialState:SettingsSoundInit" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Sound/State:VolumeTone" Name="OnSettingsSoundInit" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.5" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.46" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Sound" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Sound/State:VolumeTone" Name="OnVolumeToneClick" Description="Transition from any sound setting to settings general sound volume" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/06_Sound/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:VolumeToneElement/Anchor2D:ContentAnchor/CompositeNode2D:VolumeToneButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.202538982;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.45;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Light/InitialState:SettingsLightInit" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Light/State:Apperance" Name="OnSettingsLightInit" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.5" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.48" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Light" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Light/State:Apperance" Name="OnApperanceClick" Description="Transition from any light setting to settings light apperance" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/07_Light/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:BrightnessElement/Anchor2D:ContentAnchor/CompositeNode2D:BrightnessButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.272;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.48;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Light" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Light/State:TimeOut" Name="OnLightTimeOutClick" Description="Transition from any light setting to settings light duration" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/07_Light/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeOutElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeOutButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.4124346;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.52;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.52;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.4124346;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Light" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Light/State:StageLight" Name="OnStageLightClick" Description="Transition from any light setting to settings stage light" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/07_Light/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:StageLightElement/Anchor2D:ContentAnchor/CompositeNode2D:StageLightButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.8464;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.57;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.57;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.6217298;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity/InitialState:OnSettingsConnectivityInit" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity/State:ClQrCode" Name="SettingsConnectivityInit" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.5" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.56" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity/State:ClQrCode" Name="OnClQrCodeClick" Description="Transition from any connectivity setting to settings connect life QR code" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/08_Connectivity/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ConnectLifeElement/Anchor2D:ContentAnchor/CompositeNode2D:ConnectLifeButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.207777783;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.38;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity/State:Connection" Name="OnConnectionClick" Description="Transition from any connectivity setting to settings connection" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/08_Connectivity/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ConnectionElement/Anchor2D:ContentAnchor/CompositeNode2D:ConnectionButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.552777767;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.5;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport/InitialState:SettingsSystemInit" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport/State:UserManual" Name="OnSettingsSystemInit" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.5" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.5" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport/State:UserManual" Name="OnUserManualClick" Description="" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:UserManualElement/Anchor2D:ContentAnchor/CompositeNode2D:UserManualButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.245428458;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.39;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport/State:ApplianceInfo" Name="OnApplianceInfoClick" Description="" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:InfoElement/Anchor2D:ContentAnchor/CompositeNode2D:InfoButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.6407966;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.47;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport/State:LicenseAgreement" Name="OnLicenseAgreementClick" Description="" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:LicenseElement/Anchor2D:ContentAnchor/CompositeNode2D:LicenseButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.837111;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.51;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:InfoSupport/State:Support" Name="OnSupportClick" Description="" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/10_InfoSupport/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:SupportElement/Anchor2D:ContentAnchor/CompositeNode2D:SupportButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.437634;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.46;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity/State:Pairing" Name="OnPairingClick" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/08_Connectivity/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:PairingElement/Anchor2D:ContentAnchor/CompositeNode2D:PairingButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.71018517;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.425;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Transition_1" Source="./SettingsStateMachine/SubChartState:Active/InitialState:Initial State" Target="./SettingsStateMachine/SubChartState:Active/State:Main" EventName="Clicked" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.6738457;0.963588536" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.4695112;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Main2UpdateReset" Source="./SettingsStateMachine/SubChartState:Active/State:Main" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List/Anchor2D:ElementsAnchor/CompositeNode2D:UpdateResetElement/Anchor2D:ContentAnchor/CompositeNode2D:UpdateResetButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.839154661;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.447269827;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Transition_2" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset/InitialState:Initial State" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset/State:SoftwareUpdate" EventName="Clicked" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.999691069;0.5015892" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.56" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OnSoftwareUpdateClick" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset/State:SoftwareUpdate" EventName="Clicked" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/09_UpdateReset/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:SoftwareUpdateElement/Anchor2D:ContentAnchor/CompositeNode2D:SoftwareUpdateButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.274443239;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.381053418;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OnRestartClick" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset/State:Restart" EventName="Clicked" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/09_UpdateReset/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:RestartElement/Anchor2D:ContentAnchor/CompositeNode2D:RestartButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.5206062;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.489533842;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OnFactoryResetClick" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:UpdateReset/State:FactoryReset" EventName="Clicked" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/09_UpdateReset/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:FactoryResetElement/Anchor2D:ContentAnchor/CompositeNode2D:FactoryResetButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.757301331;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.5014426;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Transition_3" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking/InitialState:SettingsMyOvenInit" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking/State:Preheat" EventName="Clicked" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.9953808;0.523763657" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.5321917" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OnCalibrationAndBurnInClick" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Cooking/State:CalibrationAndBurnIn" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:CalibrationAndBurnInElement/Anchor2D:ContentAnchor/CompositeNode2D:CalibrationAndBurnInButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.6811115;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.498658776;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OnBrandSplashClick" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/State:BrandSplash" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:BrandSplashElement/Anchor2D:ContentAnchor/CompositeNode2D:BrandSplashButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.5777778;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.524055;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.524055;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.5777778;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OnActiveSensorsClick" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/State:ActiveSensors" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ActiveSensorsElement/Anchor2D:ContentAnchor/CompositeNode2D:ActiveSensorsButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.3121693;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.480526924;0" Name="StateMachineTransitionLayout" LayoutType="Internal" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.480526924;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.3121693;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OnSoundIntervalClick" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Sound" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Sound/State:SoundInterval" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/06_Sound/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:SoundIntervalElement/Anchor2D:ContentAnchor/CompositeNode2D:SoundIntervalButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.6826138;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.515112042;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="BackToMain" Source="./SettingsStateMachine/SubChartState:Active" Target="./SettingsStateMachine/SubChartState:Active/State:Main" EventName="Clicked" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/CompositeNode2D:BackButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.21270439;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.175997421;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" EventName="&lt;empty&gt;" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/State:Lock" ConnectionType="Polyline" Name="OnLockClick">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:LockElement/Anchor2D:ContentAnchor/CompositeNode2D:LockButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.845653832;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.520408154;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Display" EventName="&lt;empty&gt;" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Display/State:ShowDate" ConnectionType="Polyline" Name="OnShowDateClick">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/05_Display/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ShowDateElement/Anchor2D:ContentAnchor/CompositeNode2D:ShowDateButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.52;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.47;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" EventName="&lt;empty&gt;" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/State:Extras" ConnectionType="Polyline" Name="OnExtrasClick">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:Sender="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ExtraElement/Anchor2D:ContentAnchor/CompositeNode2D:ExtraButton}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.06296734;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.467647046;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/InitialState:OnSettingsControlInit" EventName="Clicked" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control/State:Extras" ConnectionType="Polyline" Name="Transition_4">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.997911155;0.5107463" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.5117647" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./SettingsStateMachine/State:Inactive" EventName="&lt;empty&gt;" Target="./SettingsStateMachine/SubChartState:Active/EntryPointState:Entry Point" ConnectionType="Polyline" Name="Transition_5">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyConditionBehavior" Name="Check Key Input" dyn:KeyCode="Key_C" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0;0.68" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.5;0.5" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./SettingsStateMachine/SubChartState:Active/EntryPointState:Entry Point" EventName="&lt;empty&gt;" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Control" ConnectionType="Polyline" Name="Transition_6">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyConditionBehavior" Name="Check Key Input" dyn:KeyCode="Key_C" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.5;0.5" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.648254156" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OpenConnectivity" Source="./SettingsStateMachine/State:Inactive" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity/State:ClQrCode" EventName="&lt;empty&gt;">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyConditionBehavior" Name="OpenConnectivity" dyn:KeyCode="Key_N" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+  </Transition>
+  <Transition Name="ShowConnectivity" Source="./SettingsStateMachine/SubChartState:Active" Target="./SettingsStateMachine/SubChartState:Active/SubChartState:Connectivity/State:ClQrCode" EventName="&lt;empty&gt;">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:KeyConditionBehavior" Name="ShowConnectivity" dyn:KeyCode="Key_N" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+  </Transition>
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="Active" />
+</StateMachine>

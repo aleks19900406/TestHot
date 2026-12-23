@@ -1,0 +1,270 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="NotificationPopup">
+  <Camera2D RenderTargetName="/Popups" ClearColor="0.1411765;0.1411765;0.1411765;0.5" SequenceNumber="3111" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayouter">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Scale="15.36;2.56" IsRenderingEnabled="False" Name="TransperentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.1;0.1;0.1;0.5}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="4;4" Name="ContentOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 750;112}" dyn:MaximumSize="{Vector2 750;112}" />
+      </Group2D.LayoutProperties>
+      <Group2D IsRenderingEnabled="True" Name="background">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D IsRenderingEnabled="True" Name="background">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Size="{Vector2 750;112}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_box_9Bmp}" dyn:Color="{Color 0;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D Name="Infos">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Basic">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/TextStyles/P1_Hebrew" Text="Text" Name="TextNode" IsTextLayoutingEnabled="True" WordWrap="True">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:StretchBehavior="None" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="The door is open." dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:BindableProperty="Text@/Commons/PopUps/Notifications/Text_1" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:BindableProperty="Color@/Commons/PopUps/Notifications/Color_1" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 15;0;0;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 707070}" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/POPUPS/Icon_popup_tempreachedBmp}" dyn:BindableProperty="Image@/Commons/PopUps/Notifications/Image/Icon" />
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Commons/PopUps/Notifications/Image/Enabled" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 707070}" dyn:BindableProperty="Color@/Commons/PopUps/Notifications/ImageColor" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="TwoTexts">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/P1" Text="Text" IsTextLayoutingEnabled="True" WordWrap="True" Name="Bottom">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="Temperature is right" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:BindableProperty="Text@/Commons/PopUps/Notifications/Text_1" dyn:Style="{Ref /TextStyles/P1}" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" Name="Top" Text="Text">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="The Celsius° Grill has cooled down enough to start a new program" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:BindableProperty="Text@/Commons/PopUps/Notifications/Text_2" dyn:Style="{Ref /TextStyles/P1}" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Group2D>
+        </Group2D>
+        <Group2D Name="TwoTextsLine">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" />
+          </Group2D.LayoutProperties>
+          <Group2D Position="140;15" Name="Text_Choices">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/P1" Renderer="Bitmap" IsTextLayoutingEnabled="True" MultiLine="False" TextAlignment="Auto" Trimming="Ellipsis" Name="Title">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:MinimumSize="{Vector2 3;0}" dyn:MaximumSize="{Vector2 548;90}" dyn:Margin="{MarginI 0;-15;0;0}" dyn:LayoutDirection="RightToLeftDirection" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Bind Text" dyn:BindableProperty="Text@/Commons/PopUps/Notifications/Text_1" dyn:Text="TextId:CALIBRATION_POP_DONE" dyn:Style="{Ref /TextStyles/P1_Hebrew}" />
+                <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.494117647;0.905882359;0.152941182;1}" dyn:BindableProperty="Color@/Commons/PopUps/Notifications/Color_1" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <TextNode2D Style="/TextStyles/P1_small" Renderer="Bitmap" IsTextLayoutingEnabled="True" MultiLine="False" TextAlignment="Auto" Trimming="Ellipsis" Name="Description">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:MaximumSize="{Vector2 548;90}" dyn:Margin="{MarginI 0;5;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Bind Text" dyn:BindableProperty="Text@/Commons/PopUps/Notifications/Text_2" dyn:Text="TextId:CALIBRATION_POP_DONE_FOOD-PROBE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Group2D>
+          <Group2D Name="StackLayout" RenderOrderRank="127">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 43;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Numbers" Text="" Name="TextNode">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="85" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <TextNode2D Style="/TextStyles/Numbers_XSmall" Name="Percent">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-5;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="%" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Commons/PopUps/Notifications/ImageHasText" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <RenderNode2D Name="Image">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 15;0;0;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 707070}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:BindableProperty="Image@/Commons/PopUps/Notifications/Image/Icon" dyn:Image="{Ref /Resources/Bitmaps/POPUPS/Icon_popup_descaleBmp}" />
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Commons/PopUps/Notifications/Image/Enabled" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:BindableProperty="Color@/Commons/PopUps/Notifications/ImageColor" dyn:Color="{Color 707070}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./NotificationPopup/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Infos/Group2D:TwoTextsLine/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler Key Enter" dyn:Condition="{Ref ./NotificationPopup/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Infos/Group2D:TwoTextsLine/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./NotificationPopup/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Infos/Group2D:TwoTextsLine/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble">
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>5014</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Commons/PopUps/Notifications/Index">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./NotificationPopup/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/Group2D:Infos/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>3</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NotificationPopup/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}" />
+      <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+        <dyn:Conditions>
+          <Ref-Array>
+            <Ref>./NotificationPopup/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+            <Ref>./NotificationPopup/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+          </Ref-Array>
+        </dyn:Conditions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

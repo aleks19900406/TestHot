@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Step_MoveUpDown" CreateDefaultEventHandler="False">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 35;35}" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:FillColor="{Color Transparent}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Name="Up">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;4;0;4}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_STAGE_COOKING/Icon_Program_StageOrderBmp}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetDisabledColor" dyn:Color="{Color Disabled}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetEnabledColor" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color Amber}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:SetClicked</Ref>
+          <Ref>./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetClicked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:Clicked}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked">
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:IsPressed}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsPressed" dyn:State="Pressed" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:IsReleased}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetEnabledColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsReleased" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetEnabledColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" Name="DisableControl">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetDisabledColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetEnabledColor" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetDisabledColor" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:Clicked" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetPressedColor" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:Clicked" SourceProperty="Variant" Name="Clicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetEnabledColor" SourceProperty="Color" Name="EnabledColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetDisabledColor" SourceProperty="Color" Name="DisabledColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Step_MoveUpDown/Group2D:OverlayLayout/RenderNode2D:Up/BehaviorCollection:Behaviors/Behavior:SetPressedColor" SourceProperty="Color" Name="PressedColor" Description="The color to set." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

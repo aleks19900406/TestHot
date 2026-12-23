@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="-15" VerticalGuidelines="381;17" Name="Template_BW_Slider_Scene">
+  <Group2D Name="OverlayLayout" Position="0;27">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;101}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="EcoIcon" IsRenderingEnabled="True">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 218;63;0;0}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_EcoBmp}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:Color="{Color 0.68;0.88;0;1}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <CompositeNode2D Name="SliderCustom" CompositeName="/Controls/SettingsMenuControls/SliderCustom">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/SettingsBindingSource/Slider/MaxText" dyn:BindableProperty_1="Minimum@/SettingsBindingSource/Slider/Min;Maximum@/SettingsBindingSource/Slider/Max;Variant@/SettingsBindingSource/Slider/Value" dyn:BindableProperty_3="Text@/SettingsBindingSource/Slider/MinText" dyn:BindableProperty_4="Text@/SettingsBindingSource/Slider/Unit" dyn:MaxText="" dyn:MinText="" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" ClearColor="Transparent" SequenceNumber="3000" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

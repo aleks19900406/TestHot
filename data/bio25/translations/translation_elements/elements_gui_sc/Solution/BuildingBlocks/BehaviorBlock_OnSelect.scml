@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BehaviorBlock xmlns:dyn="dyn" Name="OnSelect">
+  <BehaviorBlock.Behaviors>
+    <BehaviorGroup Name="Dependencies">
+      <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Check Control State" />
+    </BehaviorGroup>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./OnSelect/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:Check Control State}" />
+  </BehaviorBlock.Behaviors>
+  <BehaviorBlock.BehaviorBlockPropertiesDef>
+    <BehaviorBlockPropertyDefinition SourceItem="./OnSelect/BehaviorCollection:Behaviors/Behavior:Event Handler" SourceProperty="Actions" Name="Actions" Description="The set of ActionBehaviors that TriggerBehavior invokes in the even that it receives a positive response from Condition." />
+    <BehaviorBlockPropertyDefinition SourceItem="./OnSelect/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:Check Control State" SourceProperty="StateCondition" Name="StateCondition" Description="The condition the state has to fulfill." />
+  </BehaviorBlock.BehaviorBlockPropertiesDef>
+</BehaviorBlock>

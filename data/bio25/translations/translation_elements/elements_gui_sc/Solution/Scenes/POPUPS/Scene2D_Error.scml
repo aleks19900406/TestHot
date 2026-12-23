@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Error">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="240;0;1040;-1" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="18000" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/PopUps/WidePopUpFrame" Name="WidePopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="Previous" RenderOrderRank="127">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_BackBmp}" dyn:IconColor="{Color GreyLight}" dyn:BindableProperty_5="Variant@/Error/Previous/Clicked" dyn:BindableProperty="Enabled@/Error/Previous/Enabled" dyn:Enabled="{Boolean True}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 32;0;32;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Error/Previous/Visible" dyn:EnableRendering="{Boolean True}" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="Next" Rotation="180.00" RenderOrderRank="127">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_BackBmp}" dyn:IconColor="{Color GreyLight}" dyn:BindableProperty_5="Variant@/Error/Next/Clicked" dyn:BindableProperty="Enabled@/Error/Next/Enabled" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 32;0;32;0}" dyn:HorizontalAlignment="HRight" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Error/Next/Visible" dyn:EnableRendering="{Boolean True}" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/List" Name="List">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 8;4;8;4}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ElementsAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <Group2D Name="DockLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 120;20;120;20}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="BaseLineLayout">
+                <Group2D.Layout>
+                  <BaseLineLayout Name="BaseLine" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Name="Title" Style="/Resources/Fonts/BaseRegular" Text="TextId:ERROR_TITLE">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;8;0}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Name="Code">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchCode">
+                      <dyn:Texts>
+                        <String-Array>
+                          <String>00</String>
+                          <String>01</String>
+                          <String>02</String>
+                          <String>03</String>
+                          <String>04</String>
+                          <String>05</String>
+                          <String>06</String>
+                          <String>07</String>
+                          <String>08</String>
+                          <String>09</String>
+                          <String>10</String>
+                          <String>11</String>
+                          <String>12</String>
+                          <String>13</String>
+                          <String>14</String>
+                          <String>15</String>
+                          <String>16</String>
+                          <String>17</String>
+                          <String>18</String>
+                          <String>19</String>
+                          <String>20</String>
+                          <String>21</String>
+                          <String>22</String>
+                          <String>23</String>
+                          <String>24</String>
+                          <String>25</String>
+                          <String>26</String>
+                          <String>27</String>
+                          <String>28</String>
+                          <String>29</String>
+                          <String>30</String>
+                          <String>31</String>
+                          <String>32</String>
+                        </String-Array>
+                      </dyn:Texts>
+                    </Behavior>
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" Name="Service" WordWrap="True" TextAlignment="Left" Text="TextId:SETTINGS_INFO-SUPPORT_SUPPORT_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 -1;-1}" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockBottom" dyn:Margin="{MarginI 0;10;0;15}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" Name="Apology" WordWrap="True">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:DockSide="DockTop" dyn:Margin="{MarginI 0;10;0;15}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchApology">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String></String>
+                        <String>TextId:ERROR_1_DESC</String>
+                        <String>TextId:ERROR_2_DESC</String>
+                        <String>TextId:ERROR_3_DESC</String>
+                        <String>TextId:ERROR_4_DESC</String>
+                        <String>TextId:ERROR_5_DESC</String>
+                        <String>TextId:ERROR_6_DESC</String>
+                        <String>TextId:ERROR_7_DESC</String>
+                        <String>TextId:ERROR_8_DESC</String>
+                        <String>TextId:ERROR_9_DESC</String>
+                        <String>TextId:ERROR_10_DESC</String>
+                        <String>TextId:ERROR_11_DESC</String>
+                        <String>TextId:ERROR_12_DESC</String>
+                        <String>TextId:ERROR_13_DESC</String>
+                        <String></String>
+                        <String>TextId:ERROR_15_DESC</String>
+                        <String></String>
+                        <String>TextId:ERROR_17_DESC</String>
+                        <String>TextId:ERROR_18_DESC</String>
+                        <String></String>
+                        <String>TextId:ERROR_20_DESC</String>
+                        <String></String>
+                        <String>TextId:ERROR_22_DESC</String>
+                        <String></String>
+                        <String></String>
+                        <String>TextId:ERROR_25_DESC</String>
+                        <String></String>
+                        <String></String>
+                        <String></String>
+                        <String></String>
+                        <String>TextId:ERROR_30_DESC</String>
+                        <String>TextId:ERROR_31_DESC</String>
+                        <String>TextId:ERROR_32_DESC</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" Name="Resolution" TextAlignment="Left" WordWrap="True">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 -1;-1}" dyn:DockSide="DockTop" dyn:Margin="{MarginI 0;10;0;15}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchResolution">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String></String>
+                        <String>TextId:ERROR_1_SOLUTION</String>
+                        <String>TextId:ERROR_2_SOLUTION</String>
+                        <String>TextId:ERROR_3_SOLUTION</String>
+                        <String>TextId:ERROR_4_SOLUTION</String>
+                        <String>TextId:ERROR_5_SOLUTION</String>
+                        <String>TextId:ERROR_6_SOLUTION</String>
+                        <String>TextId:ERROR_7_SOLUTION</String>
+                        <String>TextId:ERROR_8_SOLUTION</String>
+                        <String>TextId:ERROR_9_SOLUTION</String>
+                        <String>TextId:ERROR_10_SOLUTION</String>
+                        <String>TextId:ERROR_11_SOLUTION</String>
+                        <String>TextId:ERROR_12_SOLUTION</String>
+                        <String>TextId:ERROR_13_SOLUTION</String>
+                        <String></String>
+                        <String>TextId:ERROR_15_SOLUTION</String>
+                        <String></String>
+                        <String>TextId:ERROR_17_SOLUTION</String>
+                        <String>TextId:ERROR_18_SOLUTION</String>
+                        <String></String>
+                        <String>TextId:ERROR_20_SOLUTION</String>
+                        <String></String>
+                        <String>TextId:ERROR_22_SOLUTION</String>
+                        <String></String>
+                        <String></String>
+                        <String>TextId:ERROR_25_SOLUTION</String>
+                        <String></String>
+                        <String></String>
+                        <String></String>
+                        <String></String>
+                        <String>TextId:ERROR_30_SOLUTION</String>
+                        <String>TextId:ERROR_31_SOLUTION</String>
+                        <String>TextId:ERROR_32_SOLUTION</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Error" dyn:BindableProperty="Variant@/Error/Id">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Error/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:StackLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:DockLayout/Group2D:BaseLineLayout/TextNode2D:Code/BehaviorCollection:Behaviors/Behavior:SwitchCode</Ref>
+          <Ref>./Error/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:StackLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:DockLayout/TextNode2D:Apology/BehaviorCollection:Behaviors/Behavior:SwitchApology</Ref>
+          <Ref>./Error/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:StackLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:DockLayout/TextNode2D:Resolution/BehaviorCollection:Behaviors/Behavior:SwitchResolution</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>12</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

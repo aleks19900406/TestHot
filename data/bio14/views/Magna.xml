@@ -1,0 +1,43 @@
+<root>
+    <resources>
+        <!--View dimensions-->
+        <integer name="view_width">480</integer>
+        <integer name="view_height">272</integer>
+          <!--Graphics dimensions-->
+        <integer name="dish_image_dim">95</integer>
+        <integer name="large_icon_dim">72</integer>
+        <!--Text dimensions-->
+        <integer name="large_font_height">45</integer>
+        <string name="some_string">blabla</string>
+    </resources>
+    
+
+    <view name="pro_menu" width="@view_width" height="@view_height">
+        <textbox name="icon" x="66" y="102" width="68" height="68" />
+        <textbox name="temp" x="208" y="118" width="65" height="35" />
+        <textbox name="icon_time" x="351" y="107" width="58" height="58" />
+        <textbox name="time" x="341" y="119" width="78" height="31" />
+        </container>
+    </view>
+  
+    <view name="settings_menu" width="@view_width" height="@view_height">
+    </view>
+   
+
+<!--
+Rules (version 0.1):
+
+1. Root tag must be <root>.
+2. Root can contain every allowed building elements from (4), <view> element and <resources> element.
+3. Allowed XML elements: building elements (4), <view>, <resources> and its elements elements (9) and <template>
+4. Supported building elements are: <container>, <inbox>, <textbox>.
+    Any <template> inside <view> must point to one of them.
+5. Building elements inside <root> are not used if they have not been linked at.
+6. Linking is achieved with element <template>.
+    Its property "link" points to the name of linking element.
+7. <view> elements names must be unique.
+8. Building elements names must be unique inside each view.
+9. Resources elements should be either <integer> or <string>.
+10. Values inside <resources> element can be accessed by @"resource_name".
+11. All property values and string resources must be snake_case.
+-->

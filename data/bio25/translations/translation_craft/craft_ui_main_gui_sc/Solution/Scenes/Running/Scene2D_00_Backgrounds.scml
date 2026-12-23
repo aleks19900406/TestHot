@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="118;24;77" Name="00_Backgrounds">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="133" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="True" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D IsRenderingEnabled="False" Name="Header">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+  <Group2D Name="Running">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="664;33" Name="StageStep">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 664;34;-664;-33}" />
+      </Group2D.LayoutProperties>
+      <Group2D Position="-7;2" Name="Container">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI -7;2;7;-2}" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="Step1">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Label="1" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;4;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior Name="RenderStep1" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D Name="Step2">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Label="2" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;4;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior Name="RenderStep2" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D Name="Step3">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Label="3" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior Name="RenderStep3" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+    <Group2D Name="Timer">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;58;3;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="BaseLineLayout">
+        <Group2D.Layout>
+          <BaseLineLayout Name="BaseLine" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="Text" Name="-">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-4;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Format String" dyn:Text="-" dyn:Style="{Ref }" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Hours">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Format String" dyn:Text="%01d:" dyn:Style="{Ref }" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Position="68;0" Name="Minutes">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Format String" dyn:Text="%02d" dyn:Style="{Ref }" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="CountdownTime">
+          <dyn:Variant>
+            <Variant TypeName="UInt64">
+              <Variant.Value>
+                <UInt64>0</UInt64>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior Name="Date Time" dyn:MinutesProcessValueBehavior="{Ref }" dyn:HoursProcessValueBehavior="{Ref }" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="FoodProbe">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;58;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="FoodProbeBigBmp">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;19;8;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref }" dyn:Color="{Color 1;1;1;0.55}" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <TextNode2D Text="Text" Name="FoodProbeTemperature">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:StretchBehavior="None" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <RenderNode2D Name="BigDisplay_glyph_degreesBmp">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;6;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushBlend" dyn:Image="{Ref }" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="ProbeTemperature" />
+        <Behavior Name="Format String" dyn:TargetNode="{Ref }" dyn:Text="%d" dyn:Style="{Ref }" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Position="136;52" Name="Humidity">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 136;58;-133;1}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="Text" Name="SavedTemperature">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:StretchBehavior="None" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <RenderNode2D Name="BigDisplay_glyph_percentageBmp">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;8;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushBlend" dyn:Image="{Ref }" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="SetHumidity" dyn:DispatchStrategy="Direct">
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior Name="Format String" dyn:TargetNode="{Ref }" dyn:Text="%d" dyn:Style="{Ref }" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Position="357.5;56" Name="SavedTemperature">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 3;58;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="Text" Position="0;0" Name="SavedTemperature">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="None" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <RenderNode2D Name="BigDisplay_glyph_degreesBmp">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;6;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushBlend" dyn:Image="{Ref }" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="SetTemperature" dyn:DispatchStrategy="Direct">
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior Name="Format String" dyn:TargetNode="{Ref }" dyn:Text="%d" dyn:Style="{Ref }" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="ProgressBar">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;123;0;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="Progressbar">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties">
+            <dyn:ProgressPercentage>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>50.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:ProgressPercentage>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D RenderOrderRank="-128" Name="Background">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="OvenAnimatedBackground">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="HighlightableIconButton">
+  <Group2D Position="0;0" Name="HighlightableIconButton">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Icon">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D IsRenderingEnabled="True" Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color 1;1;1;0.11}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" />
+            <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="Set Image" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider}" dyn:UseAsDefault="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalIconColor" dyn:PropertyProvider="{Ref ./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:NormalColor}" dyn:PropertyReference="Other" />
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color 1;1;1;0.6}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetDisabledIconColor" dyn:Color="{Color 1;1;1;0.11}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <RenderNode2D Name="Overlay">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="Set Image" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider}" dyn:UseAsDefault="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+            <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="Interpolate Value" dyn:AnimationMode="TimeBased" dyn:InterpolationTime="{UInt32 200}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowOverlay" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideOverlay" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="Property Provider" dyn:PropertyDataType="Image" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <TextNode2D Name="Text" Style="/Resources/Fonts/LABEL_XSmall">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-6;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:NormalTextColor}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalTextColor" dyn:Color="{Color 1;1;1;0.6}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetDisabledTextColor" dyn:Color="{Color 1;1;1;0.11}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalTextColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:NormalTextColor}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SetDisabledIconColor" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:NormalColor" SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:NormalTextColor" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetDisabledTextColor" SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider" SourceProperty="Image" Name="IconImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:NormalColor" SourceProperty="Color" Name="IconColor" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SetDisabledIconColor" SourceProperty="Color" Name="DisabledIconColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Margin" SourceProperty="Margin" Name="IconMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Label" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:NormalTextColor" SourceProperty="Color" Name="LabelColor" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetDisabledTextColor" SourceProperty="Color" Name="DisabledLabelColor" Description="The color to set." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./HighlightableIconButton/BehaviorCollection:Behaviors/Behavior:Fade</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnReleased">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./HighlightableIconButton/BehaviorCollection:Behaviors/Behavior:Unfade</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Fade" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.80</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Unfade" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="CheckDisabled" dyn:State="Enabled" dyn:StateCondition="ChangedToFalse" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnEnable" dyn:Condition="{Ref ./HighlightableIconButton/BehaviorCollection:Behaviors/Behavior:CheckEnabled}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:ShowOverlay</Ref>
+          <Ref>./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SetNormalIconColor</Ref>
+          <Ref>./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetNormalTextColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnDisable" dyn:Condition="{Ref ./HighlightableIconButton/BehaviorCollection:Behaviors/Behavior:CheckDisabled}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:HideOverlay</Ref>
+          <Ref>./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SetDisabledIconColor</Ref>
+          <Ref>./HighlightableIconButton/Group2D:HighlightableIconButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetDisabledTextColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="CheckEnabled" dyn:State="Enabled" />
+  </Composite2D.Behaviors>
+</Composite2D>

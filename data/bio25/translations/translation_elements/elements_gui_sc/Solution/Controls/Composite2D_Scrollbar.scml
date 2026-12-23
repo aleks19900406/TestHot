@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="Scrollbar" CreateDefaultEventHandler="False">
+  <RenderNode2D Name="Background">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_ScrollbarBmp}" dyn:Filter="NearestFilter" dyn:Color="{Color GreyMiddle}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <RenderNode2D Name="Handle">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_ScrollbarBmp}" dyn:Filter="NearestFilter" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ScrollbarBehavior" Name="Scrollbar" />
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Scrollbar/BehaviorCollection:Behaviors/Behavior:Scrollbar" SourceProperty="ScrollDirection" Name="ScrollDirection" Description="The direction in which the ListBehavior scrolls. By default it is configured as a vertical scrollbar." />
+    <CompositePropertyDefinition SourceItem="./Scrollbar/BehaviorCollection:Behaviors/Behavior:Scrollbar" SourceProperty="ScrollbarVisibility" Name="ScrollbarVisibility" Description="Configure the visibility of the scrollbar. By default it is set to Automatic which will determine the visibility based on the actual content." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

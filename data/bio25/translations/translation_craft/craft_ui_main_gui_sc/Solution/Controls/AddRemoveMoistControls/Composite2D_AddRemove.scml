@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="AddRemove">
+  <Group2D Position="0;0" Name="Unit_1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 210;60}" dyn:Margin="{MarginI 2;0;2;0}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsRenderingEnabled="True" Name="background">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 797979}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <CompositeNode2D Name="button_activate" CompositeName="../ButtonControls/Button_core_Toggle_logic">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0;0;0;0}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 120;44}" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ContentOverlayLayoutAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <Group2D IsRenderingEnabled="True" Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Icon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/PLUS_SETTINGS_PROGRAM_SCREEN/Icon_plussetting_-moistureBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D IsRenderingEnabled="True" Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D IsRenderingEnabled="True" Name="Group">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;44}" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1920}" dyn:ItemSize="{Vector2 120;44}" TemplateName="/#Config/Behavior:PickerBehavior">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>60</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>86000</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>60</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <CompositeNode2D Name="button_deactivate" CompositeName="../ButtonControls/Button_core_Toggle_logic">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0;0;0;0}" dyn:BackgroundColorEnabled="{Color 0;0;0;0}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ContentOverlayLayoutAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <RenderNode2D Name="Icon_cancle">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 8;8;8;8}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_CROSSBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+          </Anchor2D>
+          <CompositeNode2D.Behaviors>
+            <Behavior Name="Check Click" TemplateName="/#Config/Behavior:ClickConditionBehavior" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:EnableRendering="{Boolean False}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Composite2D>

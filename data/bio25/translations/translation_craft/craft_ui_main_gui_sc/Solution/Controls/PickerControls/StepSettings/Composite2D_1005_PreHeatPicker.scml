@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="1005_PreHeatPicker">
+  <CompositeNode2D Name="BgIconText_Enlargeable" CompositeName="./1008_BgIconText_Enlargeable">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:HorizontalAlignment="HStretch" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;2;0;2}" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./1005_PreHeatPicker/CompositeNode2D:BgIconText_Enlargeable}" />
+  </Composite2D.Behaviors>
+</Composite2D>

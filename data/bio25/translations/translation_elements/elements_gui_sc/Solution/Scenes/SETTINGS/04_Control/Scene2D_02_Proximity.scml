@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="02_Proximity">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="253" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="24;13" Name="Settings3List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D IsRenderingEnabled="True" Name="ProximityElement" CompositeName="/Controls/Settings/SettingsListElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean False}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Settings/TitledToggleButton" Name="TitledToggleButton">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Settings/Control/Proximity/ProximitySensor/State" dyn:Text="TextId:SETTINGS_CONTROL_PROXIMITY_SETTING_TITLE" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D Name="DockLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" dyn:Size="{Vector2 557;-1}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/LABEL_Medium" Name="ProximityValue">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:DockSide="DockLeft" dyn:Margin="{MarginI 20;0;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Status/ProximityValue">
+                    <dyn:Variant>
+                      <Variant TypeName="Int32">
+                        <Variant.Value>
+                          <Int32>0</Int32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./02_Proximity/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:ProximityElement/Anchor2D:ContentAnchor/Group2D:StackLayout/Group2D:DockLayout/TextNode2D:ProximityValue/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="Value: %d" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/LABEL_Medium" Text="Value: " Name="UserDistance">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:DockSide="DockRight" dyn:HorizontalAlignment="HRight" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Status/UserDistance">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./02_Proximity/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:ProximityElement/Anchor2D:ContentAnchor/Group2D:StackLayout/Group2D:DockLayout/TextNode2D:UserDistance/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>No user</String>
+                        <String>Distant user</String>
+                        <String>Close user</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Status/DeveloperView" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D IsRenderingEnabled="True" Name="InfoTabElement" CompositeName="/Controls/Settings/SettingsListElement">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+              <Anchor2D Name="ContentAnchor">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+                <CompositeNode2D Scale="1.001873;0.984516" Name="Infotab" CompositeName="/Controls/Settings/Setting3Info">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_CONTROL_PROXIMITY_SETTING_DESC" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Anchor2D>
+              <Anchor2D Name="SplitterAnchor">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+              </Anchor2D>
+            </CompositeNode2D>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Settings/Control/Proximity/ProximitySensor/State" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="DistantUserElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/UserDetectionDropDown" Name="UserDetectionDropDown">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:SETTINGS_CONTROL_PROXIMITY_LONGER_TITLE" dyn:Info="TextId:SETTINGS_CONTROL_PROXIMITY_LONGER_DESC" dyn:BindableProperty_3="Variant@/Settings/Control/Proximity/LongerChangeDisplay/ControlLongerChangeDisplay/Selected" dyn:BindableProperty_7="Variant@/Settings/Control/Proximity/LongerChangeDisplay/ControlLongerChangeDisplay/Selected" dyn:BindableProperty_8="Variant@/Settings/Control/Proximity/LongerChangeDisplay/ControlLongerChangeDisplay/Selected" dyn:BindableProperty_9="Variant@/Settings/Control/Proximity/LongerChangeDisplay/ControlLongerChangeDisplay/Selected" dyn:BindableProperty_4="Variant@/Settings/Control/Proximity/LongerChangeLight/ControlLongerChangeLight/Selected" dyn:BindableProperty_5="Variant@/Settings/Control/Proximity/LongerChangeLight/ControlLongerChangeLight/Selected" dyn:BindableProperty_6="Variant@/Settings/Control/Proximity/LongerChangeLight/ControlLongerChangeLight/Selected" dyn:LabelDisplayChange="TextId:SETTINGS_CONTROL_PROXIMITY_DISPLAY" dyn:LabelLightChange="TextId:SETTINGS_CONTROL_PROXIMITY_LIGHT" dyn:DisplayLightChange="{Boolean True}">
+                <dyn:SelectedScreen_1>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedScreen_1>
+                <dyn:SelectedScreen_2>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedScreen_2>
+                <dyn:SelectedScreen_3>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedScreen_3>
+                <dyn:SelectedScreenValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedScreenValue>
+                <dyn:SelectedLightValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedLightValue>
+                <dyn:SelectedLight_1>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedLight_1>
+                <dyn:SelectedLight_2>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedLight_2>
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>421</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+                <dyn:ConditionValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>421</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;-1}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <CompositeNode2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/04_Control/02_Proximity/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DistantDisplayElement" Position="0;0" Name="DistantDisplayElementLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/04_Control/02_Proximity/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DistantDisplayElement}" />
+        </CompositeNode2D.EditorLayouts>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="" dyn:EnableRendering="{Boolean False}" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="CloseUserElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/UserDetectionDropDown" Name="UserDetectionDropDown">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:SETTINGS_CONTROL_PROXIMITY_SHORTER_TITLE" dyn:Info="TextId:SETTINGS_CONTROL_PROXIMITY_SHORTER_DESC" dyn:BindableProperty_3="Variant@/Settings/Control/Proximity/ShorterChangeDisplay/ControlShorterChangeDisplay/Selected" dyn:BindableProperty_7="Variant@/Settings/Control/Proximity/ShorterChangeDisplay/ControlShorterChangeDisplay/Selected" dyn:BindableProperty_8="Variant@/Settings/Control/Proximity/ShorterChangeDisplay/ControlShorterChangeDisplay/Selected" dyn:BindableProperty_9="Variant@/Settings/Control/Proximity/ShorterChangeDisplay/ControlShorterChangeDisplay/Selected" dyn:BindableProperty_4="Variant@/Settings/Control/Proximity/ShorterChangeLight/ControlShorterChangeLight/Selected" dyn:BindableProperty_5="Variant@/Settings/Control/Proximity/ShorterChangeLight/ControlShorterChangeLight/Selected" dyn:BindableProperty_6="Variant@/Settings/Control/Proximity/ShorterChangeLight/ControlShorterChangeLight/Selected" dyn:LabelDisplayChange="TextId:SETTINGS_CONTROL_PROXIMITY_DISPLAY" dyn:LabelLightChange="TextId:SETTINGS_CONTROL_PROXIMITY_LIGHT" dyn:DisplayLightChange="{Boolean True}">
+                <dyn:SelectedScreen_1>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>2</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedScreen_1>
+                <dyn:SelectedScreen_2>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>2</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedScreen_2>
+                <dyn:SelectedScreen_3>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>2</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedScreen_3>
+                <dyn:SelectedScreenValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>2</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedScreenValue>
+                <dyn:SelectedLightValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedLightValue>
+                <dyn:SelectedLight_1>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedLight_1>
+                <dyn:SelectedLight_2>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectedLight_2>
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>422</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+                <dyn:ConditionValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>422</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;-1}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <CompositeNode2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/04_Control/02_Proximity/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DistantDisplayElement_1" Position="0;0" Name="DistantDisplayElementLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/04_Control/02_Proximity/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DistantDisplayElement_1}" />
+        </CompositeNode2D.EditorLayouts>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="" dyn:EnableRendering="{Boolean False}" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

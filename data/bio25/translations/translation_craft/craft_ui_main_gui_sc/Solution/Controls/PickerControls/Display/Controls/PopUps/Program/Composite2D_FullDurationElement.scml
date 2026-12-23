@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="FullDurationElement" CreateDefaultEventHandler="False">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="0;0" Name="DockLayout">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="BitmapNode">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;8;6;0}" dyn:DockSide="DockLeft" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/ICONS/SMALL/Nummeric_clockBmp}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior Name="Provide Color" dyn:Color="{Color Accent_Ambar}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="Text" Name="HundredThousands">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="0" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="HThSetWhiteColor" dyn:Color="{Color Accent_Ambar}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="HThSetNormalColor" dyn:Color="{Color 707070}" />
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatHundredThousands" dyn:Text="%d" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="TenThousands">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="0" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatTenThousands" dyn:Text="%d" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="TThSetWhiteColor" dyn:Color="{Color Accent_Ambar}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="TThSetNormalColor" dyn:Color="{Color 707070}" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Colon_1">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 1;0;1;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 707070}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text=":" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="HSetNormalColor" dyn:Color="{Color 707070}" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Thousands">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="0" dyn:Style="{Ref /TextStyles/GothicRegular32}" TemplateName="/#Config/Behavior:TextBehavior" />
+            <Behavior Name="FormatThousands" dyn:Text="%d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            <Behavior Name="ThSetNormalColor" dyn:Color="{Color 707070}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="ThSetWhiteColor" dyn:Color="{Color Accent_Ambar}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Hundreds">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="0" dyn:Style="{Ref /TextStyles/GothicRegular32}" TemplateName="/#Config/Behavior:TextBehavior" />
+            <Behavior Name="FormatHundreds" dyn:Text="%d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            <Behavior Name="HSetNormalColor" dyn:Color="{Color 707070}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="HSetWhiteColor" dyn:Color="{Color Accent_Ambar}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Colon">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 1;0;1;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 707070}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text=":" dyn:Style="{Ref /TextStyles/GothicRegular32}" TemplateName="/#Config/Behavior:TextBehavior" />
+            <Behavior Name="HSetNormalColor" dyn:Color="{Color 707070}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Tens" Style="/TextStyles/GothicRegular32">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="0" dyn:Style="{Ref /TextStyles/GothicRegular32}" TemplateName="/#Config/Behavior:TextBehavior" />
+            <Behavior Name="Provide Color" dyn:Color="{Color 0.5843;0.5843;0.5843;1}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+            <Behavior Name="FormatTens" dyn:Text="%d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            <Behavior Name="TSetWhiteColor" dyn:Color="{Color Accent_Ambar}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="TSetNormalColor" dyn:Color="{Color 707070}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Ones">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="3" dyn:Style="{Ref /TextStyles/GothicRegular32}" TemplateName="/#Config/Behavior:TextBehavior" />
+            <Behavior Name="Provide Color" dyn:Color="{Color 1;1;1;1}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+            <Behavior Name="FormatOnes" dyn:Text="%d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            <Behavior Name="OSetNormalColor" dyn:Color="{Color 707070}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="OSetWhiteColor" dyn:Color="{Color Accent_Ambar}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Unit">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 5;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="H:M" dyn:Style="{Ref /TextStyles/Base-regular}" TemplateName="/#Config/Behavior:TextBehavior" />
+            <Behavior Name="Provide Color" dyn:Color="{Color Accent_Ambar}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+            <Behavior Name="SetFormatHM" TemplateName="/#Config/Behavior:TextActionBehavior" dyn:Text="TextId:TIME_INDICATION_HMS" />
+            <Behavior Name="SetFormatMS" TemplateName="/#Config/Behavior:TextActionBehavior" dyn:Text="TextId:TIME_INDICATION_MS" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D Name="Range">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Min">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Text="Text" Name="Hours">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="Provide Color" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+              <Behavior Name="FormatHours" dyn:Text="%02d:" dyn:Style="{Ref /TextStyles/Base-regular}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+              <Behavior Name="EnableHoursMin" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="DisableHoursMin" dyn:Visible="{Boolean False}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Text="Text" Name="Minutes">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="Provide Color" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+              <Behavior Name="FormatMinutes" dyn:Text="%02d" dyn:Style="{Ref /TextStyles/Base-regular}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Text="Text" Name="Seconds">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="Provide Color" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+              <Behavior Name="DisableSecondsMin" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="EnableSecondsMin" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="FormatSeconds" dyn:Text=":%02d" dyn:Style="{Ref /TextStyles/Base-regular}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <Group2D.Behaviors>
+            <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>13556</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior Name="Date Time" dyn:SecondsProcessValueBehavior="{Ref ./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" dyn:MinutesProcessValueBehavior="{Ref ./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:HoursProcessValueBehavior="{Ref ./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" dyn:TimeZoneCorrection="{Boolean False}" dyn:ShowSeconds="{Boolean False}" TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Text="Text" Name="-">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="-" dyn:Style="{Ref /TextStyles/Base-regular}" TemplateName="/#Config/Behavior:TextBehavior" />
+            <Behavior Name="Provide Color" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D Name="Max">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Text="Text" Name="Hours">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="Provide Color" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+              <Behavior Name="FormatHours" dyn:Text="%02d:" dyn:Style="{Ref /TextStyles/Base-regular}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+              <Behavior Name="EnableHoursMax" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="DisableHoursMax" dyn:Visible="{Boolean False}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Text="Text" Name="Minutes">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="Provide Color" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+              <Behavior Name="FormatMinutes" dyn:Text="%02d" dyn:Style="{Ref /TextStyles/Base-regular}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Text="Text" Name="Seconds">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="Provide Color" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+              <Behavior Name="Enable Rendering" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="DisableSecondsMax" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="EnableSecondsMax" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="FormatSeconds" dyn:Text=":%02d" dyn:Style="{Ref /TextStyles/Base-regular}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <Group2D.Behaviors>
+            <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+                  <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>86426</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior Name="Clock" dyn:SecondsProcessValueBehavior="{Ref ./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" dyn:MinutesProcessValueBehavior="{Ref ./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" TemplateName="/#Config/Behavior:ClockProcessValueBehavior" />
+            <Behavior Name="Arithmetic Operation" dyn:Operation="Division" dyn:OutputType="Int32Value" TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Operand>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>3600</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Operand>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior Name="Actions On Value Event" dyn:Condition="{Ref ./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:IsHM}" TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior">
+          <dyn:TrueActions>
+            <Ref-Array>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:EnableHoursMin</Ref>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:DisableSecondsMin</Ref>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:EnableHoursMax</Ref>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:DisableSecondsMax</Ref>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:SetFormatHM</Ref>
+            </Ref-Array>
+          </dyn:TrueActions>
+          <dyn:FalseActions>
+            <Ref-Array>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:DisableHoursMin</Ref>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:EnableSecondsMin</Ref>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:DisableHoursMax</Ref>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:EnableSecondsMax</Ref>
+              <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:SetFormatMS</Ref>
+            </Ref-Array>
+          </dyn:FalseActions>
+        </Behavior>
+        <Behavior Name="IsHM" dyn:ConditionOperator="Equal" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CalculateHundreds</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CalculateTens</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CalculateOnes</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ActionOnGreaterThan0</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CalculateThousands</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CalculateTenThousands</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:CalculateHundredThousands</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Minimum>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Int32" />
+            </Optional.Value>
+          </Optional>
+        </dyn:Minimum>
+        <dyn:Maximum>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>999999</Int32>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:Maximum>
+        <dyn:Variant>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>48</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="CalculateHundreds" dyn:Operation="Division" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event_1</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>100</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="CalculateTens" dyn:Operation="Division" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation_3</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event_2</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>10</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="CalculateOnes" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Ones/BehaviorCollection:Behaviors/Behavior:FormatOnes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>10</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation_3" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Tens/BehaviorCollection:Behaviors/Behavior:FormatTens</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>10</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event_1" dyn:Condition="{Ref ./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value_1}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Hundreds/BehaviorCollection:Behaviors/Behavior:HSetWhiteColor</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Hundreds/BehaviorCollection:Behaviors/Behavior:HSetNormalColor</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event_2" dyn:Condition="{Ref ./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value_1}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Tens/BehaviorCollection:Behaviors/Behavior:TSetWhiteColor</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Tens/BehaviorCollection:Behaviors/Behavior:TSetNormalColor</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ActionOnGreaterThan0" dyn:Condition="{Ref ./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value_1}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Ones/BehaviorCollection:Behaviors/Behavior:OSetWhiteColor</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Ones/BehaviorCollection:Behaviors/Behavior:OSetNormalColor</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_1">
+        <dyn:ConditionValue>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>0</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="CalculateThousands" dyn:Operation="Division" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Thousands/BehaviorCollection:Behaviors/Behavior:FormatThousands</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event_3</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation_4</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>1000</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event_3" dyn:Condition="{Ref ./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Thousands/BehaviorCollection:Behaviors/Behavior:ThSetWhiteColor</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Thousands/BehaviorCollection:Behaviors/Behavior:ThSetNormalColor</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value">
+        <dyn:ConditionValue>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>0</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Hundreds/BehaviorCollection:Behaviors/Behavior:FormatHundreds</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>10</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./FullDurationElement}" dyn:EventDispatchStrategy="Direct">
+        <dyn:Value>
+          <Variant TypeName="String" />
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="CalculateTenThousands" dyn:Operation="Division" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event_4</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation_1</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>10000</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event_4" dyn:Condition="{Ref ./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value_2}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:TenThousands/BehaviorCollection:Behaviors/Behavior:TThSetWhiteColor</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:TenThousands/BehaviorCollection:Behaviors/Behavior:TThSetNormalColor</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_2">
+        <dyn:ConditionValue>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>0</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation_1" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:TenThousands/BehaviorCollection:Behaviors/Behavior:FormatTenThousands</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>10</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="CalculateHundredThousands" dyn:Operation="Division" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event_5</Ref>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation_2</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>100000</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event_5" dyn:Condition="{Ref ./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value_3}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:HundredThousands/BehaviorCollection:Behaviors/Behavior:HThSetWhiteColor</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:HundredThousands/BehaviorCollection:Behaviors/Behavior:HThSetNormalColor</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_3">
+        <dyn:ConditionValue>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>0</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation_2" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:HundredThousands/BehaviorCollection:Behaviors/Behavior:FormatHundredThousands</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>10</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation_4" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+        <dyn:Operand>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>10</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:StackLayout/TextNode2D:Thousands/BehaviorCollection:Behaviors/Behavior:FormatThousands</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./FullDurationElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="InputValue" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Min/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Min" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Range/Group2D:Max/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Max" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./FullDurationElement/Group2D:OverlayLayout/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="TimeFormat" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Forward Value" dyn:TargetNode="{Ref ./FullDurationElement/Group2D:OverlayLayout}" TemplateName="/#Config/Behavior:ForwardValueBehavior" />
+    <Behavior Name="Value_1" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Variant>
+        <Variant TypeName="String">
+          <Variant.Value>
+            <String>0</String>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="Edit Numeric Text Behavior" dyn:InputText="" dyn:MaxNumberLength="{UInt16 6}" TemplateName="/#Config/Behavior:EditNumericTextBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./FullDurationElement/BehaviorCollection:Behaviors/Behavior:Value_1</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior Name="Handle Control State" dyn:Focusable="{Boolean False}" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

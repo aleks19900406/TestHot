@@ -1,0 +1,858 @@
+import os
+import xlrd
+from tester.helpers.fileio import (
+    file_by_tag_and_extension,
+    sheet_by_tag,
+    tabular_sheet_to_dict,
+)
+from bio21Prem.G800 import dc,test_base_factory
+from lib.steam_menu import steam_menu_nodes
+from bio21Prem.data import SUPPORTED_MODELS
+from bio21Prem.data import SELECT_EXECUTOR, TEMP_RANGE,DATA_ROOT
+from time import sleep
+from lib.meat_probe_reading import read_meat_probe_temp
+from random import randint
+
+from time import time
+import numpy as np
+from types import MethodType
+from tester.helpers.unittest_addons import (
+    TestCase,
+    create_test_case,
+    get_module,
+    get_parametrized_methods_array,
+    register_module_class,
+)
+from tester._device._bio21_prem._device import _Bio21PremBase
+from typing import Callable, cast
+from tester._doc._bio21Prem import Bio21Prem
+from bio21Prem.G800 import DIGITAL_BOX_PATH,PARAMETER_PATH_G800
+OVEN_TYPE = dc.Type.G800
+OVEN_BRAND = dc.Brand.DEFAULT
+OVEN_MODEL = dc.Model.MF_60
+device_G800 = True
+AllLevels = ['normal','minus','plus']
+doc = Bio21Prem(OVEN_TYPE,OVEN_MODEL,OVEN_BRAND)
+device_G800 = True
+doc.configure(DATA_ROOT)
+power_meddle = ['180','360','600','750']
+def digital_box_heaters_G800():  # get the program temperature from excel
+    file_path = file_by_tag_and_extension(
+        DIGITAL_BOX_PATH, "digital_box_in_out", "xlsx"
+    )
+    wb = xlrd.open_workbook(file_path)
+    ws = wb.sheet_by_index(sheet_by_tag(wb, 'G800'))
+    get_parameters = tabular_sheet_to_dict(ws)
+    return get_parameters
+
+def program_proBake(self):  # get the program temperature from excel
+    file_path = file_by_tag_and_extension(
+        PARAMETER_PATH_G800, "Pro_menu", "xlsx"
+    )
+    wb = xlrd.open_workbook(file_path)
+    ws = wb.sheet_by_index(sheet_by_tag(wb,self.tester.device.model_str))
+    get_temp = tabular_sheet_to_dict(ws)
+    return get_temp
+
+from bio21Prem.data import NO_MEAT_PROBE_MODEL
+
+def model_has_meat_probe(self):
+    return self.model not in NO_MEAT_PROBE_MODEL
+
+def program_meat_probe(self):  # get the program temperature from excel
+    file_path = file_by_tag_and_extension(
+        PARAMETER_PATH_G800, "meat_probe", "xlsx"
+    )
+    wb = xlrd.open_workbook(file_path)
+    ws = wb.sheet_by_index(sheet_by_tag(wb,'probe'))
+    get_temp = tabular_sheet_to_dict(ws)
+    return get_temp
+
+def program_extraBake(self):  # get the program temperature from excel
+    file_path = file_by_tag_and_extension(
+        PARAMETER_PATH_G800, "Extras", "xlsx"
+    )
+    wb = xlrd.open_workbook(file_path)
+    ws = wb.sheet_by_index(sheet_by_tag(wb,self.tester.device.model_str))
+    get_temp = tabular_sheet_to_dict(ws)
+    return get_temp
+
+def program_cleaning(self):  # get the program temperature from excel
+    file_path = file_by_tag_and_extension(
+        PARAMETER_PATH_G800, "cleaning", "xlsx"
+    )
+    wb = xlrd.open_workbook(file_path)
+    ws = wb.sheet_by_index(sheet_by_tag(wb,self.tester.device.model_str))
+    get_temp = tabular_sheet_to_dict(ws)
+    return get_temp
+
+def program_steam(self):  # get the program temperature from excel
+    file_path = file_by_tag_and_extension(
+        PARAMETER_PATH_G800, "steam", "xlsx"
+    )
+    wb = xlrd.open_workbook(file_path)
+    ws = wb.sheet_by_index(sheet_by_tag(wb,self.tester.device.model_str))
+    get_temp = tabular_sheet_to_dict(ws)
+    return get_temp
+
+def program_microwave(self):  # get the program temperature from excel
+    file_path = file_by_tag_and_extension(
+        PARAMETER_PATH_G800, "Microwave", "xlsx"
+    )
+    wb = xlrd.open_workbook(file_path)
+    ws = wb.sheet_by_index(sheet_by_tag(wb,self.tester.device.model_str))
+    get_temp = tabular_sheet_to_dict(ws)
+    return get_temp
+
+
+def check_all_system_prerunning_manual(self,all_programs,node):
+    setTemperature= "0"
+    setPower= "0"
+    setTime= "0"
+    if node.name.replace('str','') =='SubLargeGrill1':
+        for lang in self.tester.doc.languages:
+            self.tester.device.setLanguages(self.tester.doc.languages.index(lang))
+            Temperature_check.proposed_intensity(self, node.name.replace('str',''),lang=lang,image_area='manual_menu')
+        self.tester.device.encoder[0].rotate(-1)
+        self.rotate_left(3)
+        self.tester.device.encoder[0].rotate(1)
+        for lang in self.tester.doc.languages:
+            self.tester.device.setLanguages(self.tester.doc.languages.index(lang))
+            Temperature_check.minimum_intensity(self, node.name.replace('str',''),lang=lang,image_area='manual_menu')
+        self.tester.device.encoder[0].rotate(-1)
+        self.rotate_right(3)
+        self.tester.device.encoder[0].rotate(1)
+        for lang in self.tester.doc.languages:
+            self.tester.device.setLanguages(self.tester.doc.languages.index(lang))
+            Temperature_check.maximum_intensity(self, node.name.replace('str',''),lang=lang,image_area='manual_menu')
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN'))
+        # one step back from the maximum: the program is started on medium
+        self.tester.device.encoder[0].rotate(-1)
+        self.rotate_left(1)
+        self.tester.device.encoder[0].rotate(1)
+        self.tester.device.encoder[0].rotate(1)
+        Time_check.max_time_high(self, node.name.replace('str',''), all_programs,image_area='time')
+        im = self.grab_image(set_exposure=-7)
+        setTemperature = self.get_text(self.crop_image(im,['manual_menu','temp']))
+        setTime = self.get_text(self.crop_image(im,['manual_menu','time']))
+            
+    elif node.name.replace('str','') =='SubMicrowave1': # to do
+        Temperature_check.proposed_MW(self, node.name.replace('str',''), all_programs,image_area='power')
+        Time_check.proposed(self, node.name.replace('str',''), all_programs,image_area='time')
+        self.tester.device.encoder[0].rotate(-1)
+        self.rotate_left(6)
+        self.tester.device.encoder[0].rotate(1)
+        Temperature_check.minimum_MW(self, node.name.replace('str',''), all_programs,image_area='power_min')
+        Time_check.minimum(self, node.name.replace('str',''), all_programs,image_area='time')
+        Temperature_check.power_middle(self, node.name.replace('str',''), all_programs,image_area='power')
+        self.rotate_right(10)
+        Temperature_check.maximum_MW(self, node.name.replace('str',''), all_programs,image_area='power_max')
+        self.tester.device.encoder[0].rotate(-1)
+        Time_check.maximum(self, node.name.replace('str',''), all_programs,image_area='time')
+        self.rotate_left(randint(3,20))
+        self.tester.device.encoder[0].rotate(1)
+        self.rotate_left(randint(1,3))
+        self.tester.device.encoder[0].rotate(1)
+        im = self.grab_image(set_exposure=-7)
+        setPower = self.get_text(self.crop_image(im,['manual_menu','power']))
+        setTime = self.get_text(self.crop_image(im,['manual_menu','time']))
+    elif node.name.replace('str','') =='SubHotAirMicrowave1' or node.name.replace('str','') =='SubMicroLargeGrillFan1': # to do
+        Temperature_check.proposed_MW(self, node.name.replace('str',''), all_programs,image_area='power')
+        Temperature_check.proposed(self, node.name.replace('str',''), all_programs,image_area='temp_mw')
+        self.tester.device.encoder[0].rotate(-1)
+        self.rotate_left(6)
+        self.tester.device.encoder[0].rotate(1)
+        Temperature_check.minimum_MW(self, node.name.replace('str',''), all_programs,image_area='power_min')
+        self.tester.device.encoder[0].rotate(1)
+        Temperature_check.minimum_combo(self, node.name.replace('str',''), all_programs,image_area='temp_min_mw')
+        self.tester.device.encoder[0].rotate(1)
+        Temperature_check.power_middle_combo(self, node.name.replace('str',''), all_programs,image_area='power')
+        #self.tester.device.encoder[0].rotate(1)
+        self.rotate_right(6)
+        Temperature_check.maximum_MW(self, node.name.replace('str',''), all_programs,image_area='power')
+        self.tester.device.encoder[0].rotate(-1)
+        Temperature_check.maximum_combo(self, node.name.replace('str',''), all_programs,image_area='temp_mw')
+        self.rotate_left(randint(3,20))
+        self.tester.device.encoder[0].rotate(1)
+        self.rotate_right(randint(1,3))
+        self.tester.device.encoder[0].rotate(1)
+        im = self.grab_image(set_exposure=-7)
+        setTemperature = self.get_text(self.crop_image(im,['manual_menu','temp_mw']))
+        setPower = self.get_text(self.crop_image(im,['manual_menu','power']))
+        Time_check.max_time_high(self, node.name.replace('str',''), all_programs,image_area='time')
+        self.rotate_left(randint(3,20))
+        im = self.grab_image(set_exposure=-7)
+        setTime = self.get_text(self.crop_image(im,['manual_menu','time']))
+
+    else:
+        Temperature_check.proposed(self, node.name.replace('str',''), all_programs,image_area='temp_begin')
+        #self.tester.device.encoder[0].rotate(1)
+        if node.name.replace('str','') !='SubSteam1':
+            #self.tester.device.encoder[0].rotate(1)
+            self.set_temperature(TEMP_RANGE,node.name,device_G800)
+        Time_check.max_time_high(self, node.name.replace('str',''), all_programs,image_area='time')
+        if node.name.replace('str','') !='SubSteam1':
+            self.tester.device.encoder[0].rotate(1)
+            self.rotate_right(1)
+            Time_check.max_time_low(self, node.name.replace('str',''), all_programs,image_area='time')
+            if node.name.replace('str','') =='SubECOHotAir1':
+                Temperature_check.minimum(self, node.name.replace('str',''), all_programs,image_area='temp')
+            else:
+                Temperature_check.minimum(self, node.name.replace('str',''), all_programs,image_area='temp_min')
+            Temperature_check.maximum(self, node.name.replace('str',''), all_programs,image_area='temp')
+            self.rotate_left(randint(3,20))
+            self.tester.device.encoder[0].rotate(-1)
+        self.rotate_left(randint(10,20))
+        self.tester.device.encoder[0].rotate(-1)
+        im = self.grab_image(set_exposure=-7)
+        setTemperature = self.get_text(self.crop_image(im,['manual_menu','temp']))
+        setTime = self.get_text(self.crop_image(im,['manual_menu','time']))
+    return setTemperature,setPower,setTime
+
+def check_all_system_manual_running(self,node,system_heaters,setTemperature,setPower,setTime):
+    if node.name.replace('str','') =='SubLargeGrill1':
+        self.check_all_heaters(node.name.replace('str',''), system_heaters) # check preheat heaters
+        self.tester.device.encoder[0].rotate(-2)
+        self.rotate_left(3)
+        sleep(3)
+        for lang in self.tester.doc.languages:
+            self.tester.device.setLanguages(self.tester.doc.languages.index(lang))
+            Temperature_check.minimum_intensity(self, node.name.replace('str',''),lang=lang,image_area='running_menu')
+        self.tester.device.encoder[0].rotate(-2)
+        self.rotate_right(1)
+        sleep(3)
+        for lang in self.tester.doc.languages:
+            self.tester.device.setLanguages(self.tester.doc.languages.index(lang))
+            Temperature_check.proposed_intensity(self, node.name.replace('str',''),lang=lang,image_area='running_menu')
+        self.tester.device.encoder[0].rotate(-2)
+        self.rotate_right(1)
+        sleep(3)
+        for lang in self.tester.doc.languages:
+            self.tester.device.setLanguages(self.tester.doc.languages.index(lang))
+            Temperature_check.maximum_intensity(self, node.name.replace('str',''),lang=lang,image_area='running_menu')
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN'))
+    
+    elif node.name.replace('str','') =='SubMicrowave1':
+        im = self.grab_image(set_exposure=-7)
+        self.compare_text("Power running mode",self.crop_image(im,['running_menu','power']),setTemperature,node.name.replace('str',''))
+        self.compare_text("Time running mode",self.crop_image(im,['running_menu','time']),setTime,node.name.replace('str',''))
+
+    elif node.name.replace('str','') =='SubHotAirMicrowave1' or node.name.replace('str','') ==' SubMicroLargeGrillFan1':
+        im = self.grab_image(set_exposure=-7)
+        self.compare_text("Temp running mode",self.crop_image(im,['running_menu','temp']),setTemperature,node.name.replace('str',''))
+        self.tester.device.button[13].push()
+        im = self.grab_image(set_exposure=-7)
+        self.compare_text("Power running mode",self.crop_image(im,['running_menu','power']),setPower,node.name.replace('str',''))
+        self.compare_text("Time running mode",self.crop_image(im,['running_menu','time']),setTime,node.name.replace('str',''))
+    
+    elif node.name.replace('str','') =='SubSousVide1':
+        im = self.grab_image(set_exposure=-7)
+        self.compare_text("Temp running mode",self.crop_image(im,['running_menu','temp_min']),setTemperature,node.name.replace('str',''))
+        self.compare_text("Time running mode",self.crop_image(im,['running_menu','time']),setTime,node.name.replace('str',''))
+    
+    else:
+        im = self.grab_image(set_exposure=-7)
+        self.compare_text("Temp running mode",self.crop_image(im,['running_menu','temp']),setTemperature,node.name.replace('str',''))
+        self.compare_text("Time running mode",self.crop_image(im,['running_menu','time']),setTime,node.name.replace('str',''))
+    self.check_all_heaters(node.name.replace('str',''), system_heaters) # check preheat heaters
+    #self.tester.device.button[11].push()
+    #self.tester.device.encoder[0].push()
+    sleep(1)
+    """if node.name.replace('str','') !='SubMicrowave1':
+        self.tester.device.button[8].push()
+        self.tester.device.encoder[0].rotate(-70)
+        self.tester.device.encoder[0].push()"""
+    #sleep(1)
+    #self.rotate_right(1)
+class Temperature_check():  # compere readed temperature with documentation
+    
+    def power_middle(self, program_doc, set_temp,image_area):
+        self.tester.device.encoder[0].rotate(-1)
+        for change_power in power_meddle:
+            self.rotate_right(1)
+            im = self.grab_image(set_exposure=-7)
+            self.compare_text(f"Power meddle {change_power}W",self.crop_image(im,['manual_menu',image_area]),change_power,program_doc)
+    
+    def power_middle_combo(self, program_doc, set_temp,image_area):
+        for change_power in power_meddle[:3]:
+            self.rotate_right(1)
+            im = self.grab_image(set_exposure=-7)
+            self.compare_text(f"Power meddle {change_power}W",self.crop_image(im,['manual_menu',image_area]),change_power,program_doc)
+
+    def proposed_MW(self, program_doc, set_temp,image_area):
+        im = self.grab_image(set_exposure=-7)
+        t_proposed_MW = str(int(set_temp[program_doc]["power_proposed"]))
+        self.compare_text(f"Power proposed",self.crop_image(im,['manual_menu',image_area]),t_proposed_MW,program_doc)
+    
+    def minimum_MW(self, program_doc, set_temp,image_area):
+        im = self.grab_image(set_exposure=-7)
+        t_min_MW = str(int(set_temp[program_doc]["power_min"]))
+        self.compare_text(f"Power minimum",self.crop_image(im,['manual_menu',image_area]),t_min_MW,program_doc)
+    def maximum_MW(self, program_doc, set_temp,image_area):
+        im = self.grab_image(set_exposure=-7)
+        t_max_MW = str(int(set_temp[program_doc]["power_max"]))
+        self.compare_text(f"Power maximum",self.crop_image(im,['manual_menu',image_area]),t_max_MW,program_doc)
+
+    def proposed(self, program_doc, set_temp,image_area):
+        im = self.grab_image(set_exposure=-7)
+        try:
+            t_proposed = int(set_temp[program_doc]["temp_proposed"])
+            if program_doc == 'SubSousVide1':
+                self.compare_text(f"Temp proposed",self.crop_image(im,['manual_menu','temp_min_begin']),str(t_proposed),program_doc)
+            elif t_proposed >= 100:
+                self.compare_text(f"Temp proposed",self.crop_image(im,['manual_menu',image_area]),str(t_proposed),program_doc)
+            else:
+                self.compare_text(f"Temp proposed",self.crop_image(im,['manual_menu','temp_min']),str(t_proposed),program_doc)
+        except ValueError:
+            t_proposed = str(int(set_temp[program_doc]["temp_proposed"]))
+            self.compare_text(f"Temp proposed",self.crop_image(im,['manual_menu',image_area]),t_proposed,program_doc)
+    
+    def proposed_probe(self, program_doc, set_temp,image_area):
+        im = self.grab_image(set_exposure=-7)
+        try:
+            t_proposed = int(set_temp[program_doc]["probe_proposed"])
+            self.compare_text(f"Probe proposed",self.crop_image(im,['meat_probe',image_area]),str(t_proposed),program_doc)
+        except ValueError:
+            t_proposed = str(int(set_temp[program_doc]["temp_proposed"]))
+            self.compare_text(f"Probe proposed",self.crop_image(im,['meat_probe',image_area]),t_proposed,program_doc)
+
+    def minimum(self, program_doc, set_temp,image_area):  # compere minimum temperature
+        self.rotate_left(40)
+        self.tester.device.encoder[0].rotate(1)
+        im = self.grab_image(set_exposure=-7)
+        self.tester.device.encoder[0].rotate(-1)
+        try:
+            t_min = int(set_temp[program_doc]["temp_min"])
+            if t_min >= 100:
+                self.compare_text(f"Temp min", self.crop_image(im,['manual_menu','temp']), str(t_min), program_doc)
+            else:
+                self.compare_text(f"Temp min", self.crop_image(im,['manual_menu',image_area]), str(t_min), program_doc)
+        except ValueError:
+            t_min = str(int(set_temp[program_doc]["temp_min"]))
+            self.compare_text(f"Temp min", self.crop_image(im,['manual_menu',image_area]), t_min, program_doc)
+    def minimum_probe(self, program_doc, set_temp,image_area):  # compere minimum temperature
+        self.rotate_left(80)
+        self.tester.device.encoder[0].rotate(1)
+        im = self.grab_image(set_exposure=-7)
+        self.tester.device.encoder[0].rotate(-1)
+        try:
+            t_min = int(set_temp[program_doc]["probe_min"])
+            self.compare_text(f"Probe min", self.crop_image(im,['meat_probe',image_area]), str(t_min), program_doc)
+        except ValueError:
+            t_min = str(int(set_temp[program_doc]["probe_min"]))
+            self.compare_text(f"Probe min", self.crop_image(im,['meat_probe',image_area]), t_min, program_doc)
+    
+    def maximum(self, program_doc, set_temp,image_area):  # compere maximum temperature
+        self.rotate_right(80)
+        self.tester.device.encoder[0].rotate(1)
+        im = self.grab_image(set_exposure=-7)
+        self.tester.device.encoder[0].rotate(-1)
+        try:
+            t_max = int(set_temp[program_doc]["temp_max"])
+            if t_max >= 100:
+                self.compare_text("Temp max", self.crop_image(im,['manual_menu',image_area]), str(t_max), program_doc)
+            else:
+                self.compare_text("Temp max", self.crop_image(im,['manual_menu','temp_min']), str(t_max), program_doc)
+        except ValueError:
+            t_max = str(int(set_temp[program_doc]["temp_max"]))
+            self.compare_text("Temp max", self.crop_image(im,['manual_menu',image_area]), t_max, program_doc)
+
+    def maximum_probe(self, program_doc, set_temp,image_area):  # compere maximum temperature
+        self.rotate_right(100)
+        self.tester.device.encoder[0].rotate(1)
+        im = self.grab_image(set_exposure=-7)
+        self.tester.device.encoder[0].rotate(-1)
+        try:
+            t_max = int(set_temp[program_doc]["probe_max"])
+            self.compare_text("Probe max", self.crop_image(im,['meat_probe',image_area]), str(t_max), program_doc)
+        except ValueError:
+            t_max = str(int(set_temp[program_doc]["probe_max"]))
+            self.compare_text("Probe max", self.crop_image(im,['meat_probe',image_area]), t_max, program_doc)
+    
+    
+    def minimum_combo(self, program_doc, set_temp,image_area):  # compere minimum temperature
+        self.rotate_left(60)
+        im = self.grab_image(set_exposure=-7)
+        t_min = str(int(set_temp[program_doc]["temp_min"]))
+        self.compare_text(f"Temp min", self.crop_image(im,['manual_menu',image_area]), t_min, program_doc)
+
+    def maximum_combo(self, program_doc, set_temp,image_area):  # compere maximum temperature
+        self.rotate_right(60)
+        im = self.grab_image(set_exposure=-7)
+        t_max = str(int(set_temp[program_doc]["temp_max"]))
+        self.compare_text("Temp max", self.crop_image(im,['manual_menu',image_area]), t_max, program_doc)
+    
+    def proposed_intensity(self,nodeName,lang,image_area):
+        medium_en = self.tester.doc.translation_table['strMEDIUM']['EN']
+        im = self.grab_image(set_exposure=-7)
+        self.compare_text(f'Temp proposed intensity',self.crop_image(im,[image_area,'intensity']),self.tester.doc.translation_table['strMEDIUM'][lang],medium_en,lang,language=lang)
+    
+    def minimum_intensity(self,nodeName,lang,image_area):  # compere minimum temperature
+        low_en = self.tester.doc.translation_table['strLOW']['EN']
+        im = self.grab_image(set_exposure=-7)
+        self.compare_text(f'Temp minimum intensity',self.crop_image(im,[image_area,'intensity']),self.tester.doc.translation_table['strLOW'][lang],low_en,lang,language=lang)
+
+    def maximum_intensity(self,nodeName,lang,image_area):  # compere maximum temperature
+        high_en = self.tester.doc.translation_table['strHIGH']['EN']
+        im = self.grab_image(set_exposure=-7)
+        self.compare_text(f'Temp minimum intensity',self.crop_image(im,[image_area,'intensity']),self.tester.doc.translation_table['strHIGH'][lang],high_en,lang,language=lang)
+
+class Time_check():
+    def proposed(self, program_doc, get_time,image_area):
+        im = self.grab_image(set_exposure=-7)
+        proposed = str(get_time[program_doc]["proposed_time"])
+        self.compare_text(f"Time proposed", self.crop_image(im,['manual_menu',image_area]), proposed, program_doc)
+    
+    def minimum(self, program_doc, get_time,image_area):
+        self.rotate_left(40)
+        self.tester.device.encoder[0].rotate(1)
+        im = self.grab_image(set_exposure=-7)
+        min = str(get_time[program_doc]["min_time"])
+        self.compare_text(f"Time minimum", self.crop_image(im,['manual_menu',image_area]), min, program_doc)
+    def maximum(self, program_doc, get_time,image_area):
+        self.rotate_right(100)
+        im = self.grab_image(set_exposure=-7)
+        max = str(get_time[program_doc]["max_time_high"])
+        self.compare_text(f"Time maximum", self.crop_image(im,['manual_menu',image_area]), max, program_doc)
+    
+    
+    def minimum_cleaning(self, program_doc, get_time,image_area):
+        self.rotate_left(4)
+        im = self.grab_image(set_exposure=-7)
+        min = str(get_time[program_doc]["min_time"])
+        self.compare_text(f"Time minimum", self.crop_image(im,['manual_menu',image_area]), min, program_doc)
+    
+    def maximum_cleaning(self, program_doc, get_time,image_area):
+        self.rotate_right(4)
+        im = self.grab_image(set_exposure=-7)
+        max = str(get_time[program_doc]["max_time_low"])
+        self.compare_text(f"Time maximum", self.crop_image(im,['manual_menu',image_area]), max, program_doc)
+    
+    
+    def minimum_extra(self, program_doc, get_time,image_area):
+        self.rotate_left(40)
+        im = self.grab_image(set_exposure=-7)
+        min = str(get_time[program_doc]["min_time"])
+        self.compare_text(f"Time minimum", self.crop_image(im,['manual_menu',image_area]), min, program_doc)
+    
+    def maximum_extra(self, program_doc, get_time,image_area):
+        self.rotate_right(80) 
+        im = self.grab_image(set_exposure=-7)
+        max = str(get_time[program_doc]["max_time"])
+        self.compare_text(f"Time maximum", self.crop_image(im,['manual_menu',image_area]), max, program_doc)
+   
+    def max_time_low(self, program_doc, get_time,image_area):
+        self.tester.device.button[8].push()
+        self.tester.device.encoder[0].rotate(-10)
+        self.tester.device.encoder[0].rotate(20)
+        self.tester.device.encoder[0].push()
+        im = self.grab_image(set_exposure=-7)
+        t_max = int(get_time[program_doc]["temp_max"])
+        time_max_high = str(get_time[program_doc]["max_time_high"])
+        time_max_low = str(get_time[program_doc]["max_time_low"])
+        try:
+            if t_max > TEMP_RANGE:
+                self.compare_text(f"Time max temp > {TEMP_RANGE}", self.crop_image(im,['manual_menu',image_area]), time_max_low, program_doc)
+            else:
+                self.compare_text(f"Time max temp > {TEMP_RANGE}", self.crop_image(im,['manual_menu',image_area]), time_max_high, program_doc)
+        except ValueError:
+            self.compare_text(f"Time max temp > {TEMP_RANGE}", self.crop_image(im,['manual_menu',image_area]), time_max_low, program_doc)
+
+    def max_time_high(self, program_doc, get_time,image_area):
+        self.tester.device.button[8].push()
+        self.tester.device.encoder[0].rotate(50)
+        self.tester.device.encoder[0].push()
+        sleep(0.5)
+        im = self.grab_image(set_exposure=-7)
+        time_max_low = str(get_time[program_doc]["max_time_low"])
+        time_max_high = str(get_time[program_doc]["max_time_high"])
+        try:
+            t_min = int(get_time[program_doc]["temp_min"])
+            if t_min > TEMP_RANGE:
+                self.compare_text(f"Time max temp min > {TEMP_RANGE}", self.crop_image(im,['manual_menu',image_area]), time_max_low, program_doc)
+            else:
+                self.compare_text(f"Time max temp < {TEMP_RANGE}", self.crop_image(im,['manual_menu',image_area]), time_max_high, program_doc)
+        except ValueError:
+            t_min = str(get_time[program_doc]["temp_min"])
+            self.compare_text(f"Time max temp < {TEMP_RANGE}", self.crop_image(im,['manual_menu',image_area]), time_max_high, program_doc)
+            
+class AutoTestIdleMenuRunning():
+    model :str
+    
+    def manual_mode_heaters_max_min_temperature(self):
+        #self.device_off()
+        self.standby_mode()
+        all_programs = program_proBake(self)
+        system_heaters = digital_box_heaters_G800()
+        self.tester.das.set_pwm2 = (200,50)
+        self.tester.das.set_pwm1 = (200,50)
+        self.tester.walker.current = self.tester.doc.menu_tree 
+        self.w = self.tester.walker 
+        [self.w.walk(node)for  node in self.tester.doc.menu_tree['strMainSettings',0] if 'strSettingsHeatingSystems' in node.name]
+        self.tester.device.encoder[0].push()
+        self.tester.device.encoder[0].rotate(-1)
+        self.tester.device.encoder[0].push()
+        self.w = self.tester.walker
+        self.tester.walker.current = self.tester.doc.menu_tree 
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN'))
+        #[self.w.walk(node)for  node in self.tester.doc.menu_tree['strMainManual',0]if 'strSubBottomTop1' in node.name ]
+        self.t.device.button[0].push()
+        sleep(1)
+        self.t.device.button[0].push()
+        for  index,node in enumerate(self.tester.doc.menu_tree['strMainManual',0].children):
+            #self.w.walk(node)
+            if node.name.replace('str','') =='MainAuto':
+                break
+            if node.name.replace('str','') =='MainFast' or node.name == 'Pizza': # fix pizza
+                self.tester.device.encoder[0].rotate(1) 
+                continue
+            self.tester.device.encoder[0].push(1)
+            self.text_name(f'Manual check system default,min and max temperature and time prerunning {node.name}',report_create=10)
+            setTemperature,setPower,setTime=check_all_system_prerunning_manual(self,all_programs,node)
+            ################################# running mode #####################################
+            self.tester.device.button[11].push()
+            self.tester.device.encoder[0].push()
+            sleep(7)
+            self.text_name(f'Manual check system default,min and max temperature and time running {node.name}',report_create=10)
+            check_all_system_manual_running(self,node,system_heaters,setTemperature,setPower,setTime)
+            self.tester.device.button[11].push()
+            sleep(1)
+            self.standby_mode()
+            sleep(1)
+            self.tester.device.button[0].push()
+            self.tester.device.encoder[0].rotate(index+1)
+        self.tester.device.button[0].push()    
+        self.tester.das.set_pwm2 = (0,50)
+        self.tester.das.set_pwm1 = (0,50)
+    
+    def extra_menu_heaters_max_min_temperature(self):
+        #self.device_off()
+        self.standby_mode()
+        self.set_temp_PT1000(30)
+        all_programs = program_extraBake(self)
+        system_heaters = digital_box_heaters_G800()
+        self.tester.das.set_pwm2 = (200,50)
+        self.tester.das.set_pwm1 = (200,50)
+        self.w = self.tester.walker
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN')) 
+        self.tester.walker.current = self.tester.doc.menu_tree
+        for  index,node in enumerate(self.tester.doc.menu_tree['strMainExtra',0].children):
+            self.text_name(f'Extra check system default,min and max temperature and time prerunning {node.name}',report_create=10)
+            self.w.walk(node)
+            self.tester.device.encoder[0].push()
+            if node.name.replace('str','') =='SubAirFry' or node.name.replace('str','') =='SubPreserving' :
+                # check time
+                Time_check.proposed(self, node.name.replace('str',''), all_programs,image_area='time_begin')
+                Time_check.minimum_extra(self, node.name.replace('str',''), all_programs,image_area='time_begin')
+                Time_check.maximum_extra(self, node.name.replace('str',''), all_programs,image_area='time_begin')
+                self.rotate_left(randint(3,10))
+                #self.tester.device.button[6].push(randint(3,40))
+                im = self.grab_image(set_exposure=-7)
+                setTime = self.get_text(self.crop_image(im,['manual_menu','time_begin']))
+            else:
+                if node.name.replace('str','') =='SubSabbath':
+                    time_area = 'time_min'
+                else:
+                    time_area = 'time'
+                self.tester.device.encoder[0].rotate(1)
+                Time_check.proposed(self, node.name.replace('str',''), all_programs,image_area=time_area)
+                Time_check.minimum_extra(self, node.name.replace('str',''), all_programs,image_area=time_area)
+                Time_check.maximum_extra(self, node.name.replace('str',''), all_programs,image_area=time_area) 
+                self.tester.device.encoder[0].rotate(1)
+                Temperature_check.proposed(self, node.name.replace('str',''), all_programs,image_area='temp')
+                Temperature_check.minimum(self, node.name.replace('str',''), all_programs,image_area='temp_min')
+                Temperature_check.maximum(self, node.name.replace('str',''), all_programs,image_area='temp')
+                self.rotate_left(randint(3,10))
+                self.tester.device.encoder[0].rotate(-1)
+                self.rotate_left(randint(2,5))
+                self.tester.device.button[14].push(randint(3,40))
+                im = self.grab_image(set_exposure=-7)
+                setTemperature = self.get_text(self.crop_image(im,['manual_menu','temp']))
+                setTime = self.get_text(self.crop_image(im,['manual_menu',time_area]))
+        
+            self.tester.device.button[11].push()
+            self.tester.device.encoder[0].push()  
+            sleep(7)  
+            self.text_name(f'Extra check system default,min and max temperature and time running {node.name}',report_create=10)
+            ################################# running mode #####################################
+            if node.name.replace('str','') =='SubAirFry' or node.name.replace('str','') =='SubPreserving':
+                im = self.grab_image(set_exposure=-7)
+                self.compare_text("Time running mode",self.crop_image(im,['running_menu','time']),setTime,node.name.replace('str',''))
+                self.check_all_heaters(node.name.replace('str',''), system_heaters) # check preheat heaters
+
+            else:
+                im = self.grab_image(set_exposure=-7)
+                self.compare_text("Temp running mode",self.crop_image(im,['running_menu','temp']),setTemperature,node.name.replace('str',''))
+                if node.name.replace('str','') =='SubSabbath':
+                    self.compare_text("Time running mode",self.crop_image(im,['running_menu','time']),f'{setTime}:00',node.name.replace('str',''))
+                else:
+                    self.compare_text("Time running mode",self.crop_image(im,['running_menu','time']),setTime,node.name.replace('str',''))
+                    if node.name.replace('str','') =='SubDefrost': 
+                        if self.tester.device.model_str in ['CMW_60','CMW_45','CMWPY_60','CMWPY_45']:
+                            self.check_all_heaters('SubDefrostMW', system_heaters) # check preheat heaters
+                        else:
+                            self.check_all_heaters(node.name.replace('str',''), system_heaters) # check preheat heaters
+                    else:
+                        self.check_all_heaters(node.name.replace('str',''), system_heaters) # check preheat heaters
+             
+            self.tester.device.button[11].push()
+            self.tester.device.encoder[0].push()
+            self.tester.device.button[10].push()
+            sleep(1)
+        self.tester.device.button[0].push()
+        self.tester.das.set_pwm2 = (0,50)
+        self.tester.das.set_pwm1 = (0,50)
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN')) 
+       
+    def cleaning_menu_heaters_max_min_temperature(self):
+        #self.device_off()
+        self.standby_mode()
+        self.set_temp_PT1000(30)
+        all_programs = program_cleaning(self)
+        system_heaters = digital_box_heaters_G800()
+        self.tester.das.set_pwm2 = (200,50)
+        self.tester.das.set_pwm1 = (200,50)
+        self.w = self.tester.walker
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN')) 
+        self.tester.walker.current = self.tester.doc.menu_tree
+        for  index,node in enumerate(self.tester.doc.menu_tree['strMainCleaning',0].children):
+            self.w.walk(node)
+            self.tester.device.encoder[0].push()
+            self.text_name(f'Cleaning check system default,min and max temperature and time prerunning {node.name}',report_create=10)
+            #check time
+            Time_check.proposed(self, node.name.replace('str',''), all_programs,image_area='time')
+            Time_check.minimum_cleaning(self, node.name.replace('str',''), all_programs,image_area='time')
+            Time_check.maximum_cleaning(self, node.name.replace('str',''), all_programs,image_area='time')
+            self.rotate_left(randint(1,3))
+            im = self.grab_image(set_exposure=-7)
+            setTime = self.get_text(self.crop_image(im,['manual_menu','time']))
+            if node.name.replace('str','') != 'Descale':
+                self.tester.device.button[11].push()
+                sleep(1)
+                self.tester.device.encoder[0].push()  
+                sleep(10)  
+                self.text_name(f'Cleaning check system default,min and max temperature and time running {node.name}',report_create=10)
+                ################################# running mode #####################################
+                im = self.grab_image(set_exposure=-7)
+                self.compare_text("Time running mode",self.crop_image(im,['running_menu','time']),setTime,node.name.replace('str',''))
+                self.check_all_heaters(node.name.replace('str',''), system_heaters) # check preheat heaters
+                self.tester.device.button[11].push()
+                self.tester.device.encoder[0].push()
+            self.tester.device.button[10].push()
+            sleep(1)
+        self.tester.device.button[0].push()
+        self.tester.das.set_pwm2 = (0,50)
+        self.tester.das.set_pwm1 = (0,50)
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN')) 
+        
+    def steam_menu(self):
+        self.tester.das.set_pwm2 = (200,50)
+        self.tester.das.set_pwm1 = (200,50)
+        if 'CSTEAM' in self.model:
+            #self.device_off()
+            self.standby_mode()
+            all_programs = program_steam(self)
+            system_heaters = digital_box_heaters_G800()
+            self.w = self.tester.walker 
+            self.tester.device.setLanguages(self.tester.doc.languages.index('EN')) 
+            self.tester.walker.current = self.tester.doc.menu_tree
+            [self.w.walk(node)for  node in self.tester.doc.menu_tree['strSubSteam',0]if 'strSubSteam1' in node.name]
+            for  index,node in enumerate(steam_menu_nodes(self.tester.doc.menu_tree)):
+                self.text_name(f'Steam check system default,min and max temperature and time prerunning {node.name}',report_create=10)
+                setTemperature,setPower,setTime=check_all_system_prerunning_manual(self,all_programs,node)
+                self.tester.device.button[11].push()
+                self.tester.device.encoder[0].push()  
+                sleep(10)  
+                self.text_name(f'Steam check system default,min and max temperature and time running {node.name}',report_create=10)
+                ################################# running mode #####################################
+                check_all_system_manual_running(self,node,system_heaters,setTemperature,setPower,setTime)
+            self.tester.device.button[0].push()
+            self.tester.das.set_pwm2 = (0,50)
+            self.tester.das.set_pwm1 = (0,50)
+        else:
+            self.text_name(f'Model {self.model} not have steam menu ',report_create=30)
+   
+    def microwave_menu(self):
+        if 'CMW' in self.model:
+            #self.device_off()
+            self.standby_mode()
+            all_programs = program_microwave(self)
+            system_heaters = digital_box_heaters_G800()
+            self.tester.das.set_pwm2 = (200,50)
+            self.tester.das.set_pwm1 = (200,50)
+            self.w = self.tester.walker
+            self.tester.walker.current = self.tester.doc.menu_tree  
+            self.tester.device.setLanguages(self.tester.doc.languages.index('EN')) 
+            self.tester.walker.current = self.tester.doc.menu_tree
+            [self.w.walk(node)for  node in self.tester.doc.menu_tree['strMainMW',0]if 'SubMicrowave1' in node.name ]
+            for  node in self.tester.doc.menu_tree['strMainMW',0].children:
+                self.text_name(f'Microwave check system default,min and max temperature and time prerunning {node.name}',report_create=10)
+                #self.w.walk(node)
+                setTemperature,setPower,setTime=check_all_system_prerunning_manual(self,all_programs,node)
+                ################################# running mode #####################################
+                self.text_name(f'Microwave check system default,min and max temperature and time running {node.name}',report_create=10)
+                check_all_system_manual_running(self,node,system_heaters,setTemperature,setPower,setTime)
+            self.tester.device.button[0].push()
+        else:
+            self.text_name(f'Model {self.model} not have microwave menu ',report_create=30)
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN')) 
+
+    def meat_probe_mode_heaters_max_min_temperature_manual(self):
+        #self.device_off()
+        self.standby_mode()
+        all_programs = program_meat_probe(self)
+        system_heaters = digital_box_heaters_G800()
+        self.tester.device.setLanguages(self.tester.doc.languages.index('EN'))
+        if model_has_meat_probe(self):
+            all_programs = program_meat_probe(self)
+            self.set_temp_meat_probe_ntc(30)
+            self.set_temp_PT1000(30)
+            self.meat_probe_activate()
+            self.tester.device.button[0].push()
+            self.tester.device.encoder[0].push(4)
+            self.tester.das.set_pwm2 = (200,50)
+            self.tester.das.set_pwm1 = (200,50)
+            for index,program in enumerate(all_programs.keys()):
+                self.rotate_right(index)
+                self.text_name(f'Manual check system default,min and max temp and meat probe temp prerunning program',report_create=10)
+                Temperature_check.proposed_probe(self, program, all_programs,image_area='temp_meat_idle')
+                Temperature_check.proposed(self, program, all_programs,image_area='temp')
+                self.tester.device.encoder[0].rotate(-1)
+                Temperature_check.minimum_probe(self, program, all_programs,image_area='temp_meat_idle')
+                self.tester.device.encoder[0].rotate(-1)
+                Temperature_check.minimum(self, program, all_programs,image_area='temp')
+                self.tester.device.encoder[0].rotate(1)
+                Temperature_check.maximum_probe(self, program, all_programs,image_area='temp_meat_idle')
+                self.tester.device.encoder[0].rotate(-1)
+                Temperature_check.maximum(self, program, all_programs,image_area='temp')
+                self.rotate_left(randint(3,20))
+                self.tester.device.encoder[0].rotate(1)
+                self.rotate_left(randint(3,20))
+                im = self.grab_image(set_exposure=-7)
+                set_oven_temp= self.get_text(self.crop_image(im,['manual_menu','temp']))
+                set_meat_probe = read_meat_probe_temp(self, im, int(all_programs[program]['probe_min']), int(all_programs[program]['probe_max']))
+                self.tester.device.button[11].push()
+                self.text_name(f'Manual check system default,min and max temp and meat probe temp running program',report_create=10)
+                sleep(7)
+                im = self.grab_image(set_exposure=-7)
+                self.compare_text("Temp set running mode",self.crop_image(im,['running_menu','temp']),set_oven_temp,program)
+                self.compare_text("Temp meat probe set running mode",self.crop_image(im,['meat_probe','temp_meat']),set_meat_probe,program)
+                self.check_all_heaters(program, system_heaters) # check preheat heaters
+                try:
+                    temp = int(set_meat_probe)
+                except ValueError:
+                    temp = 99
+                for temp_probe in range(30,temp+10):
+                    if temp_probe >= 99:
+                        temp_probe = 99
+                    self.set_temp_meat_probe_ntc(temp_probe)
+                    sleep(0.5)
+                # check baking finish
+                sleep(30)
+                finish = self.tester.doc.translation_table['strFinish1']['EN']
+                im = self.grab_image(set_exposure=-7)
+                self.compare_text("baking stopped meat probe reach the temperature",self.crop_image(im,['finish_menu','text']),finish,program)
+                self.set_temp_meat_probe_ntc(30)
+                self.tester.device.button[0].push()
+                sleep(1)
+                self.device_reconnect(device_G800=True)
+                self.tester.device.encoder[0].push(5)
+            self.tester.device.button[0].push()
+            self.meat_probe_deactivate()
+        else:
+            self.text_name(f'Model {self.model} not have meat probe program',report_create=20)
+    
+    def meat_probe_mode_auto(self):
+        #self.device_off()
+        self.standby_mode()
+        system_heaters =digital_box_heaters_G800()
+        if model_has_meat_probe(self):
+            self.set_temp_meat_probe_ntc(30)
+            self.meat_probe_activate()
+            self.tester.device.button[0].push()
+            self.tester.device.encoder[0].rotate(1)
+            self.tester.device.encoder[0].push()
+            menu_meat_probe=self.tester.doc.dish_parameters_meat_probe().keys()
+            for index,menuWalk in enumerate(menu_meat_probe):
+                for index_level,level in enumerate(range(10)):
+                    try:
+                        self.tester.doc.dish_parameters_meat_probe()[menuWalk]['levels'][level]
+                    except IndexError:
+                        break
+                    self.tester.device.button[3].push(index)
+                    self.tester.device.encoder[0].rotate(level)
+                    self.tester.device.button[11].push()
+                    sleep(7)
+                    if self.tester.doc.dish_parameters_meat_probe()[menuWalk]['name_2'] != None:
+                        meat_auto_head_1_EN =self.tester.doc.translation_table[menuWalk]['EN']
+                        meat_auto_head_2_EN =self.tester.doc.translation_table[self.tester.doc.dish_parameters_meat_probe()[menuWalk]['name_2']]['EN']
+                        meat_auto_head_EN = f'{meat_auto_head_1_EN} {meat_auto_head_2_EN}'
+                    else:
+                        meat_auto_head_EN =self.tester.doc.translation_table[menuWalk]['EN']
+                    meat_auto_level_EN = self.tester.doc.translation_table[self.tester.doc.dish_parameters_meat_probe()[menuWalk]['levels'][level]['level']]['EN']
+                    tempPt1000 = str(int(self.tester.doc.dish_parameters_meat_probe()[menuWalk]['levels'][level]['reg_temp']))
+                    temp_meat_prob =str(int(self.tester.doc.dish_parameters_meat_probe()[menuWalk]['levels'][level]['meat_temp']))
+                    if level == 0:
+                        self.text_name(f'Meat probe running program {meat_auto_head_EN} ',report_create=20)
+                    im = self.grab_image(set_exposure=-7)
+                    self.compare_text(f'Meat probe temperature oven {meat_auto_level_EN}',self.crop_image(im,['meat_probe','temp']),tempPt1000,language='EN')
+                    self.compare_text(f'Meat probe temperature meat probe {meat_auto_level_EN}',self.crop_image(im,['meat_probe','temp_meat']),temp_meat_prob,language='EN')
+                    self.check_all_heaters(self.tester.doc.dish_parameters_meat_probe()[menuWalk]['levels'][level]['heater'], system_heaters) # check preheat heaters
+                    self.tester.device.button[0].push()
+                    sleep(1)
+                    self.device_reconnect(device_G800=True)
+                    self.tester.device.button[0].push()
+                    self.tester.device.encoder[0].rotate(1)
+                    self.tester.device.encoder[0].push()
+            self.tester.device.button[0].push()
+            self.meat_probe_deactivate()
+        else:
+            self.text_name(f'Model {self.model} not have meat probe program',report_create=20)
+        
+def method_generator(function_name: str) -> MethodType:
+    def auto_test(obj: AutoTestIdleMenuRunning) -> None:
+        if function_name == 'manual_mode_heaters_max_min_temperature':
+            obj.manual_mode_heaters_max_min_temperature()
+        elif function_name == 'extra_menu_heaters_max_min_temperature':
+            obj.extra_menu_heaters_max_min_temperature()
+        elif function_name == 'cleaning_menu_heaters_max_min_temperature':
+            obj.cleaning_menu_heaters_max_min_temperature()
+        elif function_name == 'steam_menu':
+            obj.steam_menu()
+        elif function_name =='microwave_menu':
+            obj.microwave_menu()
+        elif function_name =='meat_probe_mode_heaters_max_min_temperature_manual':
+            obj.meat_probe_mode_heaters_max_min_temperature_manual()
+        elif function_name =='meat_probe_mode_auto':
+            obj.meat_probe_mode_auto()
+    return cast(MethodType, auto_test)
+
+def set_up_test_classes(all_models,function_name,class_name):
+    module = get_module(__name__)
+   
+    for index,models in enumerate(all_models):
+        if models not in SUPPORTED_MODELS:
+            continue
+        attributes = {
+            "model": models,
+            **get_parametrized_methods_array(
+                method_generator, function_name, [[s.strip()] for s in function_name]
+            ),
+        }
+        if index >= 10:
+            index = f'_{index}'
+        test_case = create_test_case(
+            f'M{index}_{models}',
+            attributes,
+            (
+                class_name,
+                test_base_factory(eval(f"dc.Model.{models}"), dc.Brand.DEFAULT),
+            ),
+        )
+        register_module_class(test_case, module)
+        #print(dir(test_case))
+
+set_up_test_classes([model.name for model in _Bio21PremBase.Model],['manual_mode_heaters_max_min_temperature','extra_menu_heaters_max_min_temperature',
+                                                                    'cleaning_menu_heaters_max_min_temperature','steam_menu','microwave_menu','meat_probe_mode_heaters_max_min_temperature_manual','meat_probe_mode_auto'],AutoTestIdleMenuRunning)
+
+

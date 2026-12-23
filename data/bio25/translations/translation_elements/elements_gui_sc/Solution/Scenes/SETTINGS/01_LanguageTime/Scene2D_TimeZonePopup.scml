@@ -1,0 +1,980 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="TimeZonePopup">
+  <Camera2D RenderTargetName="../../04.Layer4" IsColorClearEnabled="False" SequenceNumber="17000" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="OverlayProgramTransparentPopup" CompositeName="/Controls/UI/Overlay/OverlayProgramTransparentPopup">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:ShowOKButton="{Boolean False}" dyn:ShowCancelButton="{Boolean False}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Children">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;370}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Middle">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D Position="3;0" Name="SearchBar">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 4;0;4;0}" dyn:DockSide="DockRight" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="Background">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:BackgroundColor}" />
+                <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="BackgroundColor" dyn:Color="{Color KeyboardBg}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="DockLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <CompositeNode2D CompositeName="/Controls/AutoPrograms/SearchBarButton" RenderOrderRank="2" Name="SearchToggle">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Settings/General/TimeDate/TimeZone/Active" dyn:Visible="{Boolean True}" dyn:BgPropertyReference="Self" dyn:BgColor="{Color Transparent}" dyn:BgColorProvider="{Ref ../../AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/BehaviorCollection:Behaviors/Behavior:BackgroundColor}" dyn:OverlayPropertyReference="Other" dyn:OverlayColorProvider="{Ref ../../AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/BehaviorCollection:Behaviors/Behavior:ButtonOverlayColor}">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:OnValueChange</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 71;-1}" dyn:DockSide="DockRight" />
+                </CompositeNode2D.LayoutProperties>
+                <Anchor2D Name="ContentAnchor">
+                  <Anchor2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Anchor2D.LayoutProperties>
+                  <Group2D Name="Icon">
+                    <Group2D.Layout>
+                      <OverlayLayout Name="Overlay" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Group2D.LayoutProperties>
+                    <RenderNode2D Name="SearchImage">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/KEYBOARD/Icon_Keyboard_SearchBmp}" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <RenderNode2D Name="CancelImage">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Uniform" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                    <Group2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderIcon" dyn:OperationMode="SingleNode" />
+                      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="MapIcon" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="Int32Value">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/Anchor2D:ContentAnchor/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:RenderIcon</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:InputMin>
+                          <Optional IsSet="True">
+                            <Optional.Value>
+                              <Variant TypeName="Bool" />
+                            </Optional.Value>
+                          </Optional>
+                        </dyn:InputMin>
+                        <dyn:InputMax>
+                          <Optional IsSet="True">
+                            <Optional.Value>
+                              <Variant TypeName="Bool">
+                                <Variant.Value>
+                                  <Boolean>True</Boolean>
+                                </Variant.Value>
+                              </Variant>
+                            </Optional.Value>
+                          </Optional>
+                        </dyn:InputMax>
+                      </Behavior>
+                      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Icon">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/Anchor2D:ContentAnchor/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:MapIcon</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:Variant>
+                          <Variant TypeName="Bool">
+                            <Variant.Value>
+                              <Boolean>False</Boolean>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Variant>
+                      </Behavior>
+                    </Group2D.Behaviors>
+                  </Group2D>
+                </Anchor2D>
+                <CompositeNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnValueChange" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:IsSearching}">
+                    <dyn:TrueActions>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:ShowTextInput</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:FocusTextInput</Ref>
+                        <Ref>../../AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/BehaviorCollection:Behaviors/Behavior:ShowPinYinSuggestions</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:HideSpacer</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:ShowKeyboard</Ref>
+                      </Ref-Array>
+                    </dyn:TrueActions>
+                    <dyn:FalseActions>
+                      <Ref-Array>
+                        <Ref>../../AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/BehaviorCollection:Behaviors/Behavior:HidePinYinSuggestions</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:ShowSpacer</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:SetEmptyInputText</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:OpenKeyboardIfFocused</Ref>
+                      </Ref-Array>
+                    </dyn:FalseActions>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsSearching" dyn:ConditionOperator="Equal">
+                    <dyn:ConditionValue>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:ConditionValue>
+                  </Behavior>
+                  <!-- Initial Active binding must not open the keyboard. -->
+                  <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsToggleFocused" dyn:State="KeyboardFocused" dyn:StateCondition="IsTrue" />
+                  <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="OpenKeyboardIfFocused" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/BehaviorCollection:Behaviors/Behavior:IsToggleFocused}">
+                    <dyn:TrueActions>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:FocusTextInput</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:ShowKeyboard</Ref>
+                      </Ref-Array>
+                    </dyn:TrueActions>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="HideSpacer" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ../../AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/RenderNode2D:Spacer/BehaviorCollection:Behaviors/Behavior:Width}" />
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ShowSpacer" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ../../AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/RenderNode2D:Spacer/BehaviorCollection:Behaviors/Behavior:Width}">
+                    <dyn:Value>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>798.00</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetEmptyInputText" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:Edit Text}">
+                    <dyn:Value>
+                      <Variant TypeName="String" />
+                    </dyn:Value>
+                  </Behavior>
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+              <Group2D BoundingRectangle="0;0;-1;-1" Name="InputFieldKB">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 400;0}" dyn:DockSide="DockLeft" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="OverlayLayout">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Name="SolidColorNode">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/Text" Position="5;4" Name="Placeholder">
+                    <CompositeNode2D.CompositeProperties>
+                      <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:AUTO_PROGRAM_SEARCH_PLACEHOLDER" dyn:TextColor="{Color 0.6039216;0.6039216;0.6039216;1}" dyn:TextStyle="{Ref /Resources/Fonts/INFO_Medium}" />
+                    </CompositeNode2D.CompositeProperties>
+                    <CompositeNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 5;4;5;4}" />
+                    </CompositeNode2D.LayoutProperties>
+                  </CompositeNode2D>
+                  <Group2D Position="5;4" Name="Group">
+                    <Group2D.Layout>
+                      <OverlayLayout Name="Overlay" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 5;4;5;4}" />
+                    </Group2D.LayoutProperties>
+                    <Group2D Name="OverlayLayout">
+                      <Group2D.Layout>
+                        <OverlayLayout Name="Overlay" />
+                      </Group2D.Layout>
+                      <Group2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" />
+                      </Group2D.LayoutProperties>
+                      <TextNode2D Style="/Resources/Fonts/Chinese font" Text="" Renderer="Glyph" IsTextLayoutingEnabled="False" Position="0;13.5" IsRenderingEnabled="False" Name="TextNode">
+                        <TextNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" />
+                        </TextNode2D.LayoutProperties>
+                        <TextNode2D.Effects>
+                          <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                        </TextNode2D.Effects>
+                        <TextNode2D.Behaviors>
+                          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color 0;0;0;1}" dyn:PropertyProvider="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+                          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="NormalColorProvider" dyn:Color="{Color Amber}" />
+                          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" />
+                        </TextNode2D.Behaviors>
+                      </TextNode2D>
+                      <Group2D IsRenderingEnabled="False" Name="Group">
+                        <Group2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:StretchBehavior="None" />
+                        </Group2D.LayoutProperties>
+                        <Group2D Name="OverlayLayout">
+                          <Group2D.Layout>
+                            <OverlayLayout Name="Overlay" />
+                          </Group2D.Layout>
+                          <Group2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" />
+                          </Group2D.LayoutProperties>
+                          <RenderNode2D Name="SolidColorNode">
+                            <RenderNode2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                            </RenderNode2D.LayoutProperties>
+                            <RenderNode2D.Effects>
+                              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color WhiteA30}" dyn:Size="{Vector2 1;1}" />
+                            </RenderNode2D.Effects>
+                          </RenderNode2D>
+                        </Group2D>
+                        <Group2D Name="DockLayout">
+                          <Group2D.Layout>
+                            <DockPanelLayout Name="DockPanel" />
+                          </Group2D.Layout>
+                          <Group2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" />
+                          </Group2D.LayoutProperties>
+                          <RenderNode2D IsRenderingEnabled="False" Name="RenderNode">
+                            <RenderNode2D.LayoutProperties>
+                              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" dyn:DockSide="DockLeft" />
+                            </RenderNode2D.LayoutProperties>
+                          </RenderNode2D>
+                        </Group2D>
+                        <Group2D.Behaviors>
+                          <Behavior TemplateName="/#Config/Behavior:GroupResizeProcessValueBehavior" Name="Set Size" />
+                        </Group2D.Behaviors>
+                      </Group2D>
+                      <Group2D IsRenderingEnabled="True" Name="DockLayout">
+                        <Group2D.Layout>
+                          <DockPanelLayout Name="DockPanel" />
+                        </Group2D.Layout>
+                        <Group2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" />
+                        </Group2D.LayoutProperties>
+                        <RenderNode2D Position="0.057404;-1.580804" Scale="0.735649;0.735649" Name="CaretNode">
+                          <RenderNode2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI -2;0;-2;0}" dyn:StretchBehavior="None" dyn:DockSide="DockRight" />
+                          </RenderNode2D.LayoutProperties>
+                          <RenderNode2D.Effects>
+                            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Amber}" dyn:Size="{Vector2 4;36}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                          </RenderNode2D.Effects>
+                          <RenderNode2D.Behaviors>
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchBehavior" Name="Interval Switch" dyn:State="Blinking" dyn:OnTimeMs="{UInt32 500}" dyn:OffTimeMs="{UInt32 500}" />
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Check Interval Switch}">
+                              <dyn:Actions>
+                                <Ref-Array>
+                                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Enable Rendering</Ref>
+                                </Ref-Array>
+                              </dyn:Actions>
+                            </Behavior>
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler_1" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Check Interval Switch_1}">
+                              <dyn:Actions>
+                                <Ref-Array>
+                                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Enable Rendering_1</Ref>
+                                </Ref-Array>
+                              </dyn:Actions>
+                            </Behavior>
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Interval Switch" />
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Interval Switch_1" dyn:VisualizationState="Off" />
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering_1" />
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:Visible="{Boolean True}" />
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Inputfield/CaretBmp}" />
+                            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" />
+                          </RenderNode2D.Behaviors>
+                        </RenderNode2D>
+                        <RenderNode2D IsRenderingEnabled="False" Name="RenderNode">
+                          <RenderNode2D.LayoutProperties>
+                            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" dyn:DockSide="DockLeft" />
+                          </RenderNode2D.LayoutProperties>
+                        </RenderNode2D>
+                        <Group2D.Behaviors>
+                          <Behavior TemplateName="/#Config/Behavior:GroupResizeProcessValueBehavior" Name="Set Size" dyn:Mode="Absolute" />
+                        </Group2D.Behaviors>
+                      </Group2D>
+                    </Group2D>
+                  </Group2D>
+                </Group2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowTextInput" dyn:Visible="{Boolean True}" />
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="Open" dyn:KeyboardNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/Group2D:Content/Group2D:StackLayout/Group2D:KeyboardLayout/CompositeNode2D:Keyboard}" dyn:Layout="lowercase1" dyn:AutoHideKeyboard="{Boolean False}" />
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:CaretBehavior" Name="Caret" dyn:CaretNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode}" dyn:IntervalSwitchBehavior="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:CaretNode/BehaviorCollection:Behaviors/Behavior:Interval Switch}">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:Map Value normalized</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:DockLayout/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                  </Behavior>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NormalizedMapProcessValueBehavior" Name="Map Value normalized">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+                        <Ref>../../AUTO_PROGRAMS/Menu1/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                  </Behavior>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EditTextBehavior" Name="Edit Text" dyn:BindableProperty="InputText@/Settings/General/TimeDate/TimeZone/SearchValue" dyn:TextNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayLayout/TextNode2D:TextNode}" dyn:Placeholder="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/CompositeNode2D:Placeholder}" dyn:SetValueOnEnter="{Boolean False}" dyn:SetValueOnEachChange="{Boolean True}" dyn:JustDigits="{Boolean False}" dyn:SuggestionsNode="{Ref ../../AUTO_PROGRAMS/Menu1/Group2D:RootLayout/CompositeNode2D:List/Anchor2D:ElementsAnchor/Group2D:SearchResults/Group2D:FilterBar/Group2D:PinYinSuggestions/Group2D:PinYinVisibility/Group2D:List/Group2D:Elements}" dyn:InputText="Hello world!!!" dyn:MaxTextLength="{UInt16 30}">
+                    <dyn:OnChangeReceivers>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:ToggleSearchImage</Ref>
+                      </Ref-Array>
+                    </dyn:OnChangeReceivers>
+                  </Behavior>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/Group2D:OverlayLayout/CompositeNode2D:Placeholder}" />
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Default" />
+                  <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ToggleSearchImage" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                    <dyn:TrueActions>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:SetMagnifierSearchIcon</Ref>
+                      </Ref-Array>
+                    </dyn:TrueActions>
+                    <dyn:FalseActions>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:SetCancelSearchIcon</Ref>
+                      </Ref-Array>
+                    </dyn:FalseActions>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEmpty" dyn:ConditionOperator="Equal">
+                    <dyn:ConditionValue>
+                      <Variant TypeName="String" />
+                    </dyn:ConditionValue>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetMagnifierSearchIcon" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/Anchor2D:ContentAnchor/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Icon}">
+                    <dyn:Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetCancelSearchIcon" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/CompositeNode2D:SearchToggle/Anchor2D:ContentAnchor/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Icon}">
+                    <dyn:Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="FocusTextInput" />
+                  <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OpenKeyboardOnClick">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:FocusTextInput</Ref>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:ShowKeyboard</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnFocus" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:ShowKeyboard</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsFocused" dyn:State="KeyboardFocused" />
+                </Group2D.Behaviors>
+                <Group2D.EditorLayouts>
+                  <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+                </Group2D.EditorLayouts>
+              </Group2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="SearchBarControlState" dyn:Focusable="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OpenKeyboardOnClick" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/BehaviorCollection:Behaviors/Behavior:IsClicked}" dyn:ConsumeEvent="{Boolean True}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/Group2D:SearchBar/Group2D:DockLayout/Group2D:InputFieldKB/BehaviorCollection:Behaviors/Behavior:FocusTextInput</Ref>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:ShowKeyboard</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="IsClicked" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <CompositeNode2D CompositeName="/Controls/List" Name="List">
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="HideKeyboardOnFocus" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Middle/CompositeNode2D:List/BehaviorCollection:Behaviors/Behavior:IsFocused}" dyn:ConsumeEvent="{Boolean False}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:HideKeyboard</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsFocused" dyn:State="KeyboardFocused" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Items@/Settings/General/TimeDate/TimeZone/Items" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;300}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ElementsAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <CompositeNode2D CompositeName="/Controls/Settings/ListRadioButton" Name="ListRadioButton">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="Text@/TimeZoneListEntry/Text" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/TimeZone/Selected" dyn:BindableProperty="EnableRendering@/TimeZoneListEntry/SplitterVisible" dyn:BindableProperty_3="Value@/TimeZoneListEntry/Designator" dyn:BindableProperty_4="Variant@/TimeZoneListEntry/Selected">
+                    <dyn:IsSelected>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:IsSelected>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/Settings/ListRadioButton" Name="ListRadioButton_1">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="Text@/TimeZoneListEntry/Text" dyn:BindableProperty="EnableRendering@/TimeZoneListEntry/SplitterVisible" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/TimeZone/Selected" dyn:BindableProperty_3="Value@/TimeZoneListEntry/Designator" dyn:BindableProperty_4="Variant@/TimeZoneListEntry/Selected">
+                    <dyn:IsSelected>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:IsSelected>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/Settings/ListRadioButton" Name="ListRadioButton_2">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="Text@/TimeZoneListEntry/Text" dyn:BindableProperty="EnableRendering@/TimeZoneListEntry/SplitterVisible" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/TimeZone/Selected" dyn:BindableProperty_3="Value@/TimeZoneListEntry/Designator" dyn:BindableProperty_4="Variant@/TimeZoneListEntry/Selected">
+                    <dyn:IsSelected>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:IsSelected>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/Settings/ListRadioButton" Name="ListRadioButton_3">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="Text@/TimeZoneListEntry/Text" dyn:BindableProperty="EnableRendering@/TimeZoneListEntry/SplitterVisible" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/TimeZone/Selected" dyn:BindableProperty_3="Value@/TimeZoneListEntry/Designator" dyn:BindableProperty_4="Variant@/TimeZoneListEntry/Selected">
+                    <dyn:IsSelected>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:IsSelected>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/Settings/ListRadioButton" Name="ListRadioButton_4">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="Text@/TimeZoneListEntry/Text" dyn:BindableProperty="EnableRendering@/TimeZoneListEntry/SplitterVisible" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/TimeZone/Selected" dyn:BindableProperty_3="Value@/TimeZoneListEntry/Designator" dyn:BindableProperty_4="Variant@/TimeZoneListEntry/Selected">
+                    <dyn:IsSelected>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:IsSelected>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/Settings/ListRadioButton" Name="ListRadioButton_5">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="Text@/TimeZoneListEntry/Text" dyn:BindableProperty="EnableRendering@/TimeZoneListEntry/SplitterVisible" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/TimeZone/Selected" dyn:BindableProperty_3="Value@/TimeZoneListEntry/Designator" dyn:BindableProperty_4="Variant@/TimeZoneListEntry/Selected">
+                    <dyn:IsSelected>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:IsSelected>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Group2D>
+        <TextNode2D Position="0;0" Name="Title" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:SETTINGS_LANGUAGE-TIME_TIME-DATE_POP_TIME-ZONE_TITLE">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 25;10;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Position="57;247" Name="CancelButton">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 35;0;1104;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <Group2D Position="0;0" Name="Group">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 1;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+                  <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color GreyLight}" dyn:PropertyProvider="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <TextNode2D IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/LABELSUB_XSmall">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Provide Text" dyn:Text="TextId:BUTTON_CANCEL" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" TemplateName="/#Config/Behavior:TextBehavior" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PopUps/RejectButton/Clicked">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckPressed">
+              <dyn:Type>
+                <Optional IsSet="True" />
+              </dyn:Type>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckReleased">
+              <dyn:Type>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <String>Released</String>
+                  </Optional.Value>
+                </Optional>
+              </dyn:Type>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColorText" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" Name="DisableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick_1" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CancelButtonMessage</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="CancelButtonMessage" />
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColorProvider" dyn:Color="{Color 1;0;0;1}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Position="1154;247" Name="OkButton">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;25;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <Group2D Position="0;0" Name="Group">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 0;1;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <TextNode2D IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/LABELSUB_XSmall">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Provide Text" dyn:Text="TextId:BUTTON_OK" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" TemplateName="/#Config/Behavior:TextBehavior" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior Name="Handle Control State" dyn:Enabled="{Boolean True}" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+            <Behavior Name="CheckPressed" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+              <dyn:Type>
+                <Optional IsSet="True" />
+              </dyn:Type>
+            </Behavior>
+            <Behavior Name="CheckReleased" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+              <dyn:Type>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <String>Released</String>
+                  </Optional.Value>
+                </Optional>
+              </dyn:Type>
+            </Behavior>
+            <Behavior Name="OnPressed" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerBehavior">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetPressedColorText</Ref>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior Name="OnReleased" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerBehavior">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColorText</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior Name="SetPressedColor" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetNormalColor" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color 0;1;0;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetPressedColorText" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" dyn:Color="{Color Amber}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetNormalColorText" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" dyn:Color="{Color 1;1;1;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <BehaviorBlock Name="DisableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Set Color" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <BehaviorBlock Name="EnableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColorText</Ref>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Value" dyn:BindableProperty="Variant@/PopUps/ConfirmButton/Clicked" TemplateName="/#Config/Behavior:ValueBehavior">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior Name="Send Value As Event" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <BehaviorBlock Name="OnClick" dyn:ConsumeEvent="{Boolean False}" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Value_1" dyn:BindableProperty="Variant@/Settings/General/UpdateTimeZone/Clicked" TemplateName="/#Config/Behavior:ValueBehavior">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+        <Group2D Name="KeyboardDrawer" RenderOrderRank="127">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1039;218}" dyn:HorizontalAlignment="HRight" dyn:VerticalAlignment="VBottom" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Drawer">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="SolidColorNode">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:Size="{Vector2 1070;20}" dyn:NegativeColor="{Color 0;0.0392156877;0.0392156877;0}" dyn:GradientDirection="{Vector2 0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:PositiveColor="{Color BlackA80}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D Name="KeyboardLayout" Position="0;20">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Name="SolidColorNode">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color BlackA80}" dyn:Size="{Vector2 1070;198}" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <CompositeNode2D CompositeName="/Controls/Keyboard_en/Keyboard" Name="Keyboard" Position="152.5;0">
+                    <CompositeNode2D.CompositeProperties>
+                      <CompositeProperties Name="CompositeProperties" />
+                    </CompositeNode2D.CompositeProperties>
+                    <CompositeNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 765;198}" />
+                    </CompositeNode2D.LayoutProperties>
+                  </CompositeNode2D>
+                </Group2D>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Drawer Control State" dyn:Enabled="{Boolean False}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerProcessValueBehavior" Name="Disable" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Check Not Condition}" dyn:ConsumeEvent="{Boolean False}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Set Disabled</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerProcessValueBehavior" Name="Enable" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Is Open}" dyn:ConsumeEvent="{Boolean False}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Set Enabled</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetControlStateActionBehavior" Name="Set Enabled" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/Group2D:Content}" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NotConditionBehavior" Name="Check Not Condition" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Is Open}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ValueConditionBehavior" Name="Is Open" dyn:ConditionOperator="GreaterThan">
+                <dyn:ConditionValue>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>0.95</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetControlStateActionBehavior" Name="Set Disabled" dyn:TargetNode="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/Group2D:Content}" dyn:State="Enabled" dyn:ChangeTo="{Boolean False}" dyn:EventDispatchStrategy="Broadcast" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:DrawerBehavior" Name="Drawer Behavior" dyn:Open="{Boolean False}" dyn:AppearDirection="Bottom" dyn:DragEnabled="{Boolean False}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:InterpolateProcessValueBehavior" Name="InterpolateValue" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 66.00}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Disable</Ref>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Enable</Ref>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TrackPositionProcessValueBehavior" Name="Drag on Track to Value" dyn:OnKnobDragOnly="{Boolean True}" dyn:UseExclusiveMode="{Boolean False}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" />
+              <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="ShowKeyboard" dyn:Action="Open" />
+              <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="HideKeyboard" dyn:Action="Close" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="KeepKeyboardOpenOnClick" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:IsClicked}" dyn:ConsumeEvent="{Boolean True}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:ShowKeyboard</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="IsClicked" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+      </Group2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="HideKeyboardOnOutsideClick" dyn:Condition="{Ref ./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/BehaviorCollection:Behaviors/Behavior:IsClicked}" dyn:ConsumeEvent="{Boolean False}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./TimeZonePopup/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:KeyboardDrawer/Group2D:Drawer/BehaviorCollection:Behaviors/Behavior:HideKeyboard</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="IsClicked" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+</Scene2D>

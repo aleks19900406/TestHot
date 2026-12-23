@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="00_Plus_menu">
+  <Camera2D RenderTargetName="/Popups" SequenceNumber="3902" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="True" Name="Camera" ClearColor="0.1411765;0.1411765;0.1411765;0.5">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayouter">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="TransperentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.1;0.1;0.1;0.5}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="ContentOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 760;120}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="background">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="background" IsRenderingEnabled="False">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 0;0;0;1}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <CompositeNode2D CompositeName="/Controls/ListControls/List_custom" Name="List_custom" SymbolicName="LIST_PLUS_MENU_LIST_CUSTOM">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" dyn:ScrollbarVisibility="Collapsed" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ListContentGroupAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Delete" SymbolicName="BUTTON_PLUS_MENU_DELETE">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_removesavedBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:HorizontalAlignment="HCenter" dyn:Text="TextId:PLUSMENU_FOOD-PROBE_REMOVE">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>4</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>4</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/Delete/Enabled" dyn:EnableRendering="{Boolean False}" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Rename" SymbolicName="BUTTON_PLUS_MENU_RENAME">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_pencilBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_RENAME">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>4</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>4</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 150;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/Delete/Enabled" dyn:EnableRendering="{Boolean False}" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D Name="Preheat" CompositeName="/Controls/ButtonControls/Button_margin_IconText" IsRenderingEnabled="False" SymbolicName="BUTTON_PLUS_MENU_PREHEAT">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_preheatBmp}" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Text="Preheat info" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:EnableRendering="{Boolean False}">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_Plus_menu/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:List_custom/Anchor2D:ListContentGroupAnchor/CompositeNode2D:Preheat/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Levels" IsRenderingEnabled="False" SymbolicName="BUTTON_PLUS_MENU_LEVELS">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_levelsBmp}" dyn:Text="Levels info" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:EnableRendering="{Boolean False}">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>2</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>2</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_Plus_menu/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:List_custom/Anchor2D:ListContentGroupAnchor/CompositeNode2D:Levels/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Start_End" SymbolicName="BUTTON_PLUS_MENU_START_END">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_delaystartBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_START-END" dyn:HorizontalAlignment="HCenter">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/SartEnd/PlusButtonState/Enabled" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Trays" SymbolicName="BUTTON_PLUS_MENU_TRAYS">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_levelsBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_NUMBER-TRAYS_TITLE" dyn:ContentMargin="{MarginI 4;0;4;0}">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/Trays/PlusButtonState/Enabled" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Gratin" SymbolicName="BUTTON_PLUS_MENU_GRATIN" IsRenderingEnabled="True">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_gratinBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_GRATIN" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/Gratin/PlusButtonState/Enabled" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Steam" SymbolicName="BUTTON_PLUS_MENU_STEAM" IsRenderingEnabled="False">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_addsteamBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_ADD-STEAM" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/Steam/PlusButtonState/Enabled" dyn:EnableRendering="{Boolean False}" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Dry" SymbolicName="BUTTON_PLUS_MENU_DRY">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_reducesteamBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_REDUCE-MOISTURE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/Dry/PlusButtonState/Enabled" dyn:EnableRendering="{Boolean False}" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText_PlusMenue" Name="Probe" SymbolicName="BUTTON_PLUS_MENU_PROBE">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_18="EnableRendering@/ProgramSelection/PlusMenuOptions/Probe/Enabled" dyn:BindableProperty_3="EnableRendering@/ProgramSelection/PlusMenuOptions/Probe/Activated" dyn:VerticalAlignment="VCenter" dyn:Text="TextId:PLUSMENU_FOOD-PROBE_ADD" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:MinimumSize="{Vector2 130;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Add_stage" SymbolicName="BUTTON_PLUS_MENU_ADD_STAGE">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_addstageBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_ADD-STAGE" dyn:BindableProperty_18="EnableRendering@/ProgramSelection/PlusMenuOptions/AddStage/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Save" SymbolicName="BUTTON_PLUS_MENU_SAVE">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_saveBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_SAVE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/Save/Enabled" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Open_door" IsRenderingEnabled="False" SymbolicName="BUTTON_PLUS_MENU_OPEN_DOOR">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/PlusMenu/Icon_FastPreheatBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="Open Door" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_Plus_menu/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:List_custom/Anchor2D:ListContentGroupAnchor/CompositeNode2D:Open_door/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Keep_warm" IsRenderingEnabled="False" SymbolicName="BUTTON_PLUS_MENU_KEEP_WARM">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/PlusMenu/Icon_FastPreheatBmp}" dyn:Text="Keep Warm" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_Plus_menu/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:List_custom/Anchor2D:ListContentGroupAnchor/CompositeNode2D:Keep_warm/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Fast_cool" IsRenderingEnabled="False" SymbolicName="BUTTON_PLUS_MENU_FAST_COOL">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/PlusMenu/Icon_FastPreheatBmp}" dyn:Text="Fast Cool" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_Plus_menu/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:List_custom/Anchor2D:ListContentGroupAnchor/CompositeNode2D:Fast_cool/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Button_margin_IconText_12" IsRenderingEnabled="False">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/PlusMenu/Icon_FastPreheatBmp}" dyn:Text="Guide?" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 150;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_Plus_menu/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:List_custom/Anchor2D:ListContentGroupAnchor/CompositeNode2D:Button_margin_IconText_12/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Scene2D.EditorLayouts>
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Popup/PlusMenu/00_Plus_menu" Position="50;50" Name="00_Plus_menuLayout" dyn:TopSCObjectProp="{Ref /Scenes/Popup/PlusMenu/00_Plus_menu}" />
+  </Scene2D.EditorLayouts>
+</Scene2D>

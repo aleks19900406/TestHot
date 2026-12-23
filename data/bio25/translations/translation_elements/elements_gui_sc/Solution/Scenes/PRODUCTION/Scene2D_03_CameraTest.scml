@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="03_CameraTest">
+  <Camera2D RenderTargetName="../01.Layer1" IsColorClearEnabled="False" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="1" ClearColor="Black">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="Text" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="TextNode">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+          <dyn:Texts>
+            <String-Array>
+              <String>Vstavite šablono v pečico
+Ventilator kamere deluje</String>
+              <String>Test kamere se je začel</String>
+              <String>Odstranite šablono iz pečice</String>
+            </String-Array>
+          </dyn:Texts>
+        </Behavior>
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/ProductionCommon/CameraData/State">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./03_CameraTest/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

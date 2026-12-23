@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="1000_SystemIcon" CreateDefaultEventHandler="False">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 90;90}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="-35;-35" Name="TouchArea">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 160;160}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="OverlayLayout" Description="Overlay Layout: Arranges objects by laying them out on top of each other or by aligning the nodes according to their general layout properties.">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 90;90}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Background">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 82;82}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="UnknownBg">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color WhiteA20}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="OvenBg">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="MicrowaveBg">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color MicrowALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="CombiMicrowaveBg">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:GlLinearGradientBitmapBrushBlend" Name="GlLinearGradientBitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color MicrowALow}" dyn:NegativeColor="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="SteamBg">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color SteamALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="CombiSteamBg">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:GlLinearGradientBitmapBrushBlend" Name="GlLinearGradientBitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:PositiveColor="{Color SteamALow}" dyn:NegativeColor="{Color OvenALow}" dyn:GradientDirection="{Vector2 1;0}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Background" dyn:BindableProperty="Variant@/SystemPickerEntry/Type">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./1000_SystemIcon/Group2D:Group/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>0</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderSystemIconBackground" dyn:OperationMode="SingleNode" />
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 6.00}" dyn:OutputType="UInt8Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./1000_SystemIcon/Group2D:Group/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:RenderSystemIconBackground</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="UInt8" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>5</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <RenderNode2D Name="Icon" Scale="0.8;0.8">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:BindableProperty="Image@/SystemPickerEntry/Icon" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_1_HotAirBmp}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./1000_SystemIcon/Group2D:Group/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./1000_SystemIcon/Group2D:Group/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Background" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./1000_SystemIcon/Group2D:Group/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Image" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./1000_SystemIcon/Group2D:Group/Group2D:OverlayLayout/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Background" SourceProperty="Variant" Name="Type" Description="System background type
+1 - oven
+2 - microwave
+3 - combi microwave
+4 - steam
+5 - combi steam" />
+  </Composite2D.CompositeProperties>
+</Composite2D>

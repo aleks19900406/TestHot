@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="03_TimeProbeSelection">
+  <Group2D Name="OverlayLayout_1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="0;0" BoundingRectangle="0;0;-1;-1" Name="Content">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 750;128}" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 0;0;0;0}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="TimeBased" CompositeName="/Controls/ListControls/SpecificListItems/Icon_Text_Item" SymbolicName="BUTTON_AP_DURATIONBASED">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/RUNNING/Icon_Running_TimerBmp}" dyn:OptionText="TextId:AUTOPROGRAMS_BASED_TIME" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D Name="ProbeBased" CompositeName="/Controls/ListControls/SpecificListItems/Icon_Text_Item" SymbolicName="BUTTON_AP_PROBEBASED">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:IconColor="{Color Accent_Ambar}" dyn:IconImage="{Ref /Resources/Bitmaps/SAVED_AUTOPROGRAMS_LISTS/Icon_tiny_probeBmp}" dyn:OptionText="TextId:AUTOPROGRAMS_BASED_PROBE" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="1" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

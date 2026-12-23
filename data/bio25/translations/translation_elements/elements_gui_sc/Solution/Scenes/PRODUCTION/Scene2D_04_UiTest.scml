@@ -1,0 +1,1226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="04_UiTest">
+  <Camera2D RenderTargetName="../01.Layer1" IsColorClearEnabled="False" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="1" ClearColor="Black">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/BindableButton" Name="BindableButton">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ProductionCommon/ButtonNext/Clicked" dyn:BindableProperty_1="Enabled@/ProductionCommon/ButtonNext/Enabled" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="Content">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <RenderNode2D Name="SolidColorNode">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 1280;400}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Anchor2D>
+    </CompositeNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="SensorValues">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 80;0;0;0}" dyn:Size="{Vector2 400;-1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Proximity">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="Vrednost senzorja bližine:" TextAlignment="Center" Name="Label">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="V redu" TextAlignment="Center" Name="Value">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Status/ProximityValue">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:SensorValues/Group2D:Proximity/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%i" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D Name="AmbientLight">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="Vrednost senzorja svetlobe:" TextAlignment="Center" Name="Label">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="V redu" TextAlignment="Center" Name="Value">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HRight" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Status/AmbientLightBrightness">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:SensorValues/Group2D:AmbientLight/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%i" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="Text" Position="339;182" Name="Info" Description="Text Node: can be used to display a text by using a selected font.">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;20}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="Izbrano: %d / 84" />
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="FullValue" dyn:BindableProperty="Variant@/ProductionCommon/ButtonNext/Clicked">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D Name="ResetButton">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Position="373;253" Name="Background" Description="Solid Color Node: can be used to display a colored form.">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color GreyMiddle}" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color Amber}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color GreyMiddle}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <TextNode2D Style="/Resources/Fonts/LABEL_XSmall" Text="PONASTAVI" Name="Label">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:ResetButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}">
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPress">
+              <dyn:Type>
+                <Optional IsSet="True" />
+              </dyn:Type>
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:ResetButton/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnRelease">
+              <dyn:Type>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <String>Released</String>
+                  </Optional.Value>
+                </Optional>
+              </dyn:Type>
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:ResetButton/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="GridLayout" Description="Nodes are arranged on edges of the screen.
+
+Row sizes: 2 * 37px, 7 * 36px, 2 * 37px
+Column sizes: 13 * 39px, 7 * 38px, 13 * 39px
+
+So the sum of all nodes is 84.">
+        <Group2D.Layout>
+          <GridLayout RowCount="11" ColumnCount="33" Name="Grid">
+            <GridLayout.RowHeights>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+            </GridLayout.RowHeights>
+            <GridLayout.ColumnWidths>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+              <Float>-1.00</Float>
+            </GridLayout.ColumnWidths>
+          </GridLayout>
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="Item0_0" CompositeName="/Controls/Production/ScreenTestItem">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_0" Position="0;0" Name="Item0_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_0}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_1">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 1}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_2">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 2}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_3">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 3}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_4">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 4}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_5">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 5}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_6">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 6}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_7">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 7}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_8">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 8}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_9">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 9}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_10">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_11">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 11}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_12">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 12}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_13">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 13}" dyn:Size="{Vector2 38;-1}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_14">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 14}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_15">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 15}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_16">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 16}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_17">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 17}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_18">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 18}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_19">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 19}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_20">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 20}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_0_1" Position="0;0" Name="Item0_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_21">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 21}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_22">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 22}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_23">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 23}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_24">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 24}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_25">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 25}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_26">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 26}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_27">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 27}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_28">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 28}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_29">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 29}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_30">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 30}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_31">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 31}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item0_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item1_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 1}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_0_1" Position="0;0" Name="Item0_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item1_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 1}" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_0_1" Position="0;0" Name="Item1_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item2_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 2}" dyn:Size="{Vector2 -1;36}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_0_1" Position="0;0" Name="Item1_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item2_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 2}" dyn:Column="{Byte 32}" dyn:Size="{Vector2 -1;36}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_32_1" Position="0;0" Name="Item1_32Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_32_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item3_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 3}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item2_0_1" Position="0;0" Name="Item2_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item2_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item3_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 3}" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item2_32_1" Position="0;0" Name="Item2_32Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item2_32_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item4_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 4}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item3_0_1" Position="0;0" Name="Item3_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item3_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item4_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 4}" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item3_32_1" Position="0;0" Name="Item3_32Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item3_32_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item5_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 5}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item4_0_1" Position="0;0" Name="Item4_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item4_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item5_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 5}" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item4_32_1" Position="0;0" Name="Item4_32Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item4_32_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item6_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 6}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item5_0_1" Position="0;0" Name="Item5_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item5_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item6_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 6}" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item5_32_1" Position="0;0" Name="Item5_32Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item5_32_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item7_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 7}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item6_0_1" Position="0;0" Name="Item6_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item6_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item7_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 7}" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item6_32_1" Position="0;0" Name="Item6_32Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item6_32_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item8_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 8}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item7_0_1" Position="0;0" Name="Item7_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item7_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item8_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;36}" dyn:Row="{Byte 8}" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item7_32_1" Position="0;0" Name="Item7_32Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item7_32_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item9_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 9}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_0_1" Position="0;0" Name="Item1_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item9_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 9}" dyn:Column="{Byte 32}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_32_1" Position="0;0" Name="Item1_32Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item1_32_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_0">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_0_1" Position="0;0" Name="Item0_0Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_0_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_1">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 1}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_2">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 2}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_3">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 3}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_4">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 4}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_5">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 5}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_6">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 6}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_7">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 7}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_8">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 8}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_9">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 9}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_10">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 10}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_11">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 11}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_12">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 12}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_13">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 13}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_14">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 14}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_15">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 15}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_16">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 16}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_17">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 17}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_18">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 18}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_19">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 38;-1}" dyn:Column="{Byte 19}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_20">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 20}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_20_1" Position="0;0" Name="Item0_20Layout" dyn:TopSCObjectProp="{Ref /Scenes/PRODUCTION/04_UiTest/Group2D:GridLayout/CompositeNode2D:Item0_20_1}" />
+          </CompositeNode2D.EditorLayouts>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_21">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 21}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_22">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 22}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_23">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 23}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_24">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 24}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_25">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 25}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_26">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 26}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_27">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 27}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_28">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 28}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_29">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 29}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_30">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 30}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_31">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 31}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/ScreenTestItem" Name="Item10_32">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 32}" dyn:Row="{Byte 10}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:CountingValueBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:CountCalue}" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CountCalue" dyn:DispatchStrategy="DedicatedBehavior">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:On0</Ref>
+                <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:OnFull</Ref>
+                <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Info/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="On0" dyn:Condition="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:Equals0}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:DeselectAll</Ref>
+                <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:SetNotFull</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Equals0" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="DeselectAll" dyn:EventDispatchStrategy="Broadcast">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnFull" dyn:Condition="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:IsFull}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:GridLayout/BehaviorCollection:Behaviors/Behavior:SetFull</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsFull" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>84</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetFull" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Info/BehaviorCollection:Behaviors/Behavior:FullValue}">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetNotFull" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./04_UiTest/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Info/BehaviorCollection:Behaviors/Behavior:FullValue}">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="Colors">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;80;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="White">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:GradientCenter="{Vector2 0.5;0}" dyn:GradientDirection="{Vector2 1;0}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="Red">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:GradientCenter="{Vector2 0.5;0}" dyn:GradientDirection="{Vector2 1;0}" dyn:NegativeColor="{Color 1;0;0;1}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="Green">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:GradientCenter="{Vector2 0.5;0}" dyn:GradientDirection="{Vector2 1;0}" dyn:NegativeColor="{Color 0;1;0;1}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="Blue">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:GradientCenter="{Vector2 0.5;0}" dyn:GradientDirection="{Vector2 1;0}" dyn:NegativeColor="{Color 0;0;1;1}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="StateValue" dyn:BindableProperty="Variant@/ProductionCommon/UiData/State">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./04_UiTest/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>1</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 11.00}" dyn:OutputType="UInt8Value">
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt8" />
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>10</Byte>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./04_UiTest/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BehaviorBlock xmlns:dyn="dyn" Name="EnableOnIntervalSwitch">
+  <BehaviorBlock.Behaviors>
+    <BehaviorGroup Name="Dependencies">
+      <Behavior Name="Enable Rendering" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+    </BehaviorGroup>
+    <BehaviorBlock Name="OnIntervalSwitch" TemplateBlockName="./OnIntervalSwitch">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./EnableOnIntervalSwitch/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:Enable Rendering</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+  </BehaviorBlock.Behaviors>
+  <BehaviorBlock.BehaviorBlockPropertiesDef>
+    <BehaviorBlockPropertyDefinition SourceItem="./EnableOnIntervalSwitch/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:Enable Rendering" SourceProperty="Visible" Name="Visible" Description="According to this value, the affected node gets rendered or not." />
+    <BehaviorBlockPropertyDefinition SourceItem="./EnableOnIntervalSwitch/BehaviorCollection:Behaviors/BehaviorBlock:OnIntervalSwitch" SourceProperty="VisualizationState" Name="VisualizationState" Description="If the value (received by the IntervalSwitchConditionBehavior) matches the Visualization State set, it will return a positive response." />
+  </BehaviorBlock.BehaviorBlockPropertiesDef>
+</BehaviorBlock>

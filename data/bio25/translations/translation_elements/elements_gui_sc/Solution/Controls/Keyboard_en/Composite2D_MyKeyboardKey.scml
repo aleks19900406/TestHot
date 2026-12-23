@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="MyKeyboardKey" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/Keyboard.ico">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <CompositeNode2D CompositeName="../Button/HighlightableButtonForKeyboardKey" Name="HighlightableButtonForKeyboardKey" BoundingRectangle="0;0;-1;-1">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color KeyboardBg}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <RenderNode2D Name="Image">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <TextNode2D Text="Text" Name="Text" Style="/Resources/Fonts/Chinese font">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler Click" dyn:Condition="{Ref ./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:Check Click}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:Keyboard Action Single</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler LongPress" dyn:Condition="{Ref ./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:Check LongPress}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:Keyboard Action LongPress</Ref>
+            <Ref>./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:StartTimer</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="AnyClick" />
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action Single" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./MyKeyboardKey}" dyn:TextNode="{Ref ./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/Anchor2D:ContentAnchor/TextNode2D:Text}" dyn:ImageNode="{Ref ./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/Anchor2D:ContentAnchor/RenderNode2D:Image}" />
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action LongPress" dyn:Action="InvokeKey" dyn:InvokeKeyAction="SequenceStart" dyn:Notifier="{Ref ./MyKeyboardKey}" dyn:TextNode="{Ref ./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/Anchor2D:ContentAnchor/TextNode2D:Text}" dyn:ImageNode="{Ref ./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/Anchor2D:ContentAnchor/RenderNode2D:Image}" />
+      <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="Check LongPress">
+        <dyn:Type>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>LongPressed</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Type>
+      </Behavior>
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:IfStillPressedAction</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="IfStillPressedAction" dyn:Condition="{Ref ./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:IsPressed}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:StartTimer</Ref>
+            <Ref>./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey/BehaviorCollection:Behaviors/Behavior:Keyboard Action LongPress</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsPressed" dyn:State="Pressed" dyn:StateCondition="IsTrue" />
+      <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="StartTimer" dyn:Delay="{UInt32 167}" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+  <Composite2D.Behaviors>
+    <Behavior Name="Event Bridge" dyn:TargetNode="{Ref ./MyKeyboardKey/CompositeNode2D:HighlightableButtonForKeyboardKey}" TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/Keyboard_en/MyKeyboardKey" Position="390;50" Name="MyKeyboardKeyLayout" dyn:TopSCObjectProp="{Ref /Controls/Keyboard_en/MyKeyboardKey}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+  </Composite2D.Behaviors>
+  <Composite2D.EditorLayouts>
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/Keyboard_en/MyKeyboardKey" Position="50;61" Name="MyKeyboardKeyLayout" dyn:TopSCObjectProp="{Ref /Controls/Keyboard_en/MyKeyboardKey}" />
+  </Composite2D.EditorLayouts>
+</Composite2D>

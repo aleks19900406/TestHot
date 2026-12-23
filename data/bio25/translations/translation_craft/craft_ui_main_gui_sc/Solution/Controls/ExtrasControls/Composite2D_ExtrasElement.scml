@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="ExtrasElement" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" Name="OverlayLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" dyn:MaximumSize="{Vector2 80;75}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Background">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 333333}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedColor" dyn:Color="{Color 707070}" dyn:UseForChildNodes="{Boolean False}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 333333}" dyn:UseForChildNodes="{Boolean False}" />
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <RenderNode2D Name="Icon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/OvenSystems/Oven Systems/Icon_DefrostBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/OvenSystems/Oven Systems/Icon_DefrostBmp}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./ExtrasElement/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+            <Ref>./ExtrasElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:EnableText</Ref>
+            <Ref>./ExtrasElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./ExtrasElement/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+            <Ref>./ExtrasElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:DisableText</Ref>
+            <Ref>./ExtrasElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Send Value As Event_1</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="EnableText" dyn:Visible="{Boolean True}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="DisableText" />
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+        <dyn:Value>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_1">
+        <dyn:Value>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./ExtrasElement/Group2D:OverlayLayout}" />
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./ExtrasElement/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ExtrasElement/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+          <Ref>./ExtrasElement/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./ExtrasElement/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+          <Ref>./ExtrasElement/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:EnableText" SourceProperty="TargetNode" Name="TextNodeEnable" Description="The Node which is modified. If not set, then the node where the behavior is attached to, will be modified." />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:DisableText" SourceProperty="TargetNode" Name="TextNodeDisable" Description="The Node which is modified. If not set, then the node where the behavior is attached to, will be modified." />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="IconImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/Group2D:OverlayLayout/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="BgImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="IsEnabled" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="FocusedProperty" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ExtrasElement/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event" SourceProperty="Value" Name="TransitionId" Description="The value of the event which gets sent." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

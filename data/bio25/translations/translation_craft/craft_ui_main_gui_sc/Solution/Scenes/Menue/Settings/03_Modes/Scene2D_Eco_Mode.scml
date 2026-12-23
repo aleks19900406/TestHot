@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Eco_Mode">
+  <Group2D Name="OverlayLayout_1" Position="70;27">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 696;46}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="BitmapNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 -1;-1}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/TextStyles/Listitem_label" Text="SETTINGS MODE" Name="TextNodeDesc">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 8;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:ColorBlendFactorSrc="SourceAlpha" dyn:ColorBlendFactorDst="InverseSourceAlpha" dyn:AlphaBlendFactorDst="InverseSourceAlpha" dyn:AlphaBlendOperation="Add" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:BUTTON_ECO" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Name="Right" BoundingRectangle="0;0;-1;-1">
+      <Group2D.Layout>
+        <StackLayout Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Fill" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/TextStyles/Listitem_label" IsTextLayoutingEnabled="True" Name="TextNodeToggle" WordWrap="False" Trimming="Ellipsis" BoundingRectangle="0;0;-1;-1" TextAlignment="Auto" MultiLine="True">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;5;0}" dyn:StretchBehavior="None" dyn:MaximumSize="{Vector2 300;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+            <dyn:Texts>
+              <String-Array>
+                <String>TextId:OFF_UPPERCASE</String>
+                <String>TextId:ON_UPPERCASE</String>
+              </String-Array>
+            </dyn:Texts>
+            <Behavior.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/TextNode2D:TextNodeToggle" Position="390;50" Name="TextNodeToggleLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/TextNode2D:TextNodeToggle}" />
+            </Behavior.EditorLayouts>
+          </Behavior>
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D Name="OverlayLayout">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 50;-1}" dyn:Margin="{MarginI 0;0;10;0}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/SettingsMenuControls/ToggleButton_WithoutEvents" Name="ToggleButton_WithoutEvents">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/SettingsBindingSource/EcoMode" dyn:Focusable="{Boolean False}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetDisabledColor" dyn:Color="{Color 0.325;0.325;0.325;1}" dyn:Levels="{Byte 2}">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ListControls/SpecificListItems/List_item_ToggleButton_exp_withInfo" Position="730;2517" Name="List_item_ToggleButton_exp_withInfoLayout" dyn:TopSCObjectProp="{Ref /Controls/ListControls/SpecificListItems/List_item_ToggleButton_exp_withInfo}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor_1" dyn:Levels="{Byte 2}">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ListControls/SpecificListItems/List_item_ToggleButton_exp_withInfo" Position="730;2766" Name="List_item_ToggleButton_exp_withInfoLayout" dyn:TopSCObjectProp="{Ref /Controls/ListControls/SpecificListItems/List_item_ToggleButton_exp_withInfo}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/EcoMode">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Eco_Mode/Group2D:OverlayLayout_1/Group2D:Right/TextNode2D:TextNodeToggle/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Minimum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Bool" />
+              </Optional.Value>
+            </Optional>
+          </dyn:Minimum>
+          <dyn:Maximum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Maximum>
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./Eco_Mode/Group2D:OverlayLayout_1/Group2D:Right/Group2D:OverlayLayout/CompositeNode2D:ToggleButton_WithoutEvents}" />
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}">
+        <Behavior.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FFB48C28" Position="390;50" Name="Layout" />
+        </Behavior.EditorLayouts>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D Name="DockLayout" Position="5;27">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;5;0}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="left">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 65;-1}" dyn:StretchBehavior="Fill" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="InfoButton">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_18="EnableRendering@/SavedProgramsList/SavedProgramsListVisibility" dyn:PressedColor="{Color 1;1;1;1}" dyn:BackgroundColor="{Color 0.141176477;0.141176477;0.149019614;0}" dyn:Icon="{Ref /Resources/Bitmaps/ProgramScreen/Icon_infoBmp}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:ContentColorEnabled="{Color 9B9B9B}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:IconColor="{Color 9B9B9B}" dyn:EnableRendering="{Boolean True}" dyn:Identifier="{Ref ../On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton}" dyn:IdentifierClick="{Ref ../On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton}">
+            <dyn:TransactionIdOnKeyEnter>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKeyEnter>
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 60;46}" dyn:Margin="{MarginI 0;0;5;0}" dyn:StretchBehavior="None" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 1;1;1;1}" dyn:Levels="{Byte 1}">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ListControls/SpecificListItems/List_item_ToggleButton_exp_withInfo" Position="730;892" Name="List_item_ToggleButton_exp_withInfoLayout" dyn:TopSCObjectProp="{Ref /Controls/ListControls/SpecificListItems/List_item_ToggleButton_exp_withInfo}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 1}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 1}">
+          <Behavior.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ListControls/SpecificListItems/List_item_ToggleButton_exp_withInfo" Position="730;1141" Name="List_item_ToggleButton_exp_withInfoLayout" dyn:TopSCObjectProp="{Ref /Controls/ListControls/SpecificListItems/List_item_ToggleButton_exp_withInfo}" />
+          </Behavior.EditorLayouts>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Layout>
+      <StackLayout Name="Stack" />
+    </Group2D.Layout>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

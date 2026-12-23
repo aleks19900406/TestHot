@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="WeekDay" CreateDefaultEventHandler="False">
+  <TextNode2D Text="Text" Position="0;0" Name="WeekDay" Style="/Resources/Fonts/TITLE_Xsmall">
+    <TextNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </TextNode2D.LayoutProperties>
+    <TextNode2D.Effects>
+      <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+    </TextNode2D.Effects>
+    <TextNode2D.Behaviors>
+      <Behavior Name="WeekDayText" TemplateName="/#Config/Behavior:ValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./WeekDay/TextNode2D:WeekDay/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior Name="Switch Text" TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior">
+        <dyn:Texts>
+          <String-Array>
+            <String>TextId:DAY_MONDAY</String>
+            <String>TextId:DAY_TUESDAY</String>
+            <String>TextId:DAY_WEDNESDAY</String>
+            <String>TextId:DAY_THURSDAY</String>
+            <String>TextId:DAY_FRIDAY</String>
+            <String>TextId:DAY_SATURDAY</String>
+            <String>TextId:DAY_SUNDAY</String>
+          </String-Array>
+        </dyn:Texts>
+      </Behavior>
+    </TextNode2D.Behaviors>
+  </TextNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./WeekDay/TextNode2D:WeekDay/BehaviorCollection:Behaviors/Behavior:WeekDayText" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./WeekDay/TextNode2D:WeekDay/BehaviorCollection:Behaviors/Behavior:WeekDayText" SourceProperty="Variant" Name="DayIndex" Description="Monday=0, Sunday=6" />
+  </Composite2D.CompositeProperties>
+</Composite2D>

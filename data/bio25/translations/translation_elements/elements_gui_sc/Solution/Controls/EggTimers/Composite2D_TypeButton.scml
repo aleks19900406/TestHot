@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="TypeButton">
+  <Group2D Position="0;0" Name="NavigationButton">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Position="0;0" Name="Group">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color GreyMiddle}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DurationBmp}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <TextNode2D IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/LABEL_XSmall_Light">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color GreyMiddle}" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="DURATION" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" TemplateName="/#Config/Behavior:TextBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+      <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckPressed">
+        <dyn:Type>
+          <Optional IsSet="True" />
+        </dyn:Type>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckReleased" />
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./TypeButton/Group2D:NavigationButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}" dyn:ConsumeEvent="{Boolean False}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./TypeButton/Group2D:NavigationButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./TypeButton/Group2D:NavigationButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}" dyn:ConsumeEvent="{Boolean False}" />
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./TypeButton/Group2D:NavigationButton/BehaviorCollection:Behaviors/Behavior:Clicked}">
+        <dyn:Value>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./TypeButton/Group2D:NavigationButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TypeButton/Group2D:NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TypeButton/Group2D:NavigationButton/BehaviorCollection:Behaviors/Behavior:Clicked" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TypeButton/Group2D:NavigationButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./TypeButton/Group2D:NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Image" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./TypeButton/Group2D:NavigationButton/BehaviorCollection:Behaviors/Behavior:Clicked" SourceProperty="Variant" Name="Clicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

@@ -1,0 +1,79 @@
+connections:
+  lb:
+    type: socket | termination
+    parameters:
+      - baudrate: 921600
+  pb:
+    type: socket | hisense
+    parameters:
+      - baudrate: 230400
+      - device_family:
+          !!python/object/apply:stream.specializations.hisense.DeviceFamily
+          - 0x27
+        checksum_type:
+          !!python/object/apply:stream.specializations.hisense.ChecksumType
+          - 1
+entities:
+  display:
+    - connection: lb
+      grab: "!gl"
+      width: 768
+      height: 128
+      depth: 1
+      displayConfig: [[447.0, 517.0], [1526.0, 515.0], [1531.0, 699.0], [446.0, 699.0]]
+      type: "565"
+  icon:
+    - connection: lb # K00 ALL_LED
+      grab:
+        command: "RAW LEDS ALL"
+        index: 0
+    - connection: lb # K01 LED_MENU
+      grab:
+        command: "RAW LEDS"
+        index: 7
+    - connection: lb # K02 LED_WIFI
+      grab:
+        command: "RAW LEDS"
+        index: 23
+    - connection: lb # K03 LED_REMOTE
+      grab:
+        command: "RAW LEDS"
+        index: 6
+    - connection: lb # K04 LED_LIGHT
+      grab:
+        command: "RAW LEDS"
+        index: 22
+  button:
+    - connection: lb # T0 On/Off
+      control:
+        address:  "raw_button" # 
+        index: 3
+    - connection: lb # T1 home
+      control:
+        address:  "raw_button" # 
+        index: 0
+    - connection: lb # T2 settings menu
+      control:
+        address:  "raw_button" # 
+        index: 1
+    - connection: lb # T3 back
+      control:
+        address:  "raw_button" # 
+        index: 2
+  encoder:
+    - connection: lb # rotate left
+      control:
+        address:  "raw_enco" # 
+        index: 1
+    - connection: lb # rotate right
+      control:
+        address:  "raw_enco" # 
+        index: 2
+    - connection: lb # encoder push
+      control:
+        address:  "raw_enco" # 
+        index: 3
+    - connection: lb # encoder relesed
+      control:
+        address:  "raw_enco" # 
+        index: 4

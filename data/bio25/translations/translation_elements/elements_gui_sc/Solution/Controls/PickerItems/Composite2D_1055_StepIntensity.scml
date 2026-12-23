@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1055_StepIntensity">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;80}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="-20;-40" Name="TouchArea">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 160;160}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="10;0" Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;80}" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VStretch" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="0" IsTextLayoutingEnabled="True" Name="TextNode" Style="/Resources/Fonts/NUMBER_XLarge">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/StringValuePickerEntry/Value" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Position="-40;55" Name="Detail">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;-1}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/Resources/Fonts/LABEL_XSmall_Light" Text="TextId:PROGRAM_GRILL-PLATE_INTENSITY" Name="Detail" IsTextLayoutingEnabled="True" WordWrap="False" Trimming="Ellipsis">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color WhiteA50}" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowDetail" dyn:Visible="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideDetail" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="HandleNotScrolling" dyn:Condition="{Ref ./1055_StepIntensity/BehaviorCollection:Behaviors/Behavior:IsNotScrolling}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1055_StepIntensity/Group2D:Group/Group2D:Detail/BehaviorCollection:Behaviors/Behavior:ShowDetail</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="HandleScrolling" dyn:Condition="{Ref ./1055_StepIntensity/BehaviorCollection:Behaviors/Behavior:IsScrolling}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1055_StepIntensity/Group2D:Group/Group2D:Detail/BehaviorCollection:Behaviors/Behavior:HideDetail</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsNotScrolling" dyn:State="Idle" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsScrolling" dyn:State="Scrolling" />
+  </Composite2D.Behaviors>
+</Composite2D>

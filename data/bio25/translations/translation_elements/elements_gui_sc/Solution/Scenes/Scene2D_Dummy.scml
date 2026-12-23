@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Dummy">
+  <Camera2D RenderTargetName="./RenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="614">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="Favorite" CompositeName="/Controls/Buttons/Favorite">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Dummy/CompositeNode2D:Favorite/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+      <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+    </CompositeNode2D.Behaviors>
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+  </CompositeNode2D>
+  <CompositeNode2D CompositeName="/Controls/ToggleButton" Position="60;125" Name="ToggleButton">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Enabled="{Boolean True}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+</Scene2D>

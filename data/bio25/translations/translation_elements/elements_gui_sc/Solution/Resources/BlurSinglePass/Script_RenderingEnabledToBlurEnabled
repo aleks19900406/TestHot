@@ -1,0 +1,31 @@
+local function Update(self, id)
+--   Candera.LogInfo("Script on '" .. Candera.GetName(id) .. "' is updating.")
+    for i = 1, #(self.BlurScriptId) do
+--      Candera.LogInfo("Script on '" .. Candera.GetName(id) .. "' is setting.")
+        Candera.SetEnabled(self.BlurScriptId[i], Candera.IsRenderingEnabled(id))
+    end
+end
+
+local function Awake(self, id)
+--   Candera.LogWarning("Script on '" .. Candera.GetName(id) .. "' has been created.")
+end
+
+local function OnEnable(self, id)
+--   Candera.LogWarning("Script on '" .. Candera.GetName(id) .. "' has been enabled.")
+end
+
+local function OnDisable(self, id)
+--   Candera.LogWarning("Script on '" .. Candera.GetName(id) .. "' has been disabled.")
+end
+
+local function OnDestroy(self, id)
+--   Candera.LogWarning("Script on '" .. Candera.GetName(id) .. "' has been destroyed.")
+end
+
+return {
+    Awake = Awake,
+    OnDestroy = OnDestroy,
+    Update = Update,
+    UseThisNodesRenderingEnabledFlagToControlBlurringEnabled = true,
+    BlurScriptId = {}
+}

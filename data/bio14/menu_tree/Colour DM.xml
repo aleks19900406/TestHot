@@ -1,0 +1,1060 @@
+<root version="1.0">
+    <!--CONV_45-->
+    <tree model="M01" brand="GORENJE-PELGRIM-HISENSE-HISENSE_CHINA">
+        <node name="root">
+            <event key="standby" group="button" instance="0" method="push" args="" action="jump" target="/Standby" />
+            <node name="Standby" view="auto_menu">
+                <event key="wakeup" group="encoder" instance="0" method="push" args="" action="child" />
+                <event key="wakeup1" group="touch" instance="0" method="push" args="" action="child" />
+                <node name="MenuAuto" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <subtree content="recipes" />
+                </node>
+                <node name="MenuProbake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMybake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuExtrabake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="ExtraAquaClean" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    </node>
+                    <node name="ExtraDefrost" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraPlateWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraFastPreheat" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraShabbat" view="auto_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                </node>
+                <node name="MenuSettings" view="auto_menu">
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SettingsGeneral" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsLanguage" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <subtree content="languages" />
+                        </node>
+                        <node name="SettingsDate" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsTime" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="TimeWorldTimeSet" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="TimeDesigns" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                        <node name="SettingsSound" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="SoundVolume" view="settings_menu">
+                                 <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="SettingsKeySound" view="settings_menu" >
+                                 <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                 <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                            <node name="SettingsWelcomeSound" view="settings_menu" >
+                                 <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                    </node>
+                    <node name="SettingsDisplay" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="DisplayBrightness" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="DisplayNightMode" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsStandby" view="settings_menu">
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsBaking" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsIntensity" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                    </node>
+                    <node name="SettingsSystem" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsInfo" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="OtherFactorySettings" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="BakingOvenLight" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                </node>
+            </node> 
+        </node>
+    </tree><!--complete!-->
+    <!--PYRO_45-->
+    <tree model="M02" brand="GORENJE-PELGRIM-HISENSE-HISENSE_CHINA">
+        <node name="root">
+             <event key="standby" group="button" instance="0" method="push" args="" action="jump" target="/Standby" />
+            <node name="Standby" view="auto_menu">
+                <event key="wakeup" group="encoder" instance="0" method="push" args="" action="child" />
+                 <event key="wakeup1" group="touch" instance="0" method="push" args="" action="child" />
+               <node name="MenuAuto" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <subtree content="recipes" />
+                </node>
+                <node name="MenuProbake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMybake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuExtrabake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="ExtraPyro" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    </node>
+                    <node name="ExtraAquaClean" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraDefrost" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraPlateWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraFastPreheat" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraShabbat" view="auto_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                </node>
+                <node name="MenuSettings" view="auto_menu">
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SettingsGeneral" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsLanguage" view="settings_menu">
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <subtree content="languages" />
+                        </node>
+                        <node name="SettingsDate" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsTime" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="TimeWorldTimeSet" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="TimeDesigns" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                        <node name="SettingsSound" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="SoundVolume" view="settings_menu">
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="SettingsKeySound" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                            <node name="SettingsWelcomeSound" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                    </node>
+                    <node name="SettingsDisplay" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="DisplayBrightness" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="DisplayNightMode" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsStandby" view="settings_menu">
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsBaking" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsIntensity" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                    </node>
+                    <node name="SettingsSystem" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsInfo" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="OtherFactorySettings" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="BakingOvenLight" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree><!--complete!-->
+    <!--MW_COMBI_45-->
+    <tree model="M03" brand="GORENJE-PELGRIM-HISENSE-HISENSE_CHINA">
+        <node name="root">
+             <event key="standby" group="button" instance="0" method="push" args="" action="jump" target="/Standby" />
+            <node name="Standby" view="auto_menu">
+                <event key="wakeup" group="encoder" instance="0" method="push" args="" action="child" />
+                 <event key="wakeup1" group="touch" instance="0" method="push" args="" action="child" />
+               <node name="MenuAuto" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <subtree content="recipes" />
+                </node>
+                <node name="MenuProbake" view="auto_menu" >
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMicrowave" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMybake" view="auto_menu" >
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuExtrabake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="ExtraAquaClean" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    </node>
+                    <node name="ExtraDefrost" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraPlateWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraFastPreheat" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraShabbat" view="auto_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                </node>
+                <node name="MenuSettings" view="auto_menu">
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SettingsGeneral" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsLanguage" view="settings_menu">
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <subtree content="languages" />
+                        </node>
+                        <node name="SettingsDate" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsTime" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="TimeWorldTimeSet" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="TimeDesigns" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                        <node name="SettingsSound" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="SoundVolume" view="settings_menu">
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="SettingsKeySound" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                            <node name="SettingsWelcomeSound" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                    </node>
+                    <node name="SettingsDisplay" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="DisplayBrightness" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="DisplayNightMode" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsStandby" view="settings_menu">
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsBaking" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsQuickStart" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="SettingsIntensity" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsSystem" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsInfo" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="OtherFactorySettings" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="BakingOvenLight" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree><!--complete!-->
+    <!--SOLO_MW_45-->
+    <tree model="M04" brand="GORENJE-PELGRIM-HISENSE-HISENSE_CHINA">
+       <node name="root">
+             <event key="standby" group="button" instance="0" method="push" args="" action="jump" target="/Standby" />
+            <node name="Standby" view="auto_menu">
+                <event key="wakeup" group="encoder" instance="0" method="push" args="" action="child" />
+                 <event key="wakeup1" group="touch" instance="0" method="push" args="" action="child" />
+               <node name="MenuAuto" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <subtree content="recipes" />
+                </node>
+                <node name="MenuMicrowave" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMybake" view="auto_menu" >
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuExtrabake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="ExtraAquaClean" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    </node>
+                    <node name="ExtraDefrost" view="auto_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                </node>
+                <node name="MenuSettings" view="auto_menu">
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SettingsGeneral" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsLanguage" view="settings_menu">
+                             <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                             <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <subtree content="languages" />
+                            </node>
+                        <node name="SettingsDate" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsTime" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="TimeWorldTimeSet" view="settings_menu" >
+                               <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="TimeDesigns" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                        <node name="SettingsSound" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="SoundVolume" view="settings_menu">
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="SettingsKeySound" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                            <node name="SettingsWelcomeSound" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                         </node>
+                    </node>
+                    <node name="SettingsDisplay" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="DisplayBrightness" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="DisplayNightMode" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsStandby" view="settings_menu">
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsBaking" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsQuickStart" view="settings_menu" >
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="SettingsIntensity" view="settings_menu" >
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsSystem" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsInfo" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="OtherFactorySettings" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="BakingOvenLight" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                </node>
+            </node>
+       </node>
+    </tree><!--complete!-->
+    <!--STEAM_SOLO_45-->
+    <tree model="M05" brand="GORENJE-PELGRIM-HISENSE-HISENSE_CHINA">
+        <node name="root">
+             <event key="standby" group="button" instance="0" method="push" args="" action="jump" target="/Standby" />
+            <node name="Standby" view="auto_menu">
+                <event key="wakeup" group="encoder" instance="0" method="push" args="" action="child" />
+                 <event key="wakeup1" group="touch" instance="0" method="push" args="" action="child" />
+               <node name="MenuAuto" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <subtree content="recipes" />
+                </node>
+                <node name="MenuSteam" view="auto_menu" >
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMybake" view="auto_menu" >
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuExtrabake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SubSteamClean" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    </node>
+                    <node name="ExtraDefrost" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraPlateWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="SubRegenerate" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraSousvide" view="auto_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                </node>
+                <node name="MenuSettings" view="auto_menu">
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SettingsGeneral" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsLanguage" view="settings_menu">
+                             <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                             <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <subtree content="languages" />
+                            </node>
+                        <node name="SettingsDate" view="settings_menu">
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                         </node>
+                        <node name="SettingsTime" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                                <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                                <node name="TimeWorldTimeSet" view="settings_menu" >
+                                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                </node>
+                                <node name="TimeDesigns" view="settings_menu" >
+                                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                                </node>
+                         </node>
+                        <node name="SettingsSound" view="settings_menu">
+                             <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                             <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                             <node name="SoundVolume" view="settings_menu">
+                                 <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                             </node>
+                             <node name="SettingsKeySound" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                             <node name="SettingsWelcomeSound" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                         </node>
+                    </node>
+                    <node name="SettingsDisplay" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="DisplayBrightness" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="DisplayNightMode" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsStandby" view="settings_menu">
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsBaking" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsIntensity" view="settings_menu" >
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="SubSteam" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="Descale" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="OtherWaterHardness" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                    </node>
+                    <node name="SettingsSystem" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsInfo" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="OtherFactorySettings" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="BakingOvenLight" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree><!--complete!!!-->
+    <!--CONV_60-->
+    <tree model="M07" brand="GORENJE-PELGRIM-HISENSE-HISENSE_CHINA">
+        <node name="root">
+             <event key="standby" group="button" instance="0" method="push" args="" action="jump" target="/Standby" />
+            <node name="Standby" view="auto_menu">
+                <event key="wakeup" group="encoder" instance="0" method="push" args="" action="child" />
+                 <event key="wakeup1" group="touch" instance="0" method="push" args="" action="child" />
+               <node name="MenuAuto" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <subtree content="recipes" />
+                </node>
+                <node name="MenuProbake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMybake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuExtrabake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="ExtraAquaClean" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    </node>
+                    <node name="ExtraDefrost" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraPlateWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraFastPreheat" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraShabbat" view="auto_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                </node>
+                <node name="MenuSettings" view="auto_menu">
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SettingsGeneral" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsLanguage" view="settings_menu">
+                             <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                             <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <subtree content="languages" />
+                            </node>
+                        <node name="SettingsDate" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsTime" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="TimeWorldTimeSet" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="TimeDesigns" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                        <node name="SettingsSound" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="SoundVolume" view="settings_menu">
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="SettingsKeySound" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                            <node name="SettingsWelcomeSound" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                    </node>
+                    <node name="SettingsDisplay" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="DisplayBrightness" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="DisplayNightMode" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsStandby" view="settings_menu">
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsBaking" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsIntensity" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                    </node>
+                    <node name="SettingsSystem" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsInfo" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="OtherFactorySettings" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="BakingOvenLight" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree><!--complete!-->
+    <!--PYRO_60-->
+    <tree model="M08" brand="GORENJE-PELGRIM-HISENSE-HISENSE_CHINA">
+        <node name="root">
+             <event key="standby" group="button" instance="0" method="push" args="" action="jump" target="/Standby" />
+            <node name="Standby" view="auto_menu">
+                <event key="wakeup" group="encoder" instance="0" method="push" args="" action="child" />
+                 <event key="wakeup1" group="touch" instance="0" method="push" args="" action="child" />
+               <node name="MenuAuto" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <subtree content="recipes" />
+                </node>
+                <node name="MenuProbake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMybake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuExtrabake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="ExtraPyro" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    </node>
+                    <node name="ExtraAquaClean" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraDefrost" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraPlateWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraFastPreheat" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraShabbat" view="auto_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                </node>
+                <node name="MenuSettings" view="auto_menu">
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SettingsGeneral" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsLanguage" view="settings_menu">
+                             <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                             <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <subtree content="languages" />
+                            </node>
+                        <node name="SettingsDate" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsTime" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="TimeWorldTimeSet" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="TimeDesigns" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                        <node name="SettingsSound" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="SoundVolume" view="settings_menu">
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="SettingsKeySound" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                            <node name="SettingsWelcomeSound" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                    </node>
+                    <node name="SettingsDisplay" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="DisplayBrightness" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="DisplayNightMode" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsStandby" view="settings_menu">
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsBaking" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsIntensity" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                    </node>
+                    <node name="SettingsSystem" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsInfo" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="OtherFactorySettings" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="BakingOvenLight" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree><!--complete!-->
+    <!--STEAM_COMBI_45-STEAM_ASSIST_60-->
+    <tree model="M06-M09" brand="GORENJE-PELGRIM-HISENSE-HISENSE_CHINA">
+        <node name="root">
+             <event key="standby" group="button" instance="0" method="push" args="" action="jump" target="/Standby" />
+            <node name="Standby" view="auto_menu">
+                <event key="wakeup" group="encoder" instance="0" method="push" args="" action="child" />
+                 <event key="wakeup1" group="touch" instance="0" method="push" args="" action="child" />
+               <node name="MenuAuto" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <subtree content="recipes" />
+                </node>
+                <node name="MenuProbake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuSteam" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuMybake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                </node>
+                <node name="MenuExtrabake" view="auto_menu">
+                    <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SubSteamClean" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                    </node>
+                    <node name="ExtraDefrost" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraPlateWarming" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="SubRegenerate" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraFastPreheat" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraShabbat" view="auto_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                    <node name="ExtraSousvide" view="auto_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                    </node>
+                </node>
+                <node name="MenuSettings" view="auto_menu">
+                    <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                    <node name="SettingsGeneral" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsLanguage" view="settings_menu">
+                             <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                             <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <subtree content="languages" />
+                        </node>
+                        <node name="SettingsDate" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsTime" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="TimeWorldTimeSet" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="TimeDesigns" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                        <node name="SettingsSound" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="SoundVolume" view="settings_menu">
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="SettingsKeySound" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                            <node name="SettingsWelcomeSound" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                    </node>
+                    <node name="SettingsDisplay" view="settings_menu">
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="DisplayBrightness" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="DisplayNightMode" view="settings_menu">
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                        <node name="SettingsStandby" view="settings_menu">
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                    <node name="SettingsBaking" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsIntensity" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="SubSteam" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                            <node name="Descale" view="settings_menu" >
+                                <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                            </node>
+                            <node name="OtherWaterHardness" view="settings_menu" >
+                                <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            </node>
+                        </node>
+                    </node>
+                    <node name="SettingsSystem" view="settings_menu">
+                        <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        <event key="enter" group="encoder" instance="0" method="push" args="1" action="child" />
+                        <node name="SettingsInfo" view="settings_menu" >
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="OtherFactorySettings" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                            <event key="next" group="encoder" instance="0" method="rotate" args="1" action="next" />
+                        </node>
+                        <node name="BakingOvenLight" view="settings_menu" >
+                            <event key="previous" group="encoder" instance="0" method="rotate" args="-1" action="previous" />
+                        </node>
+                    </node>
+                </node>
+            </node>
+        </node>
+    </tree><!--complete!-->
+</root>

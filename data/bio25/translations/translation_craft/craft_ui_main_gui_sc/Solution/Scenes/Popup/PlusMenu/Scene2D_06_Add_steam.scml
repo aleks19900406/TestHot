@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="06_Add_steam">
+  <Camera2D RenderTargetName="/Popups" SequenceNumber="3108" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera" ClearColor="0.1411765;0.1411765;0.1411765;0.5" IsSwapEnabled="True">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayouter">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Scale="15.36;2.56" Name="TransperentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Overlay}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="4;4" Name="ContentOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 760;120}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="background">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="background">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_box_9Bmp}" dyn:Color="{Color 0;0;0;1}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <TextNode2D Name="title" Style="/TextStyles/Screenttle" Text="TextId:PLUSMENU_ADD-STEAM_CYCLES" PivotOffset="0;-4">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;5;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <CompositeNode2D Position="48;44" Name="button_cancle" CompositeName="/Controls/ButtonControls/Button_margin_IconText" SymbolicName="BUTTON_PLUS_MENU_ADDSTEAM_BUTTON_CANCEl">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0;0;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_CROSSBmp}" dyn:BackgroundColorEnabled="{Color 0;0;0;0}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:ContentColorEnabled="{Color Oven}" dyn:ContentColorFocused="{Color Oven}">
+            <dyn:TransactionIdOnKeyEnter>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5016</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKeyEnter>
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5016</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 5;0;0;0}" dyn:Size="{Vector2 44;44}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D Name="Content">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;10;0;0}" dyn:StretchBehavior="None" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="AddRemoveMoist" CompositeName="/Controls/AddRemoveMoistControls/AddRemoveMoist" SymbolicName="BUTTON_ADDSTEAM_STAGE1">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/Enabled/Value" dyn:BindableProperty="Variant@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/Picker/Enabled" dyn:BindableProperty_2="CurrentValue@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/Picker/Value;Minimum@/ProgramSelection/PlusMenuOptions/Dry/FirstUnit/Picker/Min;Maximum@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/Picker/Max;Step@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/Picker/Step;Gaps@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/Gaps" dyn:BindableProperty_4="Variant@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/ButtonAdd/Value" dyn:BindableProperty_3="Variant@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/ButtonRemove/Value" dyn:BindableProperty_5="EnableRendering@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/ButtonAdd/Value" dyn:BindableProperty_6="Variant@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/Picker/Selectable" dyn:BindableProperty_8="Variant@/ProgramSelection/PlusMenuOptions/Steam/FirstUnit/Picker/Value" dyn:SteamIcon="{Ref /Resources/Bitmaps/PLUSMENU/PLUS_SETTINGS_PROGRAM_SCREEN/ADD_STEAM/Icon_plusmenu_addsteam_1Bmp}">
+                <dyn:StateEnabled>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateEnabled>
+                <dyn:StateActivated>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateActivated>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/AddRemoveMoistControls/AddRemoveMoist" Name="AddRemoveMoist_1" SymbolicName="BUTTON_ADDSTEAM_STAGE2">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Enabled/Value" dyn:BindableProperty="Variant@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Picker/Enabled" dyn:BindableProperty_2="CurrentValue@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Picker/Value;Minimum@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Picker/Min;Maximum@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Picker/Max;Step@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Picker/Step;Gaps@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Gaps" dyn:BindableProperty_4="Variant@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/ButtonAdd/Value" dyn:BindableProperty_3="Variant@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/ButtonRemove/Value" dyn:BindableProperty_5="EnableRendering@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/ButtonAdd/Value" dyn:BindableProperty_6="Variant@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Picker/Selectable" dyn:BindableProperty_8="Variant@/ProgramSelection/PlusMenuOptions/Steam/SecondUnit/Picker/Value" dyn:SteamIcon="{Ref /Resources/Bitmaps/PLUSMENU/PLUS_SETTINGS_PROGRAM_SCREEN/ADD_STEAM/Icon_plusmenu_addsteam_2Bmp}">
+                <dyn:StateEnabled>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateEnabled>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/AddRemoveMoistControls/AddRemoveMoist" Name="AddRemoveMoist_2" SymbolicName="BUTTON_ADDSTEAM_STAGE3">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Enabled/Value" dyn:BindableProperty="Variant@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Picker/Enabled" dyn:BindableProperty_2="CurrentValue@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Picker/Value;Minimum@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Picker/Min;Maximum@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Picker/Max;Step@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Picker/Step;Gaps@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Gaps" dyn:BindableProperty_4="Variant@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/ButtonAdd/Value" dyn:BindableProperty_3="Variant@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/ButtonRemove/Value" dyn:BindableProperty_5="EnableRendering@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/ButtonAdd/Value" dyn:BindableProperty_6="Variant@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Picker/Selectable" dyn:BindableProperty_8="Variant@/ProgramSelection/PlusMenuOptions/Steam/ThirdUnit/Picker/Value" dyn:SteamIcon="{Ref /Resources/Bitmaps/PLUSMENU/PLUS_SETTINGS_PROGRAM_SCREEN/ADD_STEAM/Icon_plusmenu_addsteam_3Bmp}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+      <CompositeNode2D Position="48;44" Name="button_confirm" CompositeName="/Controls/ButtonControls/Button_margin_IconText" SymbolicName="BUTTON_PLUS_MENU_ADDSTEAM_BUTTON_CONFIRM">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0;0;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_OKBmp}" dyn:BackgroundColorEnabled="{Color 0;0;0;0}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:ContentColorEnabled="{Color Lime}" dyn:ContentColorFocused="{Color Lime}">
+            <dyn:TransactionIdOnKeyEnter>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5015</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKeyEnter>
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5015</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;5;0}" dyn:Size="{Vector2 44;44}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

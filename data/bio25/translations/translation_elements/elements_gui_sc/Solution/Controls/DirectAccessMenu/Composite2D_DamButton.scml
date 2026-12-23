@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="DamButton" CreateDefaultEventHandler="False" VerticalGuidelines="-91">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 130;40}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="TouchRegion">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color 1;1;1;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Name="SettingsKey" Position="0;0">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_SettingsMenuBmp}" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./DamButton/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./DamButton/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color IconColor}" />
+      </RenderNode2D.Behaviors>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./DamButton/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DamButton/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DamButton/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./DamButton/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Image" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./DamButton/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="EnableRendering" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./DamButton/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focused." />
+    <CompositePropertyDefinition SourceItem="./DamButton/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor" SourceProperty="Color" Name="Color" Description="The color which can be used from other Behaviors." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./DamButton/BehaviorCollection:Behaviors/Behavior:IsPressed}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./DamButton/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="IsPressed">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleas" dyn:Condition="{Ref ./DamButton/BehaviorCollection:Behaviors/Behavior:IsReleased}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./DamButton/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="IsReleased">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+  </Composite2D.Behaviors>
+</Composite2D>

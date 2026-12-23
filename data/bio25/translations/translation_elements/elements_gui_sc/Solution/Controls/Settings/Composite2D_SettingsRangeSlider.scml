@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="SettingsRangeSlider">
+  <Composite2D.Layout>
+    <StackLayout Arrangement="Horizontal" Name="Stack" />
+  </Composite2D.Layout>
+  <RenderNode2D Rotation="270.00" Name="ArrowLeft">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_DottedArrow_WithoutGlowBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior Name="CheckReleased" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+        <dyn:Type>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>Released</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Type>
+      </Behavior>
+      <Behavior Name="SetDisabledColor" dyn:PropertyReference="Other" dyn:Color="{Color 0.506;0.506;0.506;1}" dyn:PropertyProvider="{Ref ./SettingsRangeSlider/BehaviorCollection:Behaviors/Behavior:SharedDisabledColor}" dyn:Levels="{Byte 4}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+      <Behavior Name="SetNormalColor" dyn:PropertyReference="Other" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      <Behavior Name="CheckPressed" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+        <dyn:Type>
+          <Optional IsSet="True" />
+        </dyn:Type>
+      </Behavior>
+      <Behavior Name="SetActiveColor" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" dyn:Focusable="{Boolean False}" />
+      <Behavior Name="Send Value as Event" dyn:TargetNode="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider}" dyn:ChangeValue="Relative" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+        <dyn:Value>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>-1.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior Name="OnReleased" dyn:Condition="{Ref ./SettingsRangeSlider/RenderNode2D:ArrowLeft/BehaviorCollection:Behaviors/Behavior:CheckReleased}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./SettingsRangeSlider/RenderNode2D:ArrowLeft/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior Name="OnPressed" dyn:Condition="{Ref ./SettingsRangeSlider/RenderNode2D:ArrowLeft/BehaviorCollection:Behaviors/Behavior:CheckPressed}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./SettingsRangeSlider/RenderNode2D:ArrowLeft/BehaviorCollection:Behaviors/Behavior:SetActiveColor</Ref>
+            <Ref>./SettingsRangeSlider/RenderNode2D:ArrowLeft/BehaviorCollection:Behaviors/Behavior:Send Value as Event</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Group2D Name="OverlayLayout" BoundingRectangle="0;0;479;-1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="True" Name="OuterSliderBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean True}" dyn:Size="{Vector2 -1;-1}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_LightIntensityBmp}" dyn:MipMapFilter="DisabledMipMapFilter" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color White}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetImageBehavior" Name="TrackImage" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_LightIntensityBmp}" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetDisabledColorRegular" dyn:PropertyReference="Other" dyn:Color="{Color 0.506;0.506;0.506;1}" dyn:PropertyProvider="{Ref ./SettingsRangeSlider/BehaviorCollection:Behaviors/Behavior:SharedDisabledColor}" dyn:Levels="{Byte 4}" />
+        <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D RenderOrderRank="127" Name="Slider" BoundingRectangle="0;0;319;-1">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" />
+      </Group2D.LayoutProperties>
+      <Group2D Position="18;3" Name="ControlBoundary" BoundingRectangle="0;0;319;-1">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="SliderElements" BoundingRectangle="0;0;319;-1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 50;0;0;0}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsRenderingEnabled="True" Name="DummySliderBackground" IsSnapToDevicePixelEnabled="True" BoundingRectangle="0;0;359;-1">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean True}" dyn:Size="{Vector2 359;-1}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_LightIntensityBmp}" dyn:MipMapFilter="DisabledMipMapFilter" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Transparent}" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SetImageBehavior" Name="TrackImage" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_LightIntensityBmp}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetDisabledColorRegular" dyn:PropertyReference="Other" dyn:Color="{Color 0.506;0.506;0.506;1}" dyn:PropertyProvider="{Ref ./SettingsRangeSlider/BehaviorCollection:Behaviors/Behavior:SharedDisabledColor}" dyn:Levels="{Byte 4}" />
+              <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="ValueBar" IsRenderingEnabled="True">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+          </RenderNode2D>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="Knob" PivotPoint="0;0" PivotOffset="0;0">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 140;-1}" dyn:StretchBehavior="Fill" dyn:CachedLayout="{Boolean False}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Filter="BilinearFilter" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_SliderIndicatorBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Knob State" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Released State}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Pressed State}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed State" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Released State" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetDisableColorKnob" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SettingsRangeSlider/BehaviorCollection:Behaviors/Behavior:SharedDisabledColor}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color Amber}" />
+              <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI -70;0;-90;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NormalizedMapProcessValueBehavior" Name="Value Input Map">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:Linear Slider</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NormalizedMapProcessValueBehavior" Name="Value Output Map" dyn:Reverse="{Boolean True}" dyn:ValueForRange="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/BehaviorCollection:Behaviors/Behavior:SliderValue}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/BehaviorCollection:Behaviors/Behavior:SliderValue</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TrackPositionProcessValueBehavior" Name="Track Position" dyn:TargetNode="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:DummySliderBackground}" dyn:UseCenter="{Boolean True}" dyn:UseExclusiveMode="{Boolean True}" dyn:DraggedNode="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob}" dyn:LeftTouchMargin="{Float 0.00}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:Value Output Map</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:SliderBehavior" Name="Linear Slider" dyn:KnobNode="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob}" dyn:SliderBarNode="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:ValueBar}" dyn:BackgroundNode="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:DummySliderBackground}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior Name="Provide Margin" TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="SliderValue" dyn:AcceptValueEvent="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ValueBehavior">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:Value Input Map</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Minimum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Minimum>
+          <dyn:Maximum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>7</Int32>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Maximum>
+          <dyn:Variant>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <RenderNode2D Rotation="90.00" Name="ArrowRight">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_DottedArrow_WithoutGlowBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior Name="CheckReleased" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+        <dyn:Type>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>Released</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Type>
+      </Behavior>
+      <Behavior Name="SetNormalColor" dyn:PropertyReference="Other" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      <Behavior Name="CheckPressed" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+        <dyn:Type>
+          <Optional IsSet="True" />
+        </dyn:Type>
+      </Behavior>
+      <Behavior Name="SetDisabledColor" dyn:PropertyReference="Other" dyn:Color="{Color 0.506;0.506;0.506;1}" dyn:PropertyProvider="{Ref ./SettingsRangeSlider/BehaviorCollection:Behaviors/Behavior:SharedDisabledColor}" dyn:Levels="{Byte 4}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+      <Behavior Name="SetActiveColor" dyn:PropertyReference="Other" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" dyn:Focusable="{Boolean False}" />
+      <Behavior Name="Send Value as Event" dyn:TargetNode="{Ref ./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider}" dyn:PropertyReference="Self" dyn:ChangeValue="Relative" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+        <dyn:Value>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>1.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior Name="OnReleased" dyn:Condition="{Ref ./SettingsRangeSlider/RenderNode2D:ArrowRight/BehaviorCollection:Behaviors/Behavior:CheckReleased}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./SettingsRangeSlider/RenderNode2D:ArrowRight/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior Name="OnPressed" dyn:Condition="{Ref ./SettingsRangeSlider/RenderNode2D:ArrowRight/BehaviorCollection:Behaviors/Behavior:CheckPressed}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./SettingsRangeSlider/RenderNode2D:ArrowRight/BehaviorCollection:Behaviors/Behavior:SetActiveColor</Ref>
+            <Ref>./SettingsRangeSlider/RenderNode2D:ArrowRight/BehaviorCollection:Behaviors/Behavior:Send Value as Event</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/BehaviorCollection:Behaviors/Behavior:SliderValue" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:DummySliderBackground/BehaviorCollection:Behaviors/Behavior:TrackImage" />
+    <CompositePropertyDefinition SourceProperty="Minimum" Name="Minimum" Description="Minimum of the Variant value. If Minimum is given as greater than Maximum then the values are internally swapped." SourceItem="./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/BehaviorCollection:Behaviors/Behavior:SliderValue" />
+    <CompositePropertyDefinition SourceProperty="Maximum" Name="Maximum" Description="Maximum of the Variant value. If Maximum is given as smaller than Minimum then the values are internally swapped." SourceItem="./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/BehaviorCollection:Behaviors/Behavior:SliderValue" />
+    <CompositePropertyDefinition SourceProperty="Variant" Name="Value" Description="Specifies the type and the value to pass onto Process Value Behavior." SourceItem="./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/BehaviorCollection:Behaviors/Behavior:SliderValue" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="Background" Description="The image to set on the effect." SourceItem="./SettingsRangeSlider/Group2D:OverlayLayout/Group2D:Slider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:DummySliderBackground/BehaviorCollection:Behaviors/Behavior:TrackImage" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Slider Control State" dyn:Enabled="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" dyn:Focusable="{Boolean False}" />
+    <Behavior Name="SharedDisabledColor" dyn:Color="{Color 0.525;0.525;0.525;1}" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

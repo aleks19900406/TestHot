@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SteamReduction">
+  <Camera2D RenderTargetName="/Popups" ClearColor="PopUpOpaque" SequenceNumber="3222" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D IsRenderingEnabled="True" Name="Root">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D IsRenderingEnabled="True" Name="Content">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Position="12;8" Name="BoxImage">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_boxBmp}" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Extras/Cleaning/SteamReduction/Group2D:Root/Group2D:Content" Position="0;0" Name="ContentLayout" dyn:TopSCObjectProp="{Ref /Scenes/Extras/Cleaning/SteamReduction/Group2D:Root/Group2D:Content}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <RenderNode2D Name="Image">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 25;0;0;0}" dyn:VerticalAlignment="VCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 707070}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image">
+          <dyn:Images>
+            <Ref-Array>
+              <Ref>/Resources/Bitmaps/POPUPS/Icon_popup_forksBmp</Ref>
+              <Ref>/Resources/Bitmaps/POPUPS/Icon_popup_steamreductionBmp</Ref>
+            </Ref-Array>
+          </dyn:Images>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Commons/PopUps/Timer/ImageIndex">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./SteamReduction/Group2D:Root/RenderNode2D:Image/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+              <Ref>./SteamReduction/Group2D:Root/RenderNode2D:Image/BehaviorCollection:Behaviors/Behavior:Switch Color</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchColorProcessValueBehavior" Name="Switch Color">
+          <dyn:Colors>
+            <Color-Array>
+              <Color>707070</Color>
+              <Color>Accent_Grellow</Color>
+            </Color-Array>
+          </dyn:Colors>
+        </Behavior>
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Position="24;60" Name="Stop" SymbolicName="BUTTON_TIMERPOPUP_STOP">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 25;20;25;0}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="BitmapNode">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/POPUPS/Icon_ui_CROSSBmp}" dyn:Color="{Color Oven}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <TextNode2D Style="/TextStyles/P1_small" Renderer="Bitmap" Name="TextNode" Text="TextId:UI_STOP">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./SteamReduction/Group2D:Root/Group2D:Stop/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Commons/PopUps/Timer/CanBeStopped" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Position="26;11" Name="VerticalLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;10;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;48}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Name="TextNode" Style="/TextStyles/Base-regular" Text="TextId:POP_RUNNING_STEAM-REDUCTION">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Commons/PopUps/Timer/Text_1" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D RenderOrderRank="1" Name="Header">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:MaximumSize="{Vector2 450;-1}" dyn:Size="{Vector2 450;-1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="MMss_Display">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D Position="0;0" IsRenderingEnabled="True" Name="AlmostFinishedTime">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;46}" />
+            </Group2D.LayoutProperties>
+            <Group2D IsRenderingEnabled="True" Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 5;0;0;0}" dyn:Collapsible="{Boolean True}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D IsRenderingEnabled="True" Name="BitmapNode">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;10;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/RUNNING/Icon_Running_TimerBmp}" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <TextNode2D Style="/TextStyles/GothicRegular32" Text="" IsRenderingEnabled="True" Name="Minutes">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMinutes" dyn:Text="%02d:" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/TextStyles/GothicRegular32" Text="" IsRenderingEnabled="True" Name="Seconds">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatSeconds" dyn:Text="%02d" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:AlmostFinishedTime/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>1</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:AlmostFinishedTime/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:AlmostFinishedTime/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>1</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:Color="{Color Accent_Ambar}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/RunningBindingSource/AlmostFinished/TimeLeft">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:AlmostFinishedTime/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>199</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock" dyn:SecondsProcessValueBehavior="{Ref ./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:AlmostFinishedTime/Group2D:StackLayout/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" dyn:MinutesProcessValueBehavior="{Ref ./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:AlmostFinishedTime/Group2D:StackLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Position="0;0" IsRenderingEnabled="True" Name="RemovingSteamTime">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;46}" />
+            </Group2D.LayoutProperties>
+            <Group2D IsRenderingEnabled="True" Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 5;0;0;0}" dyn:Collapsible="{Boolean True}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="BitmapNode" IsRenderingEnabled="True">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;10;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/RUNNING/Icon_Running_TimerBmp}" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <TextNode2D Style="/TextStyles/GothicRegular32" Text="" IsRenderingEnabled="True" Name="Minutes">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMinutes" dyn:Text="%02d:" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/TextStyles/GothicRegular32" Text="" IsRenderingEnabled="True" Name="Seconds">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatSeconds" dyn:Text="%02d" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:RemovingSteamTime/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>1</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:RemovingSteamTime/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:RemovingSteamTime/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>1</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:Color="{Color Accent_Grellow}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/RunningBindingSource/SteamReduction/TimeLeft">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:RemovingSteamTime/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>119</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock" dyn:MinutesProcessValueBehavior="{Ref ./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:RemovingSteamTime/Group2D:StackLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:SecondsProcessValueBehavior="{Ref ./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/Group2D:RemovingSteamTime/Group2D:StackLayout/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Commons/PopUps/Timer/TimerIndex">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:MMss_Display/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Popup/Timers/SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:EggTimerDisplay" Position="0;0" Name="EggTimerDisplayLayout" dyn:TopSCObjectProp="{Ref /Scenes/Popup/Timers/SteamReduction/Group2D:Root/Group2D:VerticalLayout/Group2D:Header/Group2D:EggTimerDisplay}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="MultiStateImage_blinking">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="BitmapNode" IsSnapToDevicePixelEnabled="True">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" dyn:TargetNode="{Ref ./MultiStateImage_blinking/Group2D:OverlayLayout/RenderNode2D:BitmapNode}" />
+        <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="Interpolate Value" dyn:UnitsPerSecond="{Float 2.00}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./MultiStateImage_blinking/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./MultiStateImage_blinking/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Minimum>
+            <Optional IsSet="True" />
+          </dyn:Minimum>
+          <dyn:Maximum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant>
+                  <Variant.Value>
+                    <Float>1.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Maximum>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Property Provider_color}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Interval Switch" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Property Provider_color" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="IconIndex" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Minimum" Name="Minimum" Description="Minimum of the Variant value. If Minimum is given as greater than Maximum then the values are internally swapped." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Maximum" Name="Maximum" Description="Maximum of the Variant value. If Maximum is given as smaller than Minimum then the values are internally swapped." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="AcceptValueEvent" Name="AcceptValueEvent" Description="Set this flag to true to make the value changeable by events/actions." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Switch Image" SourceProperty="Images" Name="Images" Description="A list of images which should be available for selection." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="IntervalHandling" Name="IntervalHandling" Description="Select how the behavior should react when the minimum or maximum limit is exceeded." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Interval Switch" SourceProperty="State" Name="State" Description="If set to On, sends only On value to Trigger Behaviors in the same node. If set to Off, sends only Off value to Trigger Behaviors in the same node. If set to Blinking, alternates between sending On or Off values. Use On Time Ms and Off Time Ms to specify the speed of blinking." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Interval Switch" SourceProperty="OnTimeMs" Name="OnTimeMs" Description="If State is set to Blinking, IntervalSwitchBehavior will be sending On value for On Time Ms miliseconds before switching to sending Off value." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Interval Switch" SourceProperty="OffTimeMs" Name="OffTimeMs" Description="If State is set to Blinking, IntervalSwitchBehavior will be sending Off value for Off Time Ms miliseconds before switching to sending On value." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Interpolate Value" SourceProperty="UnitsPerSecond" Name="UnitsPerSecond" Description="Speed at which InterpolateProcessValueBehavior changes its internal value." />
+    <CompositePropertyDefinition SourceItem="./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Property Provider_color" SourceProperty="Color" Name="IconColor" Description="The color which can be used from other Behaviors." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:IntervalHandling="Limit">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt32" />
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image" dyn:TargetNode="{Ref ./MultiStateImage_blinking/Group2D:OverlayLayout/RenderNode2D:BitmapNode}" />
+    <Behavior TemplateName="/#Config/Behavior:IntervalSwitchBehavior" Name="Interval Switch" dyn:OnTimeMs="{UInt32 1000}" dyn:OffTimeMs="{UInt32 1000}" />
+    <Behavior TemplateName="/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check On" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Handle Switch On" dyn:Condition="{Ref ./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Check On}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Send Value for On</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Handle Switch Off" dyn:Condition="{Ref ./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Check Off}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./MultiStateImage_blinking/BehaviorCollection:Behaviors/Behavior:Send Value for off</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value for On" dyn:TargetNode="{Ref ./MultiStateImage_blinking/Group2D:OverlayLayout/RenderNode2D:BitmapNode}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Off" dyn:VisualizationState="Off" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value for off" dyn:TargetNode="{Ref ./MultiStateImage_blinking/Group2D:OverlayLayout/RenderNode2D:BitmapNode}" />
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider_color" dyn:Color="{Color White}" />
+  </Composite2D.Behaviors>
+</Composite2D>

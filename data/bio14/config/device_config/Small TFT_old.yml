@@ -1,0 +1,40 @@
+display:
+  width: 320
+  height: 124
+  depth: 1
+  dpi: 70  # TODO: Probably invalid
+  grab_type: pal
+
+connections:
+  lb: 19200
+  pb: 115200
+
+commands:
+  setup: "!da"
+  teardown: "!dA"
+  lb_reset: "!qr"
+  change_language: "!d"
+  grab_screen: "!gl"
+  encoder:
+    left: "!d-"
+    right: "!d+"
+    push: "!de"
+  touch:
+  - "!dx"
+  - "!db"
+  - "!d<"
+  - "!d>"
+  - "!dp"
+  - "!dv"
+  selector:
+  - "!d0"
+  - "!d1"
+  - "!d2"
+  - "!d3"
+  - "!d4"
+  - "!d5"
+  - "!d6"
+  - "!d7"
+  - "!d8"
+  - "!d9"
+  pb_reset: "br\\r"

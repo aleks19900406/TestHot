@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="KeepCoolOption" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" Name="OverlayLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Centered">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Scaled" Scale="0.75;0.75">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Scale="1;1" Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetSelectedIconColor" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalIconColor" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <RenderNode2D Name="Checkmark" IsRenderingEnabled="False">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 10;40;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_PlusMenu_CheckmarkBmp}" dyn:Color="{Color 1;0.7372549;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowCheckmark" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideCheckmark" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+      </Group2D>
+    </Group2D>
+    <TextNode2D Name="Title" Style="/Resources/Fonts/LABELSUB_XSmall">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" dyn:Style="{Ref /Resources/Fonts/LABELSUB_XSmall}" TemplateName="/#Config/Behavior:TextBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+    <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="SetSelected" dyn:ChangeTo="{Boolean True}" />
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:IfTrue</Ref>
+          <Ref>./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:IfFalse</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="IfTrue" dyn:Condition="{Ref ./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:IsTrue}" dyn:ConsumeEvent="{Boolean True}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:SetSelected</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="IfFalse" dyn:Condition="{Ref ./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:IsFalse}" dyn:ConsumeEvent="{Boolean True}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:SetDeselected</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsTrue" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsFalse" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="SetDeselected" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ToggleSelection" dyn:ChangeValue="Relative">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="IfClicked" dyn:Condition="{Ref ./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:Check Click}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:ToggleSelection</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="IfSelected" dyn:Condition="{Ref ./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:IsSelected}" dyn:ConsumeEvent="{Boolean True}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./KeepCoolOption/Group2D:OverlayLayout/Group2D:Centered/Group2D:Scaled/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SetSelectedIconColor</Ref>
+          <Ref>./KeepCoolOption/Group2D:OverlayLayout/Group2D:Centered/Group2D:Scaled/RenderNode2D:Checkmark/BehaviorCollection:Behaviors/Behavior:ShowCheckmark</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsSelected" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="IfDeselected" dyn:Condition="{Ref ./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:IsDeselected}" dyn:ConsumeEvent="{Boolean True}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./KeepCoolOption/Group2D:OverlayLayout/Group2D:Centered/Group2D:Scaled/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SetNormalIconColor</Ref>
+          <Ref>./KeepCoolOption/Group2D:OverlayLayout/Group2D:Centered/Group2D:Scaled/RenderNode2D:Checkmark/BehaviorCollection:Behaviors/Behavior:HideCheckmark</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsDeselected" dyn:StateCondition="ChangedToFalse" />
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SelectIfNot" dyn:Condition="{Ref ./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:IsSelected}" />
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Check Control State" />
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:Selected" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./KeepCoolOption/Group2D:OverlayLayout/Group2D:Centered/Group2D:Scaled/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./KeepCoolOption/Group2D:OverlayLayout/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./KeepCoolOption/BehaviorCollection:Behaviors/Behavior:Selected" SourceProperty="Variant" Name="Selected" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./KeepCoolOption/Group2D:OverlayLayout/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Title" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./KeepCoolOption/Group2D:OverlayLayout/Group2D:Centered/Group2D:Scaled/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Icon" Description="The image to set on the effect." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

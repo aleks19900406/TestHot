@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BehaviorBlock xmlns:dyn="dyn" Name="RemoteAppChangeAction">
+  <BehaviorBlock.Behaviors>
+    <BehaviorGroup Name="Dependencies">
+      <Behavior Name="OnConnectLife" dyn:Condition="{Ref ./RemoteAppChangeAction/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:IsConnectLife}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" />
+      <Behavior Name="IsConnectLife" dyn:ConditionOperator="Equal" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+        <dyn:ConditionValue>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior Name="OnAijia" dyn:Condition="{Ref ./RemoteAppChangeAction/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:IsAijia}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" />
+      <Behavior Name="IsAijia" TemplateName="/#Config/Behavior:ValueConditionBehavior" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>1</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+    </BehaviorGroup>
+    <Behavior Name="RemoteApp" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./RemoteAppChangeAction/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:OnConnectLife</Ref>
+          <Ref>./RemoteAppChangeAction/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:OnAijia</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </BehaviorBlock.Behaviors>
+  <BehaviorBlock.BehaviorBlockPropertiesDef>
+    <BehaviorBlockPropertyDefinition SourceItem="./RemoteAppChangeAction/BehaviorCollection:Behaviors/Behavior:RemoteApp" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <BehaviorBlockPropertyDefinition SourceItem="./RemoteAppChangeAction/BehaviorCollection:Behaviors/Behavior:RemoteApp" SourceProperty="Variant" Name="RemoteApp" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <BehaviorBlockPropertyDefinition SourceItem="./RemoteAppChangeAction/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:OnConnectLife" SourceProperty="Actions" Name="OnConnectLife" Description="The set of ActionBehaviors that TriggerBehavior invokes in the even that it receives a positive response from Condition." />
+    <BehaviorBlockPropertyDefinition SourceItem="./RemoteAppChangeAction/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:OnAijia" SourceProperty="Actions" Name="OnAijia" Description="The set of ActionBehaviors that TriggerBehavior invokes in the even that it receives a positive response from Condition." />
+  </BehaviorBlock.BehaviorBlockPropertiesDef>
+</BehaviorBlock>

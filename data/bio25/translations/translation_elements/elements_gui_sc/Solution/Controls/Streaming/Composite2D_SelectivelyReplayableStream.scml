@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="SelectivelyReplayableStream">
+  <CompositeNode2D Position="0;0" Name="VideoStream" CompositeName="//ConstructionKit/ConstructionKit/Controls/VideoStream">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="StreamTarget">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <RenderNode2D Name="BitmapNode">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;224}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior" Name="Actions On Transition">
+        <dyn:OnActivateActions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:MarkSceneActive</Ref>
+          </Ref-Array>
+        </dyn:OnActivateActions>
+        <dyn:OnDeactivateActions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:MarkSceneInactive</Ref>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Stop</Ref>
+          </Ref-Array>
+        </dyn:OnDeactivateActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="Play" />
+      <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="Stop" dyn:Action="Stop" />
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SceneActive">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:ConditionChange</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkSceneActive" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:SceneActive}">
+        <dyn:Value>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkSceneInactive" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:SceneActive}">
+        <dyn:Value>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnEndOfStreeam" dyn:Condition="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IEndOfStream}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:ReplayIfSceneActiveAndEnabled</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:VideoStateConditionBehavior" Name="IEndOfStream" dyn:VideoState="EndOfStream" />
+      <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="ReplayStream" dyn:Action="Replay" />
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="ReplayIfSceneActiveAndEnabled" dyn:Condition="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:ActiveAndEnabled}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:ReplayStream</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:SceneActive}">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Enabled">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:ConditionChange</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="ActiveAndEnabled">
+        <dyn:Conditions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IfSceneActive</Ref>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IfEnabled</Ref>
+          </Ref-Array>
+        </dyn:Conditions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IfSceneActive" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:SceneActive}">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IfEnabled" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Enabled}">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsTrue" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ConditionChange" dyn:Condition="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IsTrue}">
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Stop</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:TryStart</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="TryStart" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Conditional Action</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Conditional Action" dyn:Condition="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:ActiveAndEnabled}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Play</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+    </CompositeNode2D.Behaviors>
+    <CompositeNode2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/SelectivelyReplayableStream/CompositeNode2D:VideoStream" Position="0;0" Name="VideoStreamLayout" dyn:TopSCObjectProp="{Ref /Controls/SelectivelyReplayableStream/CompositeNode2D:VideoStream}" />
+    </CompositeNode2D.EditorLayouts>
+  </CompositeNode2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selector">
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./SelectivelyReplayableStream/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./SelectivelyReplayableStream/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./SelectivelyReplayableStream/BehaviorCollection:Behaviors/Behavior:MarkEnabled</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./SelectivelyReplayableStream/BehaviorCollection:Behaviors/Behavior:MarkDisabled</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkEnabled" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Enabled}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkDisabled" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SelectivelyReplayableStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Enabled}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./SelectivelyReplayableStream/CompositeNode2D:VideoStream" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./SelectivelyReplayableStream/BehaviorCollection:Behaviors/Behavior:Selector" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./SelectivelyReplayableStream/CompositeNode2D:VideoStream" SourceProperty="VideoSource" Name="VideoSource" Description="URI to video resource (e.g. path to file or URL)." />
+    <CompositePropertyDefinition SourceItem="./SelectivelyReplayableStream/CompositeNode2D:VideoStream" SourceProperty="ScaleToVideoSource" Name="ScaleToVideoSource" Description="If enabled the texture will be resized to the video size, otherwise the size of the current texture will persist." />
+    <CompositePropertyDefinition SourceItem="./SelectivelyReplayableStream/BehaviorCollection:Behaviors/Behavior:Selector" SourceProperty="Variant" Name="Selector" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./SelectivelyReplayableStream/BehaviorCollection:Behaviors/Behavior:Check Processed Value" SourceProperty="ConditionValue" Name="SelectorMatch" Description="Value of the selector to enable playing for." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

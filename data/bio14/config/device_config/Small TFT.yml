@@ -1,0 +1,74 @@
+connections:
+  lb:
+    type: primitive
+    parameters:
+      baudrate: 19200
+      setup: "!da"
+      teardown: "!dA"
+  pb:
+    type: primitive
+    parameters:
+      baudrate: 115200
+
+entities:
+  display:
+  - connection: lb
+    grab: "!gl"
+    width: 320
+    height: 124
+    depth: 1
+    dpi: 70  # TODO: Probably invalid
+    type: pal
+
+  encoder:
+    - connection: lb
+      control:
+        left: "!d-"
+        right: "!d+"
+        push: "!de"
+
+  button:
+    - connection: lb
+      control:
+        push: "\\!dx"
+    - connection: lb
+      control:
+        push: "\\!db"
+    - connection: lb
+      control:
+        push: "\\!d<"
+    - connection: lb
+      control:
+        push: "\\!d>"
+    - connection: lb
+      control:
+        push: "\\!dp"
+    - connection: lb
+      control:
+        push: "\\!dv"
+    
+  selector:
+    - connection: lb
+      control: 
+      - "!d0"
+      - "!d1"
+      - "!d2"
+      - "!d3"
+      - "!d4"
+      - "!d5"
+      - "!d6"
+      - "!d7"
+      - "!d8"
+
+extra:
+  lb_reset:
+    connection: lb
+    command: "\\xb0"
+  change_language:
+    connection: lb
+    command: "\\!k"
+  pb_reset:
+    connection: pb
+    command: "br\\r"
+
+

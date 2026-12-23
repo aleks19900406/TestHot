@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="Button_margin_IconText_Toggle">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="OverlayLayout_1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="True" Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:Size="{Vector2 10;10}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Provide Color" dyn:Color="{Color Black}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Name="BitmapNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Set Color Background Enabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="Set Color Background Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Focused}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="Set Color Background Selected" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Selected}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="Set Color Background Active and Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color 333333}" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="ContentOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+            <Behavior Name="Provide Image" TemplateName="/#Config/Behavior:SetImageBehavior" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <TextNode2D Name="TextNode" Style="/TextStyles/H1">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" />
+            <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="SetNormalColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" dyn:Levels="{Byte 2}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="SetPressedColor" dyn:Color="{Color Focus_Ambar}" dyn:Levels="{Byte 2}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="SetFocusedColor" dyn:PropertyReference="Other" dyn:Color="{Color Accent_Ambar}" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Focused}" dyn:Levels="{Byte 2}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="Provide Alignment" TemplateName="/#Config/Behavior:AlignmentBehavior" />
+        <Behavior Name="SetSelectedColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Selected}" dyn:Levels="{Byte 2}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="Set Color Background Active" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Active}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetPressedColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Enabled" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Focused" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_9" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_10" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Selected" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_11" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Enabled" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_12" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Focused" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_13" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Selected" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_14" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Active" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="NormalColor" Description="The color to set on normal state." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="PressedColor" Description="The color to set when pressed." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetPressedColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="FocusColor" Description="The color to set when focused." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="BackgroundColor" Description="The color to set." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Margin" Name="ButtonMargin" Description="Provides property to set the Margin (especially for Controls)." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:Provide Margin" />
+    <CompositePropertyDefinition SourceProperty="Margin" Name="IconMargin" Description="Provides property to set the Margin (especially for Controls)." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Margin" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="Icon" Description="The image to set on the effect." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Margin" Name="TextMargin" Description="Provides property to set the Margin (especially for Controls)." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Margin" />
+    <CompositePropertyDefinition SourceProperty="Style" Name="TextStyle" Description="The Style that will be set to the Text Node." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="HorizontalAlignment" Name="HorizontalAlignment" Description="Provides property to set the Horizontal Alignment (especially for Controls)." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:Provide Alignment" />
+    <CompositePropertyDefinition SourceProperty="VerticalAlignment" Name="VerticalAlignment" Description="Provides property to set the Vertical Alignment (especially for Controls)." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:Provide Alignment" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="ButtonColor" Description="The color to set." SourceItem="./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Actions" Name="Actions" Description="The set of ActionBehaviors that TriggerBehavior invokes in the even that it receives a positive response from Condition." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/BehaviorBlock:OnClick" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="BackgroundColorEnabled" Description="The color which can be used from other Behaviors." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Enabled" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="BackgroundColorFocused" Description="The color which can be used from other Behaviors." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Focused" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="BackgroundColorSelected" Description="The color which can be used from other Behaviors." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Selected" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="BackgroundColorActiveFocuesd" Description="The color which can be used from other Behaviors." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="ContentColorEnabled" Description="The color which can be used from other Behaviors." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Enabled" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="ContentColorFocused" Description="The color which can be used from other Behaviors." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Focused" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="ContentColorSelected" Description="The color which can be used from other Behaviors." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Selected" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="ContentColorActive" Description="The color which can be used from other Behaviors." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Content color when Active" />
+    <CompositePropertyDefinition SourceProperty="Value" Name="TransactionIdOnKeyEnter" Description="Effects state machine: Set transaction ID (for current state) to be executed. Value 0 does not have an effect(!)." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Send Value On Key" />
+    <CompositePropertyDefinition SourceProperty="Value" Name="TransactionIdOnClick" Description="The value of the event which gets sent." SourceItem="./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Send Value On Click" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="OnPressed" dyn:Condition="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Check Pressed}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnRelesead" dyn:Condition="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Check Released}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Check Pressed" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+    </Behavior>
+    <Behavior Name="Check Released" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+    </Behavior>
+    <BehaviorBlock Name="Focus" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+          <Ref>./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock Name="FocusLeave" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+          <Ref>./Button_margin_IconText_Toggle/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" />
+    <Behavior Name="Background color when Enabled" dyn:Color="{Color 333333}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Background color when Focused" dyn:Color="{Color 707070}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Background color when Active and Focused" dyn:Color="{Color Available_Ambar}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Background color when Selected" dyn:Color="{Color White}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Content color when Enabled" dyn:Color="{Color White}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Content color when Focused" dyn:Color="{Color White}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Content color when Selected" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Content color when Active" dyn:Color="{Color Focus_Ambar}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Event Handler On Key Enter" dyn:Condition="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Event Handler On Click" dyn:Condition="{Ref ./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Check Click}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Button_margin_IconText_Toggle/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Check Key Release Input" dyn:KeyCode="Key_Enter" TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" />
+    <Behavior Name="Check Click" dyn:ClickCount="SingleClick" TemplateName="/#Config/Behavior:ClickConditionBehavior" />
+    <Behavior Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble" TemplateName="/#Config/Behavior:ValueChangedActionBehavior">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble" TemplateName="/#Config/Behavior:ValueChangedActionBehavior">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

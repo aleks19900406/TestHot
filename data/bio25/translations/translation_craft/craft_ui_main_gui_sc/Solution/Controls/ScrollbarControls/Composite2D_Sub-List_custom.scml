@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="Sub-List_custom" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/ControlSymbol_ListV.png">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D IsRenderingEnabled="False" Name="List">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <Group2D RenderOrderRank="1" Name="ListContentGroup">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+    <CompositeNode2D Name="Scrollbar" CompositeName="//ConstructionKit/ConstructionKit/Controls/Scrollbar">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior Name="Event Bridge" dyn:TargetNode="{Ref ./Sub-List_custom/Group2D:List}" TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="HandleControlState" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+      <Behavior Name="SubList Behavior" TemplateName="//ConstructionKit/#Config/Behavior:SubListBehavior" />
+      <Behavior Name="Render Node" dyn:EnableRendering="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:RenderNodeBehavior" />
+      <Behavior Name="Enable Rendering" dyn:Visible="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ToggleActionBehavior" />
+      <Behavior Name="Disable Rendering" TemplateName="//ConstructionKit/#Config/Behavior:ToggleActionBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="SubListAnchor" Node="./Sub-List_custom/Group2D:List/Group2D:ListContentGroup" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:Render Node" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="Enabled" Name="Enabled" Description="If set to false the List will not react to Focus events. It also sets the Visibility of the list." SourceItem="./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="EnableRendering" Name="Visible" Description="If true, the List is being rendered." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:Render Node" />
+    <CompositePropertyDefinition SourceProperty="ParentListNode" Name="ParentListNode" Description="The node with a ListBehavior that acts as a parent to this SubListBehavior." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="HandleKeyboardEvents" Name="HandleKeyboardEvents" Description="Makes the behavior handle KeyboardFocusNavigation events internally." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="ScrollDirection" Name="ScrollDirection" Description="The direction in which the SubListBehavior scrolls." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="AnimationDuration" Name="AnimationDuration" Description="Duration of the scrolling animation." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="DecelerationFactor" Name="DecelerationFactor" Description="Loss of flick animation speed over time." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="MaxSpeedPerFlick" Name="MaxSpeedPerFlick" Description="Maximum amount of speed each flick motion adds to the flick animation." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="MinSpeedPerFlick" Name="MinSpeedPerFlick" Description="Minimum speed required to count a touch gesture as a flick and start or continue the flick animation." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="MinMovementToScrolling" Name="MinMovementToScrolling" Description="Minimum distance a touch gesture needs to move to start a scrolling animation." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="MaxTouchSampleAge" Name="MaxTouchSampleAge" Description="Maximum age in miliseconds of touch movement speed counted towards generating flick animation speed." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="Items" Name="Items" Description="The items property is used for binding of dynamic items. It can only be set via databinding. Only one visible list control should be bound to a fragment list in the model. Otherwise the list fragments in the model are not able to provide data for both list controls. Use a separate list model that is filled with the same data if such a use case is required." SourceItem="./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:SubList Behavior" />
+    <CompositePropertyDefinition SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set." SourceItem="./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Handle Control State" dyn:Enabled="{Boolean False}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="Check Control State" dyn:State="Enabled" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="Check Control State_1" dyn:State="Enabled" dyn:StateCondition="ChangedToFalse" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="Event Handler" dyn:Condition="{Ref ./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:Check Control State}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:Enable Rendering</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Event Handler_1" dyn:Condition="{Ref ./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:Check Control State_1}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Sub-List_custom/Group2D:List/BehaviorCollection:Behaviors/Behavior:Disable Rendering</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Event Handler_2" dyn:Condition="{Ref ./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="IsEnabled" dyn:State="Enabled" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="Check Logic Condition" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:IsEnabled</Ref>
+          <Ref>./Sub-List_custom/BehaviorCollection:Behaviors/Behavior:GotKeyBoardFocused</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="GotKeyBoardFocused" dyn:State="KeyboardFocused" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="Set Focus" dyn:TargetNode="{Ref ./Sub-List_custom/Group2D:List}" TemplateName="//ConstructionKit/#Config/Behavior:FocusActionBehavior" />
+    <Behavior Name="Copy Size" dyn:TargetNode="{Ref ./Sub-List_custom/Group2D:List}" TemplateName="//ConstructionKit/#Config/Behavior:CopySizeBehavior" />
+    <Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

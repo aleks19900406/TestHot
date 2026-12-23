@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Parametrization">
+  <Camera2D RenderTargetName="./01.Layer1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="1" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Container">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D IsRenderingEnabled="True" Name="HomeButton">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;20;0}" dyn:Collapsible="{Boolean True}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Position="0;0" Name="Group">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color GreyLight}" dyn:PropertyProvider="{Ref ./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Text="APPLY" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Parametrization/ApplyButton/Visible" dyn:EnableRendering="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:BindableProperty="Enabled@/Parametrization/ApplyButton/Enabled" />
+        <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckPressed">
+          <dyn:Type>
+            <Optional IsSet="True" />
+          </dyn:Type>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckReleased">
+          <dyn:Type>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <String>Released</String>
+              </Optional.Value>
+            </Optional>
+          </dyn:Type>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./Parametrization/Group2D:Container/Group2D:HomeButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:TargetNode="{Ref ./Parametrization/Group2D:Container/Group2D:HomeButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:TargetNode="{Ref ./Parametrization/Group2D:Container/Group2D:HomeButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" Name="DisableControl">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColorProvider" dyn:Color="{Color Green}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:ChangeValue="Absolute" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Parametrization/Group2D:Container/Group2D:HomeButton/BehaviorCollection:Behaviors/Behavior:Clicked}">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked" dyn:BindableProperty="Variant@/Parametrization/ApplyButton/Clicked">
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Parametrization/Group2D:Container/Group2D:HomeButton" Position="0;0" Name="HomeButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Parametrization/Group2D:Container/Group2D:HomeButton}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Parameters">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 300;-1}" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 20;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Model">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="Model:" Name="Label">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/BaseRegular" Name="Value">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Parametrization/Model" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D Name="PowerBoard">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="Power board:" Name="Label">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/BaseRegular" Name="Value">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Parametrization/PowerBoard" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="Variant">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="Variant" Name="TextNode">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <CompositeNode2D CompositeName="/Controls/Picker" Name="VariantPicker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentIndex@/Parametrization/VariantPicker/Index;Items@/Parametrization/VariantPicker/Items" dyn:ItemTypeId="{UInt32 1150}" dyn:ItemSize="{Vector2 160;80}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:NodeSizeProcessValueBehavior" Name="SetVariantSize" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="Brand">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="Brand" Name="TextNode">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <CompositeNode2D CompositeName="/Controls/Picker" Name="BrandPicker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentIndex@/Parametrization/BrandPicker/Index;Items@/Parametrization/BrandPicker/Items" dyn:ItemTypeId="{UInt32 1150}" dyn:ItemSize="{Vector2 160;80}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:NodeSizeProcessValueBehavior" Name="SetBrandSize" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="RemoteApp">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="Remote app" Name="TextNode">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <CompositeNode2D CompositeName="/Controls/Picker" Name="RemoteAppPicker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentIndex@/Parametrization/RemoteAppPicker/Index;Items@/Parametrization/RemoteAppPicker/Items" dyn:ItemTypeId="{UInt32 1150}" dyn:ItemSize="{Vector2 160;80}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:NodeSizeProcessValueBehavior" Name="SetRemoteAppSize" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Parametrization/Group2D:Container/Group2D:StackLayout/Group2D:Variant/BehaviorCollection:Behaviors/Behavior:SetVariantSize</Ref>
+              <Ref>./Parametrization/Group2D:Container/Group2D:StackLayout/Group2D:Brand/BehaviorCollection:Behaviors/Behavior:SetBrandSize</Ref>
+              <Ref>./Parametrization/Group2D:Container/Group2D:StackLayout/Group2D:RemoteApp/BehaviorCollection:Behaviors/Behavior:SetRemoteAppSize</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>200</UInt32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+</Scene2D>

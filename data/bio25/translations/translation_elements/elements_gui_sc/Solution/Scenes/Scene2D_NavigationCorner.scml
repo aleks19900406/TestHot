@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="NavigationCorner" HorizontalGuidelines="201">
+  <Camera2D RenderTargetName="./02.Layer2" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="5001" IsColorClearEnabled="False" Viewport="0;0;210;-1">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <RenderNode2D Position="202;12" Name="SolidColorNode" Description="Solid Color Node: can be used to display a colored form.">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 8;376}" dyn:FillColor="{Color WhiteA10}" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Name="DockLayout" Position="3;180">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 202;240}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="RunningButton" IsRenderingEnabled="True" SymbolicName="BUTTON_NC_RUNNING">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_RunningBmp}" dyn:ButtonName="RUNNING" dyn:BindableProperty_6="EnableRendering@/NavigationCorner/RunningButton/Visible" dyn:Visible="{Boolean False}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:DockSide="DockBottom" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="HomeButton" IsRenderingEnabled="True" SymbolicName="BUTTON_NC_HOME">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_HomeBmp}" dyn:ButtonName="TextId:BUTTON_HOME" dyn:BindableProperty_6="EnableRendering@/NavigationCorner/HomeButton/Visible" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockBottom" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <Group2D IsRenderingEnabled="True" Name="DeactivateButton" SymbolicName="BUTTON_NC_DEACTIVATE">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockBottom" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Position="0;0" Name="Group">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_DisableSabbathBmp}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color GreyLight}" dyn:PropertyProvider="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:BUTTON_DEACTIVATE" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/NavigationCorner/DeactivateButton/Visible" dyn:EnableRendering="{Boolean False}" />
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckPressed">
+          <dyn:Type>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <String>LongPressed</String>
+              </Optional.Value>
+            </Optional>
+          </dyn:Type>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckReleased">
+          <dyn:Type>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <String>Released</String>
+              </Optional.Value>
+            </Optional>
+          </dyn:Type>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+              <Ref>./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:CancelButtonMessage</Ref>
+              <Ref>./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:MarkClicked</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:TargetNode="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:TargetNode="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColorText" dyn:TargetNode="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" />
+        <BehaviorGroup Name="DisableControl">
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Disable" dyn:Condition="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/BehaviorGroup:DisableControl/Behavior:Disabled}" dyn:ConsumeEvent="{Boolean False}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Disabled" dyn:State="Enabled" dyn:StateCondition="IsFalse" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="EnableControl">
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Enable" dyn:Condition="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/BehaviorGroup:EnableControl/Behavior:Enabled}" dyn:ConsumeEvent="{Boolean False}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Enabled" dyn:State="Enabled" dyn:StateCondition="IsTrue" />
+        </BehaviorGroup>
+        <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="CancelButtonMessage" />
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColorProvider" dyn:Color="{Color GreyMiddle}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkClicked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton/BehaviorCollection:Behaviors/Behavior:Clicked}">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked">
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton" Position="0;0" Name="DeactivateButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/Group2D:DeactivateButton}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="BackButton" IsRenderingEnabled="True" SymbolicName="BUTTON_NC_BACK">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_BackBmp}" dyn:ButtonName="TextId:BUTTON_BACK" dyn:BindableProperty_6="EnableRendering@/NavigationCorner/BackButton/Visible" dyn:Visible="{Boolean True}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:DockSide="DockBottom" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="ExtrasSettingsButton" SymbolicName="BUTTON_NC_EXTRAS_IN_HOME">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/OTHER/FUNCTION_TITLE_40x40/Icon_FunctionTitle_SettingsBmp}" dyn:ButtonName="TextId:SETTINGS_CONTROL_EXTRAS-IN-HOME_TITLE" dyn:BindableProperty_6="EnableRendering@/NavigationCorner/ExtrasInHomeButton/Visible" dyn:Visible="{Boolean False}" dyn:HasLabel="{Boolean True}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockBottom" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="CameraViewButton" IsRenderingEnabled="True" SymbolicName="BUTTON_NC_CAMERA">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_CameraBmp}" dyn:ButtonName="CAMERA VIEW" dyn:BindableProperty_6="EnableRendering@/NavigationCorner/CameraViewButton/Visible" dyn:Visible="{Boolean False}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:DockSide="DockBottom" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="StopButton" IsRenderingEnabled="True" SymbolicName="BUTTON_NC_STOP">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:ButtonName="TextId:BUTTON_STOP" dyn:BindableProperty_6="EnableRendering@/NavigationCorner/StopButton/Visible" dyn:Visible="{Boolean False}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:DockSide="DockTop" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <Group2D Name="Spacer" IsRenderingEnabled="True">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="FunctionControl">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Position="0;0" BoundingRectangle="0;0;-1;29" Name="FunctionControl">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Position="297;44" Name="Icon" Description="Bitmap Node: can be associated with any type of images.">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 55;0;18;0}" dyn:StretchBehavior="None" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/Functions/Icon_OVEN_smallBmp}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+          <Behavior Name="SetAlphaIcon" TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" />
+          <Behavior Name="SetScaleIcon" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 1;1}" TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" />
+          <Behavior Name="SetAlphaIcon_1" TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+    </Group2D>
+    <TextNode2D Text="Text" Position="560;110" BoundingRectangle="0;0;-1;-1" Name="Function" Description="Text Node: can be used to display a text by using a selected font." Style="/TextStyles/H2">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;-11}" dyn:Margin="{MarginI 0;0;0;5}" dyn:StretchBehavior="None" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color BBBBBB}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" dyn:Text="TextId:HOME_OVEN" dyn:Style="{Ref /TextStyles/H2}" TemplateName="/#Config/Behavior:TextBehavior" />
+        <Behavior Name="SetAlphaText_1" TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" />
+        <Behavior Name="SetScaleText_1" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 1;1}" TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="SetNormalColor" dyn:Levels="{Byte 2}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      <Behavior Name="SetPressedColor" dyn:Color="{Color Focus_Ambar}" dyn:Levels="{Byte 2}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      <Behavior Name="SetFocusedColor" dyn:Color="{Color Accent_Ambar}" dyn:Levels="{Byte 2}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./FunctionControl/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./FunctionControl/Group2D:FunctionControl/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./FunctionControl/BehaviorCollection:Behaviors/Behavior:Value" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./FunctionControl/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetNormalColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetPressedColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetFocusedColor" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="FunctionName" Description="The Text that will be set to the Text Node." SourceItem="./FunctionControl/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="PropertyProvider" Name="Color_1" Description="Property Behavior which contains the color which has to be set on the effect." SourceItem="./FunctionControl/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Style" Name="Style" Description="The Style that will be set to the Text Node." SourceItem="./FunctionControl/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="Image" Description="The image to set on the effect." SourceItem="./FunctionControl/Group2D:FunctionControl/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" />
+    <CompositePropertyDefinition SourceProperty="Variant" Name="ScaleAlphaValue" Description="Specifies the type and the value to pass onto Process Value Behavior." SourceItem="./FunctionControl/BehaviorCollection:Behaviors/Behavior:Value" />
+    <CompositePropertyDefinition SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focused." SourceItem="./FunctionControl/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." SourceItem="./FunctionControl/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="NormalColor" Description="The color to set on normal state." SourceItem="./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetNormalColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="PressedColor" Description="The color to set when pressed." SourceItem="./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetPressedColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="FocusedColor" Description="The color to set when focused." SourceItem="./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetFocusedColor" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./FunctionControl/BehaviorCollection:Behaviors/Behavior:InterpolateValue_1</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.70</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="InterpolateValue_1" dyn:UnitsPerSecond="{Float 250.00}" TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./FunctionControl/Group2D:FunctionControl/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SetScaleIcon</Ref>
+          <Ref>./FunctionControl/Group2D:FunctionControl/Group2D:OverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SetAlphaIcon_1</Ref>
+          <Ref>./FunctionControl/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:SetAlphaText_1</Ref>
+          <Ref>./FunctionControl/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:SetScaleText_1</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior Name="Jump to Animation Keyframe" TemplateName="/#Config/Behavior:AnimationProcessValueBehavior" />
+    <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="OnPressed" dyn:Condition="{Ref ./FunctionControl/BehaviorCollection:Behaviors/Behavior:Check Pressed}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnRelessed" dyn:Condition="{Ref ./FunctionControl/BehaviorCollection:Behaviors/Behavior:Check Released}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Check Pressed" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+    </Behavior>
+    <Behavior Name="Check Released" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+    </Behavior>
+    <BehaviorBlock Name="Focus" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock Name="FocusLeave" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./FunctionControl/Group2D:FunctionControl/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+  </Composite2D.Behaviors>
+</Composite2D>

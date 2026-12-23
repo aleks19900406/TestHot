@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BehaviorBlock xmlns:dyn="dyn" Name="OnClickOrEncoderPress">
+  <BehaviorBlock.Behaviors>
+    <BehaviorGroup Name="Dependencies">
+      <Behavior Name="CheckClickOrEncoderPress" dyn:Operation="Or" TemplateName="/#Config/Behavior:LogicConditionBehavior">
+        <dyn:Conditions>
+          <Ref-Array>
+            <Ref>./OnClickOrEncoderPress/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:CheckEncoderPress</Ref>
+            <Ref>./OnClickOrEncoderPress/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:CheckClick</Ref>
+          </Ref-Array>
+        </dyn:Conditions>
+      </Behavior>
+      <Behavior Name="CheckEncoderPress" dyn:KeyCode="Key_Enter" TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" />
+      <Behavior Name="CheckClick" TemplateName="/#Config/Behavior:ClickConditionBehavior" />
+    </BehaviorGroup>
+    <Behavior Name="OnClickOrEncoderPress" dyn:Condition="{Ref ./OnClickOrEncoderPress/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:CheckClickOrEncoderPress}" TemplateName="/#Config/Behavior:TriggerBehavior" />
+  </BehaviorBlock.Behaviors>
+  <BehaviorBlock.BehaviorBlockPropertiesDef>
+    <BehaviorBlockPropertyDefinition SourceItem="./OnClickOrEncoderPress/BehaviorCollection:Behaviors/Behavior:OnClickOrEncoderPress" SourceProperty="Actions" Name="Actions" Description="The set of ActionBehaviors that TriggerBehavior invokes in the even that it receives a positive response from Condition." />
+    <BehaviorBlockPropertyDefinition SourceItem="./OnClickOrEncoderPress/BehaviorCollection:Behaviors/Behavior:OnClickOrEncoderPress" SourceProperty="ConsumeEvent" Name="ConsumeEvent" Description="Set this flag to false if the event should not be consumed by the trigger. By default it is set to true and if the trigger evaluates to true the event will not be routed to any other behavior." />
+  </BehaviorBlock.BehaviorBlockPropertiesDef>
+</BehaviorBlock>

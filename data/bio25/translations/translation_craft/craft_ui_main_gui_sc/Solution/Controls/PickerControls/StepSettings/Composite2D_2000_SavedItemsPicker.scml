@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="2000_SavedItemsPicker">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <CompositeNode2D CompositeName="./2001_SavedPrograms_Enlargeable" Name="2001_SavedPrograms_Enlargeable">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./2000_SavedItemsPicker/CompositeNode2D:2001_SavedPrograms_Enlargeable}" />
+  </Composite2D.Behaviors>
+</Composite2D>

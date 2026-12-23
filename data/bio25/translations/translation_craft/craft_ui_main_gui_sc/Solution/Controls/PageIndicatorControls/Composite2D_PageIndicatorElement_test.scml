@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="PageIndicatorElement_test" OrderIndex="3" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/Icon_PageIndicator.png">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="Dot" Description="Bitmap Node: can be associated with any type of images.">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;2;4;2}" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushColorBlend" dyn:Filter="BilinearFilter" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedImage" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="SelectedIndicatorImage" Description="The image to set on the effect." SourceItem="./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedImage" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:NormalImage" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="IndicatorImage" Description="The image to set on the effect." SourceItem="./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:NormalImage" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:HoveredColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="HoveredColor" Description="Hovered page indicator color" SourceItem="./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:HoveredColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:DisabledColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="DisabledColor" Description="The color which can be used from other Behaviors." SourceItem="./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:DisabledColor" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="OnStates" dyn:Condition="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:OrCondition}" dyn:ConsumeEvent="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SetSelected</Ref>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SetNormal</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OrCondition" dyn:Operation="Or" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedToTrue</Ref>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedToFalse</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="SelectedToTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="SelectedToFalse" dyn:StateCondition="ChangedToFalse" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="SetSelected" dyn:Condition="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedReleased}" dyn:Postpone="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SetSelectedImage</Ref>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:ChangeSelection</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="SetNormal" dyn:Condition="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:NormalReleased}" dyn:Postpone="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="SelectedReleased" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedTrue</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="NormalReleased" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedFalse</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="SelectedTrue" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="SelectedFalse" dyn:StateCondition="IsFalse" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="ChangeSelection" TemplateName="//ConstructionKit/#Config/Behavior:ChangeSelectionActionBehavior" />
+    <BehaviorBlock Name="DisableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SetDisabledColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior Name="Page indicator action" dyn:Action="ActivateDot" dyn:RenderNode="{Ref ./PageIndicatorElement_test/RenderNode2D:Dot}" dyn:NormalImagePropertyProvider="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:NormalImage}" dyn:ActiveImagePropertyProvider="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedImage}" TemplateName="//ConstructionKit/#Config/Behavior:PageIndicatorActionBehavior" />
+    <Behavior Name="SelectedImage" dyn:PropertyDataType="Image" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/White_Dot}" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="NormalImage" dyn:PropertyDataType="Image" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/Dot-defaultBmp}" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="SetNormalImage" dyn:TargetNode="{Ref ./PageIndicatorElement_test/RenderNode2D:Dot}" dyn:PropertyReference="Other" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/Dot-defaultBmp}" dyn:PropertyProvider="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:NormalImage}" dyn:UseAsDefault="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+    <Behavior Name="SetSelectedImage" dyn:TargetNode="{Ref ./PageIndicatorElement_test/RenderNode2D:Dot}" dyn:PropertyReference="Other" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/White_Dot}" dyn:PropertyProvider="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:SelectedImage}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+    <Behavior Name="SetDisabledColor" dyn:TargetNode="{Ref ./PageIndicatorElement_test/RenderNode2D:Dot}" dyn:PropertyReference="Other" dyn:Color="{Color 0.392;0.392;0.392;1}" dyn:PropertyProvider="{Ref ./PageIndicatorElement_test/BehaviorCollection:Behaviors/Behavior:DisabledColor}" dyn:Levels="{Byte 2}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+    <Behavior Name="HoveredColor" dyn:Color="{Color 0.635294139;0.6392157;0.7921569;1}" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="NormalColor" dyn:Color="{Color 1;1;1;1}" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="DisabledColor" dyn:Color="{Color 0.392156869;0.392156869;0.392156869;1}" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Handle Control State" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

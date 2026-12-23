@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="13_Finish">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="211" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Content">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 630;340}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="MVGRectNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:MVGRectBrush" Name="MVGRectBrush" dyn:Size="{Vector2 130;130}" dyn:FillColor="{Color GreyMiddle}" dyn:StrokeColor="{Color GreyMiddle}" dyn:TopLeftRadius="{Float 7.00}" dyn:TopRightRadius="{Float 7.00}" dyn:BottomLeftRadius="{Float 7.00}" dyn:BottomRightRadius="{Float 7.00}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Name="Icon_FinishOtherProgramBmp">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_FinishOtherProgramBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Black}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="ProgramButton_B">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="OverlayLayout_image">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 20;20}" dyn:Size="{Vector2 -1;100}" dyn:MaximumSize="{Vector2 220;-1}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="image">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushBlend" TemplateName="/#Config/Effect:BitmapBrushBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Set Image" TemplateName="/#Config/Behavior:ImageActionBehavior" />
+        <Behavior Name="Provide Image" TemplateName="/#Config/Behavior:SetImageBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Name="SolidColorNode_debug">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 1;0;0;1}" dyn:Size="{Vector2 10;10}" TemplateName="/#Config/Effect:SolidColorBrushBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+  </Group2D>
+  <Group2D Name="OverlayLayout_text">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Text="Text" Name="TextTopLeft" Style="/TextStyles/H1">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Text="Text" Name="TextTopRight" Style="/TextStyles/H1">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Text="Text" Name="TextBottomMiddle" Style="/TextStyles/H1">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Set Alpha Value" TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./ProgramButton_B/Group2D:OverlayLayout_image/RenderNode2D:image/BehaviorCollection:Behaviors/Behavior:Provide Image" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./ProgramButton_B/Group2D:OverlayLayout_text/TextNode2D:TextTopLeft/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./ProgramButton_B/Group2D:OverlayLayout_text/TextNode2D:TextTopRight/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./ProgramButton_B/Group2D:OverlayLayout_text/TextNode2D:TextBottomMiddle/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:1_Value" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="BackgroundImage" Description="The image to set on the effect." SourceItem="./ProgramButton_B/Group2D:OverlayLayout_image/RenderNode2D:image/BehaviorCollection:Behaviors/Behavior:Provide Image" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="TextTopLeft" Description="The Text that will be set to the Text Node." SourceItem="./ProgramButton_B/Group2D:OverlayLayout_text/TextNode2D:TextTopLeft/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="TextTopRight" Description="The Text that will be set to the Text Node." SourceItem="./ProgramButton_B/Group2D:OverlayLayout_text/TextNode2D:TextTopRight/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="TextBottomMidle" Description="The Text that will be set to the Text Node." SourceItem="./ProgramButton_B/Group2D:OverlayLayout_text/TextNode2D:TextBottomMiddle/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Variant" Name="Variant" Description="Specifies the type and the value to pass onto Process Value Behavior." SourceItem="./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:1_Value" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    <BehaviorBlock Name="Focus" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:expend size</Ref>
+          <Ref>./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock Name="FocusLeave" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:colapse size</Ref>
+          <Ref>./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:Set Color_1</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior Name="1_Value" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:2_Interpolate Value</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>0.30</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>1.00</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+      <dyn:Variant>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.30</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="2_Interpolate Value" dyn:UnitsPerSecond="{Float 2.00}" dyn:FilterTimeConstant="{Float 2.00}" TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:3_Set Layout Size</Ref>
+          <Ref>./ProgramButton_B/BehaviorCollection:Behaviors/Behavior:4_Map Value</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior Name="4_Map Value" dyn:OutputMin="{Float 0.70}" dyn:OutputMax="{Float 1.00}" TemplateName="/#Config/Behavior:MapProcessValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ProgramButton_B/Group2D:OverlayLayout_text/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:InputMin>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>0.30</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMin>
+      <dyn:InputMax>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>1.00</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMax>
+    </Behavior>
+    <Behavior Name="3_Set Layout Size" TemplateName="/#Config/Behavior:GroupResizeProcessValueBehavior" />
+    <Behavior Name="expend size" dyn:TargetNode="{Ref ./ProgramButton_B}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior Name="colapse size" dyn:TargetNode="{Ref ./ProgramButton_B}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.30</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior Name="Set Color" dyn:TargetNode="{Ref ./ProgramButton_B/Group2D:OverlayLayout_image/RenderNode2D:SolidColorNode_debug}" dyn:Color="{Color 0;1;0;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+    <Behavior Name="Set Color_1" dyn:TargetNode="{Ref ./ProgramButton_B/Group2D:OverlayLayout_image/RenderNode2D:SolidColorNode_debug}" dyn:Color="{Color 0;0;1;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

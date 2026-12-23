@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="StepIndicatorItem" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" Name="Item0">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 14;14}" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="ItemIcon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Switch Image" TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior">
+          <dyn:Images>
+            <Ref-Array>
+              <Ref>/Resources/Bitmaps/UI_COMPONENTS/Icon_carrousel_dot_fullBmp</Ref>
+              <Ref>/Resources/Bitmaps/UI_COMPONENTS/Icon_carrousel_dot_emptyBmp</Ref>
+            </Ref-Array>
+          </dyn:Images>
+        </Behavior>
+        <Behavior Name="Switch Color" TemplateName="/#Config/Behavior:SwitchColorProcessValueBehavior">
+          <dyn:Colors>
+            <Color-Array>
+              <Color>707070</Color>
+              <Color>White</Color>
+              <Color>Aquamarine</Color>
+            </Color-Array>
+          </dyn:Colors>
+        </Behavior>
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="HasPassed" TemplateName="/#Config/Behavior:ValueBehavior" dyn:AcceptValueEvent="{Boolean False}">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./StepIndicatorItem/Group2D:Item0/RenderNode2D:ItemIcon/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior Name="State" TemplateName="/#Config/Behavior:ValueBehavior" dyn:AcceptValueEvent="{Boolean False}">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./StepIndicatorItem/Group2D:Item0/RenderNode2D:ItemIcon/BehaviorCollection:Behaviors/Behavior:Switch Color</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/ExtrasControls/StepIndicatorItem/Group2D:Item0" Position="50;50" Name="Item0Layout" dyn:TopSCObjectProp="{Ref /Controls/ExtrasControls/StepIndicatorItem/Group2D:Item0}" />
+    </Group2D.EditorLayouts>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./StepIndicatorItem/Group2D:Item0/BehaviorCollection:Behaviors/Behavior:HasPassed" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StepIndicatorItem/Group2D:Item0/BehaviorCollection:Behaviors/Behavior:State" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StepIndicatorItem/Group2D:Item0/BehaviorCollection:Behaviors/Behavior:HasPassed" SourceProperty="Variant" Name="HasPassed" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./StepIndicatorItem/Group2D:Item0/BehaviorCollection:Behaviors/Behavior:State" SourceProperty="Variant" Name="State" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

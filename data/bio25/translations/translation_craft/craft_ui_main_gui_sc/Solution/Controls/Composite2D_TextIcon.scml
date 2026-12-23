@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="TextIcon">
+  <Group2D Position="0;0" Name="StackLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;46}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Name="TextNode" Style="/TextStyles/H1" Text="START" Renderer="Bitmap">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:HorizontalAlignment="HLeft" dyn:StretchBehavior="None" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" />
+        <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+        <Behavior Name="Default Color" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <RenderNode2D Name="IconImage">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI -4;5;0;0}" dyn:Size="{Vector2 34;-1}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" />
+        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/RenderNode2D:IconImage/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Default Color" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/RenderNode2D:IconImage/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/RenderNode2D:IconImage/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="IconImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/RenderNode2D:IconImage/BehaviorCollection:Behaviors/Behavior:Provide Margin" SourceProperty="Margin" Name="IconMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Style" Name="TextStyle" Description="The Style that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Margin" SourceProperty="Margin" Name="TextMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Default Color" SourceProperty="Color" Name="DefaultTextColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./TextIcon/Group2D:StackLayout/RenderNode2D:IconImage/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="Color" Name="DefaultImageColor" Description="The color to set." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

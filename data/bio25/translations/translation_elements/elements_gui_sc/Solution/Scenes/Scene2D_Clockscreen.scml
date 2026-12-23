@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="ClockScreen">
+  <Camera2D RenderTargetName="./01.Layer1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="10" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="GridLayout">
+    <Group2D.Layout>
+      <GridLayout RowCount="3" RowHeights="198;4;198" ColumnCount="5" ColumnWidths="10;440;380;440;10" Name="Grid" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Background" SymbolicName="BUTTON_CLOCK_SCREEN">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:RowSpan="{Byte 3}" dyn:ColumnSpan="{Byte 5}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 1280;400}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Position="20;198" Name="StripeLeft" Description="Solid Color Node: can be used to display a colored form." Scale="0.977273;1">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 10;0;0;0}" dyn:Row="{Byte 1}" dyn:Column="{Byte 1}" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color WhiteA30}" dyn:Size="{Vector2 440;4}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Position="830;198" Name="StripeRight" Description="Solid Color Node: can be used to display a colored form." Scale="0.977273;1">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;10;0}" dyn:Row="{Byte 1}" dyn:Column="{Byte 3}" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color WhiteA30}" dyn:Size="{Vector2 440;4}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <CompositeNode2D CompositeName="/Controls/Clock" Name="Clock" Position="462;22">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/DynamicOvenData/timestamp" dyn:BindableProperty_1="ShowFull24Hours@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:BindableProperty_2="EnableRendering@/Settings/Display/ClockScreen/ShowingDateOnClockScreen/State" dyn:BindableProperty_3="EnableRendering@/Settings/Display/ClockScreen/ShowAnalogClock">
+          <dyn:Time>
+            <Variant TypeName="Int64">
+              <Variant.Value>
+                <Int64>0</Int64>
+              </Variant.Value>
+            </Variant>
+          </dyn:Time>
+        </CompositeProperties>
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Row="{Byte 1}" dyn:Column="{Byte 2}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <Group2D Position="192;145" Name="TemperatureDisplay" Description="Stack Layout: Stacks items either in a horizontal or vertical direction.">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 1}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VBottom" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Icon" Scale="0.6;0.6">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/HOME/HOME_EXTRAS_80x80/Icon_ExtrasMenu_FastCoolBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Value" Position="48;1.5" IsTextLayoutingEnabled="True" TextAlignment="Right">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 56;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%3.0f" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Unit" Text="°" Position="103;1.5">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/UNIT_Small" Text="C" Position="103;1.5" Name="Celsius">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;-1;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Temperature" dyn:BindableProperty="Variant@/Status/CavityTemperature">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:TemperatureDisplay/BehaviorCollection:Behaviors/Behavior:ShowOrHideOnValueChange</Ref>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:TemperatureDisplay/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>100.40</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ShowOrHideOnValueChange" dyn:Condition="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:TemperatureDisplay/BehaviorCollection:Behaviors/Behavior:LargeEnaughToShow}">
+          <dyn:TrueActions>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:TemperatureDisplay/BehaviorCollection:Behaviors/Behavior:Show</Ref>
+            </Ref-Array>
+          </dyn:TrueActions>
+          <dyn:FalseActions>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:TemperatureDisplay/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+            </Ref-Array>
+          </dyn:FalseActions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="LargeEnaughToShow" dyn:ConditionOperator="GreaterOrEqual">
+          <dyn:ConditionValue>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>80.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show" dyn:Visible="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Connection">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 1}" dyn:Margin="{MarginI 10;20;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Blinky">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 35;35}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/FlipBook" Name="Status">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableIndex="Variant@/Settings/Connectivity/Connection/Network/Strength">
+              <dyn:Images>
+                <Ref-Array>
+                  <Ref>/Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionState_0Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionState_1Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionState_2Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionState_3Bmp</Ref>
+                </Ref-Array>
+              </dyn:Images>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FlipBook" Name="StatusRemoteStartEnabled">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableIndex="Variant@/Settings/Connectivity/Connection/Network/Strength" dyn:ImageColor="{Color Green}">
+              <dyn:Images>
+                <Ref-Array>
+                  <Ref>/Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionsState_0_RemoteSBmp</Ref>
+                  <Ref>/Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionsState_1_RemoteSBmp</Ref>
+                  <Ref>/Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionsState_2_RemoteSBmp</Ref>
+                  <Ref>/Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionsState_3_RemoteSBmp</Ref>
+                </Ref-Array>
+              </dyn:Images>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 2;0;0;0}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="RemoteStartEnabled" dyn:BindableProperty="Variant@/Status/RemoteStartEnabled" dyn:AcceptValueEvent="{Boolean False}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="Int32Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>1.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="Interpolate Value" dyn:AnimationMode="TimeBased" dyn:InterpolationTime="{UInt32 500}" dyn:FilterTimeConstant="{Float 1.00}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:On0</Ref>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:On1</Ref>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="On0" dyn:Condition="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Is0}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Show</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="On1" dyn:Condition="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Is1}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Conditional Action</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Is0" dyn:ConditionOperator="LowerOrEqual" />
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Is1" dyn:ConditionOperator="GreaterOrEqual">
+            <dyn:ConditionValue>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>1.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Conditional Action" dyn:Condition="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:ShouldBlink}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="ShouldBlink" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="GreaterOrEqual" dyn:ValueBehavior="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:Blink}">
+            <dyn:ConditionValue>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Show" dyn:TargetNode="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky}">
+            <dyn:Value>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>1.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Hide" dyn:TargetNode="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Settings/Connectivity/Connection/Enabled/State" />
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Blink">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:IsTrue}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/Group2D:Blinky/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsTrue" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Connected" dyn:BindableProperty="Variant@/Settings/Connectivity/Connection/Network/Connected">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:OnConnectedValueChange</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnConnectedValueChange" dyn:Condition="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:IsConnected}">
+          <dyn:TrueActions>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:SetFalse</Ref>
+            </Ref-Array>
+          </dyn:TrueActions>
+          <dyn:FalseActions>
+            <Ref-Array>
+              <Ref>./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:SetTrue</Ref>
+            </Ref-Array>
+          </dyn:FalseActions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetFalse" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:Blink}">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetTrue" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:Connection/BehaviorCollection:Behaviors/Behavior:Blink}">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsConnected" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <Group2D Name="EggTimerDAM">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:Column="{Byte 3}" />
+      </Group2D.LayoutProperties>
+      <Group2D Position="0;0" Name="EggTimer">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 130;40}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SettingsKey">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_EggtimerBmp}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+              <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color Disabled}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="DurationDisplay">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Position="0;0" IsRenderingEnabled="True" Name="SettingsKey">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;5;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/OTHER/FUNCTION_TITLE_40x40/Icon_FunctionTitle_EggTimersBmp}" />
+                <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:DurationDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:DurationDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color 1;1;1;1}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <CompositeNode2D CompositeName="/Controls/EggTimers/DurationDisplay" IsRenderingEnabled="True" Name="DurationDisplay">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Timers/DAM_Display/Value" dyn:RenderIcon="{Boolean False}" dyn:HStyle="{Ref /Resources/Fonts/NUMBER_Medium}" dyn:MStyle="{Ref /Resources/Fonts/NUMBER_Medium}" dyn:SStyle="{Ref /Resources/Fonts/NUMBER_Medium}" dyn:FStyle="{Ref /Resources/Fonts/UNIT_Medium}" dyn:FormatMargin="{MarginI 0;15;0;0}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+          </Group2D>
+          <Group2D Name="EndTimeDisplay">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Position="0;0" IsRenderingEnabled="True" Name="SettingsKey">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;5;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/OTHER/FUNCTION_TITLE_40x40/Icon_FunctionTitle_EggTimersBmp}" />
+                <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+                <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color 1;1;1;1}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D IsRenderingEnabled="True" Name="DurationDisplay">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Scale="0.6;0.6" IsRenderingEnabled="True" Name="DurationIcon">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MaximumSize="{Vector2 68;-1}" dyn:Margin="{MarginI 0;0;10;0}" dyn:Collapsible="{Boolean True}" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DurationBmp}" dyn:Color="{Color GreyMiddle}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+                <Group2D IsRenderingEnabled="True" Name="HourMinuteLayout">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Horizontal" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;67}" dyn:MaximumSize="{Vector2 123;-1}" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" IsRenderingEnabled="True" Name="Hours">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowHours" dyn:Visible="{Boolean True}" />
+                      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideHours" dyn:Visible="{Boolean False}" />
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Hours" dyn:Text="%02d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" dyn:Alignment="Right" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Position="78;0" Name="Minutes">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Minutes" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Timers/DAM_Display/Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/Group2D:DurationDisplay/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>600</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time" dyn:MinutesProcessValueBehavior="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/Group2D:DurationDisplay/Group2D:StackLayout/Group2D:HourMinuteLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Minutes}" dyn:HoursProcessValueBehavior="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/Group2D:DurationDisplay/Group2D:StackLayout/Group2D:HourMinuteLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Hours}" />
+              </Group2D.Behaviors>
+              <Group2D.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/Group2D:DurationDisplay" Position="0;0" Name="DurationDisplayLayout" dyn:TopSCObjectProp="{Ref /Scenes/ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/Group2D:DurationDisplay}" />
+              </Group2D.EditorLayouts>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DisplayMode" dyn:BindableProperty="Variant@/Timers/DAM_Display/Type" dyn:AcceptValueEvent="{Boolean False}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                  <Ref>./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/BehaviorCollection:Behaviors/Behavior:Render Child Nodes_1</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>2</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+            <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 3.00}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:InputMin>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <Variant TypeName="UInt8" />
+                  </Optional.Value>
+                </Optional>
+              </dyn:InputMin>
+              <dyn:InputMax>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>2</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </Optional.Value>
+                </Optional>
+              </dyn:InputMax>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/BehaviorCollection:Behaviors/Behavior:IsPressed}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="IsPressed">
+            <dyn:Type>
+              <Optional IsSet="True" />
+            </dyn:Type>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnRelease" dyn:Condition="{Ref ./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/BehaviorCollection:Behaviors/Behavior:IsReleased}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="IsReleased">
+            <dyn:Type>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Released</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Type>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM" Position="0;0" Name="EggTimerDAMLayout" dyn:TopSCObjectProp="{Ref /Scenes/ClockScreen/Group2D:GridLayout/Group2D:EggTimerDAM}" />
+      </Group2D.EditorLayouts>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes_1" dyn:OperationMode="SingleNode" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+</Scene2D>

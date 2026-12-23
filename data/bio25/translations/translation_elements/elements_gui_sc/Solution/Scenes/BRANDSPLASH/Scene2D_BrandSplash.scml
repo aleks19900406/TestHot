@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="BrandSplash">
+  <RenderNode2D Name="SolidColorNode" BoundingRectangle="0;0;-1;-1">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" dyn:Size="{Vector2 -1;-1}" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 1280;400}" dyn:FillColor="{Color 0;0;0;1}" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Camera2D Name="DocumentView" RenderTargetName="../01.Layer1" IsRenderingInDisplayDesignEnabled="False" SequenceNumber="2" IsColorClearEnabled="True" ClearColor="Black" IsSwapEnabled="True">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/VideoStream" Name="AskoVideoStream">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#BrandSplash#BrandSplash_Elements_ASKO.mp4" dyn:ScaleToVideoSource="{Boolean False}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="StreamTarget">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <RenderNode2D Name="VideoBitmap">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnVideoStop" dyn:Condition="{Ref ./BrandSplash/Group2D:Group/BehaviorCollection:Behaviors/Behavior:IsStopOrEnd}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:NotifyBrandSplashFinished</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/VideoStream" Name="AtagVideoStream">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#BrandSplash#BrandSplash_Elements_ATAG.mp4" dyn:ScaleToVideoSource="{Boolean False}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="StreamTarget">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <RenderNode2D Name="VideoBitmap">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnVideoStop" dyn:Condition="{Ref ./BrandSplash/Group2D:Group/BehaviorCollection:Behaviors/Behavior:IsStopOrEnd}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:NotifyBrandSplashFinished</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Brand" dyn:BindableProperty="Variant@/Status/Configuration/Brand">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./BrandSplash/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:OutputType="UInt8Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./BrandSplash/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Operand>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>1</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="IsStopOrEnd" dyn:Operation="Or">
+        <dyn:Conditions>
+          <Ref-Array>
+            <Ref>./BrandSplash/Group2D:Group/BehaviorCollection:Behaviors/Behavior:IsVideoStop</Ref>
+            <Ref>./BrandSplash/Group2D:Group/BehaviorCollection:Behaviors/Behavior:IsVideoEnd</Ref>
+          </Ref-Array>
+        </dyn:Conditions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:VideoStateConditionBehavior" Name="IsVideoStop" dyn:VideoState="Ready" />
+      <Behavior TemplateName="/#Config/Behavior:VideoStateConditionBehavior" Name="IsVideoEnd" dyn:VideoState="EndOfStream" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Scene2D.KnownTemplateNodes>
+    <String>Camera2D:DocumentView</String>
+    <String>Group2D:Startup</String>
+  </Scene2D.KnownTemplateNodes>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior" Name="Actions On Transition">
+      <dyn:OnActivateActions>
+        <Ref-Array>
+          <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:OnAskoBrand</Ref>
+          <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:OnAtagBrand</Ref>
+        </Ref-Array>
+      </dyn:OnActivateActions>
+      <dyn:OnDeactivateActions>
+        <Ref-Array>
+          <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:StopAtagVideo</Ref>
+          <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:StopAskoVideo</Ref>
+        </Ref-Array>
+      </dyn:OnDeactivateActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StartAtagVideo" dyn:TargetNode="{Ref ./BrandSplash/Group2D:Group/CompositeNode2D:AtagVideoStream}" />
+    <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StopAtagVideo" dyn:TargetNode="{Ref ./BrandSplash/Group2D:Group/CompositeNode2D:AtagVideoStream}" dyn:Action="Stop" />
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="OnAskoBrand" dyn:Condition="{Ref ./BrandSplash/BehaviorCollection:Behaviors/Behavior:IsAskoBrand}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:StartAskoVideo</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsAskoBrand" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./BrandSplash/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Brand}">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StartAskoVideo" dyn:TargetNode="{Ref ./BrandSplash/Group2D:Group/CompositeNode2D:AskoVideoStream}" />
+    <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StopAskoVideo" dyn:TargetNode="{Ref ./BrandSplash/Group2D:Group/CompositeNode2D:AskoVideoStream}" dyn:Action="Stop" />
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="OnAtagBrand" dyn:Condition="{Ref ./BrandSplash/BehaviorCollection:Behaviors/Behavior:IsAtagBrand}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:StartAtagVideo</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsAtagBrand" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./BrandSplash/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Brand}">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>1</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="NotifyBrandSplashFinished" />
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:StopAtagVideo</Ref>
+          <Ref>./BrandSplash/BehaviorCollection:Behaviors/Behavior:StopAskoVideo</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+  </Scene2D.Behaviors>
+</Scene2D>

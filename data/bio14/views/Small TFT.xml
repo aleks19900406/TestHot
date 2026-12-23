@@ -1,0 +1,89 @@
+<root>
+    <resources>
+        <!--View dimensions-->
+        <integer name="view_width">320</integer>
+        <integer name="view_height">124</integer>
+        <!--Header and body dimensions-->
+        <integer name="header_height">24</integer>
+        <integer name="body_height">98</integer>
+        <!--Segment dimensions-->
+        <integer name="seg4_width">80</integer>
+        <!--Graphics dimensions-->
+        <integer name="dish_image_width">80</integer>
+        <integer name="dish_image_height">98</integer>
+        <integer name="large_icon_dim">72</integer>
+        <integer name="icon24">24</integer>
+        <!--Text dimensions-->
+        <integer name="title_font_height">21</integer>
+        <integer name="medium_font_height">23</integer>
+        <integer name="large_font_height">27</integer>
+        <integer name="large_font_height">27</integer>
+    </resources>
+        
+    <view name="blank">
+    </view>
+
+    <container name="header" x="0" y="0" width="270" height="@header_height">
+        <textbox name="title" x="0" y="3" width="265" height="@title_font_height" />
+        <textbox name="time" x="270" y="3" width="49" height="19" />
+    </container>
+
+    <view name="auto_menu" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="26" width="@view_width" height="@body_height">
+            <textbox name="text" x="0" y="37" width="@view_width" height="@medium_font_height" />
+        </container>
+    </view>
+
+    <view name="auto_settings" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="26" width="@view_width" height="@body_height">
+            <container name="seg0" x="0" y="0" width="@seg4_width" height="@body_height">
+                <imbox name="image" x="0" y="0" width="@dish_image_width" height="@dish_image_height" />
+            </container>
+            <container name="seg1" x="80" y="0" width="@seg4_width" height="@body_height">
+                <textbox name="weight" x="17" y="36" width="33" height="@large_font_height" />
+                <imbox name="weight_unit" x="50" y="38" width="30" height="17" />
+            </container>
+            <container name="seg2" x="160" y="0" width="@seg4_width" height="@body_height">
+                <imbox name="level" x="8" y="39" width="64" height="20" />
+            </container>
+            <container name="seg3" x="240" y="0" width="@seg4_width" height="@body_height">
+                <imbox name="duration_icon" x="2" y="37" width="@icon24" height="@icon24" />
+                <textbox name="duration" x="30" y="39" width="49" height="19" />
+                <imbox name="eta_icon" x="2" y="70" width="@icon24" height="@icon24" />
+                <textbox name="eta" x="30" y="72" width="49" height="19" />
+            </container>
+        </container>
+    </view>
+
+    <view name="menu_transition" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="26" width="@view_width" height="@body_height">
+            <imbox name="icon" x="17" y="13" width="@large_icon_dim" height="@large_icon_dim" />
+            <textbox name="text" x="100" y="38" width="220" height="@medium_font_height" />
+        </container>
+    </view>
+
+    <view name="info" width="@view_width" height="@view_height">
+        <textbox name="text" x="0" y="0" width="@view_width" height="@view_height" />
+    </view>
+    <view name="application_information" width="@view_width" height="@view_height">
+        <textbox name="sw_lb" x="42" y="61" width="85" height="20" />
+        <textbox name="sw_pb" x="42" y="81" width="85" height="20" />
+    </view>
+    <view name="pro_menu" width="@view_width" height="@view_height">
+        <textbox name="text" x="0" y="0" width="268" height="24" />
+        <textbox name="symbol" x="17" y="39" width="72" height="72" />
+        <textbox name="time_symbol" x="242" y="63" width="24" height="24" />
+        <textbox name="end_cooking_symbol" x="242" y="96" width="24" height="24" />
+        <textbox name="temp" x="137" y="64" width="39" height="20" />
+        <textbox name="time" x="270" y="64" width="46" height="20" />
+        <textbox name="time_end" x="270" y="97" width="48" height="20" />
+        <textbox name="clock" x="270" y="0" width="48" height="24" />
+        
+
+    </view>
+    <view name="settings_menu" width="@view_width" height="@view_height">
+    </view>
+</root>

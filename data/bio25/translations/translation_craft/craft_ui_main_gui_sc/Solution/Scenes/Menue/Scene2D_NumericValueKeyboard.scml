@@ -1,0 +1,1954 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="112" VerticalGuidelines="383;158;276" Name="NumericValueKeyboard">
+  <Group2D Name="StackLayout" Position="0;18">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;101}" dyn:VerticalAlignment="VStretch" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Displays">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="DurationElements">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="DurationElement" CompositeName="/Controls/PickerControls/Display/Controls/PopUps/Program/DurationElement">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Commons/NumericKeyboard/Values/DurationValue" dyn:BindableProperty_1="Variant@/Commons/NumericKeyboard/Min" dyn:BindableProperty_2="Variant@/Commons/NumericKeyboard/Max">
+              <dyn:TimeFormat>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TimeFormat>
+              <dyn:Min>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>60</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Min>
+              <dyn:Max>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>86399</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Max>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 66;0;0;0}" dyn:HorizontalAlignment="HLeft" dyn:VerticalAlignment="VCenter" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:KeyboardActionBehavior" Name="Duration Keyboard Action_1" dyn:KeyboardNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+            <Behavior TemplateName="/#Config/Behavior:KeyboardActionBehavior" Name="Duration Keyboard Action_2" dyn:KeyboardNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D Name="FullDurationElement" CompositeName="/Controls/PickerControls/Display/Controls/PopUps/Program/FullDurationElement">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Commons/NumericKeyboard/Values/FullDurationValue" dyn:BindableProperty_1="Variant@/Commons/NumericKeyboard/Min" dyn:BindableProperty_2="Variant@/Commons/NumericKeyboard/Max">
+              <dyn:InputValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>123456</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:InputValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:KeyboardActionBehavior" Name="FullDuration Keyboard Action_3" dyn:KeyboardNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+            <Behavior TemplateName="/#Config/Behavior:KeyboardActionBehavior" Name="FullDuration Keyboard Action" dyn:KeyboardNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Commons/NumericKeyboard/NeedsSeconds">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/Group2D:DurationElements/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/Group2D:DurationElements/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <CompositeNode2D Name="TemperatureElement" CompositeName="/Controls/PickerControls/Display/Controls/PopUps/Program/TemperatureElement" Position="75;67">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Commons/NumericKeyboard/Values/TempValue" dyn:BindableProperty_1="Variant@/Commons/NumericKeyboard/Min" dyn:BindableProperty_2="Variant@/Commons/NumericKeyboard/Max" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 66;0;0;0}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:KeyboardActionBehavior" Name="Temperature Keyboard Action" dyn:KeyboardNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+          <Behavior TemplateName="/#Config/Behavior:KeyboardActionBehavior" Name="Temperature Keyboard Action_1" dyn:KeyboardNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Commons/NumericKeyboard/ValueType">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:KeyboardNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+        <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/Group2D:DurationElements/CompositeNode2D:DurationElement}" />
+        <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus_1" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/CompositeNode2D:TemperatureElement}" />
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/Group2D:DurationElements/CompositeNode2D:DurationElement/BehaviorCollection:Behaviors/Behavior:Duration Keyboard Action_1</Ref>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/Group2D:DurationElements/CompositeNode2D:DurationElement/BehaviorCollection:Behaviors/Behavior:Duration Keyboard Action_2</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value_1" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Check Processed Value_2}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/CompositeNode2D:TemperatureElement/BehaviorCollection:Behaviors/Behavior:Temperature Keyboard Action</Ref>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/CompositeNode2D:TemperatureElement/BehaviorCollection:Behaviors/Behavior:Temperature Keyboard Action_1</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_2" dyn:ConditionOperator="GreaterOrEqual">
+          <dyn:ConditionValue>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>2</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_5" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>2</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:BindableProperty="Operand@/Commons/NumericKeyboard/NeedsSeconds">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Action On Value_1</Ref>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Action On Value_2</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Operand>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>0</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Operand>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value_2" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/Group2D:DurationElements/CompositeNode2D:FullDurationElement/BehaviorCollection:Behaviors/Behavior:FullDuration Keyboard Action_3</Ref>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/Group2D:DurationElements/CompositeNode2D:FullDurationElement/BehaviorCollection:Behaviors/Behavior:FullDuration Keyboard Action</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition">
+          <dyn:Conditions>
+            <Ref-Array>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Check Processed Value_5</Ref>
+              <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Check Processed Value_1</Ref>
+            </Ref-Array>
+          </dyn:Conditions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_1" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:Displays/BehaviorCollection:Behaviors/Behavior:Value_1}">
+          <dyn:ConditionValue>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value_1" dyn:BindableProperty="Variant@/Commons/NumericKeyboard/ValueType">
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="SpaceDel_Keyboard">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 450;89}" dyn:Margin="{MarginI 0;0;12;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="KeyContent">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="KeyboardKey1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey1/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey" Position="0;0" Name="KeyboardKeyLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey2">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_1/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_1/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey2/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_1" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_1}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey3">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_2/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_2/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey3/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_2" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_2}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey4">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_3/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_3/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey4/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_3" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_3}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey5">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_4/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_4/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey5/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_4" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_4}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKeyDum" IsRenderingEnabled="False">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_6/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_6/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKeyDum/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_6" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_6}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey6">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_7/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_7/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey6/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_7" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_7}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey7">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_8/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_8/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey7/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_8" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_8}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey8">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey8/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey_9">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_9/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey_10" IsRenderingEnabled="True">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button" SymbolicName="BUTTON_NUMKEYBOARD_ACCEPT">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r8Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans25" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref //ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans35}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextFocussedColor" dyn:Color="{Color 0;0;0;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTextNormalColor" dyn:Color="{Color White}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Accent_Ambar}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetTextNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_11/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_11/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_11" Position="0;0" Name="KeyboardKey_1Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_11}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="Keyboard_second" dyn:ConfigurationScript="1 2 3 4 5 NULL
+6 7 8 9 0 NULL" dyn:KeyContent="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent}" dyn:KeyBackContentType="Icon" dyn:KeyBackImage="{Ref /Resources/Bitmaps/UI_COMPONENTS/Keyboard/Icon_ui_keyboard_eraseBmp}" dyn:KeyEnterContentType="Icon" dyn:KeyEnterImage="{Ref /Resources/Bitmaps/POPUPS/Icon_ui_OKBmp}" dyn:KeySpaceContentType="Text" dyn:KeySpaceText="" dyn:KeySwitchContentType="Icon" dyn:KeySwitchImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_switchBmp}" dyn:KeyShiftContentType="Icon" dyn:KeyShiftImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_shiftBmp}" dyn:KeyShiftOnceContentType="Icon" dyn:KeyShiftOnceImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_shiftedBmp}" dyn:KeyShiftLockContentType="Icon" dyn:KeyShiftLockImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_capsBmp}" dyn:KeyCloseContentType="Icon" dyn:KeyCloseImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_closeBmp}" dyn:KeyLeftContentType="Icon" dyn:KeyLeftImage="{Ref /Resources/Bitmaps/UI_COMPONENTS/Keyboard/Icon_ui_keyboard_arrow_leftBmp}" dyn:KeyRightContentType="Icon" dyn:KeyRightImage="{Ref /Resources/Bitmaps/UI_COMPONENTS/Keyboard/Icon_ui_keyboard_arrow_rightBmp}" dyn:NavigateUpKeyCode="Key_UpArrow" dyn:NavigateDownKeyCode="Key_DownArrow" dyn:NavigateNextKeyCode="Key_RightArrow" dyn:NavigatePreviousKeyCode="Key_LeftArrow" dyn:NavigateStartOnDown="{Boolean True}" dyn:NavigateEndOnUp="{Boolean True}" dyn:NavigateCloseKeyCode="Key_Escape" dyn:NavigateInvokeKeyCode="Key_Enter" TemplateName="//ConstructionKit/#Config/Behavior:KeyboardBehavior" dyn:NavigateStartKeyCode="Key_None" dyn:NavigateEndKeyCode="Key_None" />
+        <Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard" Position="0;0" Name="SpaceDel_KeyboardLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <Group2D Name="SpaceDel_Keyboard_1" IsRenderingEnabled="True">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 80;89}" dyn:Margin="{MarginI 0;0;8;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="KeyContent">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="KeyboardKey_Backspace">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Base-bold" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /TextStyles/GothicRegular32}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconFocusColor" dyn:Color="{Color Black}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconNormalColor" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconFocussedColor" dyn:Color="{Color Black}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconNormalColor" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/Group2D:Content/RenderNode2D:Image/BehaviorCollection:Behaviors/Behavior:SetIconFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/Group2D:Content/RenderNode2D:Image/BehaviorCollection:Behaviors/Behavior:SetIconNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+              <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" dyn:SoundID="Cancel" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_5/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_5/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_Backspace/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_5" Position="0;0" Name="KeyboardKey_5Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_5}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Name="KeyboardKey_OK">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;2;2;4}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Button">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ButtonNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:Color="{Color 0.160784319;0.192156866;0.0470588244;1}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:UseAsDefault="{Boolean True}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetFocusColor" dyn:PropertyReference="Self" dyn:Color="{Color 0.68235296;0.882352948;0.003921569;1}" />
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 0.160784319;0.192156866;0.0470588244;1}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans25" Text="Text" Name="Text">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref //ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans35}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="Image">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0.68235296;0.882352948;0.003921569;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconNormalColor" dyn:Color="{Color 0.68235296;0.882352948;0.003921569;1}" />
+                  <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetIconFocussedColor" dyn:Color="{Color Black}" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:MarginBehavior" Name="ProvideMarginProperty" dyn:Margin="{MarginI 0;0;0;0}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" dyn:Notifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK}" dyn:TextNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/Group2D:Content/TextNode2D:Text}" dyn:ImageNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/Group2D:Content/RenderNode2D:Image}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Release" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Pressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Release}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetFocusColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/Group2D:Content/RenderNode2D:Image/BehaviorCollection:Behaviors/Behavior:SetIconFocussedColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/RenderNode2D:ButtonNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/Group2D:Content/RenderNode2D:Image/BehaviorCollection:Behaviors/Behavior:SetIconNormalColor</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:Identifier="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard/Group2D:KeyContent/Group2D:KeyboardKey_10/Group2D:Button}" />
+              <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Logic Condition" dyn:Operation="Or">
+                <dyn:Conditions>
+                  <Ref-Array>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+                    <Ref>./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+                  </Ref-Array>
+                </dyn:Conditions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+              <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+            </Group2D.Behaviors>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_11/Group2D:Button" Position="0;0" Name="ButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_11/Group2D:Button}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_OK/Group2D:Button}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_11" Position="0;0" Name="KeyboardKey_11Layout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent/Group2D:KeyboardKey_11}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardBehavior" Name="Keyboard_second" dyn:ConfigurationScript="KEY_BACK
+KEY_ENTER" dyn:KeyContent="{Ref ./NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1/Group2D:KeyContent}" dyn:KeyBackContentType="Icon" dyn:KeyBackImage="{Ref /Resources/Bitmaps/UI_COMPONENTS/Keyboard/Icon_ui_keyboard_eraseBmp}" dyn:KeyEnterContentType="Icon" dyn:KeyEnterImage="{Ref /Resources/Bitmaps/POPUPS/Icon_ui_OKBmp}" dyn:KeySpaceContentType="Text" dyn:KeySpaceText="" dyn:KeySwitchContentType="Icon" dyn:KeySwitchImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_switchBmp}" dyn:KeyShiftContentType="Icon" dyn:KeyShiftImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_shiftBmp}" dyn:KeyShiftOnceContentType="Icon" dyn:KeyShiftOnceImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_shiftedBmp}" dyn:KeyShiftLockContentType="Icon" dyn:KeyShiftLockImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_capsBmp}" dyn:KeyCloseContentType="Icon" dyn:KeyCloseImage="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Keyboard/keyboard_closeBmp}" dyn:KeyLeftContentType="Icon" dyn:KeyLeftImage="{Ref /Resources/Bitmaps/UI_COMPONENTS/Keyboard/Icon_ui_keyboard_arrow_leftBmp}" dyn:KeyRightContentType="Icon" dyn:KeyRightImage="{Ref /Resources/Bitmaps/UI_COMPONENTS/Keyboard/Icon_ui_keyboard_arrow_rightBmp}" dyn:NavigateUpKeyCode="Key_UpArrow" dyn:NavigateDownKeyCode="Key_DownArrow" dyn:NavigateNextKeyCode="Key_RightArrow" dyn:NavigatePreviousKeyCode="Key_LeftArrow" dyn:NavigateStartOnDown="{Boolean True}" dyn:NavigateEndOnUp="{Boolean True}" dyn:NavigateStartKeyCode="Key_None" dyn:NavigateEndKeyCode="Key_None" dyn:NavigateCloseKeyCode="Key_Escape" dyn:NavigateInvokeKeyCode="Key_Enter" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" />
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1" Position="0;0" Name="SpaceDel_KeyboardLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/NumericValueKeyboard/Group2D:StackLayout/Group2D:SpaceDel_Keyboard_1}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value_1">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./NumericValueKeyboard/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>1</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./NumericValueKeyboard/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./NumericValueKeyboard/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Start Timer</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="GreaterOrEqual">
+        <dyn:ConditionValue>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>0</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="Start Timer" dyn:Delay="{UInt32 32}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" Viewport="0;0;-1;-1" SequenceNumber="5000" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="False" Name="Camera" ClearColor="Black">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

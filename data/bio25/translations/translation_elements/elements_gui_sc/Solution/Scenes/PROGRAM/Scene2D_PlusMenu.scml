@@ -1,0 +1,2083 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="PlusMenu">
+  <Camera2D RenderTargetName="../02.Layer2" Viewport="210;0;1070;-1" IsColorClearEnabled="False" SequenceNumber="5020" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Position="0;0" IsRenderingEnabled="True" Name="PlusMenu">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1070;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Right">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Background">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Black}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <CompositeNode2D Name="List" CompositeName="/Controls/List">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/PlusMenu/ResetList" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 196;-1}" dyn:Margin="{MarginI 0;0;10;0}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ElementsAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="StartEnd" CompositeName="/Controls/PlusMenu/StartEndTimeItem" IsRenderingEnabled="True">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_4="Variant@/PlusMenu/StartEndTime/Menu/Item/Clicked" dyn:BindableProperty_1="EnableRendering@/PlusMenu/StartEndTime/Menu/Item/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/StartEndTime/Menu/Item/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/StartEndTime/Menu/Item/Selected" dyn:BindableProperty="Variant@/PlusMenu/StartEndTime/Menu/Item/Active" dyn:BindableProperty_5="Variant@/PlusMenu/StartEndTime/Menu/StartTime" dyn:BindableProperty_7="Variant@/PlusMenu/StartEndTime/Menu/EndTime" dyn:BindableProperty_9="Variant@/PlusMenu/StartEndTime/Menu/Item/ColorIndex" dyn:Enabled="{Boolean False}" dyn:BindableProperty_6="ShowFull24Hours@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:BindableProperty_8="ShowFull24Hours@/Settings/General/TimeDate/TimeFormat/Settings/Selected">
+                <dyn:Selected>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Selected>
+                <dyn:Active>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Active>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;16;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="Alarm" IsRenderingEnabled="True">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_ReminderBmp}" dyn:BindableProperty_1="EnableRendering@/PlusMenu/Alarm/Menu/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/Alarm/Menu/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/Alarm/Menu/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/Alarm/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/Alarm/Menu/ColorIndex" dyn:BindableProperty_6="Variant@/PlusMenu/Alarm/Menu/Clicked" dyn:Active="{Boolean False}" dyn:Text="TextId:PLUS_MENU_ALARM_TITLE" dyn:Enabled="{Boolean False}">
+                <dyn:Selected>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Selected>
+                <dyn:ColorIndex>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ColorIndex>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="ReduceSteam" IsRenderingEnabled="True">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_SteamReductionBmp}" dyn:BindableProperty_6="Variant@/PlusMenu/ReduceSteam/Menu/Clicked" dyn:BindableProperty_1="EnableRendering@/PlusMenu/ReduceSteam/Menu/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/ReduceSteam/Menu/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/ReduceSteam/Menu/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/ReduceSteam/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/ReduceSteam/Menu/ColorIndex" dyn:Text="TextId:PLUS_MENU_REMOVE_STEAM_TITLE">
+                <dyn:Selected>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Selected>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="Preheat" CompositeName="/Controls/PlusMenu/ItemMultiState" IsRenderingEnabled="True">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="EnableRendering@/PlusMenu/Preheat/Menu/Item/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/Preheat/Menu/Item/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/Preheat/Menu/Item/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/Preheat/Menu/Item/Active" dyn:BindableProperty_4="Variant@/PlusMenu/Preheat/Menu/Item/ColorIndex" dyn:BindableProperty_5="Variant@/PlusMenu/Preheat/Menu/Value" dyn:BindableProperty_6="Variant@/PlusMenu/Preheat/Menu/Item/Clicked" dyn:Active="{Boolean False}">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:PLUS_MENU_PREHEAT_FAST_PREHEAT_TITLE</String>
+                    <String>TextId:PLUS_MENU_PREHEAT_TITLE</String>
+                    <String>TextId:PLUS_MENU_PREHEAT_FAST_PREHEAT_TITLE</String>
+                    <String>TextId:PLUS_MENU_GRILL-PLATE-FAST-PREHEAT_TITLE</String>
+                  </String-Array>
+                </dyn:Texts>
+                <dyn:Images2>
+                  <Ref-Array>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_(Fast)PreheatBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_PreheatBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_FastPreheatBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_FastPreheatGrillPlateBmp</Ref>
+                  </Ref-Array>
+                </dyn:Images2>
+                <dyn:Images1>
+                  <Ref-Array>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_(Fast)PreheatBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_PreheatBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_FastPreheatBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_FastPreheatGrillPlateBmp</Ref>
+                  </Ref-Array>
+                </dyn:Images1>
+                <dyn:Selected>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Selected>
+                <dyn:ColorIndex>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ColorIndex>
+                <dyn:Value>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/ItemMultiState" Name="Levels">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_6="Variant@/PlusMenu/Levels/Menu/Item/Clicked" dyn:BindableProperty_1="EnableRendering@/PlusMenu/Levels/Menu/Item/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/Levels/Menu/Item/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/Levels/Menu/Item/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/Levels/Menu/Item/Active" dyn:BindableProperty_4="Variant@/PlusMenu/Levels/Menu/Item/ColorIndex" dyn:BindableProperty_5="Variant@/PlusMenu/Levels/Menu/Value">
+                <dyn:Images1>
+                  <Ref-Array>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_1LevelBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_2LevelsBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_MultiLevelBmp</Ref>
+                  </Ref-Array>
+                </dyn:Images1>
+                <dyn:Images2>
+                  <Ref-Array>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_1LevelBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_2LevelsBmp</Ref>
+                    <Ref>/Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_MultiLevelBmp</Ref>
+                  </Ref-Array>
+                </dyn:Images2>
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:PLUS_MENU_TRAYS_1</String>
+                    <String>TextId:PLUS_MENU_TRAYS_2</String>
+                    <String>TextId:PLUS_MENU_TRAYS_MULTIPLE</String>
+                  </String-Array>
+                </dyn:Texts>
+                <dyn:Value>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="FoodProbe">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_CoreTemperatureBmp}" dyn:BindableProperty_6="Variant@/PlusMenu/FoodProbe/Menu/Clicked" dyn:BindableProperty_1="EnableRendering@/PlusMenu/FoodProbe/Menu/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/FoodProbe/Menu/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/FoodProbe/Menu/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/FoodProbe/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/FoodProbe/Menu/ColorIndex" dyn:Text="TextId:PLUS_MENU_FOOD_PROBE_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="Browning">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="EnableRendering@/PlusMenu/Browning/Menu/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/Browning/Menu/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/Browning/Menu/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/Browning/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/Browning/Menu/ColorIndex" dyn:BindableProperty_6="Variant@/PlusMenu/Browning/Menu/Clicked" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_BrowningBmp}" dyn:Text="TextId:PLUS_MENU_BROWNING_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="Resting">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="EnableRendering@/PlusMenu/Resting/Menu/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/Resting/Menu/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/Resting/Menu/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/Resting/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/Resting/Menu/ColorIndex" dyn:BindableProperty_6="Variant@/PlusMenu/Resting/Menu/Clicked" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_RestingBmp}" dyn:Enabled="{Boolean False}" dyn:Active="{Boolean False}" dyn:CheckmarkMargin="{MarginI 60;40;0;0}" dyn:Text="TextId:PLUS_MENU_RESTING_TITLE">
+                <dyn:Selected>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Selected>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="AddMoist">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_AddMoistBmp}" dyn:BindableProperty_6="Variant@/PlusMenu/AddMoist/Menu/Clicked" dyn:BindableProperty_1="EnableRendering@/PlusMenu/AddMoist/Menu/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/AddMoist/Menu/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/AddMoist/Menu/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/AddMoist/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/AddMoist/Menu/ColorIndex" dyn:Text="TextId:PLUS_MENU_ADD-STEAM_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="RemoveMoist">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_RemoveMoistBmp}" dyn:BindableProperty_6="Variant@/PlusMenu/RemoveMoist/Menu/Clicked" dyn:BindableProperty_1="EnableRendering@/PlusMenu/RemoveMoist/Menu/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/RemoveMoist/Menu/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/RemoveMoist/Menu/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/RemoveMoist/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/RemoveMoist/Menu/ColorIndex" dyn:Text="TextId:PLUS_MENU_REDUCE_MOISTURE_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/ButtonItem" Name="Continue">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_ContinueBmp}" dyn:BindableProperty_4="Variant@/PlusMenu/Continue/Clicked" dyn:BindableProperty="EnableRendering@/PlusMenu/Continue/Visible" dyn:BindableProperty_3="Enabled@/PlusMenu/Continue/Enabled" dyn:Text="TextId:PLUS_MENU_CONTINUE_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/ButtonItem" Name="ContinueGratin">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="EnableRendering@/PlusMenu/ContinueGratin/Visible" dyn:BindableProperty_3="Enabled@/PlusMenu/ContinueGratin/Enabled" dyn:BindableProperty_4="Variant@/PlusMenu/ContinueGratin/Clicked" dyn:Text="TextId:PLUS_MENU_GRATIN_TITLE" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_GratinBmp}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="Gratin" SymbolicName="BUTTON_PM_GRATIN" Id="8201">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_GratinBmp}" dyn:BindableProperty_6="Variant@/PlusMenu/Gratin/Menu/Clicked" dyn:BindableProperty_1="EnableRendering@/PlusMenu/Gratin/Menu/Visible" dyn:BindableProperty_2="Enabled@/PlusMenu/Gratin/Menu/Enabled" dyn:BindableProperty_3="Variant@/PlusMenu/Gratin/Menu/Selected" dyn:BindableProperty="EnableRendering@/PlusMenu/Gratin/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/Gratin/Menu/ColorIndex" dyn:Text="TextId:PLUS_MENU_GRATIN_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/ButtonItem" Name="AddStage">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="EnableRendering@/PlusMenu/AddStage/Visible" dyn:BindableProperty_3="Enabled@/PlusMenu/AddStage/Enabled" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_AddStageBmp}" dyn:BindableProperty_4="Variant@/PlusMenu/AddStage/Clicked" dyn:Text="TextId:PLUS_MENU_ADD-STAGE_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/ButtonItem" Name="KeepWarm">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="EnableRendering@/PlusMenu/KeepWarm/Visible" dyn:BindableProperty_3="Enabled@/PlusMenu/KeepWarm/Enabled" dyn:BindableProperty_4="Variant@/PlusMenu/KeepWarm/Clicked" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_KeepWarmBmp}" dyn:Text="TextId:PLUS_MENU_KEEP-WARM_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/ButtonItem" Name="FastCool">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="EnableRendering@/PlusMenu/FastCool/Visible" dyn:BindableProperty_3="Enabled@/PlusMenu/FastCool/Enabled" dyn:BindableProperty_4="Variant@/PlusMenu/FastCool/Clicked" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_FastCoolBmp}" dyn:Text="TextId:PLUS_MENU_FAST-COOL_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/Item" Name="Save">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_SaveProgramBmp}" dyn:BindableProperty_6="Variant@/PlusMenu/Save/Menu/Clicked" dyn:BindableProperty_1="EnableRendering@/PlusMenu/Save/Menu/Visible" dyn:BindableProperty_3="Variant@/PlusMenu/Save/Menu/Selected" dyn:BindableProperty_2="Enabled@/PlusMenu/Save/Menu/Enabled" dyn:BindableProperty="EnableRendering@/PlusMenu/Save/Menu/Active" dyn:BindableProperty_4="Variant@/PlusMenu/Save/Menu/ColorIndex" dyn:Text="TextId:PLUS_MENU_SAVE_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/ButtonItem" Name="GoManual">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="EnableRendering@/PlusMenu/GoManual/Visible" dyn:BindableProperty_3="Enabled@/PlusMenu/GoManual/Enabled" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_GoManualBmp}" dyn:BindableProperty_4="Variant@/PlusMenu/GoManual/Clicked" dyn:Text="TextId:PLUS_MENU_GO-MANUAL" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/PlusMenu/ToggleButtonItem" Name="Favorite">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_4="Variant@/PlusMenu/Favorite/Clicked" dyn:BindableProperty="EnableRendering@/PlusMenu/Favorite/Visible" dyn:BindableProperty_3="Enabled@/PlusMenu/Favorite/Enabled" dyn:BindableProperty_5="Variant@/PlusMenu/Favorite/ColorIndex" dyn:BindableProperty_6="EnableRendering@/PlusMenu/Favorite/Active" dyn:Text="TextId:PLUS_MENU_FAVORITE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <RenderNode2D Name="Mask">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="UniformToFill" dyn:Size="{Vector2 190;-1}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/MASKS/Icon_PlusMenu_Top-Bottom_MaskBmp}" dyn:Color="{Color Black}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Position="840;0" IsRenderingEnabled="True" Name="PlusMenu_Drawer" CompositeName="/Controls/PlusMenu/Drawer">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/PlusMenu/Drawer/State" dyn:BindableProperty_1="Variant@/PlusMenu/Drawer/SetState" dyn:BindableProperty_2="Variant@/PlusMenu/Drawer/Index" dyn:BindableProperty_3="Variant@/PlusMenu/Drawer/Clicked">
+            <dyn:SelectedIndex>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>4</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:SelectedIndex>
+            <dyn:SetState>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:SetState>
+            <dyn:State>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:State>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockRight" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D IsRenderingEnabled="True" Name="StartEndMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 16;16;16;0}" />
+              </Group2D.LayoutProperties>
+              <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="Confirm">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:Label="TextId:BUTTON_OK" dyn:IconColor="{Color Green}" dyn:DisabledIconColor="{Color GreenDisabled}" dyn:BindableProperty_5="Variant@/PlusMenu/StartEndTime/Drawer/ConfirmButton/Clicked" dyn:BindableProperty="Enabled@/PlusMenu/StartEndTime/Drawer/ConfirmButton/Enabled" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 10;0;10;20}" />
+                </CompositeNode2D.LayoutProperties>
+                <CompositeNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/PlusMenu/StartEndTime/Drawer/ConfirmButton/Visible" />
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+              <Group2D Name="EndPickerLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 190;-1}" dyn:DockSide="DockRight" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 0;0;-20;0}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Picker" Name="EndPicker">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1011}" dyn:ItemSize="{Vector2 205;80}" dyn:BindableProperty="CurrentValue@/PlusMenu/StartEndTime/Drawer/EndTimePicker/Value;Minimum@/PlusMenu/StartEndTime/Drawer/EndTimePicker/MinimumValue;Maximum@/PlusMenu/StartEndTime/Drawer/EndTimePicker/MaximumValue;Step@/PlusMenu/StartEndTime/Drawer/EndTimePicker/Step" dyn:PopUpId="EndTimeSelection">
+                      <dyn:CurrentValue>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:CurrentValue>
+                      <dyn:Minimum>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Minimum>
+                      <dyn:Maximum>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Maximum>
+                      <dyn:Step>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Step>
+                      <dyn:HidingNodes>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:StartEndMenu/Group2D:StackLayout/Group2D:EndPickerLayout/TextNode2D:Info</Ref>
+                        </Ref-Array>
+                      </dyn:HidingNodes>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" Position="231;52" Name="Info" Text="TextId:PLUS_MENU_START-END_END-TIME">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;70;0;0}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/PlusMenu/StartEndTime/Drawer/EndTimePicker/Visible" dyn:EnableRendering="{Boolean True}" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <Group2D Name="StartPickerLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:Size="{Vector2 190;-1}" dyn:Margin="{MarginI -20;0;0;0}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Picker" Name="StartPicker">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1011}" dyn:ItemSize="{Vector2 205;80}" dyn:BindableProperty="CurrentValue@/PlusMenu/StartEndTime/Drawer/StartTimePicker/Value;Minimum@/PlusMenu/StartEndTime/Drawer/StartTimePicker/MinimumValue;Maximum@/PlusMenu/StartEndTime/Drawer/StartTimePicker/MaximumValue;Step@/PlusMenu/StartEndTime/Drawer/StartTimePicker/Step" dyn:PopUpId="StartTimeSelection">
+                      <dyn:HidingNodes>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:StartEndMenu/Group2D:StackLayout/Group2D:StartPickerLayout/TextNode2D:Info</Ref>
+                        </Ref-Array>
+                      </dyn:HidingNodes>
+                      <dyn:CurrentValue>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:CurrentValue>
+                      <dyn:Minimum>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Minimum>
+                      <dyn:Maximum>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Maximum>
+                      <dyn:Step>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Step>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" Position="231;52" Name="Info" Text="TextId:PLUS_MENU_START-END_START-TIME">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;70;0;0}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyLight}" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/PlusMenu/StartEndTime/Drawer/StartTimePicker/Visible" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <TextNode2D Name="DelayedStartTitle" Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_START_END_TITLE">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D IsTextLayoutingEnabled="True" Name="DelayedStartInfo" Style="/Resources/Fonts/INFO_Medium" WordWrap="True" TextAlignment="Auto" Text="TextId:PLUS_MENU_START-END_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 260;-1}" dyn:Margin="{MarginI 0;0;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Auto" Name="AdditionalInfo" Text="TextId:PLUS_MENU_START_END_ADDITIONAL_DESC" IsRenderingEnabled="False">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 260;-1}" dyn:Margin="{MarginI 0;20;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="Cancel">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:Label="TextId:BUTTON_CANCEL" dyn:IconColor="{Color Red}" dyn:DisabledIconColor="{Color RedDisabled}" dyn:BindableProperty_5="Variant@/PlusMenu/StartEndTime/Drawer/CancelButton/Clicked" dyn:BindableProperty="Enabled@/PlusMenu/StartEndTime/Drawer/CancelButton/Enabled" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 10;0;0;20}" />
+                </CompositeNode2D.LayoutProperties>
+                <CompositeNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/PlusMenu/StartEndTime/Drawer/CancelButton/Visible" />
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="AlarmMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 16;16;16;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="AlarmLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/ToggleButton" Name="AlarmState">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/PlusMenu/Alarm/Drawer/AlarmActive">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockRight" dyn:Margin="{MarginI 0;0;8;0}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="AlarmTitle" Text="TextId:PLUS_MENU_ALARM_ALARM-AT-END_TITLE">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" Name="AlarmInfo" TextAlignment="Left" WordWrap="True" Text="TextId:PLUS_MENU_ALARM_ALARM-AT-END_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 400;-1}" dyn:Margin="{MarginI 0;10;20;32}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D Name="PauseLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/ToggleButton" Name="PauseState">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/PlusMenu/Alarm/Drawer/Pause/State" dyn:BindableProperty_1="Enabled@/PlusMenu/Alarm/Drawer/Pause/Enabled" dyn:Enabled="{Boolean False}">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:DockSide="DockRight" dyn:Margin="{MarginI 0;0;8;0}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="PauseTitle" Text="TextId:PLUS_MENU_ALARM_PAUSE-AT-END_TITLE">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="PauseInfo" Text="TextId:PLUS_MENU_ALARM_PAUSE-AT-END_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 400;-1}" dyn:Margin="{MarginI 0;10;20;15}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="SteamReductionMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="DockLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 16;16;16;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:PLUS_MENU_REMOVE_STEAM_TITLE">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Info" Text="TextId:PLUS_MENU_REMOVE_STEAM_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 400;-1}" dyn:Margin="{MarginI 0;10;20;15}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/PlusMenu/ReduceSteam/Drawer/ExecuteNow/Visible" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="AutomaticInfo" Text="TextId:PLUS_MENU_REMOVE_STEAM_AUTOMATIC_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 400;-1}" dyn:Margin="{MarginI 0;10;20;15}" dyn:DockSide="DockBottom" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D Name="AutomaticLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockBottom" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/ToggleButton" Name="State">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/PlusMenu/ReduceSteam/Drawer/Automatic/State" dyn:BindableProperty_1="Enabled@/PlusMenu/ReduceSteam/Drawer/Automatic/Enabled">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:DockSide="DockRight" dyn:Margin="{MarginI 0;0;8;0}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:PLUS_MENU_REMOVE_STEAM_AUTOMATIC_TITLE">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+              <CompositeNode2D CompositeName="/Controls/Button/HighlightableButton" Name="HighlightableButton">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_4="Variant@/PlusMenu/ReduceSteam/Drawer/ExecuteNow/Enabled" dyn:BindableProperty_3="EnableRendering@/PlusMenu/ReduceSteam/Drawer/ExecuteNow/Visible" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+                </CompositeNode2D.LayoutProperties>
+                <Anchor2D Name="ContentAnchor">
+                  <Anchor2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Anchor2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Text="TextId:BUTTON_REMOVE_STEAM_NOW" Name="TextNode">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 20;0;20;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Black}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                  </TextNode2D>
+                </Anchor2D>
+                <CompositeNode2D.Behaviors>
+                  <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SteamReductionMenu/Group2D:DockLayout/CompositeNode2D:HighlightableButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:DedicatedBehavior="{Ref ./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SteamReductionMenu/Group2D:DockLayout/CompositeNode2D:HighlightableButton/BehaviorCollection:Behaviors/Behavior:Value}">
+                    <dyn:Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/ReduceSteam/Drawer/ExecuteNow/Clicked">
+                    <dyn:Variant>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="PreheatMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="NonGrill">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 16;16;16;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="PreheatLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean False}" dyn:Margin="{MarginI 0;0;0;10}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D IsTextLayoutingEnabled="True" Name="PreheatInfo" Style="/Resources/Fonts/INFO_Medium" Text="TextId:PLUS_MENU_PREHEAT_PREHEAT_DESC" WordWrap="True" TextAlignment="Left" Position="20;50">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 600;-1}" dyn:DockSide="DockBottom" dyn:Margin="{MarginI 0;10;20;15}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyLight}" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <CompositeNode2D Name="PreheatState" CompositeName="/Controls/ToggleButton">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/PlusMenu/Preheat/Drawer/PreheatEnabled" dyn:BindableProperty_1="Enabled@/PlusMenu/Preheat/Drawer/PreheatModifiable">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockRight" dyn:Margin="{MarginI 0;0;8;0}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Text="TextId:PLUS_MENU_PREHEAT_TITLE" Name="PreheatTitle" Style="/Resources/Fonts/TITLE_Xsmall">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_GRILL-PLATE-FAST-PREHEAT_TITLE" Name="PreheatEstimation" IsRenderingEnabled="False">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 10;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="~ %d min." />
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Preheat/Drawer/Times/PreheatTime">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/Group2D:NonGrill/Group2D:PreheatLayout/TextNode2D:PreheatEstimation/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Variant>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>600</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:Operation="Division" dyn:OutputType="UInt32Value">
+                      <dyn:Operand>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>60</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Operand>
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/Group2D:NonGrill/Group2D:PreheatLayout/TextNode2D:PreheatEstimation/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                    </Behavior>
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/PlusMenu/Preheat/Drawer/PreheatAvailable" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <Group2D Name="FastPreheatLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="FastPreheatInfo" Text="TextId:PLUS_MENU_PREHEAT_FAST_PREHEAT_DESC">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 600;-1}" dyn:Margin="{MarginI 0;10;20;15}" dyn:DockSide="DockBottom" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <CompositeNode2D Name="FastPreheatState" CompositeName="/Controls/ToggleButton">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/PlusMenu/Preheat/Drawer/FastPreheatEnabled" dyn:BindableProperty_1="Enabled@/PlusMenu/Preheat/Drawer/FastPreheatModifiable">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:DockSide="DockRight" dyn:Margin="{MarginI 0;0;8;0}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Text="TextId:PLUS_MENU_PREHEAT_FAST_PREHEAT_TITLE" Name="FastPreheatTitle" Style="/Resources/Fonts/TITLE_Xsmall">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_PREHEAT_FAST_PREHEAT_TITLE" Name="FastPreheatEstimation" IsRenderingEnabled="False">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 10;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Amber}" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="~ %d min." />
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Preheat/Drawer/Times/FastPreheatTime">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/Group2D:NonGrill/Group2D:FastPreheatLayout/TextNode2D:FastPreheatEstimation/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Variant>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>420</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:Operation="Division" dyn:OutputType="UInt32Value">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/Group2D:NonGrill/Group2D:FastPreheatLayout/TextNode2D:FastPreheatEstimation/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Operand>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>60</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Operand>
+                    </Behavior>
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/PlusMenu/Preheat/Drawer/FastPreheatAvailable" />
+                </Group2D.Behaviors>
+              </Group2D>
+            </Group2D>
+            <Group2D Name="Grill">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 16;16;0;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="PickerLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 200;-1}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Picker" Name="Picker">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:ItemSize="{Vector2 120;80}" dyn:OperationMode="ValueRange" dyn:BindableProperty="CurrentValue@/PlusMenu/Preheat/Drawer/GrillPreheatTemperature/Value;Minimum@/PlusMenu/Preheat/Drawer/GrillPreheatTemperature/MinimumValue;Maximum@/PlusMenu/Preheat/Drawer/GrillPreheatTemperature/MaximumValue;Step@/PlusMenu/Preheat/Drawer/GrillPreheatTemperature/Step" dyn:ItemTypeId="{UInt32 1052}">
+                      <dyn:CurrentValue>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:CurrentValue>
+                      <dyn:Minimum>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>270</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Minimum>
+                      <dyn:Maximum>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>300</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Maximum>
+                      <dyn:Step>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>5</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Step>
+                      <dyn:HidingNodes>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/Group2D:Grill/Group2D:PickerLayout/RenderNode2D:GrillPlate</Ref>
+                        </Ref-Array>
+                      </dyn:HidingNodes>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <RenderNode2D Name="GrillPlate">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 0;60;0;0}" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color WhiteA50}" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_GrillPlateForTempBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+              </Group2D>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_PREHEAT_FAST_PREHEAT_TITLE" Name="GrillPreheatTitle">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_PREHEAT_FAST_PREHEAT_TITLE" Name="GrillPreheatEstimation" IsRenderingEnabled="False">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 10;0;0;0}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="~ %d min." />
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Preheat/Drawer/Times/PreheatTime">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/Group2D:Grill/Group2D:StackLayout/TextNode2D:GrillPreheatEstimation/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Variant>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>7</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:OutputType="UInt32Value" dyn:Operation="Division">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/Group2D:Grill/Group2D:StackLayout/TextNode2D:GrillPreheatEstimation/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Operand>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>60</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Operand>
+                    </Behavior>
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="GrillPreheatInfo" Text="TextId:PLUS_MENU_GRILL-PLATE-FAST-PREHEAT_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:DockSide="DockTop" dyn:MaximumSize="{Vector2 500;-1}" dyn:Margin="{MarginI 0;10;0;15}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D CompositeName="/Controls/Button/HighlightableButtonWithLabel" Name="GuideButton" SymbolicName="BUTTON_GRILLPLATE_LEVEL_GUIDE">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:Label="TextId:PLUS_MENU_PREHEAT_GRILL_GUIDE_BUTTON_TITLE" dyn:BackgroundColor="{Color OvenAMed}" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </CompositeNode2D.LayoutProperties>
+                <Anchor2D Name="ContentAnchor">
+                  <Anchor2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Anchor2D.LayoutProperties>
+                  <RenderNode2D Name="Icon">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 100;100}" dyn:StretchBehavior="Fill" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_PlusMenu_GP_TemperatureGuideBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                </Anchor2D>
+                <CompositeNode2D.Behaviors>
+                  <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/Group2D:Grill/CompositeNode2D:GuideButton/BehaviorCollection:Behaviors/Behavior:NotifyClicked</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="NotifyClicked" />
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Preheat/Drawer/GrillPreheatEnabled">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:PreheatMenu/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:InputMin>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="Bool" />
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMin>
+                <dyn:InputMax>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMax>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="LevelOptionsMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 16;16;0;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="StartPickerLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:DockSide="DockRight" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 40;0;40;0}" />
+                </Group2D.LayoutProperties>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:DynamicNodesForListBehavior" Name="DynamicNodesForList" dyn:BindableProperty="Items@/PlusMenu/Levels/Drawer/Picker/Items" dyn:ItemTypeId="{UInt32 1059}" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <TextNode2D Name="LevelOptionsTitle" Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_TRAYS_TITLE">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <TextNode2D IsTextLayoutingEnabled="True" Name="LevelOptionsInfo" Style="/Resources/Fonts/INFO_Medium" Text="TextId:PLUS_MENU_TRAYS_DESC" TextAlignment="Left" WordWrap="True">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 260;-1}" dyn:Margin="{MarginI 0;0;0;0}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyLight}" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="FoodProbeMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 500;-1}" dyn:Margin="{MarginI 16;16;16;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_FOOD_PROBE_TITLE">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D Name="ReachAndStopLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D Name="ReachAndStopState" CompositeName="/Controls/ToggleButton">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Enabled@/PlusMenu/FoodProbe/Drawer/FoodProbeEnabled/Enabled" dyn:BindableProperty="Variant@/PlusMenu/FoodProbe/Drawer/FoodProbeEnabled/State">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockRight" dyn:Margin="{MarginI 0;0;8;0}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Name="ReachAndStopTitle" Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_FOOD_PROBE_FEATURE_TITLE">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+              <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="ReachAndStopInfo" Style="/Resources/Fonts/INFO_Medium" Text="TextId:PLUS_MENU_FOOD_PROBE_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockBottom" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Button/HighlightableButtonWithLabel" Name="PositionButton" SymbolicName="BUTTON_PROBE_POSITION">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color OvenAMed}" dyn:Label="TextId:PLUS_MENU_FOOD_PROBE_POSITION_INFO_TITLE" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="ContentAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <RenderNode2D Name="Icon">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" dyn:StretchBehavior="Fill" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_PlusMenu_FP_PositioningBmp}" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                  </Anchor2D>
+                  <CompositeNode2D.Behaviors>
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:FoodProbeMenu/Group2D:StackLayout/Group2D:StackLayout/CompositeNode2D:PositionButton/BehaviorCollection:Behaviors/Behavior:NotifyClicked</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </BehaviorBlock>
+                    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="NotifyClicked" />
+                  </CompositeNode2D.Behaviors>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/Button/HighlightableButtonWithLabel" Name="GuideButton" SymbolicName="BUTTON_TEMPERATURE_GUIDE">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color OvenAMed}" dyn:Label="TextId:PLUS_MENU_FOOD_PROBE_TEMPERATURE_GUIDE_TITLE" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="ContentAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <RenderNode2D Name="Icon">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 100;100}" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_PlusMenu_FP_TemperatuireGuideBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                  </Anchor2D>
+                  <CompositeNode2D.Behaviors>
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:FoodProbeMenu/Group2D:StackLayout/Group2D:StackLayout/CompositeNode2D:GuideButton/BehaviorCollection:Behaviors/Behavior:NotifyClicked</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </BehaviorBlock>
+                    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="NotifyClicked" />
+                  </CompositeNode2D.Behaviors>
+                </CompositeNode2D>
+              </Group2D>
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="BrowningMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 500;-1}" dyn:Margin="{MarginI 16;16;16;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="SettingLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/ToggleButton" Name="State">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Enabled@/PlusMenu/Browning/Drawer/BrowningEnabled/Enabled" dyn:BindableProperty="Variant@/PlusMenu/Browning/Drawer/BrowningEnabled/State">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockRight" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_FOOD_PROBE_FEATURE_TITLE" Name="Title">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Info" Text="TextId:PLUS_MENU_BROWNING_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="RestingMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 16;16;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_RESTING_TITLE" Name="AddMoistTitle">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockTop" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D Name="Content">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:Size="{Vector2 250;-1}" dyn:HorizontalAlignment="HStretch" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/PlusMenu/Common/Picker" Name="Picker">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_9="Variant@/PlusMenu/Resting/Drawer/Picker/ActivateButton/Clicked" dyn:BindableProperty_1="Variant@/PlusMenu/Resting/Drawer/Picker/Active" dyn:BindableProperty_11="Variant@/PlusMenu/Resting/Drawer/Picker/Picker/Enabled" dyn:BindableProperty_5="Variant@/PlusMenu/Resting/Drawer/Picker/EditButton/Clicked" dyn:BindableProperty_2="Variant@/PlusMenu/Resting/Drawer/Picker/Editing" dyn:BindableProperty_6="Variant@/PlusMenu/Resting/Drawer/Picker/ConfirmButton/Clicked" dyn:BindableProperty_4="Variant@/PlusMenu/Resting/Drawer/Picker/CancelButton/Clicked" dyn:BindableProperty="Variant@/PlusMenu/Resting/Drawer/Picker/Value" dyn:BindableProperty_8="CurrentValue@/PlusMenu/Resting/Drawer/Picker/Picker/Value;Minimum@/PlusMenu/Resting/Drawer/Picker/Picker/MinimumValue;Maximum@/PlusMenu/Resting/Drawer/Picker/Picker/MaximumValue;Step@/PlusMenu/Resting/Drawer/Picker/Picker/Step" dyn:BindableProperty_7="EnableRendering@/PlusMenu/Resting/Drawer/Picker/Editable" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" Text="TextId:POP_AUTO_REST2_DESC" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="AddMoistInfo">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 220;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="AddMoistMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 16;16;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Text="TextId:PLUS_MENU_ADD-STEAM_TITLE" Name="AddMoistTitle" Style="/Resources/Fonts/TITLE_Xsmall">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="AddMoistInfo" Text="TextId:PLUS_MENU_ADD-STEAM_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 200;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D CompositeName="/Controls/PlusMenu/Moisture/Picker" Name="AddSteam1">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_9="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/ActivateButton/Clicked" dyn:BindableProperty_1="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/Active" dyn:BindableProperty_5="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/EditButton/Clicked" dyn:BindableProperty_2="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/Editing" dyn:BindableProperty_6="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/ConfirmButton/Clicked" dyn:BindableProperty_4="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/CancelButton/Clicked" dyn:BindableProperty_7="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/Value" dyn:BindableProperty_8="CurrentValue@/PlusMenu/AddMoist/Drawer/Items/Item0/Picker/Value;Minimum@/PlusMenu/AddMoist/Drawer/Items/Item0/Picker/MinimumValue;Maximum@/PlusMenu/AddMoist/Drawer/Items/Item0/Picker/MaximumValue;Step@/PlusMenu/AddMoist/Drawer/Items/Item0/Picker/Step;Gaps@/PlusMenu/AddMoist/Drawer/Items/Item0/Gaps" dyn:BindableProperty_10="EnableRendering@/PlusMenu/AddMoist/Drawer/Items/Item0/Picker/Visible" dyn:BindableProperty_12="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/PendingStart" dyn:ShowSpacer="{Boolean False}" dyn:BindableProperty_11="Variant@/PlusMenu/AddMoist/Drawer/Items/Item0/Picker/Enabled" dyn:BindableProperty_14="EnableRendering@/PlusMenu/AddMoist/Drawer/Items/Item0/Editable">
+                    <dyn:Active>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Active>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockLeft" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/PlusMenu/Moisture/Picker" Name="AddSteam2">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_9="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/ActivateButton/Clicked" dyn:BindableProperty_1="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/Active" dyn:BindableProperty_5="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/EditButton/Clicked" dyn:BindableProperty_2="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/Editing" dyn:BindableProperty_6="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/ConfirmButton/Clicked" dyn:BindableProperty_4="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/CancelButton/Clicked" dyn:BindableProperty_7="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/Value" dyn:BindableProperty_8="CurrentValue@/PlusMenu/AddMoist/Drawer/Items/Item1/Picker/Value;Minimum@/PlusMenu/AddMoist/Drawer/Items/Item1/Picker/MinimumValue;Maximum@/PlusMenu/AddMoist/Drawer/Items/Item1/Picker/MaximumValue;Step@/PlusMenu/AddMoist/Drawer/Items/Item1/Picker/Step;Gaps@/PlusMenu/AddMoist/Drawer/Items/Item1/Gaps" dyn:BindableProperty_10="EnableRendering@/PlusMenu/AddMoist/Drawer/Items/Item1/Picker/Visible" dyn:BindableProperty_12="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/PendingStart" dyn:BindableProperty_11="Variant@/PlusMenu/AddMoist/Drawer/Items/Item1/Picker/Enabled" dyn:BindableProperty_14="EnableRendering@/PlusMenu/AddMoist/Drawer/Items/Item1/Editable">
+                    <dyn:Index>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>2</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Index>
+                    <dyn:Active>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Active>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockLeft" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/PlusMenu/Moisture/Picker" Name="AddSteam3">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_9="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/ActivateButton/Clicked" dyn:BindableProperty_1="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/Active" dyn:BindableProperty_5="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/EditButton/Clicked" dyn:BindableProperty_2="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/Editing" dyn:BindableProperty_6="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/ConfirmButton/Clicked" dyn:BindableProperty_4="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/CancelButton/Clicked" dyn:BindableProperty_7="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/Value" dyn:BindableProperty_8="CurrentValue@/PlusMenu/AddMoist/Drawer/Items/Item2/Picker/Value;Minimum@/PlusMenu/AddMoist/Drawer/Items/Item2/Picker/MinimumValue;Maximum@/PlusMenu/AddMoist/Drawer/Items/Item2/Picker/MaximumValue;Step@/PlusMenu/AddMoist/Drawer/Items/Item2/Picker/Step;Gaps@/PlusMenu/AddMoist/Drawer/Items/Item2/Gaps" dyn:BindableProperty_10="EnableRendering@/PlusMenu/AddMoist/Drawer/Items/Item2/Picker/Visible" dyn:BindableProperty_12="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/PendingStart" dyn:BindableProperty_11="Variant@/PlusMenu/AddMoist/Drawer/Items/Item2/Picker/Enabled" dyn:BindableProperty_14="EnableRendering@/PlusMenu/AddMoist/Drawer/Items/Item2/Editable">
+                    <dyn:Index>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>3</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Index>
+                    <dyn:Active>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Active>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockLeft" dyn:Margin="{MarginI 0;0;20;0}" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="RemoveMoistMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 16;16;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:PLUS_MENU_REDUCE_MOISTURE_TITLE" Name="RemoveMoistTitle">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" Text="TextId:PLUS_MENU_REDUCE_MOISTURE_DESC" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="RemoveMoistInfo">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 200;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D CompositeName="/Controls/PlusMenu/Moisture/Picker" Name="RemoveSteam1">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Active" dyn:BindableProperty_2="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Editing" dyn:BindableProperty_4="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/CancelButton/Clicked" dyn:BindableProperty_5="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/EditButton/Clicked" dyn:BindableProperty_6="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/ConfirmButton/Clicked" dyn:BindableProperty_7="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Value" dyn:BindableProperty_8="CurrentValue@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Picker/Value;Minimum@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Picker/MinimumValue;Maximum@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Picker/MaximumValue;Step@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Picker/Step;Gaps@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Gaps" dyn:BindableProperty_9="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/ActivateButton/Clicked" dyn:BindableProperty_10="EnableRendering@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Picker/Visible" dyn:BindableProperty_12="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/PendingStart" dyn:BindableProperty_11="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Picker/Enabled" dyn:ShowSpacer="{Boolean False}" dyn:InactiveImage="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_RemoveMoistBmp}" dyn:BindableProperty_14="EnableRendering@/PlusMenu/RemoveMoist/Drawer/Items/Item0/Editable">
+                    <dyn:Active>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Active>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockLeft" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/PlusMenu/Moisture/Picker" Name="RemoveSteam2">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Active" dyn:BindableProperty_2="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Editing" dyn:BindableProperty_4="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/CancelButton/Clicked" dyn:BindableProperty_5="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/EditButton/Clicked" dyn:BindableProperty_6="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/ConfirmButton/Clicked" dyn:BindableProperty_7="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Value" dyn:BindableProperty_8="CurrentValue@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Picker/Value;Minimum@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Picker/MinimumValue;Maximum@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Picker/MaximumValue;Step@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Picker/Step;Gaps@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Gaps" dyn:BindableProperty_9="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/ActivateButton/Clicked" dyn:BindableProperty_10="EnableRendering@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Picker/Visible" dyn:BindableProperty_12="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/PendingStart" dyn:BindableProperty_11="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Picker/Enabled" dyn:InactiveImage="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_RemoveMoistBmp}" dyn:BindableProperty_14="EnableRendering@/PlusMenu/RemoveMoist/Drawer/Items/Item1/Editable">
+                    <dyn:Index>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>2</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Index>
+                    <dyn:Active>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Active>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockLeft" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/PlusMenu/Moisture/Picker" Name="RemoveSteam3">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Active" dyn:BindableProperty_2="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Editing" dyn:BindableProperty_4="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/CancelButton/Clicked" dyn:BindableProperty_5="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/EditButton/Clicked" dyn:BindableProperty_6="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/ConfirmButton/Clicked" dyn:BindableProperty_7="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Value" dyn:BindableProperty_8="CurrentValue@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Picker/Value;Minimum@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Picker/MinimumValue;Maximum@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Picker/MaximumValue;Step@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Picker/Step;Gaps@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Gaps" dyn:BindableProperty_9="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/ActivateButton/Clicked" dyn:BindableProperty_10="EnableRendering@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Picker/Visible" dyn:BindableProperty_12="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/PendingStart" dyn:BindableProperty_11="Variant@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Picker/Enabled" dyn:InactiveImage="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_RemoveMoistBmp}" dyn:BindableProperty_14="EnableRendering@/PlusMenu/RemoveMoist/Drawer/Items/Item2/Editable">
+                    <dyn:Index>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>3</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Index>
+                    <dyn:Active>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Active>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockLeft" dyn:Margin="{MarginI 0;0;20;0}" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="GratinMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 16;16;16;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Text="TextId:PLUS_MENU_GRATIN_TITLE" Name="Title" Style="/Resources/Fonts/TITLE_Xsmall">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockTop" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:Size="{Vector2 250;-1}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/PlusMenu/Common/Picker" Name="Picker">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:InactiveImage="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_GratinBmp}" dyn:BindableProperty_10="EnableRendering@/PlusMenu/Gratin/Drawer/Picker/Picker/Visible" dyn:BindableProperty_9="Variant@/PlusMenu/Gratin/Drawer/Picker/ActivateButton/Clicked" dyn:BindableProperty_1="Variant@/PlusMenu/Gratin/Drawer/Picker/Active" dyn:BindableProperty_11="Variant@/PlusMenu/Gratin/Drawer/Picker/Picker/Enabled" dyn:BindableProperty_5="Variant@/PlusMenu/Gratin/Drawer/Picker/EditButton/Clicked" dyn:BindableProperty_2="Variant@/PlusMenu/Gratin/Drawer/Picker/Editing" dyn:BindableProperty_6="Variant@/PlusMenu/Gratin/Drawer/Picker/ConfirmButton/Clicked" dyn:BindableProperty_4="Variant@/PlusMenu/Gratin/Drawer/Picker/CancelButton/Clicked" dyn:BindableProperty="Variant@/PlusMenu/Gratin/Drawer/Picker/Value" dyn:BindableProperty_8="CurrentValue@/PlusMenu/Gratin/Drawer/Picker/Picker/Value;Minimum@/PlusMenu/Gratin/Drawer/Picker/Picker/MinimumValue;Maximum@/PlusMenu/Gratin/Drawer/Picker/Picker/MaximumValue;Step@/PlusMenu/Gratin/Drawer/Picker/Picker/Step" dyn:BindableProperty_7="EnableRendering@/PlusMenu/Gratin/Drawer/Picker/Editable" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="AddMoistInfo" Text="TextId:PLUS_MENU_GRATIN_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 220;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockTop" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D Name="SaveMenu">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="BeforeSave">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;16;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Text="TextId:PLUS_MENU_SAVE-PROGRAM_TITLE" Name="Title" Style="/Resources/Fonts/TITLE_Xsmall">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 20;0;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Info" Text="TextId:PLUS_MENU_SAVE-PROGRAM_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 360;-1}" dyn:Margin="{MarginI 20;0;20;15}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <CompositeNode2D CompositeName="/Controls/Button/HighlightableButton" Name="SaveButton">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color Amber}" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;60;0;0}" dyn:StretchBehavior="None" />
+                </CompositeNode2D.LayoutProperties>
+                <Anchor2D Name="ContentAnchor">
+                  <Anchor2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Anchor2D.LayoutProperties>
+                  <Group2D Name="OverlayLayout">
+                    <Group2D.Layout>
+                      <OverlayLayout Name="Overlay" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 260;0}" />
+                    </Group2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="TextId:BUTTON_SAVE" Name="TextNode">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VStretch" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Black}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                    </TextNode2D>
+                  </Group2D>
+                </Anchor2D>
+                <CompositeNode2D.Behaviors>
+                  <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/Group2D:BeforeSave/CompositeNode2D:SaveButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:DedicatedBehavior="{Ref ./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/Group2D:BeforeSave/CompositeNode2D:SaveButton/BehaviorCollection:Behaviors/Behavior:Value}">
+                    <dyn:Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Save/Drawer/Save/Clicked">
+                    <dyn:Variant>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+            </Group2D>
+            <Group2D Name="AfterSave">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;16;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:PLUS_MENU_SAVE-PROGRAM_YOUR-PROGRAM_TITLE">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 20;0;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Info" Text="TextId:PLUS_MENU_SAVE-PROGRAM_YOUR-PROGRAM_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 480;-1}" dyn:Margin="{MarginI 20;0;20;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="SaveChangesInfo" Text="TextId:PLUS_MENU_SAVE-PROGRAM_SAVE-CHANGES_DESC">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 480;-1}" dyn:Margin="{MarginI 20;2;20;36}" dyn:DockSide="DockBottom" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyLight}" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D Name="SaveChangesLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:DockSide="DockBottom" dyn:VerticalAlignment="VStretch" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/ToggleButton" Name="State">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/PlusMenu/Save/Drawer/SaveChangesEnabled/State" dyn:BindableProperty_1="Enabled@/PlusMenu/Save/Drawer/SaveChangesEnabled/Enabled">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 0;0;20;0}" dyn:DockSide="DockRight" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:PLUS_MENU_SAVE-PROGRAM_SAVE-CHANGES_TITLE">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+              <Group2D Name="StackLayout_Stored" PivotPoint="0;0">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 20;10;20;0}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D Name="RenameButton" CompositeName="/Controls/DoubleColorVerticalButton">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="TopAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <RenderNode2D Name="Icon">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 0;0;0;0}" dyn:Size="{Vector2 70;70}" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_EggTimer_EditBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyLight}" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                  </Anchor2D>
+                  <Anchor2D Name="BottomAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" Text="TextId:PLUS_MENU_SAVE-PROGRAM_RENAME_TITLE" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="Text">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 160;-1}" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+                      </TextNode2D.Effects>
+                    </TextNode2D>
+                  </Anchor2D>
+                  <CompositeNode2D.Behaviors>
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/Group2D:AfterSave/Group2D:StackLayout_Stored/CompositeNode2D:RenameButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </BehaviorBlock>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:DedicatedBehavior="{Ref ./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/Group2D:AfterSave/Group2D:StackLayout_Stored/CompositeNode2D:RenameButton/BehaviorCollection:Behaviors/Behavior:Clicked Value}">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked Value" dyn:BindableProperty="Variant@/PlusMenu/Save/Drawer/Rename/Clicked">
+                      <dyn:Variant>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                  </CompositeNode2D.Behaviors>
+                </CompositeNode2D>
+                <CompositeNode2D Name="CopyButton" CompositeName="/Controls/DoubleColorVerticalButton">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="TopAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <RenderNode2D Name="Icon">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 70;70}" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_SavedProgramCopyBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyLight}" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                  </Anchor2D>
+                  <Anchor2D Name="BottomAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" Text="TextId:PLUS_MENU_SAVE-PROGRAM_COPY_TITLE" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="Text">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 160;-1}" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                    </TextNode2D>
+                  </Anchor2D>
+                  <CompositeNode2D.Behaviors>
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/Group2D:AfterSave/Group2D:StackLayout_Stored/CompositeNode2D:CopyButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </BehaviorBlock>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:DedicatedBehavior="{Ref ./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/Group2D:AfterSave/Group2D:StackLayout_Stored/CompositeNode2D:CopyButton/BehaviorCollection:Behaviors/Behavior:Clicked Value}">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked Value" dyn:BindableProperty="Variant@/PlusMenu/Save/Drawer/Copy/Clicked">
+                      <dyn:Variant>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                  </CompositeNode2D.Behaviors>
+                </CompositeNode2D>
+                <CompositeNode2D Name="DeleteButton" CompositeName="/Controls/DoubleColorVerticalButton">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="TopAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <RenderNode2D Name="Icon">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 70;70}" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                  </Anchor2D>
+                  <Anchor2D Name="BottomAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" Text="TextId:PLUS_MENU_SAVE-PROGRAM_DELETE_TITLE" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="Text">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 160;-1}" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                    </TextNode2D>
+                  </Anchor2D>
+                  <CompositeNode2D.Behaviors>
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/Group2D:AfterSave/Group2D:StackLayout_Stored/CompositeNode2D:DeleteButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </BehaviorBlock>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:DedicatedBehavior="{Ref ./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/Group2D:AfterSave/Group2D:StackLayout_Stored/CompositeNode2D:DeleteButton/BehaviorCollection:Behaviors/Behavior:Value}">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Save/Drawer/Delete/Clicked">
+                      <dyn:Variant>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                  </CompositeNode2D.Behaviors>
+                </CompositeNode2D>
+              </Group2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PlusMenu/Save/Drawer/ShowUiIndex">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/CompositeNode2D:PlusMenu_Drawer/Anchor2D:ContentAnchor/Group2D:SaveMenu/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>2</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <Group2D Name="Spacer">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D IsRenderingEnabled="True" Name="SpacerButton">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:BindableProperty="Enabled@/PlusMenu/Drawer/OutsideButton/Enabled" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/Group2D:Spacer/RenderNode2D:SpacerButton/BehaviorCollection:Behaviors/Behavior:SetClicked</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetClicked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./PlusMenu/Group2D:PlusMenu/Group2D:StackLayout/Group2D:Spacer/RenderNode2D:SpacerButton/BehaviorCollection:Behaviors/Behavior:Clicked}">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked" dyn:BindableProperty="Variant@/PlusMenu/Drawer/OutsideButton/Clicked">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

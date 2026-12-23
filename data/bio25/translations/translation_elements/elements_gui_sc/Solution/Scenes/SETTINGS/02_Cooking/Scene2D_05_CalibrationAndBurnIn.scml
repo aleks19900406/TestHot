@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="05_CalibrationAndBurnIn">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="226" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Container">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 630;340}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Margin">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;10;20;10}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Group">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:SETTINGS_COOKING_CALIBRATION_TITLE_LOWERCASE">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;10}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <CompositeNode2D CompositeName="/Controls/List" Name="List">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ElementsAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" Name="Description" TextAlignment="Center" Text="TextId:SETTINGS_COOKING_CALIBRATION_DESC" WordWrap="True">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 550;-1}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyLight}" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsSteam" dyn:BindableProperty="Variant@/Status/Configuration/HasSteam">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:CheckIfSteam}">
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:SetSteamTimeValue</Ref>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:SendSteamDuration</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:SetNonSteamTimeValue</Ref>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:SendNonSteamDuration</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="CheckIfSteam" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetSteamTimeValue" dyn:DedicatedBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:TimeValue}">
+                  <dyn:Value>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>6</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="TimeValue">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="TextId:SETTINGS_COOKING_CALIBRATION_DESC" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetNonSteamTimeValue" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:TimeValue_1}">
+                  <dyn:Value>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>4</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="TimeValue_1">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/CompositeNode2D:List/Anchor2D:ElementsAnchor/TextNode2D:Description/BehaviorCollection:Behaviors/Behavior:Format String_1</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String_1" dyn:Text="TextId:SETTINGS_COOKING_CALIBRATION_DESC" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendSteamDuration" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/Group2D:Content/Group2D:StackLayout/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:Duration}">
+                  <dyn:Value>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>12,600.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendNonSteamDuration" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/Group2D:Content/Group2D:StackLayout/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:Duration}">
+                  <dyn:Value>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>9,000.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <Group2D Name="CalibrationDate">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockBottom" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Group">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 40;-1}" />
+              </Group2D.LayoutProperties>
+            </Group2D>
+            <Group2D Name="Date">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Position="45;154" BoundingRectangle="0;0;-1;-1" Name="DayMonthYear">
+                <Group2D.Layout>
+                  <BaseLineLayout Name="BaseLine" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:StretchBehavior="None" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Name="day_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="DMY_DayText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Text="-" Name="dot1" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Name="month_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="DMY_MonthText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Text="-" Name="dot2" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Position="144;0" Name="year_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="DMY_YearText" dyn:Text="%04d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <Group2D Position="45;154" BoundingRectangle="0;0;-1;-1" Name="MonthDayYear">
+                <Group2D.Layout>
+                  <BaseLineLayout Name="BaseLine" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:StretchBehavior="None" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Name="month_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="MDY_MonthText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Text="-" Name="dot1" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Name="day_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="MDY_DayText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Text="-" Name="dot2" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Position="144;0" Name="year_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="MDY_YearText" dyn:Text="%04d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <Group2D Position="45;154" BoundingRectangle="0;0;-1;-1" Name="YearMonthDay">
+                <Group2D.Layout>
+                  <BaseLineLayout Name="BaseLine" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:StretchBehavior="None" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Position="144;0" Name="year_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="YMD_YearText" dyn:Text="%04d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Text="-" Name="dot1" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Name="month_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="YMD_MonthText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Text="-" Name="dot2" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Small_Bold" Name="day_text" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="YMD_DayText" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:DateColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Format" dyn:BindableProperty="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected" dyn:AcceptValueEvent="{Boolean False}">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>1</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:OutputType="UInt8Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Operand>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>1</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Operand>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="DateColor" dyn:Color="{Color White}" />
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Day">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:DayMonthYear/TextNode2D:day_text/BehaviorCollection:Behaviors/Behavior:DMY_DayText</Ref>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:MonthDayYear/TextNode2D:day_text/BehaviorCollection:Behaviors/Behavior:MDY_DayText</Ref>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:YearMonthDay/TextNode2D:day_text/BehaviorCollection:Behaviors/Behavior:YMD_DayText</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Month">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:DayMonthYear/TextNode2D:month_text/BehaviorCollection:Behaviors/Behavior:DMY_MonthText</Ref>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:MonthDayYear/TextNode2D:month_text/BehaviorCollection:Behaviors/Behavior:MDY_MonthText</Ref>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:YearMonthDay/TextNode2D:month_text/BehaviorCollection:Behaviors/Behavior:YMD_MonthText</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Year">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:DayMonthYear/TextNode2D:year_text/BehaviorCollection:Behaviors/Behavior:DMY_YearText</Ref>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:MonthDayYear/TextNode2D:year_text/BehaviorCollection:Behaviors/Behavior:MDY_YearText</Ref>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/Group2D:YearMonthDay/TextNode2D:year_text/BehaviorCollection:Behaviors/Behavior:YMD_YearText</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 40;-1}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="Check">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_PlusMenu_CheckmarkBmp}" dyn:Color="{Color Amber}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Status/LastCalibrationTime">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+                  <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/BehaviorCollection:Behaviors/Behavior:ShowOrHide</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="UInt64">
+                  <Variant.Value>
+                    <UInt64>1765177349</UInt64>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time" dyn:DaysProcessValueBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Day}" dyn:MonthsProcessValueBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Month}" dyn:YearsProcessValueBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/Group2D:StackLayout/Group2D:Date/BehaviorCollection:Behaviors/Behavior:Year}" />
+            <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ShowOrHide" dyn:Condition="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/BehaviorCollection:Behaviors/Behavior:Is0}">
+              <dyn:TrueActions>
+                <Ref-Array>
+                  <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+                </Ref-Array>
+              </dyn:TrueActions>
+              <dyn:FalseActions>
+                <Ref-Array>
+                  <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:CalibrationDate/BehaviorCollection:Behaviors/Behavior:Show</Ref>
+                </Ref-Array>
+              </dyn:FalseActions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Is0" dyn:ConditionOperator="Equal">
+              <dyn:ConditionValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show" dyn:Visible="{Boolean True}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D Name="HighlightableButton" SymbolicName="BUTTON_CALIBRATION_START">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 0;0;0;8}" />
+          </Group2D.LayoutProperties>
+          <Group2D Position="0;0" Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 120;50}" dyn:VerticalAlignment="VStretch" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="False" Name="Background">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:CachedLayout="{Boolean False}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="BackgroundColor" dyn:Color="{Color OvenAMed}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="Content">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 460;-1}" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="IconPlaceholder">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockLeft" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_46_CalibrationBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D Name="Duration">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Horizontal" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/BaseRegular" Name="Hours">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatHours" dyn:Text="%d:" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/BaseRegular" Name="Minutes">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMinutes" dyn:Text="%02d" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="TextId:UNIT_HOUR_MINUTE" Name="Unit">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;12;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                  </TextNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Duration">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/Group2D:Content/Group2D:StackLayout/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Variant>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>10800</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock" dyn:SecondsProcessValueBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/Group2D:Content/Group2D:StackLayout/Group2D:Duration/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:MinutesProcessValueBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/Group2D:Content/Group2D:StackLayout/Group2D:Duration/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:HoursProcessValueBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/Group2D:Content/Group2D:StackLayout/Group2D:Duration/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" />
+                  </Group2D.Behaviors>
+                </Group2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_Medium" Text="TextId:SETTINGS_COOKING_CALIBRATION_TITLE" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Position="70;0" Name="Title">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 263;-1}" dyn:Margin="{MarginI 20;0;29;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+            </Group2D>
+            <RenderNode2D IsSnapToDevicePixelEnabled="False" Name="Overlay" IsRenderingEnabled="True">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" dyn:CachedLayout="{Boolean False}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>0.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="Interpolate Value" dyn:AnimationMode="TimeBased" dyn:InterpolationTime="{UInt32 200}">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="OverlayColor" dyn:Color="{Color WhiteA50}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPress" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Type>
+                <Optional IsSet="True" />
+              </dyn:Type>
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/BehaviorCollection:Behaviors/Behavior:SendPressed</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnRelease">
+              <dyn:Type>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <String>Released</String>
+                  </Optional.Value>
+                </Optional>
+              </dyn:Type>
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/BehaviorCollection:Behaviors/Behavior:SendReleased</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendPressed" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+              <dyn:Value>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>1.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendReleased" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/02_Cooking/05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton" Position="0;0" Name="HighlightableButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/02_Cooking/05_CalibrationAndBurnIn/Group2D:Container/Group2D:Margin/Group2D:Group/Group2D:HighlightableButton}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

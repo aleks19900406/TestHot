@@ -1,0 +1,637 @@
+{
+    "Com_cfg": { "Endianess": "Little" },
+    "UIUC_cfg": { "SendCommand": "UIRegData" },
+    "FCTUC_cfg": {
+        "SendCommand": "EnterFCT",
+        "Relays":       { "LUT": "Relays",        "GetCommand": "OutputStateChange","GetAllSubCmd": "99",   "SetCommand": "OutputSetFCT",   "SetAllSubCmd": "99", "SetDelayCommand": "RelaySetDelayFCT",  "StartupState": [ "EN_3V3_ESP32", "V_CAP_PROC" ],  "SetAllIgnore": [ "EN_3V3_ESP32", "V_CAP_PROC" ] },
+        "Analog":       { "LUT": "Analog",        "GetCommand": "AnalogGetFCT",     "GetAllSubCmd": "98"},
+        "TempSensors":  { "LUT": "TempSensors",   "GetCommand": "TempGetFCT",       "GetAllSubCmd": "98"},
+        "Inputs":       { "LUT": "Inputs",        "GetCommand": "InputGetFCT",      "GetAllSubCmd": "99"},
+        "Buttons":      { "LUT": "Buttons",       "GetCommand": "BtnGetFCT",        "GetAllSubCmd": "99",   "SetCommand": "BtnTriggerFCT"}
+    },
+    "LogUC_cfg": {
+        "DropdownListGetSetModel": {
+            "LUT": "Models",            "SelectedItem": "MF_60",    "SendCommand": "ModelGetSetFCT",    "GetCommand": "ModelGetSetFCT"
+        },
+        "DropdownListGetSetBrand": {
+            "LUT": "Brands",            "SelectedItem": "HISENSE",    "SendCommand": "BrandGetSetFCT",    "GetCommand": "BrandGetSetFCT"
+        },
+        "CheckBoxGetSetMeatProbe": {
+            "SendCommand": "MeatProbeGetSetFCT",    "GetCommand": "MeatProbeGetSetFCT"
+        },
+        "ButtonSideStaticCmds": [
+            {"Name": "CalibState",          "State": false, "SendCommand": "CalibState", "AutoSendCmds": [] },
+            {"Name": "DriftState",          "State": false, "SendCommand": "DriftState", "AutoSendCmds": [] },
+            {"Name": "RegState",            "State": false, "SendCommand": "RegState", "AutoSendCmds": [] },
+            {"Name": "Reg",                 "State": true,  "SendCommand": "Reg", "AutoSendCmds": [] },
+            {"Name": "Steam",               "State": true,  "SendCommand": "Steam", "AutoSendCmds": [] },
+            {"Name": "Inverter",            "State": true,  "SendCommand": "Inverter", "AutoSendCmds": [] },
+            {"Name": "Descale",             "State": true,  "SendCommand": "Descale", "AutoSendCmds": [] },
+            {"Name": "Eco",                 "State": true,  "SendCommand": "Eco", "AutoSendCmds": [] },
+            {"Name": "Reset",               "State": false, "SendCommand": "Reset", "AutoSendCmds": [] },
+            {"Name": "DDLWT_Stts",          "State": false, "SendCommand": "DDLWT_Stts", "AutoSendCmds": [] },
+            {"Name": "Encoder",             "State": false, "SendCommand": "EncoderGetFCT", "AutoSendCmds": [] },
+            {"Name": "Clock",               "State": false, "SendCommand": "ClockFCT", "AutoSendCmds": [] }
+        ],
+        "CheckBoxFilters": [
+            {"Name": "FCT",                 "State": false, "StartRngCmd": 0x0201, "EndRngCmd": 0x0208, "Include": ["UISetFCT"] },
+            {"Name": "Lin",                 "State": false, "Include": ["ComError", "ComFrameHandeled", "COM_PEC_ERROR", "COM_PEC_FRAME_HANDELED"] },
+            {"Name": "ClassB",              "State": true,  "StartRngCmd": 0x2F00, "EndRngCmd": 0x2FFF},
+            {"Name": "Reg",                 "State": true,  "Include": ["Reg"] },
+            {"Name": "Steam",               "State": true,  "Include": ["Steam"] },
+            {"Name": "Inverter",            "State": true,  "Include": ["Inverter"] },
+            {"Name": "Descale",             "State": true,  "Include": ["Descale"] },
+            {"Name": "Eco",                 "State": true,  "Include": ["Eco"] },
+            {"Name": "Peripherals",         "State": true,  "StartRngCmd": 0x1100, "EndRngCmd": 0x11FF}
+        ]
+    },
+    "LUTS": {
+        "Models": [ "FLASH_CLR", "MF_60", "SS_60", "MW_60", "MF_SA_60", "MF_SS_60", "MF_MW_60", "MF_MW_SA_60", "MF_SS_MW_60",
+					"MF_PY_60", "MF_PY_SA_60", "MF_SS_PY_60", "MF_MW_PY_60", "MF_MW_PY_SA_60", "MF_SS_MW_PY_60",
+					"MF_45", "SS_45", "MW_45", "MF_SA_45", "MF_SS_45", "MF_MW_45", "MF_MW_SA_45",
+					"MF_SS_MW_45", "MF_PY_45", "MF_PY_SA_45", "MF_SS_PY_45", "MF_MW_PY_45", "MF_MW_PY_SA_45", "MF_SS_MW_PY_45" ],
+        "Brands": [ 
+            "UNKNOWN",
+            "HISENSE",
+            "PELGRIM",
+            "ORAITO",
+            "GORENJE",
+            "ETNA",
+			"ASKO",
+			"ATAG"
+        ],
+        "Systems": [
+            "OFF", "HOT_AIR", "HOT_AIR_BOTTOM", "HOT_AIR_TOP", "HOT_AIR_GRILL", "LARGE_GRILL_HOTAIR_BOTTOM", "LARGE_GRILL", "TOP_BOTTOM",
+            "GRILL_BOTTOM", "TOP_BOTTOM_FAN", "LARGE_GRILL_FAN", "LARGE_GRILL_BOTTOM", "GRILL_BOTTOM_FAN", "BOTTOM_FAN", "GRILL_FAN", "BOTTOM", "FAN",
+            "AQUA", "PYRO", "DEFROST", "KEEPWARM", "PLATEWARM", "AIRFRY", "PROOFING", "DEHYDRATE", "REHEAT", "PRESERVING", "STERILISE_BOTTLES",
+            "OVEN_DRYING", "FROZENBAKE", "PICA_BAKE", "ECO",
+            "MW", "HOT_AIR_MW", "TOP_BOTTOM_FAN_MW", "LARGE_GRILL_FAN_MW", "HOT_AIR_TOP_MW", "AIRFRY_MW",
+            "STEAM", "REGENERATE", "STEAM_CLEAN", "SOUSVIDE", "DESCALE", "HOT_AIR_SA", "TOP_BOTTOM_SA", "LARGE_GRILL_FAN_SA",
+            "CALIBRATE", "MAX"
+        ],
+        "Relays": [ "HEAT_UP", "HEAT_LOW", "HEAT_INFRA", "HEAT_FAN", "FAN_OVEN", "N_SW", "PYRO_LOCK", "FAN_COOL2X", "PUMP_IN", "FAN_COOL", "LIGHT", "STEAM_GEN", "ADO", "PUMP_OUT", "WIFI_3V3", "V_CAP_PROC" ],
+        "Inputs": [ "DOOR_SENSE1", "DOOR_SENSE2", "DOOR_LOCK_SWITCH1", "DOOR_LOCK_SWITCH2", "TANK_SENSE", "ZC", "FLOW", "ADO", "SAFETY_WAKEUP" ],
+        "Analog": [ "MAIN_REF1", "MAIN1", "MAIN_REF2", "MAIN2", "VCAP", "PCB1", "PCB2", "12V", "STEAM", "FOOD", "INV_IB", "HW_CONF" ],
+        "TempSensors": [ "PCB", "OVEN", "STEAM", "MEAT_PROBE"],
+        "ComPecFrameIDs": [ "MF_10", "MF_90", "SF_101", "SF_150", "SF_151", "SF_152", "SF_153", "SF_154", "SF_155", "SF_156", "SF_157", "SF_158", "SF_159", "SF_160", "MF_20", "MF_21", "MF_26", "MF_30", "MF_99", "SF_100", "SF_120", "SF_125", "SF_130", "SF_140"],
+        "Buttons": [ "T0", "T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12", "T13", "T14", "T15", "T16", "T17", "T18", "T19", "T20", "T21", "HW" ],
+        "LEDS": [ "K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9", "K10", "K11", "K12", "K13", "K14", "K15", "K16", "K17", "K18", "K19", "K20", "K21", "K22" ],
+        "EcoTypes": [ "V1", "V3", "A++" ],
+        "SteamAssist": [ "OFF", "INT1", "INT2", "INT3" ],
+        "States": [ "OFF", "ON", "PWM", "FADE", "FADE_CONST", "INIT", "NA" ],
+        "SubAdd": ["SUBTRACT", "INCREASE"],
+        "SkipDescale": ["STEP", "PHASE"],
+        "Switch": ["CLOSED", "OPEN"],
+        "ZCStates": ["OFF", "ON", "NOISE", "PHASE", "FREQ_OUT_OF_RANGE"],
+        "RegStates": ["OFF", "ON", "MTN", "STARTING", "COOLING", "ERROR"],
+        "LEDStates": ["OFF", "HALF_BLINK_05", "BLINK_05", "BLINK_1", "HALF_ON", "ON"],
+        "DoorLockState": ["UNLOCKED", "LOCKED", "", "", "ERROR", "", "", "", "INIT", "", "", "", "DISABLED"],
+        "ComState": [ "NO_ERROR", "SYNC_ERROR", "ID_ERROR", "LENGTH_ERROR", "CRC_ERROR", "TIMEOUT_ERROR", "DROPPED_FRAME_ERROR", "COMPLEMENT_ERROR", "HANDELED_FRAME_DEBUG", "RECV_FRAME_DEBUG", "SENT_FRAME_DEBUG" ],
+        "BTNState": ["NO_PRESS", "SHORT_PRESS", "MEDIUM_PRESS", "LONG_PRESS", "DOUBLE_CLICK", "PRESSED", "RELEASED" ],
+        "CalibState": ["FIRST_STAGE", "SECOND_STAGE", "COOLING", "START", "OFF" ],
+        "TempSensorStates": ["SHORT", "OK", "OPEN"],
+        "RegSteps": [ "STEP_UNKNOWN", "STEP_1", "STEP_2", "STEP_3", "STEP_4", "STEP_5", "STEP_PREHEAT" ],
+        "SteamStates": [ "OFF", "ON", "STARTING", "WATER_TANK_MISSING", "DOOR_OPEN", "RESET", "NO_FLOW", "ERROR", "DISABLED" ],
+        "SteamRegTemps": [ "SG_T100", "SG_T95", "SG_T90", "SG_T85", "SG_T80", "SG_T75", "SG_T70", "SG_T65", "SG_T60", "SG_T55", "SG_T50", "SG_T45", "SG_T40", "SG_T35", "SG_T30" ],
+        "DescaleStates": [ "IDLE", "PREPARE", "ADD_CLEANING_SOLUTION", "CLEANING", "ADD_FRESH_WATER", "RINSING", "RUN_FULL_LOOP", "DONE" ],
+        "SteamSubStates": [ "EMPTY", "DRAINING", "FILLING", "COOLDOWN", "FULL", "START", "FIRST_STEP", "SECOND_STEP", "AVG_CALC", "DECALC"],
+        "FlowSensorStates": [ "TIMEOUT", "DONE", "PAUSED", "IDLE", "PUMP_IN", "PUMP_OUT", "PUMP_IN_TIMEOUT", "PUMP_OUT_TIMEOUT" ],
+        "InverterStates": [ "OFF", "ON", "PAUSE", "RETRY", "RESET", "ERROR", "DISABLED" ],
+        "UIErrors":[
+            "ERR0_PT_OPEN", "ERR1_PT_FAIL", "ERR2_MEAT_PROBE_FAIL", "ERR3_COM", "ERR4_TOUCH",
+            "ERR5_LB_OVER_TEMP", "ERR6_PYRO_LOCK", "ERR7_RELAY_PSU", "ERR8_PB_OVER_TEMP", "ERR9_INVERTER",
+            "ERR10_PYRO_HEATUP_FAIL", "ERR11_WATER_FLOW", "ERR12_STEAM_GENERATOR", "ERR13_STEAM_NTC", "ERR14_ACTIVATION_WHILE_CLEANING",
+            "ERR15_ZEROCROSS", "ERR16_MAX_OPERATION_TIME", "ERR17_MP_PLUGGED_IN_MW_PYRO_MODE", "ERR18_50_60_HZ_FREQ_UNSTABLE", "ERR19_OSCILATOR_CALIBRATION_FAIL",
+            "ERR20_CHECKSUM", "ERR21_FUSE_BITS", "ERR22_NTC_PCB_FAIL", "ERR23", "ERR24",
+            "ERR25", "ERR26_DRIFT_RELAYS", "ERR27_DRIFT_PYRO_DETECTION", "ERR28_DRIFT_NOT_COOLED", "ERR29",
+            "ERR30_VCAP", "ERR31"
+        ],
+        "PECErrors": [
+            "TOUCH_0", "TOUCH_1", "TOUCH_2", "TOUCH_3", "TOUCH_4", "TOUCH_5", "TOUCH_6", "TOUCH_7", "TOUCH_8", "TOUCH_9", "TOUCH_10",
+            "TOUCH_11", "TOUCH_12", "TOUCH_13", "TOUCH_14", "TOUCH_15", "TOUCH_16", "TOUCH_17", "TOUCH_18", "TOUCH_19",
+            "TOUCH_CMOD","TOUCH_VDD", "TOUCH_SCH", "TOUCH_CSH",
+            "COM", "ENABLE", "DOOR_LOCK", "RELAY_WATCHDOG", "VCAP",
+            "ADC_PT1000_OPEN", "ADC_PT1000_SHORT", "ADC_PT1000_REF","PT1000_DIFF",
+            "NTC_OPEN", "NTC_SHORT", "NTC_DIFF",
+            "DRIFT_MAX_TEMP", "DRIFT_AMBIENT", "DRIFT_STUCK", "DRIFT_MAX_NTC", "DRIFT_RELAYS", "DRIFT_NOT_COOLED", "RESERVE", "DRIFT_PYRO_DETECTION"
+        ],
+        "Errors": [
+            "TOUCH_0", "TOUCH_1", "TOUCH_2", "TOUCH_3", "TOUCH_4", "TOUCH_5", "TOUCH_6", "TOUCH_7", "TOUCH_8", "TOUCH_9", "TOUCH_10",
+            "TOUCH_11", "TOUCH_12", "TOUCH_13", "TOUCH_14", "TOUCH_15", "TOUCH_16", "TOUCH_17", "TOUCH_18", "TOUCH_19",
+            "TOUCH_CMOD","TOUCH_VDD", "TOUCH_SCH", "TOUCH_CSH",
+            "COM", "ENABLE", "DOOR_LOCK", "RELAY_WATCHDOG", "VCAP",
+            "ADC_PT1000_OPEN", "ADC_PT1000_SHORT", "ADC_PT1000_REF","PT1000_DIFF",
+            "NTC_OPEN", "NTC_SHORT", "NTC_DIFF",
+            "DRIFT_MAX_TEMP", "DRIFT_AMBIENT", "DRIFT_STUCK", "DRIFT_MAX_NTC", "DRIFT_RELAYS", "DRIFT_NOT_COOLED", "RESERVE", "DRIFT_PYRO_DETECTION", "RES", "RES", "RES", "RES", "RES", "RES",
+            "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES", "RES",
+            "ERR0_PT_OPEN", "ERR1_PT_FAIL", "ERR2_MEAT_PROBE_FAIL", "ERR3_COM", "ERR4_TOUCH",
+            "ERR5_LB_OVER_TEMP", "ERR6_PYRO_LOCK", "ERR7_RELAY_PSU", "ERR8_PB_OVER_TEMP", "ERR9_INVERTER",
+            "ERR10_PYRO_HEATUP_FAIL", "ERR11_WATER_FLOW", "ERR12_STEAM_GENERATOR", "ERR13_STEAM_NTC", "ERR14_ACTIVATION_WHILE_CLEANING",
+            "ERR15_ZEROCROSS", "ERR16_MAX_OPERATION_TIME", "ERR17_MP_PLUGGED_IN_MW_PYRO_MODE", "ERR18_50_60_HZ_FREQ_UNSTABLE", "ERR19_OSCILATOR_CALIBRATION_FAIL",
+            "ERR20_CHECKSUM", "ERR21_FUSE_BITS", "ERR22_NTC_PCB_FAIL", "ERR23", "ERR24",
+            "ERR25", "ERR26_DRIFT_RELAYS", "ERR27_DRIFT_PYRO_DETECTION", "ERR28_DRIFT_NOT_COOLED", "ERR29",
+            "ERR30_VCAP", "ERR31"
+        ],
+    },
+    "Commands": {
+        /* Mandatory Info command */
+        "Info":                     {"Command": 0x0200, "Window":false, "Type": "String", "Formating": []},
+        /* FCT commands */
+        "EnterFCT":                 {"Command": 0x55AA, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "States",           "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": " ",   "multiple": false }
+        ]},
+        "BtnTriggerFCT":            {"Command": 0x0004, "Window":true, "Type": "Format", "Formating": [
+            {"LUT": "States",           "before_value": "State",                    "after_value": " ",     "size": 1,  "type_size": 1, "type": "unsigned", "spacing": "",  "multiple": false,  "control": "DropDown"},
+            {"LUT": "Buttons",          "before_value": "Button ",                 "after_value": " ",      "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false, "control": "DropDown" },
+            {"LUT": "BTNState",         "before_value": "Event ",                  "after_value": " ",      "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false, "control": "TextBox" }
+        ]},
+        "ComTestFCT":               {"Command": 0x0201, "Window":false, "Type": "Response", "Formating": []},
+        "LedLedFCT":                {"Command": 0x0202, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "LEDStates",        "before_value": "State",                   "after_value": " ",      "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false, "control": "DropDown"},
+            {"LUT": null,               "before_value": "Leds ",                   "after_value": " ",      "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": true,  "control": "TextBox" }
+        
+        ]},
+        "BtnGetFCT":                {"Command": 0x0203, "Window":false, "Type": "Format", "Formating": [
+             {"LUT": null,              "before_value": "Bsln ",                    "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false },
+             {"LUT": null,              "before_value": "Raw ",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false },
+             {"LUT": null,              "before_value": "State ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false }
+        ]},
+        "TempGetFCT":               {"Command": 0x0204, "Window":false, "Type": "Format", "Formating": [
+             {"LUT": null,              "before_value": "Raw ",                     "after_value": " °C",   "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false },
+             {"LUT": null,              "before_value": "Filtered ",                "after_value": " °C",   "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false }
+        ]},
+        "UISetFCT":                 {"Command": 0x0205, "Window":true,  "Type": "Window", "Formating": [
+            {"LUT": null,               "before_value": "Bitfield",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "bitfield",  "spacing": "",   "multiple": false, "control": "TextBox" }
+        ]},
+        "OutputSetFCT":             {"Command": 0x0206, "Window":false, "Type": "Format", "Formating": [
+             {"LUT": "Relays",          "before_value": "Index ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false },
+             {"LUT": "States",          "before_value": "State ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false }
+        ]},
+        "AnalogGetFCT":             {"Command": 0x0207, "Window":false, "Type": "Format", "Formating": [
+             {"LUT": null,              "before_value": "Raw ",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false },
+             {"LUT": null,              "before_value": "Filtered ",                "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false }
+        ]},
+        "InputGetFCT":              {"Command": 0x0208, "Window":false, "Type": "Window", "Formating": [
+            {"LUT": null,               "before_value": "Bitfield",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "bitfield",  "spacing": "",   "multiple": false }
+        ]},
+        "ModelGetSetFCT":           {"Command": 0x0209, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "Models",           "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "PB Ver: ",                 "after_value": "_",     "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "",                         "after_value": "_",     "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "",                         "after_value": ".",     "size": 4, "type_size": 2, "type": "unsigned",  "spacing": ".",  "multiple": false },
+            {"LUT": null,               "before_value": "",                         "after_value": ", ",    "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "crc: ",                    "after_value": ", ",    "size": 8, "type_size": 1, "type": "hex",       "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "KL Ver: ",                 "after_value": "",      "size": 2, "type_size": 1, "type": "unsigned",  "spacing": "_",  "multiple": false },
+            {"LUT": null,               "before_value": "_",                        "after_value": ".",     "size": 2, "type_size": 1, "type": "unsigned",  "spacing": ".",  "multiple": false },
+            {"LUT": null,               "before_value": "",                         "after_value": ", ",    "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Reg Ver: ",                "after_value": ", ",    "size": 2, "type_size": 1, "type": "unsigned",  "spacing": ".",  "multiple": false },
+            {"LUT": null,               "before_value": "ESP Ver: ",                "after_value": "",      "size": 2, "type_size": 1, "type": "unsigned",  "spacing": "_",  "multiple": false },
+            {"LUT": null,               "before_value": "_",                        "after_value": ".",     "size": 2, "type_size": 1, "type": "unsigned",  "spacing": ".",  "multiple": false },
+            {"LUT": null,               "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false }
+        ]},
+        "RelaySetDelayFCT":         {"Command": 0x020A, "Window":true,  "Type": "Format", "Formating": [
+            {"LUT": "Relays",           "before_value": "Index: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false, "control": "DropDown"},
+            {"LUT": null,               "before_value": "DelayON: ",                "after_value": " us",   "size": 2, "type_size": 2, "type": "unsigned",  "spacing": "",   "multiple": false, "control": "TextBox" },
+            {"LUT": null,               "before_value": "DelayOFF: ",               "after_value": " us",   "size": 2, "type_size": 2, "type": "signed",    "spacing": "",   "multiple": false, "control": "TextBox" }
+        ]},
+        "ErrorGetFCT":              {"Command": 0x020B, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "Errors",           "before_value": "",                         "after_value": " sec",  "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false }
+        ]},
+        "InverterSetFCT":           {"Command": 0x020C, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "Freq ",                    "after_value": " %",    "size": 1, "type_size": 1, "type": "unsigned",  "spacing": "",   "multiple": false }
+        ]},
+        "ClockFCT":                 {"Command": 0x020D, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "",                         "after_value": " sec",  "size": 4, "type_size": 4, "type": "clock",     "spacing": "",   "multiple": false }
+        ]},
+        "BrandGetSetFCT":           {"Command": 0x020E, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "Brands",           "before_value": "Brand: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "MeatProbeGetSetFCT":       {"Command": 0x020F, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "States",           "before_value": "State: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "InvOffsetSetFCT":          {"Command": 0x0210, "Window":true,  "Type": "Format", "Formating": [
+            {"LUT": "SubAdd",           "before_value": "Offset: ",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "signed",   "spacing": "",   "multiple": false, "control": "DropDown" }
+        ]},
+        "TempOffsetSetFCT":         {"Command": 0x0211, "Window":true,  "Type": "Format", "Formating": [
+            {"LUT": "TempSensors",      "before_value": "Sensor: ",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false, "control": "DropDown"},
+            {"LUT": null,               "before_value": "Raw: ",                    "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false, "control": "TextBox" },
+            {"LUT": null,               "before_value": "Offset: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false, "control": "TextBox" }
+        ]},
+        "EncoderGetFCT":               {"Command": 0x0212, "Window":true,  "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "BtnCnt: ",                 "after_value": "x ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "LeftCnt: ",                "after_value": "x ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "RightCnt: ",               "after_value": "x ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        /* OVEN LOG CFG commands */
+        "EcoCfg":                   {"Command": 0x0F00, "Window":true,  "Type": "Window", "Formating": [
+            {"LUT": null,               "before_value": "Kmax: ",                   "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Kmin: ",                   "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Bmax: ",                   "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Bmin: ",                   "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Toffset: ",                "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Tcorr: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "dTpt: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Cmax: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "tp: ",                     "after_value": " sec",  "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"}
+        ]},
+        "EcoAppCfg":				{"Command": 0x0F01, "Window":true,  "Type": "Window", "Formating": [
+            {"LUT": null,               "before_value": "SpEnd: ",                  "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "OvenFanOffDelaySec: ",		"after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SpMin1: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SpMax1: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "TPtOff1: ",                "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "TPtOn1: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "MaxTimeout1: ",			"after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Cycles1: ",                "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SpMin2: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SpMax2: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "TPtOff2: ",                "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "TPtOn2: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "MaxTimeout2: ",			"after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Cycles2: ",                "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SpMin3: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SpMax3: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "TPtOff3: ",                "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "TPtOn3: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "MaxTimeout3: ",			"after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Cycles3: ",                "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+        ]},
+        "CalibCfg":                  {"Command": 0x0F10, "Window":true,  "Type": "Window", "Formating": [
+            {"LUT": "Systems",          "before_value": "System: ",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "DropDown"},
+            {"LUT": null,               "before_value": "MaxDiff: ",                "after_value": "/10°C ","size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "AvgTime: ",                "after_value": "sec ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Setpoint1: ",              "after_value": "/10°C ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Setpoint2: ",              "after_value": "/10°C ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "ApplyOffsetSetpoint1: ",	"after_value": "/10°C ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "ApplyOffsetSetpoint2: ",	"after_value": "/10°C ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "StaticOffset1: ",          "after_value": "/10°C ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "StaticOffset2: ",          "after_value": "/10°C ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Offset1: ",                "after_value": "/10°C ","size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Offset2: ",                "after_value": "/10°C ","size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": "Systems",          "before_value": "CldwnSys: ",               "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "CldwnSpt: ",               "after_value": "/10°C ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "Timeout: ",                "after_value": "sec ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"}
+        ]},
+        "SteamerCfg":          		 {"Command": 0x0F20, "Window":true,  "Type": "Window", "Formating": [
+			{"LUT": null,               "before_value": "MaxTemp: ",				"after_value": "°C ",	"size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "MaxTempErrCnt: ",			"after_value": " ",		"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "MaxTempErrResetCnt: ",		"after_value": " ",		"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "DCRThresh: ",           	"after_value": "°C ",	"size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "DCRCnt: ",           		"after_value": " ",		"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "DCRResetCnt: ",         	"after_value": " ",		"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "DCRPercent: ",          	"after_value": " ",		"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "DCRPercentMin: ",         	"after_value": " ",		"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "StartTemp: ",           	"after_value": "°C ",	"size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "StartFill: ",           	"after_value": "ul ",	"size": 4, "type_size": 4, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "StartRefill: ",           	"after_value": "ul ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "StopCoolFill: ",         	"after_value": "ul ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "StopDrainSec: ",        	"after_value": "s ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGSkipCnt: ",           	"after_value": " ",		"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGCnt: ",           		"after_value": " ",		"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGMaxFillAdjDiff: ",    	"after_value": "°C ",	"size": 1, "type_size": 1, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGMaxFillAdjCnt: ",     	"after_value": "°C ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGMaxLockAvgDiff: ",    	"after_value": "°C ",	"size": 1, "type_size": 1, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGMaxFillAdjResetDiff: ",	"after_value": "°C ",	"size": 1, "type_size": 1, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGMinFillAdjResetDiff: ",	"after_value": "°C ",	"size": 1, "type_size": 1, "type": "signed",   "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGFillAdj: ",           	"after_value": "ul ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGFillAdjMin: ",         	"after_value": "ul ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGFillAdjReset: ",       	"after_value": "ul ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "AVGMinMaxCnfDiff: ",      	"after_value": "°C ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"}
+        ]},
+        "SgRegCfg":          	  	 {"Command": 0x0F21, "Window":true,  "Type": "Window", "Formating": [
+            {"LUT": "SteamRegTemps",	"before_value": "Id: ",                   	"after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "DropDown"},
+            {"LUT": null,               "before_value": "Temp: ",           		"after_value": "°C ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "FistStepTime: ",           "after_value": "s ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "FistStepPeriod: ",         "after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "FistStepDC: ",             "after_value": "s ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "FistStepFill: ",          	"after_value": "ul ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SecondStepPeriod: ",		"after_value": "s ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SecondStepDC: ",      		"after_value": "s ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,          		"before_value": "SecondStepFill: ",         "after_value": "ul ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"}
+        ]},
+        "SgSaRegCfg":          	  	 {"Command": 0x0F22, "Window":true,  "Type": "Window", "Formating": [
+            {"LUT": "SteamAssist",		"before_value": "Id: ",                   	"after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "DropDown"},
+            {"LUT": null,               "before_value": "FistStepTime: ",           "after_value": "s ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "FistStepPeriod: ",         "after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "FistStepDC: ",             "after_value": "s ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "FistStepFill: ",          	"after_value": "ul ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SecondStepPeriod: ",		"after_value": "s ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,               "before_value": "SecondStepDC: ",      		"after_value": "s ",	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+            {"LUT": null,          		"before_value": "SecondStepFill: ",         "after_value": "ul ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"}
+        ]},
+        "DescaleCfg":          	  	 {"Command": 0x0F23, "Window":true,  "Type": "Window", "Formating": [
+			{"LUT": "Systems",			"before_value": "Sys: ",         			"after_value": " ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "PrepareDrain: ",         	"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningHeatUpTemp: ",		"after_value": "°C ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningStartFill: ",		"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningendDrain: ",		"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningStepFill: ",		"after_value": "s ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningStepOperation: ",	"after_value": "s ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningStepPeriod: ",		"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningStepDC: ",         "after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningStepDrain: ",		"after_value": "s ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "CleaningStepCycles: ",		"after_value": " ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "RinsingStepFill: ",		"after_value": "s ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "RinsingStepOperation: ",	"after_value": "s ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "RinsingStepPeriod: ",		"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "RinsingStepDC: ",         	"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "RinsingStepDrain: ",		"after_value": "s ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "RinsingStepCycles: ",		"after_value": " ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "EndSystemLoop: ",			"after_value": "s ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"}
+        ]},
+        "InverterCfg":         		 {"Command": 0x0F30, "Window":true,  "Type": "Window", "Formating": [
+			{"LUT": null,               "before_value": "FeedbackThresh: ",       	"after_value": "q ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "FreqBase: ",				"after_value": "Hz ",  	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "FreqOffsetInc: ",			"after_value": "Hz ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "FreqDelay: ",				"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "InverterDelay: ",			"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "StirrerDelay: ",			"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "ThermoActDelay: ",			"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "RetryMaxCnt: ",			"after_value": " ",   	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "RetryTimeout: ",			"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+        	{"LUT": null,               "before_value": "RetryOffDelay: ",			"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"},
+			{"LUT": null,               "before_value": "SysCntMul: ",				"after_value": "s ",  	"size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false,   "control": "TextBox"}
+        ]},
+        /* DEVICE STATUS commands */
+        "CalibState":               {"Command": 0x1000, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "CalibState",       "before_value": " ",                        "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "Systems",          "before_value": "Sys: ",                    "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Sp: ",                     "after_value": "°C ",   "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "LastT: ",                  "after_value": "/10°C ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Diff: ",                   "after_value": "/10°C ","size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "MaxTimeout: ",             "after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Timeout: ",                "after_value": "s Offsets: ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "",               			"after_value": "/10°C ","size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": true }
+        ]},
+        "DriftState":               {"Command": 0x1001, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "Systems",          "before_value": "Sys: ",                    "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "PyD: ",                    "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "PyDT: ",             		"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Sp: ",                     "after_value": "°C ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "MaxT: ",                   "after_value": "°C ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "MaxTCnt ",            		"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "MaxTS: ",            		"after_value": "°C ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "StkMin: ",           		"after_value": "°C ", 	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "StkMax: ",           		"after_value": "°C ", 	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "StkCnt: ",           		"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HeatCnt: ",            	"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "RlCnt: ",             		"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "RlPwmCnt: ",          		"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "RlPerCnt ",          		"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "RlBrPrc ",        			"after_value": "% ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "RlBrTDrp ",        		"after_value": "°C ", 	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "RlBrCnt ",        		 	"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "CC: ",             		"after_value": "s ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "RegState":                 {"Command": 0x1002, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "States",           "before_value": "Stabilization: ",          "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Stabilizaction_end: ",     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Temp_reached: ",           "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Fast_Heat_Cooldown: ",     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Cooldown: ",               "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Cooldown_Stabilization: ", "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "MicroChangeTemp: ",        "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "Reg":                      {"Command": 0x1003, "Window":false, "Type": "Format", "Color": "Cyan", "Formating": [
+            {"LUT": "Models",           "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "V",                        "after_value": " ",     "size": 2, "type_size": 1, "type": "unsigned", "spacing": ".",  "multiple": false },
+            {"LUT": null,               "before_value": "Pt:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "RegStates",        "before_value": "Reg:",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "Systems",          "before_value": "Sys:",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Mn:",                      "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Mv:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "On:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Prc:",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Pr:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Pv:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Sp:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Hs:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Oc:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Cc:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Ct:",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "UIt:",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Rpid:",                    "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Probe:",                   "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Grill:",                   "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+			{"LUT": null,               "before_value": "Steam:",                   "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+			{"LUT": null,               "before_value": "Ntc:",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "Steam":                    {"Command": 0x1004, "Window":false, "Type": "Format", "Color": "Green", "Formating": [
+            {"LUT": "SteamStates",      "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "SteamSubStates",   "before_value": "Sst: ",                    "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "FlowSensorStates", "before_value": "Fst: ",                    "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "SteamAssist",      "before_value": "Sa: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "St: ",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "F: ",                      "after_value": " ul ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Fc: ",                     "after_value": " ul ",  "size": 4, "type_size": 4, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Yy: ",                     "after_value": " ul ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Pk: ",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Ps",                       "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": true  },
+            {"LUT": null,               "before_value": "(Ps<Pk)c: ",               "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Sdcc: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "signed",   "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Oc: ",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Rdc: ",                    "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Sdc: ",                    "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Fh: ",                     "after_value": " ml ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Pkm: ",                    "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Psm",                      "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": true  }
+        ]},
+        "Inverter":                 {"Command": 0x1005, "Window":false, "Type": "Format", "Color": "Olive", "Formating": [
+            {"LUT": "InverterStates",   "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "Systems",          "before_value": "Sys: ",                    "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Pwr: ",                    "after_value": "W ",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "F: ",                      "after_value": "Hz ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Fo: ",                     "after_value": "Hz ",   "size": 2, "type_size": 2, "type": "signed",   "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Per: ",                    "after_value": "% ",    "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Sc: ",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Oc: ",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Dc: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Ec: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Rc: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Fb: ",                     "after_value": "mV ",	"size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "Descale":                   {"Command": 0x1006, "Window":false, "Type": "Format", "Color": "Brown", "Formating": [
+            {"LUT": "DescaleStates",    "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Oc: ",                     "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "TOc: ",                    "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Cc: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "DDLWT_Stts":               {"Command": 0x1007, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "Switch",           "before_value": "Door_Sw:",                 "after_value": "     ", "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "Switch",           "before_value": "Door_Lock_Sw:",            "after_value": "     ", "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "DoorLockState",    "before_value": "Door_Lock:",               "after_value": "     ", "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "Switch",           "before_value": "Water_Tank_Sw:",           "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "Eco":                      {"Command": 0x1008, "Window":false, "Type": "Format", "Color": "Brown", "Formating": [
+            {"LUT": "EcoTypes",         "before_value": "Type: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Pt: ",                     "after_value": "°C ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Sp: ",                     "after_value": "°C ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "tDC: ",                    "after_value": "s ",    "size": 2, "type_size": 1, "type": "unsigned", "spacing": ",",  "multiple": false },
+            {"LUT": null,               "before_value": "ts: ",                     "after_value": "s ",    "size": 4, "type_size": 2, "type": "unsigned", "spacing": ",",  "multiple": false },
+            {"LUT": null,               "before_value": "DCmax: ",                  "after_value": "s ",    "size": 2, "type_size": 1, "type": "unsigned", "spacing": ",",  "multiple": false },
+            {"LUT": null,               "before_value": "DCmin: ",                  "after_value": "s ",    "size": 2, "type_size": 1, "type": "unsigned", "spacing": ",",  "multiple": false },
+            {"LUT": "States",           "before_value": "PWMsw: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "PTsw: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        /* DEVICE STATE CHANGE EVENTS commands */
+        "OutputStateChange":        {"Command": 0x1100, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "Relays",           "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "ZCStateChange":            {"Command": 0x1101, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "ZCStates",         "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "TempSensorStateChange":    {"Command": 0x1102, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "TempSensors",      "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "TempSensorStates", "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "ButtonStateChange":        {"Command": 0x1103, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "T",                        "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "InputStateChange":         {"Command": 0x1104, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "Inputs",           "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "Switch",           "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        /* DEVICE EXTRA commands */
+        "RegTest":                  {"Command": 0x1200, "Window":false, "Type": "Request", "Formating": [] },
+        "SkipDescale":              {"Command": 0x1201, "Window":true,  "Type": "Format", "Formating": [
+            {"LUT": "SkipDescale",      "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": " ",   "multiple": false, "control": "DropDown" }
+        ]},
+        "UIRegData":                {"Command": 0x12ED, "Window":false, "Type": "Format", "Color": "Purple", "Formating": [
+            {"LUT": "Systems",          "before_value": "CSys: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "CPw: ",                    "after_value": " W ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "CSp: ",                    "after_value": " °C ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "CTyp: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "Systems",          "before_value": "NSys: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "NPw: ",                    "after_value": " W ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "NSp: ",                    "after_value": " °C ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "NTyp: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Reg: ",                    "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "SteamAssist",      "before_value": "Sa: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Sf: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Sabbath: ",                "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Fph: ",                    "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Stby: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Lp: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Light: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "LED br: ",                 "after_value": " % ",   "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }  
+        ]},
+        /* CLASSB ERRORS commands */
+        "ADC_REF_OPEN_IDAC_OFF":    {"Command": 0x2F01, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "Ref: ",                    "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "ADC_VCAP_OPEN_IDAC_OFF":   {"Command": 0x2F02, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "Vcap: ",                   "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "ADC_MAIN1_SHORT_IDAC_ON":  {"Command": 0x2F03, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "Main1: ",                  "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "ADC_MAIN2_SHORT_IDAC_ON":  {"Command": 0x2F04, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "Main2: ",                  "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "ADC_REF_SHORT_IDAC_ON":    {"Command": 0x2F05, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "Ref: ",                    "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "ADC_VCAP_SHORT_IDAC_ON":   {"Command": 0x2F06, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "Vcap: ",                   "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "NTC_DIFF":                 {"Command": 0x2F07, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "diff high: ",              "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "PT1000_DIFF":              {"Command": 0x2F08, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "diff high: ",              "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "PT1000_REF_DIFF":          {"Command": 0x2F09, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "diff high: ",              "after_value": "",      "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "WD_RELAYS":                {"Command": 0x2F0A, "Window":false, "Type": "Format", "Formating": []},
+        "RELAYS_ENABLE":            {"Command": 0x2F0B, "Window":false, "Type": "Format", "Formating": []},
+        "ADC_PT1000_INV":           {"Command": 0x2F0C, "Window":false, "Type": "Format", "Formating": []},
+        "DRIFT_MAX_TEMP":           {"Command": 0x2F0D, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "PT: ",                     "after_value": "°C ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Reached: ",                "after_value": "°C",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "DRIFT_PT<NTC_5MIN":        {"Command": 0x2F0E, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "PT:",                      "after_value": "°C",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "DRIFT_STUCK_8MIN_PT<120":  {"Command": 0x2F0F, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "Max-min: ",                "after_value": "°C ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Setpoint: ",               "after_value": "°C ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Elapsed: ",             	"after_value": "s",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "DRIFT_RELAYS_30SEC":       {"Command": 0x2F10, "Window":false, "Type": "Format", "Formating": []},
+        "DRIFT_NOT_COOLED_3H":      {"Command": 0x2F11, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "PT: ",                     "after_value": "°C",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "DRIFT_PYRO_SYS_DET":       {"Command": 0x2F12, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "DetectCount:",         	"after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "DRIFT_MAX_NTC>85":         {"Command": 0x2F13, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "NTC:",                     "after_value": "°C",    "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "COM_PEC_ERROR":            {"Command": 0x2F14, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "ComState",         "before_value": "State: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "ComPecFrameIDs",   "before_value": "ID: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FrID: 0x",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "hex",      "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FrSize: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": " 0x",                      "after_value": " ",     "size": 1, "type_size": 1, "type": "hex",      "spacing": "",   "multiple": true  },
+            {"LUT": null,               "before_value": "Calccrc: 0x",              "after_value": " ",     "size": 2, "type_size": 2, "type": "hex",      "spacing": "",   "multiple": false }
+        ]},
+        "COM_PEC_FRAME":            {"Command": 0x2F15, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "ComPecFrameIDs",   "before_value": "ID: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FrID: 0x",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "hex",      "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FrSize: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "SchID: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "ComPecFrameIDs",   "before_value": "SchFrameID: ",             "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "SchSize: ",                "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "BUTTONS_PEC_CMOD":         {"Command": 0x2F18, "Window":false, "Type": "Format", "Formating": []},
+        "BUTTONS_PEC_VDD":          {"Command": 0x2F19, "Window":false, "Type": "Format", "Formating": []},
+        "BUTTONS_PEC":              {"Command": 0x2F20, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "T",                        "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "COM":                      {"Command": 0x2F21, "Window":false, "Type": "Format", "Formating": []},
+        "DOOR_LOCK":                {"Command": 0x2F22, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "State:",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "DoorL1:",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "DoorL2:",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "DoorS1:",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "DoorS2:",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "UnLockedFlag:",            "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "CanResetFlag:",            "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "ERROR_COUNTERS":           {"Command": 0x2F23, "Window":false, "Type": "Format", "Formating": []},
+        "ERROR":                    {"Command": 0x2F24, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "PECErrors",        "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        /* OVEN LOG MISC commands */
+        "LogReset":                 {"Command": 0xFFF0, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": null,               "before_value": "LINE: ",                   "after_value": ",     ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FILE: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "string",   "spacing": "",   "multiple": false }
+        ]},
+        "Log":                      {"Command": 0xFFF1, "Window":false, "Type": "String", "Formating": []},
+        "ComError":                 {"Command": 0xFFF2, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "ComState",         "before_value": "State: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "ComPecFrameIDs",   "before_value": "ID: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FrID: 0x",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "hex",      "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FrSize: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": " 0x",                      "after_value": " ",     "size": 1, "type_size": 1, "type": "hex",      "spacing": "",   "multiple": true  },
+            {"LUT": null,               "before_value": "Calccrc: 0x",              "after_value": " ",     "size": 2, "type_size": 2, "type": "hex",      "spacing": "",   "multiple": false }
+        ]},
+        "ComFrame":                 {"Command": 0xFFF3, "Window":false, "Type": "Format", "Formating": [
+            {"LUT": "ComPecFrameIDs",   "before_value": "ID: ",                     "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FrID: 0x",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "hex",      "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FrSize: ",                 "after_value": " ",     "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "SchID: ",                  "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "ComPecFrameIDs",   "before_value": "SchFrameID: ",             "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "SchSize: ",                "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "UIErrors":                 {"Command": 0xFFF4, "Window":false, "Type": "FormatList", "Color": "Red", "Formating": [
+            {"LUT": "UIErrors",         "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": " ",   "multiple": false }
+        ]},
+        "PecErrors":                 {"Command": 0xFFF5, "Window":false, "Type": "FormatList", "Color": "Maroon", "Formating": [
+            {"LUT": "PECErrors",        "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": " ",   "multiple": false }
+        ]},
+        "Reset":                    {"Command": 0xFFFF, "Window":false, "Type": "Format", "Color": "Red", "Formating": [] }
+      }
+}

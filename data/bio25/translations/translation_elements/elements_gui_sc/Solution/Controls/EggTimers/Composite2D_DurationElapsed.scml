@@ -1,0 +1,262 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="DurationElapsed">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D IsRenderingEnabled="True" Name="Value">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;67}" />
+      </Group2D.LayoutProperties>
+      <Group2D IsRenderingEnabled="True" Name="HourMinuteLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;67}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D IsRenderingEnabled="True" Name="DurationIcon" Scale="0.7;0.7">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;20;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/HOME/Icon_Home_ExtrasPlusBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="HideDurationIcon" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+            <Behavior Name="ShowDurationIcon" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <TextNode2D IsRenderingEnabled="True" Name="Hours" Style="/Resources/Fonts/NUMBER_XLarge">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="HMHours" dyn:Text="%02d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Right" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Position="78;0" Name="Minutes" Style="/Resources/Fonts/NUMBER_XLarge">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="HMMinutes" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Position="78;0" Name="Format">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;6;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="HMFormat" dyn:Text="TextId:UNIT_HOUR_MINUTE" dyn:Style="{Ref /Resources/Fonts/UNIT_XLarge}" dyn:Alignment="Left" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="Clock" dyn:MinutesProcessValueBehavior="{Ref ./DurationElapsed/Group2D:OverlayLayout/Group2D:Value/Group2D:HourMinuteLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:HMMinutes}" dyn:HoursProcessValueBehavior="{Ref ./DurationElapsed/Group2D:OverlayLayout/Group2D:Value/Group2D:HourMinuteLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:HMHours}" dyn:ShowSeconds="{Boolean False}" TemplateName="/#Config/Behavior:ClockProcessValueBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D IsRenderingEnabled="True" Name="MinuteSecondLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Scale="0.6;0.6" IsRenderingEnabled="True" Name="DurationIcon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;20;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DurationBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="HideDurationIcon" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+            <Behavior Name="ShowDurationIcon" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <TextNode2D IsRenderingEnabled="True" Name="Minutes" Style="/Resources/Fonts/NUMBER_XLarge">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="MSMinutes" dyn:Text="%02d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Right" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Position="78;0" Name="Seconds" Style="/Resources/Fonts/NUMBER_XLarge">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="MSSeconds" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Position="78;0" Name="Format" Style="/Resources/Fonts/NUMBER_XLarge">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;2;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="MSFormat" dyn:Text="TextId:UNIT_MINUTE_SECOND" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Alignment="Left" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="Seconds" dyn:IntervalHandling="Cycle" TemplateName="/#Config/Behavior:ValueBehavior">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./DurationElapsed/Group2D:OverlayLayout/Group2D:Value/Group2D:MinuteSecondLayout/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:MSSeconds</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Minimum>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32" />
+                </Optional.Value>
+              </Optional>
+            </dyn:Minimum>
+            <dyn:Maximum>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>59</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:Maximum>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior Name="Minutes" dyn:OutputMin="{Float 0.00}" dyn:OutputMax="{Float 1,440.00}" dyn:OutputType="Int32Value" TemplateName="/#Config/Behavior:MapProcessValueBehavior">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./DurationElapsed/Group2D:OverlayLayout/Group2D:Value/Group2D:MinuteSecondLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:MSMinutes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>86400</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="ShowHMorMS" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+        <Behavior Name="HideValue" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+        <Behavior Name="ShowValue" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+        <Behavior Name="Mode" dyn:BindableProperty="Variant@/DurationPicker/Mode" dyn:AcceptValueEvent="{Boolean False}" TemplateName="/#Config/Behavior:ValueBehavior">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./DurationElapsed/Group2D:OverlayLayout/Group2D:Value/BehaviorCollection:Behaviors/Behavior:ShowHMorMS</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="IsScrolling" TemplateName="/#Config/Behavior:ValueBehavior">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetValueScrolling" dyn:TargetNode="{Ref ./DurationElapsed/Group2D:OverlayLayout}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendValueNotScrolling" dyn:TargetNode="{Ref ./DurationElapsed/Group2D:OverlayLayout}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsReceivedValue0" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsNotScrolling" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./DurationElapsed/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IsScrolling}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:NotConditionBehavior" Name="Check Not Condition" dyn:Condition="{Ref ./DurationElapsed/BehaviorCollection:Behaviors/Behavior:IsReceivedValue0}" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsPickerScrolling" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsPickerIdle" />
+  </Composite2D.Behaviors>
+</Composite2D>

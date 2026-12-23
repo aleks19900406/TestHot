@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SwInstall">
+  <Camera2D RenderTargetName="../../01.Layer1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsColorClearEnabled="False" SequenceNumber="3">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="StackLayout" Description="Stack Layout: Stacks items either in a horizontal or vertical direction.">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="OverlayLayout">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;250}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Settings/ProgressBar" Position="390;172" Name="ProgressBar">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Settings/UpdateReset/Update/InstallProgress/Progress" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="TextNode" Text="TextId:POP_UPDATE_INSTALLING">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+    </TextNode2D>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <BaseLineLayout Name="BaseLine" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:POP_UPDATE_INSTALLING_MODULE" Name="Updating">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="1" Name="Current" IsTextLayoutingEnabled="True" TextAlignment="Right">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:Size="{Vector2 40;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Current" dyn:DispatchStrategy="Direct" dyn:BindableProperty="Variant@/Settings/UpdateReset/Update/InstallProgress/Current">
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>1</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./SwInstall/Group2D:StackLayout/Group2D:StackLayout/TextNode2D:Current/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" dyn:Alignment="Right" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="/" Name="From">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="4" Name="All">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 20;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="All" dyn:DispatchStrategy="DedicatedBehavior" dyn:AcceptValueEvent="{Boolean False}" dyn:BindableProperty="Variant@/Settings/UpdateReset/Update/InstallProgress/All">
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>4</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./SwInstall/Group2D:StackLayout/Group2D:StackLayout/TextNode2D:All/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="" Name="CurrentProgress" IsTextLayoutingEnabled="True">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 80;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CurrentProgress" dyn:AcceptValueEvent="{Boolean False}" dyn:BindableProperty="Variant@/Settings/UpdateReset/Update/InstallProgress/CurrentProgress">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./SwInstall/Group2D:StackLayout/Group2D:StackLayout/TextNode2D:CurrentProgress/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>50</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="(%d%%)" dyn:Alignment="Right" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

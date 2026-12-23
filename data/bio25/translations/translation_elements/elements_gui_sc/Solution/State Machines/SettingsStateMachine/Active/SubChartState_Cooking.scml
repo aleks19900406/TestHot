@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SubChartState xmlns:dyn="dyn" Name="Cooking" Description="My oven settings subchart" BackgroundColor="#FFF9F9F9">
+  <InitialState Name="SettingsMyOvenInit" Description="Initial State" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="-571;137" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State Name="Automation" Description="" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/04_Automation}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:AutomationElement/Anchor2D:ContentAnchor/CompositeNode2D:AutomationButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/04_Automation/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/04_Automation}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:AutomationElement/Anchor2D:ContentAnchor/CompositeNode2D:AutomationButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="125;150" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="Notifications" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/03_Notifications}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:NotificationsElement/Anchor2D:ContentAnchor/CompositeNode2D:NotificationsButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/03_Notifications/CompositeNode2D:Settings3List}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/03_Notifications}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:NotificationsElement/Anchor2D:ContentAnchor/CompositeNode2D:NotificationsButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="-25;150" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="Preheat" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/01_Preheat}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:PreheatElement/Anchor2D:ContentAnchor/CompositeNode2D:PreheatButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/01_Preheat/CompositeNode2D:Settings3List}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/01_Preheat}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:PreheatElement/Anchor2D:ContentAnchor/CompositeNode2D:PreheatButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="-325;150" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="ProgramSetting" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/02_ProgramSetup}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ProgramSettingsElement/Anchor2D:ContentAnchor/CompositeNode2D:ProgramSettingsButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/02_ProgramSetup/CompositeNode2D:Settings3List}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/02_ProgramSetup}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ProgramSettingsElement/Anchor2D:ContentAnchor/CompositeNode2D:ProgramSettingsButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="-175;150" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="CalibrationAndBurnIn" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/05_CalibrationAndBurnIn}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:CalibrationAndBurnInElement/Anchor2D:ContentAnchor/CompositeNode2D:CalibrationAndBurnInButton}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/05_CalibrationAndBurnIn}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:CalibrationAndBurnInElement/Anchor2D:ContentAnchor/CompositeNode2D:CalibrationAndBurnInButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="275;150" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <SubChartState.Behaviors>
+    <BehaviorGroup Name="OnEntry">
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateSettingGroup" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN}" />
+      <Behavior TemplateName="/#Config/Behavior:TextActionBehavior" Name="SetBreadcrumbSettingGroup" dyn:TargetNode="{Ref /Scenes/SETTINGS/Breadcrumb/Group2D:Settings_Title_2ndLayer/TextNode2D:SettingGroup}" dyn:Text="TextId:SETTINGS_COOKING_TITLE" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateBreadcrumb" dyn:Identifier="{Ref /Scenes/SETTINGS/Breadcrumb}" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateInnerLayerMask" dyn:Identifier="{Ref /Scenes/SETTINGS/23LayerMask}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:Visible="{Boolean True}" dyn:TargetNode="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/CompositeNode2D:BackButton}" />
+      <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TreatAnimationDurationZeroAsNotSet="{Boolean False}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" dyn:TargetNode="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN/CompositeNode2D:Settings2List}" />
+      <Behavior TemplateName="/#Config/Behavior:InvalidateViewActionBehavior" Name="Invalidate View Action Behavior" dyn:Scene="{Ref /Scenes/NavigationCorner}" />
+    </BehaviorGroup>
+    <BehaviorGroup Name="OnExit">
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateSettingGroup" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/02_Cooking/00_MAIN}" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateBreadcrumb" dyn:Identifier="{Ref /Scenes/SETTINGS/Breadcrumb}" dyn:RequestType="Deactivate" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateInnerLayerMask" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/23LayerMask}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:TargetNode="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/CompositeNode2D:BackButton}" />
+    </BehaviorGroup>
+  </SubChartState.Behaviors>
+  <SubChartState.EditorLayouts>
+    <SMItemLayout Width="100" Height="50" Position="-25;525" Name="StateMachineItemLayout" />
+    <SMItemLayout Width="1350" Height="300" LayoutType="Internal" Position="-600;0" Name="StateMachineItemLayout" />
+  </SubChartState.EditorLayouts>
+</SubChartState>

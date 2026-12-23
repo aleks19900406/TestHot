@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="02_Support">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="322" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="24;13" Name="Settings3List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="UserManualElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean False}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;-1}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="" IsTextLayoutingEnabled="True" Name="Text">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 400;-1}" dyn:Margin="{MarginI 20;10;20;15}" dyn:DockSide="DockBottom" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0.58;0.58;0.58;1}" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Title text" dyn:Style="{Ref /Resources/Fonts/INFO_Medium}" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Text="TextId:SETTINGS_INFO-SUPPORT_SUPPORT_DESC" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color White}" />
+              <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItemSmall" Name="SplitterSettingsItemSmall">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

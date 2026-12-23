@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="ClockScene">
+  <Group2D Name="SceneContainer">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="SceneLayouter">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 740;128}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Time">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;8}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/BigDisplay" Text="Text" IsTextLayoutingEnabled="True" Position="255;26" Name="Clock_Hours" Description="Text Node: can be used to display a text by using a selected font.">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Clock/Hours">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ClockScene/Group2D:SceneContainer/Group2D:SceneLayouter/Group2D:Time/TextNode2D:Clock_Hours/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>0</SByte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%02d" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/TextStyles/BigDisplay" Text=":" Position="370;16" Name="Clock_Colon" Description="Text Node: can be used to display a text by using a selected font.">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/TextStyles/BigDisplay" Text="Text" IsTextLayoutingEnabled="True" TextAlignment="Left" Position="394;26" Name="Clock_Minutes" Description="Text Node: can be used to display a text by using a selected font.">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:StretchBehavior="None" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Clock/Minutes">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ClockScene/Group2D:SceneContainer/Group2D:SceneLayouter/Group2D:Time/TextNode2D:Clock_Minutes/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>0</SByte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%02d" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D Name="Date">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:MinimumSize="{Vector2 0;38}" dyn:Margin="{MarginI 0;0;0;18}" dyn:Size="{Vector2 -1;-1}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/P1_small" Text="Text" Position="0;-7" Name="DateString" Description="Text Node: can be used to display a text by using a selected font." IsTextLayoutingEnabled="True" TextAlignment="Center">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VBottom" dyn:StretchBehavior="None" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color BBBBBB}" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="Wednesday 18 April" dyn:Alignment="Center" dyn:BindableProperty="Text@/SettingsBindingSource/ClockSceneDateString" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      </Group2D.Behaviors>
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" ClearColor="Transparent" SequenceNumber="133" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

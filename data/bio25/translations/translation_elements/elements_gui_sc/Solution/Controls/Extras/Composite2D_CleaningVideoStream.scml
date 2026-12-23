@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="CleaningVideoStream" CreateDefaultEventHandler="False">
+  <CompositeNode2D Position="0;0" Name="VideoStream" CompositeName="//ConstructionKit/ConstructionKit/Controls/VideoStream">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="StreamTarget">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <RenderNode2D Name="BitmapNode">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;224}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="State" dyn:BindableProperty="Variant@/Cleaning/Wizard/State">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./CleaningVideoStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:OnStateChange</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>0</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnStateChange" dyn:Condition="{Ref ./CleaningVideoStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IsStateToPlay}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./CleaningVideoStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Start</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./CleaningVideoStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Stop</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsStateToPlay" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>0</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="Start" />
+      <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="Stop" dyn:Action="Stop" />
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnEndOfStream" dyn:Condition="{Ref ./CleaningVideoStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IsEndOfStream}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./CleaningVideoStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Replay</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:VideoStateConditionBehavior" Name="IsEndOfStream" dyn:VideoState="EndOfStream" />
+      <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="Replay" dyn:Action="Replay" />
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior" Name="Actions On Transition">
+        <dyn:OnDeactivateActions>
+          <Ref-Array>
+            <Ref>./CleaningVideoStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Stop</Ref>
+          </Ref-Array>
+        </dyn:OnDeactivateActions>
+      </Behavior>
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./CleaningVideoStream/CompositeNode2D:VideoStream" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CleaningVideoStream/CompositeNode2D:VideoStream" SourceProperty="VideoSource" Name="VideoSource" Description="URI to video resource (e.g. path to file or URL)." />
+    <CompositePropertyDefinition SourceItem="./CleaningVideoStream/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IsStateToPlay" SourceProperty="ConditionValue" Name="StateToPlayIn" Description="The condition value." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

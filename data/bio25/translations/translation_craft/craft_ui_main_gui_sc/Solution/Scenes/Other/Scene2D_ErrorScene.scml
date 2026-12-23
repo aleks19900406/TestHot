@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="ErrorScene">
+  <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/Vera32" Text="" Name="ErrText_1" Position="10;14" IsTextLayoutingEnabled="True">
+    <TextNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 754;37}" dyn:HorizontalAlignment="HStretch" />
+    </TextNode2D.LayoutProperties>
+    <TextNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 1;0.7019608;0;1}" />
+    </TextNode2D.Effects>
+    <TextNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Other/Error_1" dyn:Alignment="Center" dyn:Text="ERROR" />
+    </TextNode2D.Behaviors>
+  </TextNode2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="10012" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayouter" BoundingRectangle="0;0;-1;-1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Style="/TextStyles/Listitem_label" Name="ErrText_2" Position="10;57" IsTextLayoutingEnabled="True" Text="TextId:ERROR_HINT" WordWrap="True">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 755;56}" dyn:StretchBehavior="None" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:MaximumSize="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;80;0;0}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+    </TextNode2D>
+    <RenderNode2D Name="SolidColorNode" RenderOrderRank="-128">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Black}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="ERROR" />
+  </Scene2D.Behaviors>
+</Scene2D>

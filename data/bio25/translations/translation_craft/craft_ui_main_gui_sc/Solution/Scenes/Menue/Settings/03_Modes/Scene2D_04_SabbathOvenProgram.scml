@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" VerticalGuidelines="635" Name="04_SabbathOvenProgram">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="1302" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Overlay}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/ActiveAsAPopup" dyn:EnableRendering="{Boolean False}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="SettingsLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:MaximumSize="{Vector2 768;-1}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 768;-1}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="List_custom_main" CompositeName="/Controls/ListControls/List_loopable">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" dyn:AnimationDuration="{UInt32 100}" dyn:ScrollbarVisibility="Collapsed" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 656;-1}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ListContentGroupAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <RenderNode2D IsRenderingEnabled="True" Name="BitmapNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;1;0}" dyn:Collapsible="{Boolean True}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/STAGECOOKING/Icon_edge_program_barBmp}" dyn:Color="{Color 242426FF}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <CompositeNode2D Position="146;0" IsRenderingEnabled="True" Name="SystemSelection" CompositeName="/Controls/PickerControls/ResizablePickerControl">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentIndex@/ProgramSelection/SystemSelectionList/SelectedIndex;Items@/ProgramSelection/SystemSelectionList/Content" dyn:BindableProperty_1="EnableRendering@/ProgramSelection/SystemSelectionList/Enabled" dyn:ItemSize="{Vector2 90;50}" dyn:OperationMode="BindableList" dyn:TemplateId="{UInt32 1004}" dyn:ResizableItem="{Boolean True}">
+                  <dyn:UnfocusedValue>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>90</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:UnfocusedValue>
+                  <dyn:FocusedValue>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>330</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:FocusedValue>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;128}" dyn:Margin="{MarginI 2;0;2;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D IsRenderingEnabled="True" Name="GrilPlate" CompositeName="/Controls/PickerControls/ResizablePickerControl">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentIndex@/ProgramSelection/GrilPlateSelectionList/SelectedIndex;Items@/ProgramSelection/GrilPlateSelectionList/Content" dyn:BindableProperty_1="EnableRendering@/ProgramSelection/GrilPlateSelectionList/Enabled" dyn:ItemSize="{Vector2 90;50}" dyn:OperationMode="BindableList" dyn:TemplateId="{UInt32 2005}" dyn:ResizableItem="{Boolean True}">
+                  <dyn:UnfocusedValue>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>120.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:UnfocusedValue>
+                  <dyn:FocusedValue>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>120.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:FocusedValue>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;128}" dyn:Margin="{MarginI 2;0;2;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D IsRenderingEnabled="True" Name="TemperatureSelection">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 90;128}" dyn:Margin="{MarginI 2;0;2;0}" dyn:Collapsible="{Boolean True}" />
+              </Group2D.LayoutProperties>
+              <Group2D.Behaviors>
+                <Behavior Name="Picker" dyn:BindableProperty="CurrentValue@/ProgramSelection/TemperatureSelection/Value;Minimum@/ProgramSelection/TemperatureSelection/Min;Maximum@/ProgramSelection/TemperatureSelection/Max;Step@/ProgramSelection/TemperatureSelection/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1007}" dyn:ItemSize="{Vector2 90;50}" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}" dyn:Focusable="{Boolean True}" TemplateName="/#Config/Behavior:PickerBehavior">
+                  <dyn:CurrentValue>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>180</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:CurrentValue>
+                  <dyn:Minimum>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>30</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Minimum>
+                  <dyn:Maximum>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>300</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Maximum>
+                  <dyn:Step>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>5</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Step>
+                </Behavior>
+                <Behavior Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/TemperatureSelection/Enabled" dyn:EnableRendering="{Boolean True}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./04_SabbathOvenProgram/Group2D:SceneLayout/Group2D:SettingsLayout/Group2D:StackLayout/CompositeNode2D:List_custom_main/Anchor2D:ListContentGroupAnchor/Group2D:TemperatureSelection/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./04_SabbathOvenProgram/Group2D:SceneLayout/Group2D:SettingsLayout/Group2D:StackLayout/CompositeNode2D:List_custom_main/Anchor2D:ListContentGroupAnchor/Group2D:TemperatureSelection/BehaviorCollection:Behaviors/Behavior:Value}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior Name="Value" dyn:BindableProperty="Variant@/ProgramSelection/TemperatureSelection/Clicked" TemplateName="/#Config/Behavior:ValueBehavior">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <RenderNode2D IsRenderingEnabled="True" Name="Edge" Rotation="180.00">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;1;0}" dyn:Collapsible="{Boolean True}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/STAGECOOKING/Icon_edge_program_barBmp}" dyn:Color="{Color 242426FF}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Scene2D.EditorLayouts>
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Home/04_SabbathOvenProgram" Position="50;50" Name="1.X.Program_SceneLayout" dyn:TopSCObjectProp="{Ref /Scenes/Home/04_SabbathOvenProgram}" />
+  </Scene2D.EditorLayouts>
+</Scene2D>

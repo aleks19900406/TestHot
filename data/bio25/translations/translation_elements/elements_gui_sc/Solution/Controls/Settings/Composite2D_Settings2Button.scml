@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Settings2Button">
+  <Group2D Position="0;0" Name="NameButton">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 367;65}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color Transparent}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <TextNode2D Trimming="Ellipsis" Name="Name" Style="/Resources/Fonts/LABEL_Medium" IsTextLayoutingEnabled="True" WordWrap="True" MultiLine="True" LineHeight="23">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 20;-3;0;0}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" dyn:WordWrap="{Boolean True}" dyn:Multiline="{Boolean True}" dyn:Text="" dyn:Alignment="Left" />
+        <Behavior Name="SetNormalColor" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="SetPressedColor" dyn:Color="{Color 1;0.7372549;0;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Settings2Button/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Settings2Button/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnSelect" dyn:Condition="{Ref ./Settings2Button/BehaviorCollection:Behaviors/Behavior:WasSelected}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Settings2Button/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="WasSelected" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnDeselect" dyn:Condition="{Ref ./Settings2Button/BehaviorCollection:Behaviors/Behavior:WasDeselected}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Settings2Button/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="WasDeselected" dyn:StateCondition="ChangedToFalse" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Settings2Button/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+  </Composite2D.Behaviors>
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+</Composite2D>

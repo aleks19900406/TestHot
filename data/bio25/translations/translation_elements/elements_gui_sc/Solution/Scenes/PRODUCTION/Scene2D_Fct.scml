@@ -1,0 +1,462 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Fct">
+  <Camera2D RenderTargetName="../01.Layer1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="1" ClearColor="Black" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Position="0;0" Name="StackLayout" Description="Stack Layout: Stacks items either in a horizontal or vertical direction.">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;-1}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Left">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 500;400}" dyn:DockSide="DockLeft" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="TOUCH THE SCREEN" Name="TextNode">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <CompositeNode2D CompositeName="/Controls/List" Name="Settings3List">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;327}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ElementsAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="InfoElement">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 400;-1}" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="StackLayout_2">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Vertical" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <Group2D IsRenderingEnabled="True" Name="StackLayout_1">
+                    <Group2D.Layout>
+                      <StackLayout Arrangement="Vertical" Name="Stack" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean False}" />
+                    </Group2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Software" Name="Title">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                    </TextNode2D>
+                    <CompositeNode2D CompositeName="/Controls/Settings/VersionInfo" Name="ApplicationVersion">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/AppRoot" dyn:Name="Application" dyn:Value="Unknown" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <Group2D Name="StackLayout">
+                      <Group2D.Layout>
+                        <StackLayout Arrangement="Vertical" Name="Stack" />
+                      </Group2D.Layout>
+                      <Group2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </Group2D.LayoutProperties>
+                      <CompositeNode2D CompositeName="/Controls/Settings/SubVersionInfo" Name="ApplicationCoreVersion">
+                        <CompositeNode2D.CompositeProperties>
+                          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/App" dyn:Name="Core" dyn:Value="Unknown" />
+                        </CompositeNode2D.CompositeProperties>
+                        <CompositeNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;0;0}" />
+                        </CompositeNode2D.LayoutProperties>
+                      </CompositeNode2D>
+                      <CompositeNode2D CompositeName="/Controls/Settings/SubVersionInfo" Name="ApplicationCgiVersion">
+                        <CompositeNode2D.CompositeProperties>
+                          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/AppCgi" dyn:Name="CGI" dyn:Value="Unknown" />
+                        </CompositeNode2D.CompositeProperties>
+                        <CompositeNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;0;0}" />
+                        </CompositeNode2D.LayoutProperties>
+                      </CompositeNode2D>
+                      <CompositeNode2D CompositeName="/Controls/Settings/SubVersionInfo" Name="ApplicationCgiAddonsVersion">
+                        <CompositeNode2D.CompositeProperties>
+                          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/AppCgiAddons" dyn:Name="CGIA" dyn:Value="Unknown" />
+                        </CompositeNode2D.CompositeProperties>
+                        <CompositeNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;0;0}" />
+                        </CompositeNode2D.LayoutProperties>
+                      </CompositeNode2D>
+                      <CompositeNode2D CompositeName="/Controls/Settings/VersionInfo" Name="AssetsVersion">
+                        <CompositeNode2D.CompositeProperties>
+                          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/AssetsRoot" dyn:Name="Assets" dyn:Value="Unknown" />
+                        </CompositeNode2D.CompositeProperties>
+                        <CompositeNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" />
+                        </CompositeNode2D.LayoutProperties>
+                      </CompositeNode2D>
+                      <CompositeNode2D CompositeName="/Controls/Settings/SubVersionInfo" Name="AssetsCoreVersion">
+                        <CompositeNode2D.CompositeProperties>
+                          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/Assets" dyn:Name="Core" dyn:Value="Unknown" />
+                        </CompositeNode2D.CompositeProperties>
+                        <CompositeNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;0;0}" />
+                        </CompositeNode2D.LayoutProperties>
+                      </CompositeNode2D>
+                      <CompositeNode2D CompositeName="/Controls/Settings/SubVersionInfo" Name="AssetsCgiVersion">
+                        <CompositeNode2D.CompositeProperties>
+                          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/AssetsCgi" dyn:Name="CGI" dyn:Value="Unknown" />
+                        </CompositeNode2D.CompositeProperties>
+                        <CompositeNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;0;0}" />
+                        </CompositeNode2D.LayoutProperties>
+                      </CompositeNode2D>
+                      <CompositeNode2D CompositeName="/Controls/Settings/SubVersionInfo" Name="AssetsCgiAddonsVersion">
+                        <CompositeNode2D.CompositeProperties>
+                          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/AssetsCgiAddons" dyn:Name="CGIA" dyn:Value="Unknown" />
+                        </CompositeNode2D.CompositeProperties>
+                        <CompositeNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;0;0}" />
+                        </CompositeNode2D.LayoutProperties>
+                      </CompositeNode2D>
+                      <CompositeNode2D CompositeName="/Controls/Settings/SubVersionInfo" Name="AssetsSCHostVersion">
+                        <CompositeNode2D.CompositeProperties>
+                          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/AssetsSCHost" dyn:Name="SCHost" dyn:Value="Unknown" />
+                        </CompositeNode2D.CompositeProperties>
+                        <CompositeNode2D.LayoutProperties>
+                          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;0;0}" />
+                        </CompositeNode2D.LayoutProperties>
+                      </CompositeNode2D>
+                      <Group2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clean" dyn:BindableProperty="Variant@/SettingsInfoSupport/Versions/Clean" dyn:AcceptValueEvent="{Boolean False}">
+                          <dyn:Receivers>
+                            <Ref-Array>
+                              <Ref>./Fct/Group2D:StackLayout/Group2D:Left/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:InfoElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout_2/Group2D:StackLayout_1/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:OnValueChange</Ref>
+                            </Ref-Array>
+                          </dyn:Receivers>
+                          <dyn:Variant>
+                            <Variant TypeName="Bool">
+                              <Variant.Value>
+                                <Boolean>True</Boolean>
+                              </Variant.Value>
+                            </Variant>
+                          </dyn:Variant>
+                        </Behavior>
+                        <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnValueChange" dyn:Condition="{Ref ./Fct/Group2D:StackLayout/Group2D:Left/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:InfoElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout_2/Group2D:StackLayout_1/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:IsClean}">
+                          <dyn:TrueActions>
+                            <Ref-Array>
+                              <Ref>./Fct/Group2D:StackLayout/Group2D:Left/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:InfoElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout_2/Group2D:StackLayout_1/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+                            </Ref-Array>
+                          </dyn:TrueActions>
+                          <dyn:FalseActions>
+                            <Ref-Array>
+                              <Ref>./Fct/Group2D:StackLayout/Group2D:Left/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:InfoElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout_2/Group2D:StackLayout_1/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Show</Ref>
+                            </Ref-Array>
+                          </dyn:FalseActions>
+                        </Behavior>
+                        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsClean" dyn:ConditionOperator="Equal">
+                          <dyn:ConditionValue>
+                            <Variant TypeName="Bool">
+                              <Variant.Value>
+                                <Boolean>True</Boolean>
+                              </Variant.Value>
+                            </Variant>
+                          </dyn:ConditionValue>
+                        </Behavior>
+                        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show" dyn:Visible="{Boolean True}" />
+                        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide" />
+                      </Group2D.Behaviors>
+                    </Group2D>
+                    <CompositeNode2D CompositeName="/Controls/Settings/VersionInfo" Name="BridgeVersion">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/Bridge" dyn:Name="Bridge" dyn:Value="Unknown" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/Settings/VersionInfo" Name="CameraVersion">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/Camera" dyn:Name="Camera" dyn:Value="Unknown" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/Settings/VersionInfo" Name="BadgerVersion">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/Badger" dyn:Name="Badger" dyn:Value="Unknown" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <CompositeNode2D CompositeName="/Controls/Settings/VersionInfo" Name="TouchVersion">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/SettingsInfoSupport/Versions/Touch" dyn:Name="Touch" dyn:Value="Unknown" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Group2D>
+                  <Group2D IsRenderingEnabled="False" Name="StackLayout">
+                    <Group2D.Layout>
+                      <StackLayout Arrangement="Vertical" Name="Stack" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 0;34;0;0}" />
+                    </Group2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Hardware" Name="Title">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                      </TextNode2D.Effects>
+                      <TextNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" />
+                      </TextNode2D.Behaviors>
+                    </TextNode2D>
+                    <CompositeNode2D CompositeName="/Controls/Settings/VersionInfo" Name="ApplicationVersion">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:Name="Application" dyn:Value="0.0.0" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Group2D>
+                </Group2D>
+              </Group2D>
+            </Anchor2D>
+            <Anchor2D Name="SplitterAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/ProductionCommon/FctData/State">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Fct/Group2D:StackLayout/Group2D:Left/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="Int32Value">
+          <dyn:InputMin>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Bool" />
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMin>
+          <dyn:InputMax>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMax>
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Fct/Group2D:StackLayout/Group2D:Left/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Right">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="White">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:GradientCenter="{Vector2 0.5;0}" dyn:GradientDirection="{Vector2 1;0}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="Red">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:GradientCenter="{Vector2 0.5;0}" dyn:GradientDirection="{Vector2 1;0}" dyn:NegativeColor="{Color 1;0;0;1}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="Green">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:GradientCenter="{Vector2 0.5;0}" dyn:GradientDirection="{Vector2 1;0}" dyn:NegativeColor="{Color 0;1;0;1}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="Blue">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:GradientCenter="{Vector2 0.5;0}" dyn:GradientDirection="{Vector2 1;0}" dyn:NegativeColor="{Color 0;0;1;1}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+    <Group2D Name="Center">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VStretch" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="Camera" CompositeName="/Controls/Production/TestStatus">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Title="Camera" dyn:BindableProperty="Variant@/ProductionCommon/FctData/CameraStatus" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/TestStatus" Name="WiFi">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Title="WiFi" dyn:BindableProperty="Variant@/ProductionCommon/FctData/WifiStatus" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Production/TestStatus" Name="Bluetooth">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Title="Bluetooth" dyn:BindableProperty="Variant@/ProductionCommon/FctData/BluetoothStatus" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <RenderNode2D Name="SolidColorNode">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 1280;400}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:FillColor="{Color Transparent}" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Fct/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Fct/Group2D:StackLayout/Group2D:Left/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

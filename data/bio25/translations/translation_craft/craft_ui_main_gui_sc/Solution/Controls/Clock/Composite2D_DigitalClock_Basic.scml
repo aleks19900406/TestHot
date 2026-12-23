@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="DigitalClock_Basic" OrderIndex="1" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/DigitalClockIcon.png">
+  <Group2D Name="StackLayout_1">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D IsRenderingEnabled="True" Name="Digits">
+      <Group2D.Layout>
+        <StackLayout Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:LayoutDirection="LeftToRightDirection" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="Text" Name="Hours" Description="Text Node: can be used to display a text by using a selected font." Style="/TextStyles/H1">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Format String" dyn:Text="%02d" TemplateName="//ConstructionKit/#Config/Behavior:TextProcessValueBehavior" />
+          <Behavior Name="Provide Color" dyn:PropertyReference="Self" TemplateName="//ConstructionKit/#Config/Behavior:EffectColorBehavior" />
+          <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Text=":" Name="MinutesColon" Style="/TextStyles/H1">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Text" dyn:Text=":" TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" />
+          <Behavior Name="Provide Color" dyn:PropertyReference="Self" TemplateName="//ConstructionKit/#Config/Behavior:EffectColorBehavior" />
+          <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Text="Text" Name="Minutes" Description="Text Node: can be used to display a text by using a selected font." Style="/TextStyles/H1">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Format String" dyn:Text="%02d" TemplateName="//ConstructionKit/#Config/Behavior:TextProcessValueBehavior" />
+          <Behavior Name="Provide Color" dyn:PropertyReference="Self" TemplateName="//ConstructionKit/#Config/Behavior:EffectColorBehavior" />
+          <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D IsRenderingEnabled="True" Name="SecondsGroup">
+        <Group2D.Layout>
+          <StackLayout Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:LayoutDirection="LeftToRightDirection" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text=":" Name="SecondsColon" Style="/TextStyles/H1">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text=":" TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" />
+            <Behavior Name="Provide Color" dyn:PropertyReference="Self" TemplateName="//ConstructionKit/#Config/Behavior:EffectColorBehavior" />
+            <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="Seconds" Description="Text Node: can be used to display a text by using a selected font." Style="/TextStyles/H1">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Format String" dyn:Text="%02d" TemplateName="//ConstructionKit/#Config/Behavior:TextProcessValueBehavior" />
+            <Behavior Name="Provide Color" dyn:PropertyReference="Self" TemplateName="//ConstructionKit/#Config/Behavior:EffectColorBehavior" />
+            <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="Provide Color" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="StackLayout_1">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="No text" Name="AMPM" Style="/TextStyles/P2">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Text" dyn:Text="AM/PM" TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" />
+          <Behavior Name="Provide Color" dyn:PropertyReference="Self" TemplateName="//ConstructionKit/#Config/Behavior:EffectColorBehavior" />
+          <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableTime" Description="Define bindings from data items in the model to bindable properties of this behavior." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Value" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:MinutesColon/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/Group2D:SecondsGroup/TextNode2D:SecondsColon/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/Group2D:SecondsGroup/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:StackLayout_1/TextNode2D:AMPM/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Variant" Name="Time" Description="Specifies the type and the value to pass onto Process Value Behavior." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Value" />
+    <CompositePropertyDefinition SourceProperty="OffsetInMinutes" Name="OffsetInMinutes" Description="Offset in minutes to add to time (i.e. for different time zones)." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Clock" />
+    <CompositePropertyDefinition SourceProperty="ShowFull24Hours" Name="ShowFull24Hours" Description="If true, hours will be shown from 0-23, otherwise in AM/PM format." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Clock" />
+    <CompositePropertyDefinition SourceProperty="AMText" Name="AMText" Description="The string of the AM label." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Clock" />
+    <CompositePropertyDefinition SourceProperty="PMText" Name="PMText" Description="The string of the PM label." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Clock" />
+    <CompositePropertyDefinition SourceProperty="ShowSeconds" Name="ShowSeconds" Description="If true, seconds will be shown." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Clock" />
+    <CompositePropertyDefinition SourceProperty="Style" Name="HoursTextStyle" Description="The Style that will be set to the Text Node." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Format String" />
+    <CompositePropertyDefinition SourceProperty="Style" Name="MinutesColonTextStyle" Description="The Style that will be set to the Text Node." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:MinutesColon/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Style" Name="MinutesTextStyle" Description="The Style that will be set to the Text Node." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Format String" />
+    <CompositePropertyDefinition SourceProperty="Style" Name="SecondsColonTextStyle" Description="The Style that will be set to the Text Node." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/Group2D:SecondsGroup/TextNode2D:SecondsColon/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Style" Name="SecondsTextStyle" Description="The Style that will be set to the Text Node." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/Group2D:SecondsGroup/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:Format String" />
+    <CompositePropertyDefinition SourceProperty="Style" Name="AMPMTextStyle" Description="The Style that will be set to the Text Node." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:StackLayout_1/TextNode2D:AMPM/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="HoursColor" Description="The color to set on the effect." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="MinutesColonColor" Description="The color to set on the effect." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:MinutesColon/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="MinutesColor" Description="The color to set on the effect." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="SecondsColonColor" Description="The color to set on the effect." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/Group2D:SecondsGroup/TextNode2D:SecondsColon/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="SecondsColor" Description="The color to set on the effect." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/Group2D:SecondsGroup/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="AMPMColor" Description="The color to set on the effect." SourceItem="./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:StackLayout_1/TextNode2D:AMPM/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="PropertyReference" Name="PropertyReference" Description="Choose how the property gets set. Via own property or from another Behavior." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="Color" Description="The color to set." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="PropertyProvider" Name="PropertyProvider" Description="Property Behavior which contains the color which has to be set on the effect." SourceItem="./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Value" TemplateName="//ConstructionKit/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./DigitalClock_Basic/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="Clock" dyn:SecondsProcessValueBehavior="{Ref ./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/Group2D:SecondsGroup/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:MinutesProcessValueBehavior="{Ref ./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:HoursProcessValueBehavior="{Ref ./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:ShowFull24Hours="{Boolean False}" dyn:AMText=" AM" dyn:PMText=" PM" dyn:AMPMTextBehavior="{Ref ./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:StackLayout_1/TextNode2D:AMPM/BehaviorCollection:Behaviors/Behavior:Provide Text}" dyn:ShowSeconds="{Boolean True}" dyn:SecondsNode="{Ref ./DigitalClock_Basic/Group2D:StackLayout_1/Group2D:Digits/Group2D:SecondsGroup}" TemplateName="//ConstructionKit/#Config/Behavior:ClockProcessValueBehavior" />
+    <Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Default" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Provide Color" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="Dots_V2">
+  <Group2D Name="StackLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="BitmapNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Provide Image" dyn:PropertyReference="Self" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/White_Dot}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+        <Behavior Name="Provide Margin" dyn:Margin="{MarginI 2;0;2;0}" TemplateName="/#Config/Behavior:MarginBehavior" />
+        <Behavior Name="Provide Color" dyn:PropertyReference="Other" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+        <Behavior Name="Set Color" dyn:PropertyReference="Other" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Dots_V2/BehaviorCollection:Behaviors/Behavior:Provide Image" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Dots_V2/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="Image" Description="The image to set on the effect." SourceItem="./Dots_V2/BehaviorCollection:Behaviors/Behavior:Provide Image" />
+    <CompositePropertyDefinition SourceProperty="Margin" Name="Margin" Description="Provides property to set the Margin (especially for Controls)." SourceItem="./Dots_V2/BehaviorCollection:Behaviors/Behavior:Provide Margin" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="Color" Description="The color to set." SourceItem="./Dots_V2/BehaviorCollection:Behaviors/Behavior:Provide Color" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Handle Control State" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="Page Indicator" TemplateName="/#Config/Behavior:PageIndicatorBehavior" />
+    <Behavior Name="Provide Image" dyn:PropertyReference="Self" TemplateName="/#Config/Behavior:SetImageBehavior" />
+    <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+    <Behavior Name="Set Color" dyn:PropertyReference="Other" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+    <Behavior Name="Provide Color" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

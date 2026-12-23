@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="0" Name="CurrentTimePicker">
+  <Camera2D RenderTargetName="../../03.Layer3" IsColorClearEnabled="False" SequenceNumber="12010" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="OverlayProgramTransparentPopup" CompositeName="/Controls/UI/Overlay/OverlayProgramTransparentPopup">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:ShowOKButton="{Boolean False}" dyn:ShowCancelButton="{Boolean False}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Children">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;370}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Position="0;0" Name="Title" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:ONBOARDING_CURRENT-TIME_TITLE">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 25;10;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Position="57;247" Name="CancelButton">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 35;0;1104;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <Group2D Position="0;0" Name="Group">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 1;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+                  <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color GreyLight}" dyn:PropertyProvider="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <TextNode2D IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/LABELSUB_XSmall">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Provide Text" dyn:Text="TextId:BUTTON_CANCEL" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" TemplateName="/#Config/Behavior:TextBehavior" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <BehaviorBlock Name="OnClick" dyn:ConsumeEvent="{Boolean False}" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Send Value As Event" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior Name="Value" dyn:BindableProperty="Variant@/PopUps/RejectButton/Clicked" TemplateName="/#Config/Behavior:ValueBehavior">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior Name="Handle Control State" dyn:Enabled="{Boolean True}" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+            <Behavior Name="CheckPressed" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+              <dyn:Type>
+                <Optional IsSet="True" />
+              </dyn:Type>
+            </Behavior>
+            <Behavior Name="CheckReleased" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+              <dyn:Type>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <String>Released</String>
+                  </Optional.Value>
+                </Optional>
+              </dyn:Type>
+            </Behavior>
+            <Behavior Name="OnPressed" dyn:Condition="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerBehavior">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior Name="OnReleased" dyn:Condition="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerBehavior">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior Name="Set Color" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetPressedColor" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetNormalColor" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetNormalColorText" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <BehaviorBlock Name="DisableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <BehaviorBlock Name="EnableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Render Node" dyn:EnableRendering="{Boolean True}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+            <BehaviorBlock Name="OnClick_1" dyn:ConsumeEvent="{Boolean False}" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CancelButtonMessage</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="CancelButtonMessage" TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" />
+            <Behavior Name="NormalColorProvider" dyn:Color="{Color 1;0;0;1}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+            <Behavior Name="Value_1" TemplateName="/#Config/Behavior:ValueBehavior">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Position="1154;247" Name="OkButton">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;25;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <Group2D Position="0;0" Name="Group">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 0;1;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <TextNode2D IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/LABELSUB_XSmall">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Provide Text" dyn:Text="TextId:BUTTON_OK" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" TemplateName="/#Config/Behavior:TextBehavior" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior Name="Handle Control State" dyn:Enabled="{Boolean True}" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+            <Behavior Name="CheckPressed" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+              <dyn:Type>
+                <Optional IsSet="True" />
+              </dyn:Type>
+            </Behavior>
+            <Behavior Name="CheckReleased" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+              <dyn:Type>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <String>Released</String>
+                  </Optional.Value>
+                </Optional>
+              </dyn:Type>
+            </Behavior>
+            <Behavior Name="OnPressed" dyn:Condition="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerBehavior">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetPressedColorText</Ref>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior Name="OnReleased" dyn:Condition="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerBehavior">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColorText</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior Name="Set Color" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetPressedColor" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetNormalColor" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color 0;1;0;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetPressedColorText" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" dyn:Color="{Color Amber}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetNormalColorText" dyn:TargetNode="{Ref ./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" dyn:Color="{Color 1;1;1;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <BehaviorBlock Name="DisableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <BehaviorBlock Name="EnableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColorText</Ref>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Value" dyn:BindableProperty="Variant@/PopUps/ConfirmButton/Clicked" TemplateName="/#Config/Behavior:ValueBehavior">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior Name="Send Value As Event" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <BehaviorBlock Name="OnClick" dyn:ConsumeEvent="{Boolean False}" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./CurrentTimePicker/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Value_1" dyn:BindableProperty="Variant@/Settings/General/UpdateTime/Clicked" TemplateName="/#Config/Behavior:ValueBehavior">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Picker" Name="HourPicker">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Time/HourPicker/Value;Maximum@/Settings/General/TimeDate/Time/HourPicker/MaximumValue" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1080}" dyn:ItemSize="{Vector2 120;80}">
+                <dyn:CurrentValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>23</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D Name="Colon">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 10;-1}" dyn:Margin="{MarginI -5;0;-5;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Text=":" Name="Text">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+            </TextNode2D>
+          </Group2D>
+          <CompositeNode2D CompositeName="/Controls/Picker" Name="MinutePicker">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Time/MinutePicker/Value" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1005}" dyn:ItemSize="{Vector2 120;80}">
+                <dyn:CurrentValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>59</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Picker" Name="AmPmPicker">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Time/AmPmPicker/Value" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1006}" dyn:ItemSize="{Vector2 120;80}">
+                <dyn:CurrentValue>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>1</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>1</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Settings/General/TimeDate/Time/AmPmPicker/Visible" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

@@ -1,0 +1,509 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Calibration">
+  <Camera2D RenderTargetName="../../03.Layer3" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="12016" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="CleaningWizardPopUp" CompositeName="/Controls/Extras/CleaningWizardPopUp">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:ElapsedColor="{Color OvenALow}" dyn:RemainingColor="{Color OvenAMed}" dyn:RunningIcon="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_INFO_145x145/Icon_ProgramInfo_26_PyrolysisBmp}" dyn:AwaytingStartAction="{Boolean False}" dyn:Title="TextId:SETTINGS_COOKING_CALIBRATION_TITLE" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="StepsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="Preparation" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Labels">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 140;120}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="45">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="1" Name="Label1" Position="0;70">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="2" Name="Label2" Position="0;50">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="3" Name="Label3" Position="0;23">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="4" Name="Label4" Position="0;4">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render45Labels" dyn:OperationMode="SingleNode" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <Group2D Name="60">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="1" Position="0;72" Name="Label1">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="2" Position="0;57" Name="Label2">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="3" Position="0;41" Name="Label3">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="4" Position="0;18" Name="Label4">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="5" Position="0;0" Name="Label5">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render60Labels" dyn:OperationMode="SingleNode" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="ShowLabels" dyn:OperationMode="SingleNode" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D Name="Shelves">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="45">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="Frame">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo45Bmp}" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D Name="Levels">
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Position="6;80" Name="Level1">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <RenderNode2D Position="6;61" Name="Level2">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <RenderNode2D Position="6;32" Name="Level3">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <RenderNode2D Position="6;13" Name="Level4">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render45Levels" dyn:OperationMode="SingleNode" />
+                  </Group2D.Behaviors>
+                </Group2D>
+              </Group2D>
+              <Group2D Name="60">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="Frame">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo60Bmp}" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D Name="Levels">
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Position="6;82" Name="Level1">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <RenderNode2D Position="6;66" Name="Level2">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <RenderNode2D Position="6;50" Name="Level3">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <RenderNode2D Position="6;27" Name="Level4">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <RenderNode2D Position="6;11" Name="Level5">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_LevelInfo_LevelBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render60Levels" dyn:OperationMode="SingleNode" />
+                  </Group2D.Behaviors>
+                </Group2D>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Is60" dyn:BindableProperty="Variant@/ProgramManager/AutoPrograms/Shelves/IsCavity60" dyn:AcceptValueEvent="{Boolean False}">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:Preparation/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/Group2D:Shelves/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt32Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:Preparation/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/Group2D:Shelves/BehaviorCollection:Behaviors/Behavior:ShowRepresentation</Ref>
+                      <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:Preparation/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/Group2D:Labels/BehaviorCollection:Behaviors/Behavior:ShowLabels</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:InputMin>
+                    <Optional IsSet="True">
+                      <Optional.Value>
+                        <Variant TypeName="Bool" />
+                      </Optional.Value>
+                    </Optional>
+                  </dyn:InputMin>
+                  <dyn:InputMax>
+                    <Optional IsSet="True">
+                      <Optional.Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </Optional.Value>
+                    </Optional>
+                  </dyn:InputMax>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="ShowRepresentation" dyn:OperationMode="SingleNode" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Level" dyn:AcceptValueEvent="{Boolean False}">
+                <dyn:Variant>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>3</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:Preparation/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/Group2D:Shelves/Group2D:45/Group2D:Levels/BehaviorCollection:Behaviors/Behavior:Render45Levels</Ref>
+                    <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:Preparation/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/Group2D:Shelves/Group2D:60/Group2D:Levels/BehaviorCollection:Behaviors/Behavior:Render60Levels</Ref>
+                    <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:Preparation/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/Group2D:Labels/Group2D:45/BehaviorCollection:Behaviors/Behavior:Render45Labels</Ref>
+                    <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:Preparation/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/Group2D:Labels/Group2D:60/BehaviorCollection:Behaviors/Behavior:Render60Labels</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CALIBRATION_PREPEARE_TITLE" dyn:Info="TextId:CALIBRATION_PREPEARE_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="FoodProbe" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras/CleaningVideoStream" Name="CleaningVideoStream">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#Calibration_Insert_FoodProbe.mp4">
+                <dyn:StateToPlayIn>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateToPlayIn>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CALIBRATION_INSERT-PROBE_TITLE" dyn:Info="TextId:CALIBRATION_INSERT-PROBE_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <Group2D Name="Running">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="PreRunning">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 370;-1}" dyn:Margin="{MarginI 0;10;0;15}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsSteam" dyn:BindableProperty="Variant@/Status/Configuration/HasSteam">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/TextNode2D:PreRunning/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/TextNode2D:PreRunning/BehaviorCollection:Behaviors/Behavior:CheckIfSteam}">
+              <dyn:TrueActions>
+                <Ref-Array>
+                  <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/TextNode2D:PreRunning/BehaviorCollection:Behaviors/Behavior:SetSteamTimeValue</Ref>
+                </Ref-Array>
+              </dyn:TrueActions>
+              <dyn:FalseActions>
+                <Ref-Array>
+                  <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/TextNode2D:PreRunning/BehaviorCollection:Behaviors/Behavior:SetNonSteamTimeValue</Ref>
+                </Ref-Array>
+              </dyn:FalseActions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="CheckIfSteam" dyn:ConditionOperator="Equal">
+              <dyn:ConditionValue>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetSteamTimeValue" dyn:DedicatedBehavior="{Ref ./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/TextNode2D:PreRunning/BehaviorCollection:Behaviors/Behavior:TimeValue}">
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>6</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="TimeValue">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/TextNode2D:PreRunning/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Text="TextId:CALIBRATION_RUNNING_DESC" />
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetNonSteamTimeValue" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/TextNode2D:PreRunning/BehaviorCollection:Behaviors/Behavior:TimeValue}">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>4</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="PostRunning">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 370;-1}" dyn:Margin="{MarginI 0;10;0;15}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="TextId:CALIBRATION_FINISH_DESC" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsRunningFinished" dyn:BindableProperty="Variant@/Cleaning/Wizard/IsRunningFinished">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}">
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/EXTRAS/Cleaning/Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running" Position="0;0" Name="RunningLayout" dyn:TopSCObjectProp="{Ref /Scenes/EXTRAS/Cleaning/Calibration/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/Group2D:Running}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

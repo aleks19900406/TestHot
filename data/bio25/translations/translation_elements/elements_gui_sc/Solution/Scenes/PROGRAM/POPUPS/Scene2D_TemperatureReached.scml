@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="TemperatureReached">
+  <Camera2D RenderTargetName="../../04.Layer4" Viewport="270;0;740;-1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="17000" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="SmallPopUpFrame" CompositeName="/Controls/PopUps/SmallPopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="HighlightableIconButton" CompositeName="/Controls/Button/BindableHighlightableIconButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color GreyLight}" dyn:Label="TextId:BUTTON_WATERTANK_CLOSE" dyn:LabelColor="{Color GreyLight}" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D Name="DockLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Name="Title" Style="/Resources/Fonts/BaseRegular" Text="TextId:POP_TEMP-REACHED_TITLE">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <Group2D Name="IconLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 20;0;20;0}" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="Icon">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Pop_TempReach_TempBmp}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="Check">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Pop_TempReach_CheckBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+          </Group2D>
+        </Group2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

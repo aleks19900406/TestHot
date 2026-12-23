@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Function">
+	<Composite2D.LayoutCache>
+		<LayoutCache />
+	</Composite2D.LayoutCache>
+	<Group2D Position="0;0" Name="FunctionControl" BoundingRectangle="0;0;-1;29">
+		<Group2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+		</Group2D.LayoutProperties>
+		<RenderNode2D Position="297;44" Name="Icon" Description="Bitmap Node: can be associated with any type of images.">
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 55;0;18;0}" dyn:StretchBehavior="None" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+			</RenderNode2D.Effects>
+			<RenderNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/Functions/Icon_F_Oven_FocusedBmp}" />
+				<Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="SetAlphaIcon" />
+				<Behavior TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" Name="SetScaleIcon" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 1;1}" />
+			</RenderNode2D.Behaviors>
+		</RenderNode2D>
+		<TextNode2D Text="Text" Position="560;110" Name="Function" Description="Text Node: can be used to display a text by using a selected font." Style="/TextStyles/H2" BoundingRectangle="0;0;-1;-1">
+			<TextNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;-11}" dyn:Margin="{MarginI 0;0;0;5}" dyn:StretchBehavior="None" />
+			</TextNode2D.LayoutProperties>
+			<TextNode2D.Effects>
+				<Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+			</TextNode2D.Effects>
+			<TextNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="OVEN" dyn:Style="{Ref /TextStyles/H2}" />
+				<Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="SetAlphaText" />
+				<Behavior TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" Name="SetScaleText" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 1;1}" />
+			</TextNode2D.Behaviors>
+		</TextNode2D>
+		<Group2D.Layout>
+			<StackLayout Arrangement="Horizontal" Name="Stack" />
+		</Group2D.Layout>
+	</Group2D>
+	<Composite2D.CompositeProperties>
+		<CompositePropertyDefinition SourceItem="./Function/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+		<CompositePropertyDefinition SourceItem="./Function/Group2D:FunctionControl/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+		<CompositePropertyDefinition SourceItem="./Function/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="FunctionName" Description="The Text that will be set to the Text Node." />
+		<CompositePropertyDefinition SourceItem="./Function/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="PropertyProvider" Name="Color_Change" Description="Property Behavior which contains the color which has to be set on the effect." />
+		<CompositePropertyDefinition SourceItem="./Function/Group2D:FunctionControl/TextNode2D:Function/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Style" Name="Style" Description="The Style that will be set to the Text Node." />
+		<CompositePropertyDefinition SourceItem="./Function/Group2D:FunctionControl/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Icon" Description="The image to set on the effect." />
+	</Composite2D.CompositeProperties>
+</Composite2D>

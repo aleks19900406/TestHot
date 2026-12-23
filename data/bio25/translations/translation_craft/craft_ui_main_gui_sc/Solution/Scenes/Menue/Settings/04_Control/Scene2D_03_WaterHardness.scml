@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="03_WaterHardness">
+  <Group2D Position="0;30" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;106}" dyn:Margin="{MarginI 0;20;0;0}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="InfoButton" CompositeName="/Controls/ButtonControls/Button_margin_IconText" Position="27;12">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:Icon="{Ref /Resources/Bitmaps/ProgramScreen/Icon_infoBmp}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:Identifier="{Ref ../On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton}" dyn:IdentifierClick="{Ref ../On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 60;46}" dyn:Margin="{MarginI 27;12;-27;-16}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <Group2D Name="GridLayout" Position="169;3">
+      <Group2D.Layout>
+        <GridLayout RowCount="2" RowHeights="-1;-1" ColumnCount="5" ColumnWidths="-1;0.5;280;0.5;-1" Name="Grid" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 430;100}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="LEft">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 30;-1}" dyn:Row="{Byte 0}" dyn:Column="{Byte 0}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Button_margin_IconText" Rotation="180.00">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:PressedColor="{Color 0.7490196;0.533333361;0.113725491;0}" dyn:BackgroundColorEnabled="{Color 0.2;0.2;0.2;0}" dyn:BackgroundColorFocused="{Color 0.4392157;0.4392157;0.4392157;0}" dyn:BackgroundColorSelected="{Color 1;1;1;0}" dyn:BackgroundColorActiveFocuesd="{Color 0.5803922;0.41568628;0.09411765;0}" dyn:ContentColorEnabled="{Color 1;1;1;1}" dyn:ContentColorFocused="{Color 1;1;1;1}" dyn:ContentColorSelected="{Color White}" dyn:ContentColorActive="{Color White}" dyn:Focusable="{Boolean False}" dyn:Icon="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_arrowheadBmp}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./03_WaterHardness/Group2D:OverlayLayout/Group2D:GridLayout/Group2D:LEft/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="Tunnel">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="MultistateText" Position="75;0">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 0}" dyn:Column="{Byte 2}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/Listitem_label" Name="Text" Text="Text" Renderer="Bitmap" Position="46;0">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:SETTINGS_COOKING_WATER-HARDNESS_SET1</String>
+                  <String>TextId:SETTINGS_COOKING_WATER-HARDNESS_SET2</String>
+                  <String>TextId:SETTINGS_COOKING_WATER-HARDNESS_SET3</String>
+                  <String>TextId:SETTINGS_COOKING_WATER-HARDNESS_SET4</String>
+                  <String>TextId:SETTINGS_COOKING_WATER-HARDNESS_SET5</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:AcceptValueEvent="{Boolean True}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./03_WaterHardness/Group2D:OverlayLayout/Group2D:GridLayout/Group2D:MultistateText/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <CompositeNode2D Name="MultiStateImageNoEffects" CompositeName="/Controls/MultiStateImageControls/MultiStateImageNoEffects" Position="75;38" IsRenderingEnabled="True">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:AcceptValueEvent="{Boolean True}">
+            <dyn:Maximum>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>4</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:Maximum>
+            <dyn:Images>
+              <Ref-Array>
+                <Ref>/Resources/Bitmaps/Settings/WaterHardness/4greenBmp</Ref>
+                <Ref>/Resources/Bitmaps/Settings/WaterHardness/1violetBmp</Ref>
+                <Ref>/Resources/Bitmaps/Settings/WaterHardness/2violetBmp</Ref>
+                <Ref>/Resources/Bitmaps/Settings/WaterHardness/3violetBmp</Ref>
+                <Ref>/Resources/Bitmaps/Settings/WaterHardness/4violetBmp</Ref>
+              </Ref-Array>
+            </dyn:Images>
+            <dyn:ImageIndex>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:ImageIndex>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 1}" dyn:Column="{Byte 2}" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="None" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;10;0;0}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D Name="Right" Position="400;0">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 30;-1}" dyn:Row="{Byte 0}" dyn:Column="{Byte 4}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Rotation="0.00" Name="Button_margin_IconText">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:PressedColor="{Color 0.7490196;0.533333361;0.113725491;0}" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:Icon="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_arrowheadBmp}" dyn:BackgroundColorEnabled="{Color 0.2;0.2;0.2;0}" dyn:BackgroundColorFocused="{Color 0.4392157;0.4392157;0.4392157;0}" dyn:BackgroundColorSelected="{Color 1;1;1;0}" dyn:BackgroundColorActiveFocuesd="{Color 0.5803922;0.41568628;0.09411765;0}" dyn:ContentColorEnabled="{Color 1;1;1;1}" dyn:ContentColorFocused="{Color 1;1;1;1}" dyn:ContentColorSelected="{Color White}" dyn:ContentColorActive="{Color White}" dyn:Focusable="{Boolean False}">
+              <dyn:TransactionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransactionIdOnClick>
+              <dyn:TransactionIdOnKeyEnter>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransactionIdOnKeyEnter>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./03_WaterHardness/Group2D:OverlayLayout/Group2D:GridLayout/Group2D:Right/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="Tunnel">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

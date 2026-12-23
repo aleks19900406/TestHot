@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="ItemMultiState" CreateDefaultEventHandler="False">
+  <CompositeNode2D CompositeName="./ItemActivatableBase" Name="PlusMenuItemActivatableBase">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;2;0;2}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="SelectedAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <RenderNode2D Scale="1;1" Name="Icon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;16}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Amber}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SwitchImageProcessValueBehavior" Name="SwitchImage" dyn:TargetNode="{Ref ./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase/Anchor2D:SelectedAnchor/RenderNode2D:Icon}" dyn:UploadStrategy="OnInit" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+    </Anchor2D>
+    <Anchor2D Name="UnselectedAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Scale="0.75;0.75" Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SwitchImageProcessValueBehavior" Name="SwitchImage" dyn:TargetNode="{Ref ./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase/Anchor2D:UnselectedAnchor/Group2D:StackLayout/RenderNode2D:Icon}" dyn:UploadStrategy="OnInit" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" IsTextLayoutingEnabled="True" TextAlignment="Center" Name="Text" Trimming="None" WordWrap="True">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:MaximumSize="{Vector2 160;-1}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="BindableProperty_1" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="BindableProperty_2" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="BindableProperty_3" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="BindableProperty_4" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="BindableProperty_5" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="Clicked" Name="Clicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="Visible" Name="Visible" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="Selected" Name="Selected" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="Active" Name="Active" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="CheckmarkMargin" Name="CheckmarkMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase" SourceProperty="ColorIndex" Name="ColorIndex" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Value" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase/Anchor2D:SelectedAnchor/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SwitchImage" SourceProperty="Images" Name="Images1" Description="A list of images which should be available for selection." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase/Anchor2D:UnselectedAnchor/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SwitchImage" SourceProperty="Images" Name="Images2" Description="A list of images which should be available for selection." />
+    <CompositePropertyDefinition SourceItem="./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase/Anchor2D:UnselectedAnchor/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Switch Text" SourceProperty="Texts" Name="Texts" Description="A list of Texts that may be choosen to set to the Text Node." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase/Anchor2D:SelectedAnchor/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SwitchImage</Ref>
+          <Ref>./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase/Anchor2D:UnselectedAnchor/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:SwitchImage</Ref>
+          <Ref>./ItemMultiState/CompositeNode2D:PlusMenuItemActivatableBase/Anchor2D:UnselectedAnchor/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

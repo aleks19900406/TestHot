@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1007_DayValue">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 140;80}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="-10;-40" Name="TouchArea">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 160;160}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 170;80}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D IsTextLayoutingEnabled="True" Name="TextNode" Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:DAY_MONDAY" WordWrap="True">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Day" TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior">
+            <dyn:Texts>
+              <String-Array>
+                <String>TextId:DAY_MONDAY</String>
+                <String>TextId:DAY_TUESDAY</String>
+                <String>TextId:DAY_WEDNESDAY</String>
+                <String>TextId:DAY_THURSDAY</String>
+                <String>TextId:DAY_FRIDAY</String>
+                <String>TextId:DAY_SATURDAY</String>
+                <String>TextId:DAY_SUNDAY</String>
+              </String-Array>
+            </dyn:Texts>
+          </Behavior>
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1007_DayValue/Group2D:Group/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Day</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

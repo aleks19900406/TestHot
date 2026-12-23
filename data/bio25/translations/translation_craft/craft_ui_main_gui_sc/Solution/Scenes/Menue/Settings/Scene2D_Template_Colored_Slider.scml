@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="-15" VerticalGuidelines="381;17" Name="Template_Colored_Slider">
+  <Group2D Position="0;27" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;101}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="SliderCustom" CompositeName="/Controls/SettingsMenuControls/SliderCustom">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:TrackImage="{Ref /Resources/Bitmaps/UI_COMPONENTS/Slider/Icon_slider_colorBmp}" dyn:BindableProperty="Text@/SettingsBindingSource/Slider/MaxText" dyn:BindableProperty_1="Minimum@/SettingsBindingSource/Slider/Min;Maximum@/SettingsBindingSource/Slider/Max;Variant@/SettingsBindingSource/Slider/Value" dyn:BindableProperty_3="Text@/SettingsBindingSource/Slider/MinText" dyn:BindableProperty_4="Text@/SettingsBindingSource/Slider/Unit" dyn:MaxText="" dyn:MinText="">
+          <dyn:Value>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>0</UInt32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+          <dyn:Maximum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Maximum>
+          <dyn:Minimum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Minimum>
+        </CompositeProperties>
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" ClearColor="Transparent" SequenceNumber="3000" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

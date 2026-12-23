@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1058_StepThickness">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;80}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="-20;-40" Name="TouchArea">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 160;160}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="-40;0" Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;80}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D IsRenderingEnabled="False" Name="AlignmentHack">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 35;-1}" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+        <TextNode2D IsTextLayoutingEnabled="True" IsRenderingEnabled="True" Name="Thickness" Style="/Resources/Fonts/TITLE_Xsmall" Text="Text">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Amber}" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Thickness Text">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:AUTO_PROGRAMS_GRILLPLATE_QUANTITY_PICKER_THICK</String>
+                  <String>TextId:AUTO_PROGRAMS_GRILLPLATE_QUANTITY_PICKER_THIN</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1058_StepThickness/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Thickness/BehaviorCollection:Behaviors/Behavior:Switch Thickness Text</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

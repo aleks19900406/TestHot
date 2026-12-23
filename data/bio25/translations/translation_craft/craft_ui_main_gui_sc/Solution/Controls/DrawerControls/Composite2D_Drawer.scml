@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="Drawer" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/DrawerIcon.png">
+  <Group2D Name="Content">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+    </Group2D.LayoutProperties>
+    <Group2D.Behaviors>
+      <Behavior Name="Drawer Control State" dyn:Enabled="{Boolean False}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+      <BehaviorBlock Name="EnableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" />
+      <BehaviorBlock Name="DisableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <RenderNode2D RenderOrderRank="1" IsRenderingEnabled="False" Name="Knob">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushColorBlend" dyn:Filter="NearestFilter" dyn:Color="{Color 1;1;1;1}" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior Name="Knob State" dyn:Focusable="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+      <Behavior Name="OnPressed" dyn:Condition="{Ref ./Drawer/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Check Drag Drop_1}" dyn:ConsumeEvent="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./Drawer/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Change to Pressed Image</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior Name="OnReleased" dyn:Condition="{Ref ./Drawer/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Check Drag Drop}" dyn:ConsumeEvent="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./Drawer/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Change to Normal Image</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior Name="Change to Pressed Image" dyn:PropertyReference="Self" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Drawer/DrawerKnobBmp}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+      <Behavior Name="Change to Normal Image" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Drawer/DrawerKnobBmp}" dyn:UseAsDefault="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+      <Behavior Name="Check Drag Drop" TemplateName="//ConstructionKit/#Config/Behavior:DragDropConditionBehavior">
+        <dyn:Type>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>Drop</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Type>
+      </Behavior>
+      <Behavior Name="Check Drag Drop_1" TemplateName="//ConstructionKit/#Config/Behavior:DragDropConditionBehavior">
+        <dyn:Type>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>Drag</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Type>
+      </Behavior>
+      <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+      <Behavior Name="Event Bridge" dyn:TargetNode="{Ref ./Drawer}" TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" />
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="ContentAnchor" Node="./Drawer/Group2D:Content" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="Open" Name="Open" Description="Shows the Drawer in it's opened Appearence." SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior" />
+    <CompositePropertyDefinition SourceProperty="AppearDirection" Name="AppearDirection" Description="The direction from which the Drawer will open." SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Drawer/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Change to Pressed Image" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="KnobPressedImage" Description="The image to set on the effect." SourceItem="./Drawer/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Change to Pressed Image" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Drawer/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Change to Normal Image" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="KnobNormalImage" Description="The default image of the Knob." SourceItem="./Drawer/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Change to Normal Image" />
+    <CompositePropertyDefinition SourceProperty="DragEnabled" Name="DragEnabled" Description="Set to true to allow the Drawer to be controlled by Touch Inputs." SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set on the affected nodes." SourceItem="./Drawer/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Disable" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Check Not Condition}" dyn:ConsumeEvent="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Set Disabled</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Enable" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Is Open}" dyn:ConsumeEvent="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Set Enabled</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Set Enabled" dyn:TargetNode="{Ref ./Drawer/Group2D:Content}" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="//ConstructionKit/#Config/Behavior:SetControlStateActionBehavior" />
+    <Behavior Name="Check Not Condition" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Is Open}" TemplateName="//ConstructionKit/#Config/Behavior:NotConditionBehavior" />
+    <Behavior Name="Is Open" dyn:ConditionOperator="GreaterThan" TemplateName="//ConstructionKit/#Config/Behavior:ValueConditionBehavior">
+      <dyn:ConditionValue>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.95</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="Set Disabled" dyn:TargetNode="{Ref ./Drawer/Group2D:Content}" dyn:State="Enabled" dyn:ChangeTo="{Boolean False}" dyn:EventDispatchStrategy="Broadcast" TemplateName="//ConstructionKit/#Config/Behavior:SetControlStateActionBehavior" />
+    <Behavior Name="Drawer Behavior" TemplateName="//ConstructionKit/#Config/Behavior:DrawerBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior Name="InterpolateValue" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 66.00}" TemplateName="//ConstructionKit/#Config/Behavior:InterpolateProcessValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Disable</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Enable</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Output</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:enable rendering</Ref>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:disable rendering</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior Name="Drag on Track to Value" dyn:OnKnobDragOnly="{Boolean True}" dyn:UseExclusiveMode="{Boolean False}" dyn:DraggedNode="{Ref ./Drawer/RenderNode2D:Knob}" TemplateName="//ConstructionKit/#Config/Behavior:TrackPositionProcessValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior Name="Output" dyn:AcceptValueEvent="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ValueBehavior" />
+    <Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="enable rendering" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Check Processed Value}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Enable Rendering_1</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Check Processed Value" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+      <dyn:ConditionValue>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.01</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="disable rendering" dyn:Condition="{Ref ./Drawer/BehaviorCollection:Behaviors/Behavior:Check Processed Value_1}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Drawer/BehaviorCollection:Behaviors/Behavior:Enable Rendering_2</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Check Processed Value_1" dyn:ConditionOperator="LowerThan" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+      <dyn:ConditionValue>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.01</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="Enable Rendering_1" dyn:TargetNode="{Ref ./Drawer}" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+    <Behavior Name="Enable Rendering_2" dyn:TargetNode="{Ref ./Drawer}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="NightModeStartTime">
+  <Camera2D RenderTargetName="../../../03.Layer3" Viewport="0;0;-1;400" SequenceNumber="10150" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Position="-12;0" Scale="1.010144;1" Name="Camera" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="OverlayProgramTransparentPopup" CompositeName="/Controls/UI/Overlay/OverlayProgramTransparentPopup">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:ShowCancelButton="{Boolean False}" dyn:ShowOKButton="{Boolean False}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Children">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="PopupTitle">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Position="230;29" Scale="1;1" Name="Title" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/TITLE_POPUP_Small" Text="TextId:SETTINGS_MODES_NIGHT_TITLE">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;10;0;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text="|" Name="Splitter">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 8;10;8;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Name="SubTitle" Text="TextId:PLUS_MENU_START-END_START-TIME">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;10;0;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+        </Group2D>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Picker" Name="HourPicker">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1080}" dyn:ItemSize="{Vector2 120;80}" dyn:BindableProperty="CurrentValue@/Settings/Modes/NightMode/StartTime/HourPicker/Value;Maximum@/Settings/Modes/NightMode/StartTime/HourPicker/MaximumValue">
+                <dyn:CurrentValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>23</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 0;0;30;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D Name="Colon">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 10;-1}" dyn:Margin="{MarginI -5;0;-5;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Text=":" Name="Text">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+            </TextNode2D>
+          </Group2D>
+          <CompositeNode2D CompositeName="/Controls/Picker" Name="MinutePicker">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1005}" dyn:ItemSize="{Vector2 120;80}" dyn:BindableProperty="CurrentValue@/Settings/Modes/NightMode/StartTime/MinutePicker/Value">
+                <dyn:CurrentValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>59</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>1</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 30;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Picker" Name="AmPmPicker">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/Modes/NightMode/StartTime/AmPmPicker/Value" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1006}" dyn:ItemSize="{Vector2 120;80}">
+                <dyn:CurrentValue>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>1</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>1</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 50;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Settings/Modes/NightMode/StartTime/AmPmPicker/Visible" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D Name="DockLayout" IsRenderingEnabled="True">
+          <Group2D.Layout>
+            <DockPanelLayout Name="DockPanel" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;30;15}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="No">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color Red}" dyn:Label="TextId:BUTTON_CANCEL" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/Modes/NightMode/StartTime/Cancel/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NightModeStartTime/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:DockLayout/CompositeNode2D:No/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="Yes">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/PopUps/ConfirmButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/ConfirmButton/Enabled" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:IconColor="{Color Green}" dyn:Label="TextId:BUTTON_OK" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockLeft" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/Modes/NightMode/StartTime/Confirm/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./NightModeStartTime/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:DockLayout/CompositeNode2D:Yes/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

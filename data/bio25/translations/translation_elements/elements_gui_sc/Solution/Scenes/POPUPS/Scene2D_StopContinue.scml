@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="StopContinue">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="270;0;740;-1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="17000" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="SmallPopUpFrame" CompositeName="/Controls/PopUps/SmallPopUpFrame" IsLocked="False">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Name="TextNode" Style="/Resources/Fonts/BaseRegular" IsTextLayoutingEnabled="True" WordWrap="True">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchTitleText">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:POP_FOOD-PROBE_CONNECT_TITLE</String>
+                  <String>TextId:POP_SABBATH-INTERRUPT_TITLE</String>
+                  <String>TextId:POP_DESCALE-INTERRUPT_TITLE</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D Name="DockLayout">
+          <Group2D.Layout>
+            <DockPanelLayout Name="DockPanel" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockBottom" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="StopButton" CompositeName="/Controls/Button/HighlightableButton">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color GreyLight}" dyn:BindableProperty_4="Variant@/PopUps/StopButton/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 130;0}" dyn:Margin="{MarginI 10;0;10;0}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Text="TextId:BUTTON_STOP" Name="TextNode" Style="/Resources/Fonts/BaseRegular">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Black}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+            </Anchor2D>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowStop" dyn:Visible="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideStop" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./StopContinue/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:DockLayout/CompositeNode2D:StopButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:DedicatedBehavior="{Ref ./StopContinue/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:DockLayout/CompositeNode2D:StopButton/BehaviorCollection:Behaviors/Behavior:Value}" dyn:EventDispatchStrategy="DedicatedBehavior">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PopUps/StopButton/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <CompositeNode2D Name="ContinueButton" CompositeName="/Controls/Button/HighlightableButton">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color GreyLight}" dyn:BindableProperty_4="Variant@/PopUps/ContinueButton/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 130;0}" dyn:Margin="{MarginI 10;0;10;0}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Text="TextId:BUTTON_CONTINUE" Name="TextNode" Style="/Resources/Fonts/BaseRegular">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Black}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+            </Anchor2D>
+            <CompositeNode2D.Behaviors>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./StopContinue/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:DockLayout/CompositeNode2D:ContinueButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./StopContinue/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:DockLayout/CompositeNode2D:ContinueButton/BehaviorCollection:Behaviors/Behavior:Value}">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PopUps/ContinueButton/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Group2D>
+        <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" Name="Info" TextAlignment="Center" WordWrap="True">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 20;10;20;15}" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchInfoText">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:POP_FOOD-PROBE_CONNECT_DESC</String>
+                  <String>TextId:POP_SABBATH-INTERRUPT_DESC</String>
+                  <String>TextId:POP_DESCALE-INTERRUPT_DESC</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Variant" dyn:BindableProperty="Variant@/PopUps/Layer3/Variant">
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./StopContinue/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:SwitchTitleText</Ref>
+          <Ref>./StopContinue/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/TextNode2D:Info/BehaviorCollection:Behaviors/Behavior:SwitchInfoText</Ref>
+          <Ref>./StopContinue/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./StopContinue/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./StopContinue/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:DockLayout/CompositeNode2D:StopButton/BehaviorCollection:Behaviors/Behavior:HideStop</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./StopContinue/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:DockLayout/CompositeNode2D:StopButton/BehaviorCollection:Behaviors/Behavior:ShowStop</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>2</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

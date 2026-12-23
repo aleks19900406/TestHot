@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="On_Off_Info_Scene">
+  <Group2D Position="0;30" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;106}" dyn:Margin="{MarginI 0;20;0;0}" dyn:VerticalAlignment="VTop" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="InfoButton" CompositeName="/Controls/ButtonControls/Button_margin_IconText" SymbolicName="BUTTON_SETTINGS_INFO">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Icon="{Ref /Resources/Bitmaps/ProgramScreen/Icon_infoBmp}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:Identifier="{Ref ./On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton}" dyn:IdentifierClick="{Ref ./On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 60;46}" dyn:Margin="{MarginI 27;12;-27;-16}" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton/BehaviorCollection:Behaviors/Behavior:Check Key Input}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./On_Off_Info_Scene/Group2D:OverlayLayout/CompositeNode2D:InfoButton/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:KeyConditionBehavior" Name="Check Key Input" dyn:KeyCode="Key_OEM7" />
+        <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D Name="List_custom" CompositeName="/Controls/ListControls/List_custom">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;105}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ListContentGroupAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <CompositeNode2D Name="On" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/SettingsBindingSource/OnOff" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" dyn:OptionText="TextId:ON_LOWERCASE">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="Off" CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:OFF_LOWERCASE" dyn:BottomLineVisibility="{Boolean False}" dyn:BindableProperty_5="Variant@/SettingsBindingSource/OnOff" dyn:ShowEcoIcon="{Boolean False}" dyn:BindableProperty_2="EnableRendering@/SettingsBindingSource/Off_Leaf">
+              <dyn:CenterText>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CenterText>
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>0</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>0</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 532;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Anchor2D>
+    </CompositeNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./On_Off_Info_Scene/Group2D:OverlayLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

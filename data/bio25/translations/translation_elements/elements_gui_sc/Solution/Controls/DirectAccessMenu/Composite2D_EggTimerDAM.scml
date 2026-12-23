@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="EggTimerDAM">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 130;40}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="TouchRegion">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 1;1;1;0}" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="Representation">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Position="0;0" Name="SettingsKey" IsRenderingEnabled="True">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_EggtimerBmp}" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color Disabled}" />
+        </RenderNode2D.Behaviors>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D Name="DurationDisplay">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Position="0;0" Name="SettingsKey" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_EggtimerBmp}" TemplateName="/#Config/Behavior:SetImageBehavior" />
+            <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/Group2D:DurationDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+            <Behavior Name="SetPressedColor" dyn:Color="{Color White}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/Group2D:DurationDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+            <Behavior Name="NormalColor" dyn:Color="{Color 1;1;1;1}" TemplateName="/#Config/Behavior:PropertyProviderBehavior" />
+          </RenderNode2D.Behaviors>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <CompositeNode2D IsRenderingEnabled="True" Name="DurationDisplay" CompositeName="../EggTimers/DurationDisplay">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Timers/DAM_Display/Value" dyn:RenderIcon="{Boolean False}" dyn:HStyle="{Ref /Resources/Fonts/UNIT_Small}" dyn:MStyle="{Ref /Resources/Fonts/UNIT_Small}" dyn:SStyle="{Ref /Resources/Fonts/UNIT_Small}" dyn:FormatMargin="{MarginI 0;15;0;0}" dyn:FStyle="{Ref /Resources/Fonts/UNIT_XXSmall}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VCenter" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D Name="EndTimeDisplay">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Position="0;0" IsRenderingEnabled="True" Name="SettingsKey">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_EggtimerBmp}" />
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColor" dyn:Color="{Color 1;1;1;1}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D IsRenderingEnabled="True" Name="DurationDisplay">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Scale="0.6;0.6" IsRenderingEnabled="True" Name="DurationIcon">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MaximumSize="{Vector2 68;-1}" dyn:Margin="{MarginI 0;0;10;0}" dyn:Collapsible="{Boolean True}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DurationBmp}" dyn:Color="{Color GreyMiddle}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D IsRenderingEnabled="True" Name="HourMinuteLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;67}" dyn:MaximumSize="{Vector2 123;-1}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" IsRenderingEnabled="True" Name="Hours">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowHours" dyn:Visible="{Boolean True}" />
+                  <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideHours" dyn:Visible="{Boolean False}" />
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Hours" dyn:Text="%02d:" dyn:Style="{Ref /Resources/Fonts/UNIT_Small}" dyn:Alignment="Right" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Position="78;0" Name="Minutes">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Minutes" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/UNIT_Small}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Timers/DAM_Display/Value">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/Group2D:DurationDisplay/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>600</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time" dyn:MinutesProcessValueBehavior="{Ref ./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/Group2D:DurationDisplay/Group2D:StackLayout/Group2D:HourMinuteLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Minutes}" dyn:HoursProcessValueBehavior="{Ref ./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/Group2D:EndTimeDisplay/Group2D:DurationDisplay/Group2D:StackLayout/Group2D:HourMinuteLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Hours}" />
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/DirectAccessMenu/EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/Group2D:DurationDisplay" Position="0;0" Name="DurationDisplayLayout" dyn:TopSCObjectProp="{Ref /Controls/DirectAccessMenu/EggTimerDAM/Group2D:EggTimer/Group2D:OverlayLayout/Group2D:EndTimeDisplay/Group2D:DurationDisplay}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DisplayMode" dyn:BindableProperty="Variant@/Timers/DAM_Display/Type" dyn:AcceptValueEvent="{Boolean False}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>0</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 3.00}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:InputMin>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="UInt8" />
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMin>
+          <dyn:InputMax>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>2</Byte>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMax>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./EggTimerDAM/BehaviorCollection:Behaviors/Behavior:IsPressed}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./EggTimerDAM/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="IsPressed">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color White}" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnRelease" dyn:Condition="{Ref ./EggTimerDAM/BehaviorCollection:Behaviors/Behavior:IsReleased}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./EggTimerDAM/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="IsReleased">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color Disabled}" dyn:PropertyProvider="{Ref ./EggTimerDAM/Group2D:OverlayLayout/Group2D:Representation/RenderNode2D:SettingsKey/BehaviorCollection:Behaviors/Behavior:NormalColor}" />
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean True}" />
+  </Composite2D.Behaviors>
+</Composite2D>

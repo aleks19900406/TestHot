@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SetEggTimer">
+  <Camera2D RenderTargetName="../03.Layer3" Viewport="210;0;1070;-1" IsColorClearEnabled="False" SequenceNumber="10108" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D IsRenderingEnabled="True" Name="ProgramSettingsFrame">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="0;15" Name="OverlayDialog">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 1055;370}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Fill">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_PopUp_FillBmp}" dyn:Color="{Color 0;0;0;0.5}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <RenderNode2D Name="Border">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_PopUp_BorderBmp}" dyn:Color="{Color GreyDark}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Name="Title">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 25;10;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TODO: SCREEN NOT IN THE FLOW" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D RenderOrderRank="127" Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;370}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/NavigationButton" Position="57;247" Name="CancelButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_3="Variant@/PopUps/RejectButton/Clicked" dyn:NormalColor="{Color Red}" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:ButtonName="CANCEL" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 35;0;1104;0}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D Name="Content">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D IsRenderingEnabled="True" Name="ValueDisplay">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 350;-1}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Value">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D IsRenderingEnabled="False" Name="Text">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 30;-1}" dyn:Collapsible="{Boolean True}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/Vera25" Text="" Renderer="Glyph" IsTextLayoutingEnabled="False" IsRenderingEnabled="False" Name="TextNode">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0;0;0;1}" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="" dyn:Alignment="Auto" dyn:Multiline="{Boolean False}" dyn:WordWrap="{Boolean True}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="Char4">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char4" dyn:Text="%s" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text="0" Name="PlaceholderValue" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                  </TextNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="RenderTextNodes4">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char4/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                  </Group2D.Behaviors>
+                </Group2D>
+                <Group2D Name="Char3">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char3" dyn:Text="%s" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text="0" Name="PlaceholderValue" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                  </TextNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="RenderTextNodes3">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char3/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                      <dyn:Variant>
+                        <Variant TypeName="Float">
+                          <Variant.Value>
+                            <Float>2.00</Float>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Variant>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                  </Group2D.Behaviors>
+                </Group2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text=":" Name="Colon">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;-15;0;0}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <Group2D Name="Char2">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char2" dyn:Text="%s" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text="0" Name="PlaceholderValue" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                  </TextNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="RenderTextNodes2">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char2/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                  </Group2D.Behaviors>
+                </Group2D>
+                <Group2D Name="Char1">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char1" dyn:Text="%s" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text="0" Name="PlaceholderValue" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                  </TextNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="RenderTextNodes1">
+                      <dyn:Receivers>
+                        <Ref-Array>
+                          <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char1/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                        </Ref-Array>
+                      </dyn:Receivers>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                  </Group2D.Behaviors>
+                </Group2D>
+              </Group2D>
+              <Group2D Name="UnitOverlay">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 10;0;0;0}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/UNIT_XLarge" Text="" Name="Unit">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Size="{Vector2 60;-1}" dyn:MinimumSize="{Vector2 0;10}" dyn:Margin="{MarginI 0;12;0;0}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ActionsOnDurationFormatBehavior" Name="Actions On Duration Format" dyn:DurationFormat="HM">
+                      <dyn:HmActions>
+                        <Ref-Array>
+                          <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:UnitOverlay/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:SetHm</Ref>
+                        </Ref-Array>
+                      </dyn:HmActions>
+                      <dyn:MsActions>
+                        <Ref-Array>
+                          <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:UnitOverlay/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:SetMs</Ref>
+                        </Ref-Array>
+                      </dyn:MsActions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" />
+                    <Behavior TemplateName="/#Config/Behavior:TextActionBehavior" Name="SetHm" dyn:Text="TextId:UNIT_HOUR_MINUTE" />
+                    <Behavior TemplateName="/#Config/Behavior:TextActionBehavior" Name="SetMs" dyn:Text="TextId:UNIT_MINUTE_SECOND" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <Group2D Name="OverlayLayout_1">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                </Group2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderUnit" dyn:OperationMode="SingleNode" />
+                </Group2D.Behaviors>
+              </Group2D>
+            </Group2D>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI -6;0;0;0}" dyn:Collapsible="{Boolean True}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="Range">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="MinLayouter">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 150;-1}" />
+                  </Group2D.LayoutProperties>
+                  <Group2D Name="Min">
+                    <Group2D.Layout>
+                      <StackLayout Arrangement="Horizontal" Name="Stack" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" />
+                    </Group2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Hours">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                      <TextNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatHours" dyn:Text="%02d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                      </TextNode2D.Behaviors>
+                    </TextNode2D>
+                    <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Minutes">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                      <TextNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMinutes" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                      </TextNode2D.Behaviors>
+                    </TextNode2D>
+                    <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Seconds">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                      <TextNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatSeconds" dyn:Text=":%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                      </TextNode2D.Behaviors>
+                    </TextNode2D>
+                    <Group2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Min" dyn:IsDuration="{Boolean True}" dyn:SecondsProcessValueBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" dyn:MinutesProcessValueBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:HoursProcessValueBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" dyn:TimeZoneCorrection="{Boolean False}" dyn:DurationFormat="HM" dyn:SecondsNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Seconds}" dyn:HoursNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Hours}" />
+                    </Group2D.Behaviors>
+                  </Group2D>
+                </Group2D>
+                <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="-" Name="-">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <Group2D Name="MaxLayouter">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 150;-1}" />
+                  </Group2D.LayoutProperties>
+                  <Group2D Name="Max">
+                    <Group2D.Layout>
+                      <StackLayout Arrangement="Horizontal" Name="Stack" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+                    </Group2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Hours">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                      <TextNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatHours" dyn:Text="%d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                      </TextNode2D.Behaviors>
+                    </TextNode2D>
+                    <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Minutes">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                      <TextNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMinutes" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                      </TextNode2D.Behaviors>
+                    </TextNode2D>
+                    <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Seconds">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                      <TextNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatSeconds" dyn:Text=":%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                      </TextNode2D.Behaviors>
+                    </TextNode2D>
+                    <Group2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Max" dyn:IsDuration="{Boolean True}" dyn:SecondsProcessValueBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" dyn:MinutesProcessValueBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:HoursProcessValueBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" dyn:DurationFormat="HM" dyn:SecondsNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Seconds}" dyn:HoursNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Hours}" />
+                      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/BehaviorCollection:Behaviors/Behavior:Max</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:Variant>
+                          <Variant TypeName="Float">
+                            <Variant.Value>
+                              <Float>86,340.00</Float>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Variant>
+                      </Behavior>
+                    </Group2D.Behaviors>
+                  </Group2D>
+                </Group2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="RangeColor" dyn:Color="{Color GreyLight}" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Type" dyn:BindableProperty="Variant@/Timers/TimersKeyboard/Type">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:RenderRange</Ref>
+                      <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:UnitOverlay/BehaviorCollection:Behaviors/Behavior:RenderUnit</Ref>
+                      <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="UInt8">
+                      <Variant.Value>
+                        <Byte>1</Byte>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderRange" dyn:OperationMode="SingleNode" />
+                <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text" dyn:TargetNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/TextNode2D:Title}">
+                  <dyn:Texts>
+                    <String-Array>
+                      <String>TextId:SET_KITCHEN-TIMER_DURATION</String>
+                      <String>TextId:SET_KITCHEN-TIMER_TIME</String>
+                      <String>TextId:SET_KITCHEN-TIMER_DURATION</String>
+                    </String-Array>
+                  </dyn:Texts>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnFocused" dyn:Condition="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:CheckIfFocused}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:ActivateKeyboard</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="CheckIfFocused" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="ActivateKeyboard" dyn:Action="Open" dyn:KeyboardNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:OverlayLayout/CompositeNode2D:NumericKeyboard}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:EditTextBehavior" Name="Edit Text" dyn:BindableProperty="InputText@/Timers/TimersKeyboard/Value" dyn:TextNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:Text/TextNode2D:TextNode}" dyn:SetValueOnEnter="{Boolean True}" dyn:SetValueOnEachChange="{Boolean True}" dyn:JustDigits="{Boolean True}" dyn:AllowLeadingZeros="{Boolean False}" dyn:InputText="" dyn:MaxTextLength="{UInt16 4}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:OnAcceptSetTime</Ref>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:OnAcceptDuration</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:OnChangeReceivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Dispatch String Characters</Ref>
+                  </Ref-Array>
+                </dyn:OnChangeReceivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:DispatchStringCharactersBehavior" Name="Dispatch String Characters" dyn:Reverse="{Boolean True}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char1</Ref>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char2</Ref>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char3</Ref>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char4</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char4">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char4/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char4</Ref>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:OnChar4Change</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="String" />
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnChar4Change" dyn:Condition="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                <dyn:TrueActions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Send Value As Event_6</Ref>
+                  </Ref-Array>
+                </dyn:TrueActions>
+                <dyn:FalseActions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Send Value As Event_7</Ref>
+                  </Ref-Array>
+                </dyn:FalseActions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEmpty" dyn:ConditionOperator="Equal">
+                <dyn:ConditionValue>
+                  <Variant TypeName="String" />
+                </dyn:ConditionValue>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="DisableOkButton" dyn:TargetNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/CompositeNode2D:OkButton}" dyn:State="Enabled" />
+              <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="EnableOkButton" dyn:TargetNode="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/CompositeNode2D:OkButton}" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char1">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char1/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char1</Ref>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:OnChar1Change</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="String" />
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char2">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char2/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char2</Ref>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:OnChar2Change</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="String" />
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char3">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char3/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char3</Ref>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="String" />
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value">
+                <dyn:InputMin>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="String" />
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMin>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnChar1Change" dyn:Condition="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                <dyn:TrueActions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  </Ref-Array>
+                </dyn:TrueActions>
+                <dyn:FalseActions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Send Value As Event_1</Ref>
+                  </Ref-Array>
+                </dyn:FalseActions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char1/BehaviorCollection:Behaviors/Behavior:RenderTextNodes1}">
+                <dyn:Value>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>2.00</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_1" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char1/BehaviorCollection:Behaviors/Behavior:RenderTextNodes1}">
+                <dyn:Value>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>1.00</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnChar2Change" dyn:Condition="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                <dyn:TrueActions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Send Value As Event_2</Ref>
+                  </Ref-Array>
+                </dyn:TrueActions>
+                <dyn:FalseActions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Send Value As Event_3</Ref>
+                  </Ref-Array>
+                </dyn:FalseActions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_2" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char2/BehaviorCollection:Behaviors/Behavior:RenderTextNodes2}">
+                <dyn:Value>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>2.00</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_3" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char2/BehaviorCollection:Behaviors/Behavior:RenderTextNodes2}">
+                <dyn:Value>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>1.00</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                <dyn:TrueActions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Send Value As Event_4</Ref>
+                  </Ref-Array>
+                </dyn:TrueActions>
+                <dyn:FalseActions>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Send Value As Event_5</Ref>
+                  </Ref-Array>
+                </dyn:FalseActions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_4" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char3/BehaviorCollection:Behaviors/Behavior:RenderTextNodes3}">
+                <dyn:Value>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>2.00</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_5" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char3/BehaviorCollection:Behaviors/Behavior:RenderTextNodes3}">
+                <dyn:Value>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>1.00</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_6" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char4/BehaviorCollection:Behaviors/Behavior:RenderTextNodes4}">
+                <dyn:Value>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>2.00</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_7" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char4/BehaviorCollection:Behaviors/Behavior:RenderTextNodes4}">
+                <dyn:Value>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>1.00</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:DigitsToTimeBehavior" Name="Digits To Time" />
+              <Behavior TemplateName="/#Config/Behavior:FilterProcessValueBehavior" Name="OnAcceptSetTime" dyn:Condition="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:IsSetTime}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:Digits To Time</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:FilterProcessValueBehavior" Name="OnAcceptDuration" dyn:Condition="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:IsDuration}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/BehaviorCollection:Behaviors/Behavior:DurationValue</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 350;-1}" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Keyboard/NumericKeyboard" Name="NumericKeyboard">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;22;0;0}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DurationValue" dyn:BindableProperty="Variant@/Timers/TimersKeyboard/OutputValue" dyn:AcceptValueEvent="{Boolean False}">
+              <dyn:Variant>
+                <Variant TypeName="UInt32" />
+              </dyn:Variant>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="OkButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Enabled@/Timers/TimersKeyboard/CanConfirm" dyn:BindableProperty_3="Variant@/PopUps/ConfirmButton/Clicked" dyn:Enabled="{Boolean False}" dyn:NormalColor="{Color Green}" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:ButtonName="TextId:BUTTON_OK" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;35;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:ConfirmInputValue</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:KeyEventActionBehavior" Name="ConfirmInputValue" dyn:TargetBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Edit Text}" dyn:KeyCode="Key_Enter" />
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsSetTime" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Type}">
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>2</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:DigitsToTimeBehavior" Name="Digits To Time" dyn:Format="HM" dyn:NeutralizeTimezone="{Boolean True}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/BehaviorCollection:Behaviors/Behavior:DurationValue</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsDuration" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Type}">
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </Behavior>
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/EGG_TIMERS/SetEggTimer/Group2D:ProgramSettingsFrame" Position="0;0" Name="ProgramSettingsFrameLayout" dyn:TopSCObjectProp="{Ref /Scenes/EGG_TIMERS/SetEggTimer/Group2D:ProgramSettingsFrame}" />
+    </Group2D.EditorLayouts>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior Name="Actions On Transition" TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior">
+      <dyn:OnActivateActions>
+        <Ref-Array>
+          <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+          <Ref>./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:DisableOkButton</Ref>
+        </Ref-Array>
+      </dyn:OnActivateActions>
+      <dyn:OnDeactivateActions>
+        <Ref-Array>
+          <Ref>./SetEggTimer/BehaviorCollection:Behaviors/Behavior:SetEmptyPin</Ref>
+        </Ref-Array>
+      </dyn:OnDeactivateActions>
+    </Behavior>
+    <Behavior Name="SetEmptyPin" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetEggTimer/Group2D:ProgramSettingsFrame/Group2D:OverlayDialog/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Edit Text}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+      <dyn:Value>
+        <Variant TypeName="String">
+          <Variant.Value>
+            <String>0000</String>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

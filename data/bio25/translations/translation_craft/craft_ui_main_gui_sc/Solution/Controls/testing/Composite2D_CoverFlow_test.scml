@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="CoverFlow_test" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/CoverFlowIcon.png">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="StackLayout_Covers">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+    </Group2D.LayoutProperties>
+    <Group2D.Behaviors>
+      <Behavior Name="Zoom Effect" dyn:AlphaFactors="{Vector2 0;1}" dyn:ZoomFactors="{Vector2 0;1}" TemplateName="//ConstructionKit/#Config/Behavior:ZoomProcessValueBehavior" dyn:ZoomDistribution="{Float 3.00}" />
+      <Behavior Name="Value" dyn:AcceptValueEvent="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ValueBehavior">
+        <dyn:Minimum>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant>
+                <Variant.Value>
+                  <Float>0.00</Float>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:Minimum>
+        <dyn:Maximum>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant>
+                <Variant.Value>
+                  <Float>11.00</Float>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:Maximum>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>9.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior Name="Map Value normalized" dyn:ValueForRange="{Ref ./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Value}" TemplateName="//ConstructionKit/#Config/Behavior:NormalizedMapProcessValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Zoom Effect</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior Name="InterpolateValue" dyn:UnitsPerSecond="{Float 350.00}" dyn:FilterTimeConstant="{Float 100.00}" TemplateName="//ConstructionKit/#Config/Behavior:InterpolateProcessValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Map Value normalized</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior Name="Set Layout" dyn:Layout="Stack" TemplateName="//ConstructionKit/#Config/Behavior:SetLayoutBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="MarginsAndImages" Node="./CoverFlow_test/Group2D:StackLayout_Covers" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Set Layout" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Zoom Effect" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Value" Description="Value of the CoverFlow" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Minimum" Name="Minimum" Description="Minimum value of the CoverFlow" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Maximum" Name="Maximum" Description="Maximum value of the CoverFlow" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Minimum" Name="ZoomMinimum" Description="Zoom effect minimum value" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Maximum" Name="ZoomMaximum" Description="Zoom effect maximum value" />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Swipe Gesture Left" SourceProperty="Direction" Name="IncreaseSwipeDirection" Description="The direction of the swipe to increase value." />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Swipe Gesture Right" SourceProperty="Direction" Name="DecreaseSwipeDirection" Description="The direction of the swipe to decrease value." />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Set Layout" SourceProperty="StackArrangement" Name="Orientation" Description="Selects arrangement for cover flow." />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set." />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Send Change Value On Receiving Process Value Event" SourceProperty="TargetNode" Name="ForwardPage_to" Description="The target node to which the events are routed from the source node. If this property is not set, the event will be routed to the node of the behavior." />
+    <CompositePropertyDefinition SourceItem="./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:Zoom Effect" SourceProperty="ZoomDistribution" Name="ZoomDistribution" Description="Distribution of Zoom/Alpha to each side of the selection" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" />
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ValueBehavior" Name="Value" dyn:AcceptValueEvent="{Boolean True}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./CoverFlow_test/Group2D:StackLayout_Covers/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+          <Ref>./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>2.00</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant>
+              <Variant.Value>
+                <Float>9.00</Float>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:AlignmentBehavior" Name="Provide Alignment" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VStretch" />
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler Swipe Left" dyn:Condition="{Ref ./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Swipe Gesture Left}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Increase Value</Ref>
+          <Ref>./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SwipeConditionBehavior" Name="Swipe Gesture Left">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Begin</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+      <dyn:Direction>
+        <Optional IsSet="True" />
+      </dyn:Direction>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" Name="Increase Value" dyn:ChangeValue="Relative">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Event Handler Swipe Right" dyn:Condition="{Ref ./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Swipe Gesture Right}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Decrease Value</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:SwipeConditionBehavior" Name="Swipe Gesture Right">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Begin</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+      <dyn:Direction>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Right</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Direction>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" Name="Decrease Value" dyn:ChangeValue="Relative">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>-1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" />
+    <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:Operation="Subtraction">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./CoverFlow_test/BehaviorCollection:Behaviors/Behavior:Send Change Value On Receiving Process Value Event</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Operand>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>3.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Operand>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SendChangeValueOnProcessValueEventBehavior" Name="Send Change Value On Receiving Process Value Event" />
+    <Behavior TemplateName="/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="InvokeKey" />
+  </Composite2D.Behaviors>
+</Composite2D>

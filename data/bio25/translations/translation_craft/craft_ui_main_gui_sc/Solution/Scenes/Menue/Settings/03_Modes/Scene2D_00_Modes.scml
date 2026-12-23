@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="64" VerticalGuidelines="381;17" Name="00_Modes">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" ClearColor="Transparent" SequenceNumber="3000" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="menueSceneConteiner">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsRenderingEnabled="True" Name="transparentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.141176477;0.141176477;0.149019614;0}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Handle Control State" dyn:Focusable="{Boolean False}" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+        <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 0;23;0;0}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D IsRenderingEnabled="False" Name="Background">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 333333}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D IsRenderingEnabled="True" Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="ECO" CompositeName="/Controls/ButtonControls/Button_margin_Toggle_SettingsModes" SymbolicName="BUTTON_SETTINGS_MODES_ECO">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ButtonMargin="{MarginI 0;0;0;0}" dyn:BackgroundColorEnabled="{Color 0.2;0.2;0.2;0}" dyn:ModeText="TextId:SETTINGS_MODES_ECO-MODE_TITLE" dyn:ModeIcon="{Ref /Resources/Bitmaps/ICONS/MEDIUM/Icon_SettingsMenu_ECOmodeBmp}" dyn:ModeIconColor="{Color Lime}" dyn:BindableProperty_5="Variant@/SettingsBindingSource/EcoMode">
+              <dyn:EnabledStatus>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:EnabledStatus>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_Toggle_SettingsModes" Name="SABBATH" SymbolicName="BUTTON_SETTINGS_MODES_SABBATH">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ModeIcon="{Ref /Resources/Bitmaps/ICONS/MEDIUM/Icon_SettingsMenu_SABBATHmodeBmp}" dyn:ButtonMargin="{MarginI 0;0;0;0}" dyn:BackgroundColorEnabled="{Color 0.2;0.2;0.2;0}" dyn:ModeIconColor="{Color Accent_Ambar}" dyn:ModeText="TextId:SETTINGS_MODES_SABBATH-MODE_TITLE" dyn:BindableProperty_5="Variant@/SettingsBindingSource/SabbathMode/IsOn">
+              <dyn:EnabledStatus>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:EnabledStatus>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 8;0;0;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/SettingsBindingSource/SabbathMode/Available" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_Toggle_SettingsModes" Name="NIGHT" SymbolicName="BUTTON_SETTINGS_MODES_NIGHT">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ModeIcon="{Ref /Resources/Bitmaps/ICONS/MEDIUM/Icon_SettingsMenu_NIGHTmodeBmp}" dyn:ButtonMargin="{MarginI 0;0;0;0}" dyn:BackgroundColorEnabled="{Color 0.2;0.2;0.2;0}" dyn:ModeIconColor="{Color 1;0.9764706;0.333333343;1}" dyn:ModeText="TextId:SETTINGS_MODES_NIGHT-MODE_TITLE" dyn:BindableProperty_5="Variant@/SettingsBindingSource/NightMode">
+              <dyn:EnabledStatus>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:EnabledStatus>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 8;0;0;0}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_Toggle_SettingsModes" Name="SHOP" SymbolicName="BUTTON_SETTINGS_MODES_SHOP">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ModeIcon="{Ref /Resources/Bitmaps/ICONS/MEDIUM/Icon_SettingsMenu_SHOPmodeBmp}" dyn:ButtonMargin="{MarginI 0;0;0;0}" dyn:BackgroundColorEnabled="{Color 0.2;0.2;0.2;0}" dyn:ModeText="TextId:SETTINGS_MODES_SHOP-MODE_TITLE" dyn:ModeIconColor="{Color D9D9D9}" dyn:BindableProperty_5="Variant@/SettingsBindingSource/DemoMode">
+              <dyn:EnabledStatus>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:EnabledStatus>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 8;0;0;0}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="Start Timer" dyn:Delay="{UInt32 6000}" />
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./00_Modes/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On Value" dyn:Condition="{Ref ./00_Modes/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./00_Modes/BehaviorCollection:Behaviors/Behavior:Start Timer</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" />
+  </Scene2D.Behaviors>
+</Scene2D>

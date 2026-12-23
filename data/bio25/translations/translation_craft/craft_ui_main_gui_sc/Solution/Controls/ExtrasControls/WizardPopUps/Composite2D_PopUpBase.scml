@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="PopUpBase">
+  <RenderNode2D Name="BoxImage">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_box_smallBmp}" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./PopUpBase" Name="Anchor" />
+  </Composite2D.Anchors>
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+</Composite2D>

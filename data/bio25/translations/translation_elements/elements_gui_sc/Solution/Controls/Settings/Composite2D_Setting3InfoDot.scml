@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="Setting3InfoDot">
+  <Group2D Position="0;0" Name="overlay">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSansRegular35" Text="." Name="Dot">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;-16;0;0}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0.5843;0.5843;0.5843;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+    </TextNode2D>
+    <TextNode2D IsTextLayoutingEnabled="True" Name="Text" Style="/Resources/Fonts/INFO_Medium" Text="123" WordWrap="True" TextAlignment="Left">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 10;0;20;0}" dyn:MaximumSize="{Vector2 350;-1}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Title text" dyn:Text="123" dyn:Style="{Ref /Resources/Fonts/INFO_Medium}" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" TemplateName="/#Config/Behavior:TextBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Setting3InfoDot/Group2D:overlay/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Title text" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="BodyText" Description="The Text that will be set to the Text Node." SourceItem="./Setting3InfoDot/Group2D:overlay/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Title text" />
+  </Composite2D.CompositeProperties>
+</Composite2D>

@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="Picker">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;-1}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Inactive">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="BindableButton" CompositeName="../../BindableButton">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Enabled="{Boolean True}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="Content">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <RenderNode2D Name="InactiveIcon">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_AddMoistBmp}" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/PLUS_MENU_FUNCTIONS_70x70/Icon_PlusMenu_RestingBmp}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+        </Anchor2D>
+        <CompositeNode2D.Behaviors>
+          <Behavior Name="InactiveOpacity" TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D Name="Active">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="None" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Picker">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="../../PickerItems/1010_HM_Duration" Name="Setting">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="SettingOpacity" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D Name="Picker" CompositeName="../../Picker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1001}" dyn:ItemSize="{Vector2 130;80}" dyn:Enabled="{Boolean True}">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1800</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>3600</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>60</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior Name="EnablePikcer" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" dyn:UseForChildNodes="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+            <Behavior Name="DisablePicker" dyn:State="Enabled" dyn:UseForChildNodes="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="RenderPicker" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="Buttons">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;76}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Buttons">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="CancelRemove" CompositeName="./Button">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:EnabledColor="{Color Red}" dyn:DisabledColor="{Color RedDisabled}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="OverlayLayoutAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <RenderNode2D Scale="0.7;0.7" Name="Cancel">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Anchor2D>
+            <CompositeNode2D.Behaviors>
+              <Behavior Name="EnableCancelButton" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" dyn:UseForChildNodes="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+              <Behavior Name="DisableCancelButton" dyn:State="Enabled" dyn:UseForChildNodes="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <Group2D Name="Dynamic">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Name="Edit" CompositeName="./Button">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:EnabledColor="{Color GreyMiddle}" dyn:DisabledColor="{Color 0.407843143;0.407843143;0.407843143;0.5}">
+                  <dyn:Clicked>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Clicked>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;0;0;0}" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+              <Anchor2D Name="OverlayLayoutAnchor">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+                <RenderNode2D Scale="0.7;0.7" Name="Edit">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_EggTimer_EditBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+              </Anchor2D>
+              <CompositeNode2D.Behaviors>
+                <Behavior Name="EnableEditButton" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" dyn:UseForChildNodes="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+                <Behavior Name="DisableEditButton" dyn:State="Enabled" dyn:UseForChildNodes="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+            <CompositeNode2D Name="Confirm" CompositeName="./Button">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:EnabledColor="{Color Green}" dyn:DisabledColor="{Color GreenDisabled}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 80;0;0;0}" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+              <Anchor2D Name="OverlayLayoutAnchor">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+                <RenderNode2D Scale="0.7;0.7" Name="Confirm">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+              </Anchor2D>
+              <CompositeNode2D.Behaviors>
+                <Behavior Name="EnableConfirmButton" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" dyn:UseForChildNodes="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+                <Behavior Name="DisableConfirmButton" dyn:State="Enabled" dyn:UseForChildNodes="{Boolean True}" dyn:EventDispatchStrategy="Broadcast" TemplateName="/#Config/Behavior:SetControlStateActionBehavior" />
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+            <Group2D.Behaviors>
+              <Behavior Name="RenderButtons" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+              <Behavior Name="HideButtons" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="ShowButtons" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Editing" dyn:AcceptValueEvent="{Boolean False}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/BehaviorCollection:Behaviors/Behavior:RenderButtons</Ref>
+              <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/BehaviorCollection:Behaviors/Behavior:RenderPicker</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:InputMin>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Bool" />
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMin>
+          <dyn:InputMax>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMax>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Active" dyn:AcceptValueEvent="{Boolean False}" TemplateName="/#Config/Behavior:ValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Picker/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value" TemplateName="/#Config/Behavior:MapProcessValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Picker/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool" />
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+      </Behavior>
+      <Behavior Name="Render Child Nodes" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Active" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/BehaviorCollection:Behaviors/Behavior:Editing" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/CompositeNode2D:CancelRemove" SourceProperty="BindableProperty_3" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/CompositeNode2D:Edit" SourceProperty="BindableProperty_3" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/CompositeNode2D:Confirm" SourceProperty="BindableProperty_3" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Picker" SourceProperty="BindableProperty" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Inactive/CompositeNode2D:BindableButton" SourceProperty="BindableProperty" Name="BindableProperty_9" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/BehaviorCollection:Behaviors/Behavior:Visible" SourceProperty="BindableProperty" Name="BindableProperty_10" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="BindableProperty" Name="BindableProperty_11" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Setting" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Inactive/CompositeNode2D:BindableButton/Anchor2D:Content/RenderNode2D:InactiveIcon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Picker/BehaviorCollection:Behaviors/Behavior:Visible" SourceProperty="EnableRendering" Name="Visible" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Inactive/CompositeNode2D:BindableButton" SourceProperty="Clicked" Name="ActivateClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Active" SourceProperty="Variant" Name="Active" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Picker/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="Variant" Name="Enabled" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="Editable" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/CompositeNode2D:Edit" SourceProperty="Clicked" Name="EditClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/BehaviorCollection:Behaviors/Behavior:Editing" SourceProperty="Variant" Name="Editing" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/CompositeNode2D:Confirm" SourceProperty="Clicked" Name="ConfirmClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/CompositeNode2D:CancelRemove" SourceProperty="Clicked" Name="CancelRemoveClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Setting" SourceProperty="Time" Name="IdleValue" Description="Time to show on the clock" />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Picker" SourceProperty="CurrentValue" Name="CurrentValue" Description="Currently applied value." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Picker" SourceProperty="Minimum" Name="Minimum" Description="Minimal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Picker" SourceProperty="Maximum" Name="Maximum" Description="Maximal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Picker" SourceProperty="Step" Name="Step" Description="Value step." />
+    <CompositePropertyDefinition SourceItem="./Picker/Group2D:OverlayLayout/Group2D:Inactive/CompositeNode2D:BindableButton/Anchor2D:Content/RenderNode2D:InactiveIcon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="InactiveImage" Description="The image to set on the effect." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Visible" dyn:EnableRendering="{Boolean True}" />
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Enabled" dyn:AcceptValueEvent="{Boolean False}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Picker/BehaviorCollection:Behaviors/Behavior:EnableOrDisable</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetEnabledOpacity" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Picker/BehaviorCollection:Behaviors/Behavior:Opacity}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Opacity">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Inactive/CompositeNode2D:BindableButton/BehaviorCollection:Behaviors/Behavior:InactiveOpacity</Ref>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Setting/BehaviorCollection:Behaviors/Behavior:SettingOpacity</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetDisabledOpacity" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Picker/BehaviorCollection:Behaviors/Behavior:Opacity}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.70</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="EnableOrDisable" dyn:Condition="{Ref ./Picker/BehaviorCollection:Behaviors/Behavior:IsEnabledTrue}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Picker/BehaviorCollection:Behaviors/Behavior:EnablePikcer</Ref>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/CompositeNode2D:CancelRemove/BehaviorCollection:Behaviors/Behavior:EnableCancelButton</Ref>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/CompositeNode2D:Confirm/BehaviorCollection:Behaviors/Behavior:EnableConfirmButton</Ref>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/CompositeNode2D:Edit/BehaviorCollection:Behaviors/Behavior:EnableEditButton</Ref>
+          <Ref>./Picker/BehaviorCollection:Behaviors/Behavior:SetEnabledOpacity</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Picker/CompositeNode2D:Picker/BehaviorCollection:Behaviors/Behavior:DisablePicker</Ref>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/CompositeNode2D:CancelRemove/BehaviorCollection:Behaviors/Behavior:DisableCancelButton</Ref>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/CompositeNode2D:Confirm/BehaviorCollection:Behaviors/Behavior:DisableConfirmButton</Ref>
+          <Ref>./Picker/Group2D:OverlayLayout/Group2D:Active/Group2D:Buttons/Group2D:Buttons/Group2D:Dynamic/CompositeNode2D:Edit/BehaviorCollection:Behaviors/Behavior:DisableEditButton</Ref>
+          <Ref>./Picker/BehaviorCollection:Behaviors/Behavior:SetDisabledOpacity</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEnabledTrue" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

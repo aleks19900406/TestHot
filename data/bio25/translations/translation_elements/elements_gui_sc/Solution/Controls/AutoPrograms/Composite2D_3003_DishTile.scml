@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="3003_DishTile" CreateDefaultEventHandler="False">
+  <Group2D Name="Margin">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Button">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 4;4;4;4}" dyn:Size="{Vector2 310;100}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="SolidColorNode" IsRenderingEnabled="True">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask310x100Bmp}" dyn:Mask="{Ref /Resources/Dummies/BUTTONS/ButtonMask310x100Bmp}" dyn:Color="{Color Black}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <RenderNode2D Name="BackgroundPhoto" IsRenderingEnabled="True">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Mask="{Ref /Resources/Dummies/BUTTONS/ButtonMask310x100Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 1;1;1;0.45}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Dummies/AutoPrograms/AUTO_PROGRAM_Nxxx_PLACEHOLDER_E_TILEBmp}" dyn:BindableProperty="Image@/DishTileListEntry/Image" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D Name="Hover">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D IsRenderingEnabled="True" Name="HoverOverlay">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 1;1;1;1}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask310x100Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color White}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="SetAlpha" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:Hover/BehaviorCollection:Behaviors/Behavior:SetAlpha</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>0.01</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="ContentLayout">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="DockLayout">
+          <Group2D.Layout>
+            <DockPanelLayout Name="DockPanel" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 5;5;5;0}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsRenderingEnabled="True" Name="Favorite">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:DockSide="DockLeft" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/AUTO_PROGRAMS_BUTTON_ICONS_31x31/Icon_AutoPrograms_FavoriteBmp}" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsFavorite" dyn:BindableProperty="Variant@/DishTileListEntry/IsFavorite">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/RenderNode2D:Favorite/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 0.00}" dyn:OutputMax="{Float 1.00}" dyn:OutputType="UInt32Value">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/RenderNode2D:Favorite/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:InputMin>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="Bool" />
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMin>
+                <dyn:InputMax>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMax>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image">
+                <dyn:Images>
+                  <Ref-Array>
+                    <Ref>/Resources/Bitmaps/AUTO_PROGRAMS/AUTO_PROGRAMS_BUTTON_ICONS_31x31/Icon_AutoPrograms_NotFavoriteBmp</Ref>
+                    <Ref>/Resources/Bitmaps/AUTO_PROGRAMS/AUTO_PROGRAMS_BUTTON_ICONS_31x31/Icon_AutoPrograms_FavoriteBmp</Ref>
+                  </Ref-Array>
+                </dyn:Images>
+              </Behavior>
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Duration">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 2;-4;0;0}" dyn:DockSide="DockRight" dyn:HorizontalAlignment="HStretch" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/BaseRegular" Text="00" Name="Hours">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%02d" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <TextNode2D Style="/Resources/Fonts/BaseRegular" Text=":00" Name="Minutes">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text=":%02d" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <TextNode2D Style="/Resources/Fonts/BaseRegular" Name="Prefix">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 6;0;0;0}" dyn:VerticalAlignment="VStretch" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Prefix" dyn:Text="TextId:UNIT_HOUR_MINUTE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="DurationTime" dyn:BindableProperty="Variant@/DishTileListEntry/Duration">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+                    <Ref>./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:ShowOrHideBasedOnTheValue</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3600</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time" dyn:MinutesProcessValueBehavior="{Ref ./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/Group2D:Duration/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:HoursProcessValueBehavior="{Ref ./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/Group2D:Duration/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:TimeZoneCorrection="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ShowOrHideBasedOnTheValue" dyn:Condition="{Ref ./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:IsGreaterThanZero}">
+                <dyn:TrueActions>
+                  <Ref-Array>
+                    <Ref>./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:Show</Ref>
+                  </Ref-Array>
+                </dyn:TrueActions>
+                <dyn:FalseActions>
+                  <Ref-Array>
+                    <Ref>./3003_DishTile/Group2D:Margin/Group2D:Button/Group2D:ContentLayout/Group2D:DockLayout/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+                  </Ref-Array>
+                </dyn:FalseActions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsGreaterThanZero" dyn:ConditionOperator="GreaterThan">
+                <dyn:ConditionValue>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show" dyn:Visible="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <RenderNode2D Name="GrillplateBmp" IsRenderingEnabled="True">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 2;3;2;3}" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockRight" dyn:HorizontalAlignment="HStretch" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/Icons/Button-detail-icons/GrillplateBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Amber}" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/DishTileListEntry/UsesGrill" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Browning" IsRenderingEnabled="True">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 0;0;2;0}" dyn:DockSide="DockRight" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Layout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Size="{Vector2 32;32}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="Spacer" IsRenderingEnabled="True">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockRight" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Amber}" dyn:Size="{Vector2 1;30}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/DishTileListEntry/BrowningSeparatorVisible" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D Name="Icon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockLeft" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 2;0;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/Icons/Button-detail-icons/BrowningBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Amber}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="UsesBrowning" dyn:BindableProperty="EnableRendering@/DishTileListEntry/UsesBrowning" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Probe" IsRenderingEnabled="True">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HStretch" dyn:DockSide="DockRight" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Layout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Size="{Vector2 38;32}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="Spacer">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockRight" dyn:HorizontalAlignment="HRight" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 1;30}" dyn:FillColor="{Color Amber}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/DishTileListEntry/ProbeSeparatorVisible" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D Name="Icon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:DockSide="DockLeft" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/AUTO_PROGRAMS_BUTTON_ICONS_31x31/Icon_AutoPrograms_FoodProbeBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="UsesProbe" IsLocked="False" dyn:BindableProperty="EnableRendering@/DishTileListEntry/UsesProbe" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <RenderNode2D Name="RenderNode" IsRenderingEnabled="False">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+          </RenderNode2D>
+        </Group2D>
+        <TextNode2D Style="/Resources/Fonts/LABEL_XSmall" Text="Dish Label" Name="Label" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VBottom" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;-5;0;0}" dyn:MaximumSize="{Vector2 290;-1}" dyn:DockSide="DockTop" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Label" dyn:Text="Dish name" dyn:Alignment="Center" dyn:Multiline="{Boolean False}" dyn:WordWrap="{Boolean False}" dyn:Trimming="Ellipsis" dyn:BindableProperty="Text@/DishTileListEntry/Name" dyn:Style="{Ref /Resources/Fonts/LABEL_Small}" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/L21_ButtonLabelItalic" Text="Dish Label" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="Method">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 290;-1}" dyn:Margin="{MarginI 0;-8;0;0}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockBottom" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 1;1;1;0.9}" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Label" dyn:Text="Method" dyn:Alignment="Center" dyn:Multiline="{Boolean False}" dyn:WordWrap="{Boolean False}" dyn:Trimming="Ellipsis" dyn:BindableProperty="Text@/DishTileListEntry/Method" />
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="IsMethodKnown" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/DishTileListEntry/IsMethodKnown" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./3003_DishTile/Group2D:Margin/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>1.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="Configure And Play Animation" dyn:Animation="{Ref /Animations/Buttons/AutoProgramDishTileButtonPress}" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetSelectedDesignator" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./3003_DishTile/BehaviorCollection:Behaviors/Behavior:DesignatorPropertyProvider}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./3003_DishTile/BehaviorCollection:Behaviors/Behavior:SelectedDesignator}" />
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="DesignatorPropertyProvider" dyn:BindableProperty="Value@/DishTileListEntry/Designator" dyn:PropertyDataType="Value">
+      <dyn:Value>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SelectedDesignator" dyn:BindableProperty="Variant@/RecipesMenu/Dishes/Selected">
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./3003_DishTile/BehaviorCollection:Behaviors/Behavior:SetSelectedDesignator</Ref>
+          <Ref>./3003_DishTile/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./3003_DishTile/BehaviorCollection:Behaviors/Behavior:Configure And Play Animation</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+    <Behavior TemplateName="/#Config/Behavior:DynamicControlStateBehavior" Name="Handle Dynamic Control State" dyn:Focusable="{Boolean False}" />
+  </Composite2D.Behaviors>
+</Composite2D>

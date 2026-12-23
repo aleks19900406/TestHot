@@ -1,0 +1,179 @@
+<root>
+    <resources>
+        <!--View dimensions-->
+        <integer name="view_width">768</integer>
+        <integer name="view_height">128</integer>
+        <!--Header and body dimensions-->
+        <integer name="header_height">35</integer>
+        <integer name="body_height">93</integer>
+        <!--Segment dimensions-->
+        <integer name="seg3_width">256</integer>
+        <integer name="seg6_width">128</integer>
+        <!--Graphics dimensions-->
+        <integer name="dish_image_width">120</integer>
+        <integer name="dish_image_height">93</integer>
+        <!--Text dimensions-->
+        <integer name="dish_text_width">136</integer>
+        <integer name="dish_text_height">75</integer>
+        <integer name="text_line_height">33</integer>
+    </resources>
+
+    <container name="header" x="0" y="0" width="@view_width" height="@header_height">
+        <textbox name="title" x="5" y="1" width="@seg6_width*5-5" height="@text_line_height" />
+        <textbox name="time" x="695" y="1" width="@view_width-695" height="@text_line_height" />
+    </container>
+    <view name="settings_menu" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="@header_height" width="@view_width" height="@body_height">
+            <container name="seg0" x="0" y="0" width="@seg3_width" height="@body_height">
+                <textbox name="text0" x="0" y="0" width="@seg3_width" height="@dish_text_height" />
+            </container>
+            <container name="seg1" x="256" y="0" width="@seg3_width" height="@body_height">
+                <textbox name="text1" x="0" y="0" width="@seg3_width" height="@dish_text_height" />
+            </container>
+            <container name="seg2" x="512" y="0" width="@seg3_width" height="@body_height">
+                <textbox name="text2" x="0" y="0" width="@seg3_width" height="@dish_text_height" />
+            </container>
+        </container>
+    </view>
+
+    <view name="auto_menu" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="@header_height" width="@view_width" height="@body_height">
+            <container name="seg0" x="0" y="0" width="@seg3_width" height="@body_height">
+                <imbox name="image0" x="0" y="0" width="@dish_image_width" height="@dish_image_height" />
+                <textbox name="text0" x="120" y="0" width="@dish_text_width" height="@dish_text_height" />
+            </container>
+            <container name="seg1" x="256" y="0" width="@seg3_width" height="@body_height">
+                <imbox name="image1" x="0" y="0" width="@dish_image_width" height="@dish_image_height" />
+                <textbox name="text1" x="120" y="0" width="@dish_text_width" height="@dish_text_height" />
+            </container>
+            <container name="seg2" x="512" y="0" width="@seg3_width" height="@body_height">
+                <imbox name="image2" x="0" y="0" width="@dish_image_width" height="@dish_image_height" />
+                <textbox name="text2" x="120" y="0" width="@dish_text_width" height="@dish_text_height" />
+            </container>
+        </container>
+    </view>
+
+    <view name="auto_segmentation" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="@header_height" width="@view_width" height="@body_height">
+                <textbox name="seg0" x="128" y="0" width="128" height="@dish_text_height" />
+                <textbox name="seg1" x="384" y="0" width="128" height="@dish_text_height" />
+                <textbox name="seg2" x="640" y="0" width="128" height="@dish_text_height" />
+        </container>
+    </view>
+
+    <view name="auto_settings" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="@header_height" width="@view_width" height="@body_height">
+            <container name="seg0" x="0" y="0" width="@seg6_width" height="@body_height">
+                <textbox name="quantity" x="0" y="30" width="81" height="44" />
+                <imbox name="quantity_unit" x="81" y="28" width="30" height="27" />
+            </container>
+            <container name="seg1" x="128" y="0" width="@seg6_width" height="@body_height">
+            </container>
+            <container name="seg2" x="256" y="0" width="@seg6_width" height="@body_height">
+                <textbox name="end_time" x="0" y="30" width="107" height="44" />
+                <imbox name="end_time_icon" x="107" y="34" width="15" height="17" />
+                <imbox name="end_time_bkg" x="50" y="35" width="29" height="35" />
+            </container>
+            <container name="seg3" x="384" y="0" width="@seg6_width" height="@body_height">
+                <textbox name="duration" x="0" y="30" width="107" height="44" />
+                <imbox name="duration_icon" x="107" y="34" width="14" height="17" />
+                <imbox name="time_unit" x="105" y="50" width="23" height="25" />
+            </container>
+            <container name="seg4" x="512" y="0" width="@seg6_width" height="@body_height">
+            </container>
+            <container name="seg5" x="640" y="0" width="@seg6_width" height="@body_height">
+            </container>
+        </container>
+    </view>
+
+    <view name="pro_settings" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="@header_height" width="@view_width" height="@body_height">
+            <container name="seg0" x="0" y="0" width="@seg6_width" height="@body_height">
+                <imbox name="preheat" x="30" y="29" width="59" height="40" />
+            </container>
+            <container name="seg1" x="128" y="0" width="@seg6_width" height="@body_height">
+                <imbox name="mode" x="20" y="11" width="88" height="69" />
+            </container>
+            <container name="seg2" x="256" y="0" width="@seg6_width" height="@body_height">
+                <textbox name="temp_from_100" x="10" y="30" width="81" height="44" />
+                <imbox name="temp_icon_from_100" x="91" y="38" width="19" height="13" />
+                <textbox name="temp_to_100" x="20" y="30" width="58" height="44" />
+                <imbox name="temp_to_from_100" x="78" y="38" width="19" height="13" />
+            </container>
+            <container name="seg3" x="384" y="0" width="@seg6_width" height="@body_height">
+                <textbox name="delay" x="0" y="30" width="107" height="44" />
+                <imbox name="duration_icon" x="107" y="34" width="14" height="17" />
+                <imbox name="time_unit" x="105" y="50" width="23" height="25" />
+                <imbox name="time_icon" x="50" y="35" width="29" height="35"/>
+            </container>
+            <container name="seg4" x="512" y="0" width="@seg6_width" height="@body_height">
+                <textbox name="duration" x="0" y="30" width="107" height="44" />
+                <imbox name="end_time_icon" x="107" y="34" width="15" height="17" />
+                <imbox name="end_time_bkg" x="50" y="35" width="29" height="35" />
+            </container>
+            <container name="seg5" x="640" y="0" width="@seg6_width" height="@body_height">
+                <imbox name="plus" x="46" y="28" width="36" height="37" />
+                <imbox name="step_bake" x="36" y="30" width="69" height="40" />
+            </container>
+        </container>
+    </view>
+
+    <view name="pro_add_function" width="@view_width" height="@view_height">
+        <template link="header" />
+        <container name="body" x="0" y="@header_height" width="@view_width" height="@body_height">
+            <container name="seg0" x="0" y="0" width="@seg6_width" height="@body_height">
+                <imbox name="step_bake" x="36" y="30" width="69" height="40" />
+            </container>
+            <container name="seg1" x="128" y="0" width="@seg6_width" height="@body_height">
+                <imbox name="mode" x="35" y="31" width="57" height="39" />
+            </container>
+            <container name="seg2" x="256" y="0" width="@seg6_width" height="@body_height" />
+            <container name="seg3" x="384" y="0" width="@seg6_width" height="@body_height" />
+            <container name="seg4" x="512" y="0" width="@seg6_width" height="@body_height" />
+            <container name="seg5" x="640" y="0" width="@seg6_width" height="@body_height" />
+        </container>
+    </view>
+    <view name="appliance_information" width="@view_width" height="@view_height">
+        <textbox name="sw_pb" x="402" y="83" width="45" height="18" />
+        <textbox name="sw_lb" x="298" y="83" width="88" height="18" />
+    </view>
+    <view name="settings_time" width="@view_width" height="@view_height">
+        <textbox name="min" x="197" y="65" width="47" height="45" />
+        <textbox name="hour" x="145" y="65" width="45" height="45" />
+    </view>
+    <view name="settings_date" width="@view_width" height="@view_height">
+        <textbox name="day" x="165" y="68" width="55" height="40" />
+        <textbox name="month" x="300" y="68" width="55" height="40" />
+        <textbox name="year" x="400" y="68" width="100" height="40" />
+    </view>
+    <view name="production" width="@view_width" height="@view_height">
+        <textbox name="model" x="85" y="40" width="110" height="25" />
+        <textbox name="main" x="90" y="73" width="100" height="22" />
+        <textbox name="touch" x="85" y="100" width="110" height="25" />
+
+        <textbox name="rtc" x="335" y="33" width="100" height="22" />
+        <textbox name="eeprom" x="315" y="53" width="140" height="20" />
+        <textbox name="arm_temp" x="445" y="72" width="35" height="22" />
+        <textbox name="encoder" x="255" y="95" width="270" height="28" />
+
+        <textbox name="brand" x="595" y="40" width="110" height="25" />
+        <textbox name="power" x="595" y="68" width="110" height="25" />
+        <textbox name="othr" x="595" y="100" width="150" height="25" />
+    </view>
+    <view name="production_symbol" width="@view_width" height="@view_height">
+        <textbox name="symbol" x="340" y="58" width="88" height="69" />
+    </view>
+    <view name="production_text" width="@view_width" height="@view_height">
+        <textbox name="text" x="200" y="55" width="350" height="72" />
+        <textbox name="stirrer" x="270" y="55" width="180" height="72" />
+        <textbox name="pyro" x="330" y="55" width="80" height="72" />
+        <textbox name="time_h" x="695" y="1" width="32" height="33" />
+        <textbox name="time_min" x="732" y="1" width="762" height="33" />
+        <textbox name="text_lan" x="0" y="74" width="@seg3_width" height="@dish_text_height" />
+    </view>
+</root>

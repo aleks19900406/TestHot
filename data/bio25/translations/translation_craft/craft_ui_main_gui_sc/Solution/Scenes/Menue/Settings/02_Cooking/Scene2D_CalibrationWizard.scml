@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="CalibrationWizard">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsColorClearEnabled="True" ClearColor="Black" SequenceNumber="31" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <RenderNode2D Name="ButtonLeft" Position="2;0">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/Wizard-leftBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./CalibrationWizard/RenderNode2D:ButtonLeft/BehaviorCollection:Behaviors/Behavior:GoToPreviousState</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="GoToPreviousState" dyn:ChangeValue="Relative" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:State}">
+        <dyn:Value>
+          <Variant TypeName="Int8">
+            <Variant.Value>
+              <SByte>-1</SByte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <RenderNode2D Name="ButtonRight" Position="726;0">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/Wizard-rightBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="GoToNextState" dyn:ChangeValue="Relative" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:State}">
+        <dyn:Value>
+          <Variant TypeName="Int8">
+            <Variant.Value>
+              <SByte>1</SByte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./CalibrationWizard/RenderNode2D:ButtonRight/BehaviorCollection:Behaviors/Behavior:GoToNextState</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Info1">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="IconBox">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;-1}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="CavityLevels" CompositeName="/Controls/CavityLevels" Position="123;31" SymbolicName="ICON_SYSTEM_CALIBRATION_AND_BURN_IN">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties">
+              <dyn:Level3Visible>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Level3Visible>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+      </Group2D>
+      <TextNode2D Style="/TextStyles/P1_small" Name="TextNode" Text="TextId:CALIBRATION_REMOVE-ACCESSORIES">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 450;-1}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Name="Info2">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="IconBox">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 130;72}" dyn:Margin="{MarginI 0;10;0;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon_probe_calibrationBmp">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/ONBOARDING/Icon_probe_calibrationBmp}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <TextNode2D Style="/TextStyles/P1_small" Name="TextNode" Text="TextId:CALIBRATION_FOOD-PROBE" IsTextLayoutingEnabled="True" WordWrap="True" Position="130;8">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;73}" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;-7}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Name="Info3">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/TextStyles/GothicRegular32" Text="~4:00" Name="TextNode">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 10;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <TextNode2D Style="/TextStyles/GothicRegular14" Text="H:M" Name="TextNode_1">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;-15;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D Name="StartButtonBox">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:HorizontalAlignment="HRight" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 20;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Group">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;50;0}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_START" IsRenderingEnabled="True" Name="Button_START" SymbolicName="BUTTON_CALIBRATION_START">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_17="Variant@/StartButton/Focused" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:IconMargin="{MarginI 7;0;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/ProgramScreen/Start_Play_WhiteBmp}" dyn:Text="TextId:PROGRAM_START" dyn:TextMargin="{MarginI 3;0;0;5}" dyn:TextStyle="{Ref /TextStyles/P1}" dyn:BackgroundColorFocused="{Color Accent_Ambar}" dyn:ContentColorEnabled="{Color Accent_Ambar}" dyn:ContentColorFocused="{Color 0;0;0;1}" dyn:ButtonImage="{Ref /Resources/Bitmaps/ProgramScreen/Icon_start_buttonBmp}" dyn:ButtonMargin="{MarginI 0;0;0;0}">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="State" dyn:BindableProperty="Variant@/Onboarding/CalibrationWizardState">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+            <Ref>./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ArrowLeftVisibility</Ref>
+            <Ref>./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ArrowRightVisibility</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>1</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+        <dyn:Minimum>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt8" />
+            </Optional.Value>
+          </Optional>
+        </dyn:Minimum>
+        <dyn:Maximum>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>2</Byte>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:Maximum>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 10.00}" dyn:OutputType="Int32Value">
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>0</Byte>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>9</Byte>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ArrowLeftVisibility" dyn:Condition="{Ref ./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IsAtBeginning}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:HideLeft</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ShowLeft</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsAtBeginning" dyn:ConditionOperator="LowerOrEqual">
+        <dyn:ConditionValue>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideLeft" dyn:TargetNode="{Ref ./CalibrationWizard/RenderNode2D:ButtonLeft}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowLeft" dyn:Visible="{Boolean True}" dyn:TargetNode="{Ref ./CalibrationWizard/RenderNode2D:ButtonLeft}" />
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="ArrowRightVisibility" dyn:Condition="{Ref ./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IsAtEnd}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:HideRight</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./CalibrationWizard/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ShowRight</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsAtEnd" dyn:ConditionOperator="GreaterOrEqual">
+        <dyn:ConditionValue>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>2</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideRight" dyn:TargetNode="{Ref ./CalibrationWizard/RenderNode2D:ButtonRight}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowRight" dyn:TargetNode="{Ref ./CalibrationWizard/RenderNode2D:ButtonRight}" dyn:Visible="{Boolean True}" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

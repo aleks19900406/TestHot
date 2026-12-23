@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Home_Extras_Function_Right">
+  <Group2D Position="0;0" Name="PlusMenuItemRight">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="0;0" Name="Group">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Name="TextNode_1" Style="/Resources/Fonts/LABEL_Small_Light" Text="TextId:EXTRAS_STAGE-COOKING_TITLE">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 20;0;20;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Text" dyn:Text="" TemplateName="/#Config/Behavior:TextBehavior" />
+          <Behavior Name="Provide Color" dyn:Color="{Color 1;1;1;1}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <RenderNode2D Name="SolidColorNode_1">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1;40}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 1;0.7372549;0;1}" dyn:Size="{Vector2 1;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" />
+      <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Composite2D>

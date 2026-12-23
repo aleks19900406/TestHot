@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="ActionsScene">
+  <Camera2D RenderTargetName="/Popups" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="3001" ClearColor="PopUpOpaque">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" dyn:Margin="{MarginI 10;10;10;10}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Scale="15.36;2.56" Name="TransperentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Overlay}" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;15;0;0}" dyn:Size="{Vector2 -1;-1}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="StartEndButton" SymbolicName="BUTTON_AUTOPROGRAMS_STARTEND">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_delaystartBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_START-END">
+            <dyn:TransactionIdOnKeyEnter>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKeyEnter>
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 140;0}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/CompositeNode2D:StartEndButton/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/SartEnd/PlusButtonState/Enabled" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <Group2D Name="FavButton">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 140;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout_1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="False" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color Black}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode" IsRenderingEnabled="True">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Background color when Focused}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Enabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Selected" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Background color when Selected}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Active and Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused}" />
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color 333333}" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" />
+              <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Button Image" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="ContentOverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="Icons">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="True" Name="FavoriteIcon">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;8;0;0}" />
+                    <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_addfavBmp}" />
+                    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 1;1;1;1}" />
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+                <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="True" Name="RemoveIcon">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Accent_Ambar}" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;8;0;0}" />
+                    <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_removefavBmp}" />
+                    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color Accent_Ambar}" />
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" dyn:NormalizeValue="{Boolean False}" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <Group2D Name="Text">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 4;0;4;0}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/TextStyles/P2" Renderer="Bitmap" Name="FavoriteText">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:PLUSMENU_FAVORITE" />
+                    <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/TextStyles/P2" Name="RemovetNode">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VBottom" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:PLUSMENU_FAVORITE_REMOVE" />
+                    <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Text Nodes" dyn:OperationMode="SingleNode" />
+                </Group2D.Behaviors>
+              </Group2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color Focus_Ambar}" dyn:Levels="{Byte 2}" dyn:UseForChildNodes="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedColor" dyn:PropertyReference="Other" dyn:Color="{Color Accent_Ambar}" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Content color when Focused}" dyn:UseForChildNodes="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color 1;1;1;1}" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" dyn:UseForChildNodes="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:AlignmentBehavior" Name="Provide Alignment" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetSelectedColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Content color when Selected}" dyn:Levels="{Byte 2}" dyn:UseForChildNodes="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Active" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Content color when Active}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsFavorite" dyn:DispatchStrategy="DedicatedBehavior" dyn:BindableProperty="Variant@/AutoPrograms/FourthLevel/IsFavorite">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}">
+              <dyn:InputMin>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <Variant TypeName="Bool" />
+                  </Optional.Value>
+                </Optional>
+              </dyn:InputMin>
+              <dyn:InputMax>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </Optional.Value>
+                </Optional>
+              </dyn:InputMax>
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/Group2D:Icons/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                  <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/Group2D:StackLayout/Group2D:Text/BehaviorCollection:Behaviors/Behavior:Render Text Nodes</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Check Pressed}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnRelesead" dyn:Condition="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Check Released}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="Check Pressed">
+            <dyn:Type>
+              <Optional IsSet="True" />
+            </dyn:Type>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="Check Released">
+            <dyn:Type>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Released</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Type>
+          </Behavior>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Enabled" dyn:Color="{Color 333333}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Focused" dyn:Color="{Color 707070}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Active and Focused" dyn:Color="{Color Available_Ambar}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Selected" dyn:Color="{Color White}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Enabled" dyn:Color="{Color White}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Focused" dyn:Color="{Color White}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Selected" dyn:Color="{Color 0;0;0;1}" />
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Active" dyn:Color="{Color Focus_Ambar}" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key Enter" dyn:Condition="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Check Click_1}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+                <Ref>./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click_1" dyn:ClickCount="AnyClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node_1" dyn:EnableRendering="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:ChangeValue="Relative" dyn:DedicatedBehavior="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:IsFavorite}">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/AutoPrograms/ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton" Position="0;0" Name="FavButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/AutoPrograms/ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/Group2D:FavButton}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="GoManualButton" IsRenderingEnabled="True" SymbolicName="BUTTON_GOMANUAL">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;8;0;0}" dyn:Icon="{Ref /Resources/Bitmaps/PLUSMENU/Icon_plusmenu_gomanualBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Text="TextId:PLUSMENU_GO-MANUAL">
+            <dyn:TransactionIdOnKeyEnter>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKeyEnter>
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" dyn:MinimumSize="{Vector2 140;0}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./ActionsScene/Group2D:SceneLayout/Group2D:StackLayout/CompositeNode2D:GoManualButton/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

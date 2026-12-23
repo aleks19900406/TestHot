@@ -1,0 +1,1126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Lock">
+  <Camera2D RenderTargetName="./04.Layer4" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="20100" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <RenderNode2D Name="Button">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 1280;400}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:FillColor="{Color Transparent}" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StopContentHideTimers</Ref>
+            <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StartContentHideTimer</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:DismissPopUp</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </BehaviorBlock>
+      <Behavior TemplateName="/#Config/Behavior:StopTimersActionBehavior" Name="StopContentHideTimers" dyn:TargetNode="{Ref ./Lock/RenderNode2D:Button}" />
+      <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="StartContentHideTimer" dyn:TargetNode="{Ref ./Lock/RenderNode2D:Button}" dyn:Delay="{UInt32 5000}" />
+      <Behavior TemplateName="/#Config/Behavior:PopUpRequestActionBehavior" Name="DismissPopUp" dyn:Action="Dismiss" dyn:PopUpId="Unlock" />
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Group2D Name="Content">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Gesture">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Boundry">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="SliderElements">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Background">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 800;-1}" dyn:Margin="{MarginI -30;0;-30;0}" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="Track">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:MVGRectBrush" Name="MVGRectBrush" dyn:Size="{Vector2 800;60}" dyn:TopLeftRadius="{Float 30.00}" dyn:TopRightRadius="{Float 30.00}" dyn:BottomLeftRadius="{Float 30.00}" dyn:BottomRightRadius="{Float 30.00}" dyn:LineWidth="{Float 0.00}" dyn:FillColor="{Color WhiteA20}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D Name="Label">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 80;0;0;0}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="Arrow1" Rotation="90.00">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI -10;0;-10;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DottedArrow_WithGlowBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <RenderNode2D Rotation="90.00" Name="Arrow2">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI -10;0;-10;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DottedArrow_WithGlowBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <RenderNode2D Rotation="90.00" Name="Arrow3">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI -10;0;-10;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_DottedArrow_WithGlowBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <TextNode2D Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 16;0;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color WhiteA50}" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:LOCK_UNLOCK_HINT" dyn:Style="{Ref /Resources/Fonts/INFO_Medium}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:GlMaskBlendPropertySetterBehavior" Name="GlMaskBlend Property Setter" dyn:MaskNode="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/Group2D:MaskNode}" dyn:Mask="{Ref /Resources/Dummies/transparent_full_maskBmp}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D Name="Target">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 60;60}" dyn:HorizontalAlignment="HRight" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Scale="0.4;0.4" Name="Locked">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 12;0;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Lock_ClosedBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D Name="ValueBar">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+          </Group2D>
+          <Group2D Name="Knob">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 74;74}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="MaskNode">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+              </Group2D.LayoutProperties>
+            </Group2D>
+            <RenderNode2D Name="MVGEllipseNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:Size="{Vector2 74;74}" dyn:StrokeColor="{Color Amber}" dyn:LineWidth="{Float 3.00}" dyn:FillColor="{Color Black}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="SolidColorNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 30;30}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+              <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI -37;0;-37;0}" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/BehaviorCollection:Behaviors/Behavior:RestartSlider</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="RestartSlider" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:SliderValue}">
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPress" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/BehaviorCollection:Behaviors/Behavior:IsPressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StopContentHideTimers</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsPressed" dyn:State="Pressed" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnRelease" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/BehaviorCollection:Behaviors/Behavior:IsReleased}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/BehaviorCollection:Behaviors/Behavior:Conditional Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsReleased" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="StartSliderResetTimer" dyn:Delay="{UInt32 10}" />
+              <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Conditional Action" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/BehaviorCollection:Behaviors/Behavior:IsNotUnlocked}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/BehaviorCollection:Behaviors/Behavior:StartSliderResetTimer</Ref>
+                    <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StartContentHideTimer</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsNotUnlocked" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/BehaviorCollection:Behaviors/Behavior:Unlocked}">
+                <dyn:ConditionValue>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowKnob" dyn:Visible="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideKnob" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SliderBehavior" Name="Linear Slider" dyn:KnobNode="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob}" dyn:SliderBarNode="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:ValueBar}" dyn:BackgroundNode="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Background}" />
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+            <Behavior TemplateName="/#Config/Behavior:TrackPositionProcessValueBehavior" Name="TrackPosition" dyn:TargetNode="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Background}" dyn:OnKnobDragOnly="{Boolean True}" dyn:DraggedNode="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:ValueInputMap</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:NormalizedMapProcessValueBehavior" Name="ValueInputMap" dyn:Reverse="{Boolean True}" dyn:ValueForRange="{Ref ./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:SliderValue}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:SliderValue</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="EnableSlider" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="DisableSlider" dyn:State="Enabled" />
+            <Behavior TemplateName="/#Config/Behavior:PublishInitialControlStateBehavior" Name="Publish Initial Control State" dyn:ControlStateBehavior="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:Handle Control State}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D Name="End">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Locked">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="MVGEllipseNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:Size="{Vector2 74;74}" dyn:FillColor="{Color Black}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="Locked" Scale="0.4;0.4">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 12;0;0;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Lock_ClosedBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="StartTimer" dyn:Delay="{UInt32 500}" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/Group2D:Locked/BehaviorCollection:Behaviors/Behavior:RenderUnlocked</Ref>
+                    <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/Group2D:Unlocked/BehaviorCollection:Behaviors/Behavior:StartTimer</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:SwitchActionBehavior" Name="RenderUnlocked" dyn:Index="{Float 2.00}" dyn:OperationMode="SingleNode" dyn:TargetNode="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Unlocked">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="MVGEllipseNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Green}" dyn:Size="{Vector2 74;74}" dyn:FillColor="{Color Black}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="Unlocked" Scale="0.4;0.4">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 12;0;0;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Lock_OpenedBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="StartTimer" dyn:Delay="{UInt32 500}" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./Lock/BehaviorCollection:Behaviors/Behavior:Unlock</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI -37;0;-37;0}" />
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Unlocked">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/BehaviorCollection:Behaviors/Behavior:OnUnlockChange</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnUnlockChange" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/BehaviorCollection:Behaviors/Behavior:IsUnlocked}">
+              <dyn:TrueActions>
+                <Ref-Array>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/Group2D:Locked/BehaviorCollection:Behaviors/Behavior:StartTimer</Ref>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/BehaviorCollection:Behaviors/Behavior:ShowEnd</Ref>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/BehaviorCollection:Behaviors/Behavior:HideKnob</Ref>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/BehaviorCollection:Behaviors/Behavior:RenderLocked</Ref>
+                </Ref-Array>
+              </dyn:TrueActions>
+              <dyn:FalseActions>
+                <Ref-Array>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/BehaviorCollection:Behaviors/Behavior:HideEnd</Ref>
+                  <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Knob/BehaviorCollection:Behaviors/Behavior:ShowKnob</Ref>
+                </Ref-Array>
+              </dyn:FalseActions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsUnlocked" dyn:ConditionOperator="Equal">
+              <dyn:ConditionValue>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowEnd" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideEnd" />
+            <Behavior TemplateName="/#Config/Behavior:SwitchActionBehavior" Name="RenderLocked" dyn:Index="{Float 1.00}" dyn:OperationMode="SingleNode" />
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:NormalizedMapProcessValueBehavior" Name="Map Value Normalized">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:Linear Slider</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SliderValue">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:Map Value Normalized</Ref>
+              <Ref>./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:MarkUnlockedWhenAtEnd</Ref>
+              <Ref>./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:MarkLockedWhenAtStart</Ref>
+              <Ref>./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:MapTargetAplha</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Minimum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int32" />
+              </Optional.Value>
+            </Optional>
+          </dyn:Minimum>
+          <dyn:Maximum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>740</Int32>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Maximum>
+          <dyn:Variant>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="MarkUnlockedWhenAtEnd" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:IsAtEnd}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:MarkUnlocked</Ref>
+              <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:DisableSlider</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsAtEnd" dyn:ConditionOperator="GreaterOrEqual">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>740</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkUnlocked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/BehaviorCollection:Behaviors/Behavior:Unlocked}">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="MapTargetAplha" dyn:OutputMin="{Float 1.00}">
+          <dyn:InputMin>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int32" />
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMin>
+          <dyn:InputMax>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>200</Int32>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:InputMax>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="SetLabelAlpha" dyn:TargetNode="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/Group2D:Background/Group2D:Label}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkLocked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:End/BehaviorCollection:Behaviors/Behavior:Unlocked}">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="MarkLockedWhenAtStart" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:IsAtStart}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:MarkLocked</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsAtStart" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Pin">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D IsRenderingEnabled="True" Name="ValueDisplay">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 450;-1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Icon">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 29;20;0;20}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="Locked">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Lock_ClosedBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <RenderNode2D Name="Unlocked">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Lock_OpenedBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="StartUnlockTimer" dyn:Delay="{UInt32 500}" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./Lock/BehaviorCollection:Behaviors/Behavior:Unlock</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D Name="Value">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D IsRenderingEnabled="False" Name="Text">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 30;-1}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/Vera25" Text="" Renderer="Glyph" IsTextLayoutingEnabled="False" IsRenderingEnabled="False" Name="TextNode">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0;0;0;1}" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="" dyn:Alignment="Auto" dyn:Multiline="{Boolean False}" dyn:WordWrap="{Boolean True}" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Group2D>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Char1">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="Background">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="Locked">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:Size="{Vector2 75;75}" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:FillColor="{Color WhiteA10}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <RenderNode2D Name="Unlocked">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Green}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Char1Background" dyn:OperationMode="SingleNode" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char1" dyn:Text="%s" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D Name="Char2">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="Background">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="Locked">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <RenderNode2D Name="Unlocked">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Green}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Char2Background" dyn:OperationMode="SingleNode" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char2" dyn:Text="%s" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D Name="Char3">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="Background">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="Locked">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <RenderNode2D Name="Unlocked">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Green}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Char3Background" dyn:OperationMode="SingleNode" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char3" dyn:Text="%s" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D Name="Char4">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="Background">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="Locked">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <RenderNode2D Name="Unlocked">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Green}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Char4Background" dyn:OperationMode="SingleNode" />
+                </Group2D.Behaviors>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char4" dyn:Text="%s" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Unlocked">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:OnUnlockedChange</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char1/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Char1Background</Ref>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char2/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Char2Background</Ref>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char3/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Char3Background</Ref>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char4/Group2D:Background/BehaviorCollection:Behaviors/Behavior:Char4Background</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:InputMin>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="Bool" />
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMin>
+                <dyn:InputMax>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMax>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsUnlocked" dyn:ConditionOperator="Equal">
+                <dyn:ConditionValue>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="StartTimer" dyn:Delay="{UInt32 500}" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:ShowUnlocked</Ref>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Icon/RenderNode2D:Unlocked/BehaviorCollection:Behaviors/Behavior:StartUnlockTimer</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:SwitchActionBehavior" Name="ShowUnlocked" dyn:TargetNode="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Icon}" dyn:Index="{Float 2.00}" dyn:OperationMode="SingleNode" />
+              <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnUnlockedChange" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:IsUnlocked}">
+                <dyn:TrueActions>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:StartTimer</Ref>
+                  </Ref-Array>
+                </dyn:TrueActions>
+                <dyn:FalseActions>
+                  <Ref-Array>
+                    <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:ShowLocked</Ref>
+                  </Ref-Array>
+                </dyn:FalseActions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:SwitchActionBehavior" Name="ShowLocked" dyn:TargetNode="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Icon}" dyn:Index="{Float 1.00}" dyn:OperationMode="SingleNode" />
+              <Behavior TemplateName="/#Config/Behavior:StopTimersActionBehavior" Name="Stop Timers" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+        <TextNode2D Style="/Resources/Fonts/INFO_Medium" Name="Info">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;10;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:LOCK_UNLOCK_HINT_PINCODE" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/INFO_Medium" Name="Pin">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Status/DeveloperView" />
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="PinValue" dyn:BindableProperty="Variant@/Settings/Control/Lock/Pin/Value" dyn:AcceptValueEvent="{Boolean False}">
+              <dyn:Variant>
+                <Variant TypeName="String" />
+              </dyn:Variant>
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/TextNode2D:Pin/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="Pin: %s" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnFocused" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:CheckIfFocused}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:ActivateKeyboard</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="CheckIfFocused" />
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="ActivateKeyboard" dyn:Action="Open" dyn:KeyboardNode="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:OverlayLayout/CompositeNode2D:NumericKeyboard}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+          <Behavior TemplateName="/#Config/Behavior:EditTextBehavior" Name="Edit Text" dyn:InputText="" dyn:TextNode="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:Text/TextNode2D:TextNode}" dyn:SetValueOnEnter="{Boolean True}" dyn:SetValueOnEachChange="{Boolean True}" dyn:MaxTextLength="{UInt16 4}" dyn:JustDigits="{Boolean True}" dyn:AllowLeadingZeros="{Boolean True}">
+            <dyn:OnChangeReceivers>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Dispatch String Characters</Ref>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:OnTextValueEmpty</Ref>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:OnTextValueChange</Ref>
+              </Ref-Array>
+            </dyn:OnChangeReceivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:DispatchStringCharactersBehavior" Name="Dispatch String Characters">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char1</Ref>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char2</Ref>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char3</Ref>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char4</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsCorrect" dyn:OperationMode="CompareProcessedValueWithExternalValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/TextNode2D:Pin/BehaviorCollection:Behaviors/Behavior:PinValue}" />
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkUnlocked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Unlocked}">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnTextValueChange" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:IsCorrect}">
+            <dyn:TrueActions>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:MarkUnlocked</Ref>
+                <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StopContentHideTimers</Ref>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:DisableKeyboard</Ref>
+              </Ref-Array>
+            </dyn:TrueActions>
+            <dyn:FalseActions>
+              <Ref-Array>
+                <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StopContentHideTimers</Ref>
+                <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StartContentHideTimer</Ref>
+              </Ref-Array>
+            </dyn:FalseActions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="OnTextValueEmpty" dyn:Condition="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:IsEmpty}" dyn:ConsumeEvent="{Boolean False}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:MarkLocked</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkLocked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Unlocked}">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEmpty" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="String" />
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char1">
+            <dyn:Variant>
+              <Variant TypeName="String" />
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char1/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char1</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char2">
+            <dyn:Variant>
+              <Variant TypeName="String" />
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char2/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char2</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char3">
+            <dyn:Variant>
+              <Variant TypeName="String" />
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char3/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char3</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char4">
+            <dyn:Variant>
+              <Variant TypeName="String" />
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char4/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char4</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 350;-1}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/Keyboard/NumericKeyboard" Name="NumericKeyboard">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <RenderNode2D Name="DisabledButton">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color Transparent}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="DisableKeyboard" dyn:TargetNode="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:OverlayLayout/RenderNode2D:DisabledButton}" dyn:Visible="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="EnableKeyboard" dyn:TargetNode="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:OverlayLayout/RenderNode2D:DisabledButton}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="UsePin" dyn:BindableProperty="Variant@/Settings/Control/Lock/Pin/State">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Lock/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value">
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool" />
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Lock/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior" Name="Actions On Transition">
+      <dyn:OnActivateActions>
+        <Ref-Array>
+          <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StopContentHideTimers</Ref>
+          <Ref>./Lock/RenderNode2D:Button/BehaviorCollection:Behaviors/Behavior:StartContentHideTimer</Ref>
+          <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+          <Ref>./Lock/Group2D:Content/Group2D:Pin/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:EnableKeyboard</Ref>
+          <Ref>./Lock/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+        </Ref-Array>
+      </dyn:OnActivateActions>
+      <dyn:OnDeactivateActions>
+        <Ref-Array>
+          <Ref>./Lock/BehaviorCollection:Behaviors/Behavior:SetEmptyPin</Ref>
+          <Ref>./Lock/BehaviorCollection:Behaviors/Behavior:SetGestureAtStart</Ref>
+          <Ref>./Lock/Group2D:Content/Group2D:Gesture/Group2D:Boundry/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:EnableSlider</Ref>
+        </Ref-Array>
+      </dyn:OnDeactivateActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Unlocked" dyn:BindableProperty="Variant@/PopUps/ConfirmButton/Clicked">
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetGestureAtStart" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Lock/Group2D:Content/Group2D:Gesture/BehaviorCollection:Behaviors/Behavior:SliderValue}">
+      <dyn:Value>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetEmptyPin" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Lock/Group2D:Content/Group2D:Pin/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Edit Text}">
+      <dyn:Value>
+        <Variant TypeName="String" />
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Unlock" dyn:EventDispatchStrategy="Direct">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Breadcrumb">
+  <Camera2D RenderTargetName="../01.Layer1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="184" IsColorClearEnabled="False" Viewport="210;0;1070;60">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+    <Camera2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ViewportBehavior" Name="Set Viewport" dyn:BindableProperty="Viewport@/Breadcrumb/Viewport" dyn:Viewport="{Rectangle 210;0;1070;60}" />
+    </Camera2D.Behaviors>
+  </Camera2D>
+  <Group2D Name="OverlayLayout" Position="19;15">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout" Description="Stack Layout: Stacks items either in a horizontal or vertical direction.">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Layer1">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/OTHER/FUNCTION_TITLE_40x40/Icon_FunctionTitle_AutoProgramsBmp}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/OTHER/FUNCTION_TITLE_40x40/Icon_FunctionTitle_AutoProgramsBmp}" dyn:BindableProperty="Image@/Breadcrumb/GroupIcon" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D Name="CollapsibleTitle" IsRenderingEnabled="True">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:VerticalAlignment="VCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Spacer">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 10;-1}" />
+            </Group2D.LayoutProperties>
+          </Group2D>
+          <Group2D Name="Title">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-6;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/TITLE_Small" Name="Title0" IsRenderingEnabled="True">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Breadcrumb/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Layer1/Group2D:CollapsibleTitle/Group2D:Title/BehaviorCollection:Behaviors/Behavior:Title}" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <TextNode2D Style="/Resources/Fonts/TITLE_Small" IsTextLayoutingEnabled="True" Name="Title1" IsRenderingEnabled="True">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 350;-1}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:PropertyReference="Other" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:PropertyProvider="{Ref ./Breadcrumb/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Layer1/Group2D:CollapsibleTitle/Group2D:Title/BehaviorCollection:Behaviors/Behavior:Title}" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+              <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Title" dyn:PropertyDataType="Text" dyn:BindableProperty="Text@/Breadcrumb/GroupString" dyn:Text="TextId:EXTRAS_GRILLPROGRAMS_TITLE" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowTitle" dyn:BindableProperty="EnableRendering@/Breadcrumb/GroupStringVisible" />
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+      <Group2D Name="Spacer">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 10;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="Layer2">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:DynamicNodesForListBehavior" Name="DynamicNodesForList" dyn:BindableProperty="Items@/Breadcrumb/SubItems" dyn:ItemTypeId="{UInt32 4000}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ViewType" dyn:BindableProperty="Variant@/Breadcrumb/ViewportType">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Width">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetWidth</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>1070</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Height">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetHeight</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>60</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:NodeSizeProcessValueBehavior" Name="SetWidth" />
+      <Behavior TemplateName="/#Config/Behavior:NodeSizeProcessValueBehavior" Name="SetHeight" dyn:SizeAxis="AxisY" />
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetCenterWidth</Ref>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetCenterHeight</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetTopWidth</Ref>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetTopHeight</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>1</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetCenterWidth" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Width}">
+        <dyn:Value>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>455</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetCenterHeight" dyn:DedicatedBehavior="{Ref ./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Height}" dyn:EventDispatchStrategy="DedicatedBehavior">
+        <dyn:Value>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>120</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetTopWidth" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Width}">
+        <dyn:Value>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>1070</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetTopHeight" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./Breadcrumb/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Height}">
+        <dyn:Value>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>60</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:OutputType="UInt8Value">
+        <dyn:Operand>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>1</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Operand>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Breadcrumb/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Layer1/Group2D:CollapsibleTitle/Group2D:Title/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

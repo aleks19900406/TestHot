@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SavedScene">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="0;0;-1;-1">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/ListControls/List_custom" Position="10;23" Name="List_custom_test">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:AnimationDuration="{UInt32 100}" dyn:Focusable="{Boolean False}" dyn:ScrollbarVisibility="Visible" dyn:BindableProperty="Items@/SavedPrograms/Items" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 750;106}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ListContentGroupAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/SavedPrograms/SavedProgram" Name="SavedProgram0" SymbolicName="SAVED_PROGRAM_0">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SelectedValueBehavior="{Ref ./SavedScene/CompositeNode2D:List_custom_test/BehaviorCollection:Behaviors/Behavior:Selected}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/SavedPrograms/SavedProgram" Name="SavedProgram1">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SelectedValueBehavior="{Ref ./SavedScene/CompositeNode2D:List_custom_test/BehaviorCollection:Behaviors/Behavior:Selected}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/SavedPrograms/SavedProgram" Name="SavedProgram2">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SelectedValueBehavior="{Ref ./SavedScene/CompositeNode2D:List_custom_test/BehaviorCollection:Behaviors/Behavior:Selected}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/SavedPrograms/SavedProgram" Name="SavedProgram3">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SelectedValueBehavior="{Ref ./SavedScene/CompositeNode2D:List_custom_test/BehaviorCollection:Behaviors/Behavior:Selected}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/SavedPrograms/SavedProgram" Name="SavedProgram4">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SelectedValueBehavior="{Ref ./SavedScene/CompositeNode2D:List_custom_test/BehaviorCollection:Behaviors/Behavior:Selected}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected" dyn:BindableProperty="Variant@/SavedPrograms/Selected">
+        <dyn:Variant>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>-1</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+</Scene2D>

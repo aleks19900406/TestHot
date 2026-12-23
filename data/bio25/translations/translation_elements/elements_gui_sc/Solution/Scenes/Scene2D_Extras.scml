@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Extras">
+  <Camera2D RenderTargetName="./RenderTarget" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="150" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <RenderNode2D Position="1280;377" Rotation="180.00" BoundingRectangle="0;0;-1;-1" Name="Gradient Right" Description="Solid Color Node: can be used to display a colored form." IsSnapToDevicePixelEnabled="False" RenderOrderRank="6">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:Size="{Vector2 40;400}" dyn:GradientCenter="{Vector2 0.5;0.5}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color 0;0;0;0}" dyn:NegativeColor="{Color 0;0;0;1}" dyn:AlphaBlendOperation="Add" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <RenderNode2D IsSnapToDevicePixelEnabled="False" Position="196;-16" BoundingRectangle="0;0;-1;-1" RenderOrderRank="6" Name="Gradient Right_1" Description="Solid Color Node: can be used to display a colored form.">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:Size="{Vector2 40;400}" dyn:GradientCenter="{Vector2 0.5;0.5}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color 0;0;0;0}" dyn:NegativeColor="{Color 0;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendOperation="Add" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <CompositeNode2D Name="MyList_Horizontal" CompositeName="/Controls/ListHorizontal" Position="194;25">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1077;-1}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="Group" Position="0;0">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:GridAutoArrangement="GridAutoArrangementVertical" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras_Function" Name="SetingPlusMenu Item">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/Anchor2D:ElementsAnchor/Group2D:Group/Group2D:StackLayout/CompositeNode2D:SetingPlusMenu Item/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:7c481e9b-ae48-463d-82f4-7156e97406d5" dyn:Icon="{Ref /Resources/Bitmaps/HOME/Icon_ExtrasMenu_AutoProgramsBmp}" dyn:Selectable="{Boolean False}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Extras_Function" Name="SetingPlusMenu Item_1" Position="0;120">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/Anchor2D:ElementsAnchor/Group2D:Group/Group2D:StackLayout/CompositeNode2D:SetingPlusMenu Item_1/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Selectable="{Boolean False}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Extras_Function" Name="SetingPlusMenu Item_2">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/Anchor2D:ElementsAnchor/Group2D:Group/Group2D:StackLayout/CompositeNode2D:SetingPlusMenu Item_2/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:11740482-31e0-492c-9e60-6c20c318081b" dyn:Icon="{Ref /Resources/Bitmaps/HOME/Icon_ExtrasMenu_GuidedCookingBmp}" dyn:Selectable="{Boolean False}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D Name="StackLayout_1">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras_Function" Name="SetingPlusMenu Item_3">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/Anchor2D:ElementsAnchor/Group2D:Group/Group2D:StackLayout_1/CompositeNode2D:SetingPlusMenu Item_3/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:edb7ceab-d974-42b4-90b7-be0c015e07b9" dyn:Icon="{Ref /Resources/Bitmaps/HOME/Icon_ExtrasMenu_StageCookingBmp}" dyn:Selectable="{Boolean False}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Extras_Function" Name="SetingPlusMenu Item_5">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/Anchor2D:ElementsAnchor/Group2D:Group/Group2D:StackLayout_1/CompositeNode2D:SetingPlusMenu Item_5/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:3df091d6-508d-449a-87dd-6e155bce4556" dyn:Icon="{Ref /Resources/Bitmaps/HOME/Icon_ExtrasMenu_CleaningBmp}" dyn:Selectable="{Boolean False}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D Name="StackLayout_2">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras_Function" Name="SetingPlusMenu Item_6">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/Anchor2D:ElementsAnchor/Group2D:Group/Group2D:StackLayout_2/CompositeNode2D:SetingPlusMenu Item_6/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:86693cdf-e3c4-4f75-aa37-b197dc5569ed" dyn:Icon="{Ref /Resources/Bitmaps/HOME/Icon_ExtrasMenu_WarmingBmp}" dyn:Selectable="{Boolean False}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Extras_Function" Name="SetingPlusMenu Item_7">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/Anchor2D:ElementsAnchor/Group2D:Group/Group2D:StackLayout_2/CompositeNode2D:SetingPlusMenu Item_7/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:0c5ed92c-6db9-42d6-bab8-753ad7317b08" dyn:Icon="{Ref /Resources/Bitmaps/HOME/Icon_ExtrasMenu_NonFoodBmp}" dyn:Selectable="{Boolean False}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Extras_Function" Name="SetingPlusMenu Item_8">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/Anchor2D:ElementsAnchor/Group2D:Group/Group2D:StackLayout_2/CompositeNode2D:SetingPlusMenu Item_8/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:9302d61c-3a24-4e48-aa5e-c37820cbe4b8" dyn:Icon="{Ref /Resources/Bitmaps/HOME/Icon_ExtrasMenu_PreservingBmp}" dyn:Selectable="{Boolean False}" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+      </Group2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Extras/CompositeNode2D:MyList_Horizontal/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+      <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+</Scene2D>

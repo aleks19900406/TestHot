@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" VerticalGuidelines="62" Name="TimeInterval_General_Scene" HorizontalGuidelines="39;94;85">
+  <Group2D Position="0;28" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;100}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="SettingsInfoButton" CompositeName="/Controls/SettingsMenuControls/SettingsInfoButton">
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 6;20;24;0}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" />
+      </CompositeNode2D.CompositeProperties>
+    </CompositeNode2D>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-15;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="HoursGroup">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/P2" Renderer="Bitmap" Name="Every" Text="TextId:SETTINGS_CONTROL_SOUND_INTERVAL_EVERY">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-2;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Name="HourPicker">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;150}" dyn:Margin="{MarginI 0;-50;0;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 2002}" dyn:ItemSize="{Vector2 100;50}" TemplateName="/#Config/Behavior:PickerBehavior" dyn:BindableProperty="CurrentValue@/SettingsBindingSource/TimeIntervalEvery" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>10</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>2</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>59</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+              <dyn:HidingNodes>
+                <Ref-Array>
+                  <Ref>./TimeInterval_General_Scene/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:HoursGroup/TextNode2D:Every</Ref>
+                  <Ref>./TimeInterval_General_Scene/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:HoursGroup/TextNode2D:HoursText</Ref>
+                </Ref-Array>
+              </dyn:HidingNodes>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Renderer="Bitmap" Name="HoursText" Style="/TextStyles/P2" Text="TextId:TIME_SECONDS">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-36;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+      <TextNode2D Text=":" Renderer="Bitmap" Name="Column" Style="/TextStyles/H1">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;20;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D Name="HoursGroup_1">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/P2" Renderer="Bitmap" Name="During" Text="TextId:SETTINGS_CONTROL_SOUND_INTERVAL_DURING">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Name="HourPicker">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;150}" dyn:Margin="{MarginI 0;-50;0;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 2002}" dyn:ItemSize="{Vector2 100;50}" TemplateName="/#Config/Behavior:PickerBehavior" dyn:BindableProperty="CurrentValue@/SettingsBindingSource/TimeIntervalDuring" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>5</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>30</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+              <dyn:HidingNodes>
+                <Ref-Array>
+                  <Ref>./TimeInterval_General_Scene/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:HoursGroup_1/TextNode2D:During</Ref>
+                  <Ref>./TimeInterval_General_Scene/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:HoursGroup_1/TextNode2D:HoursText</Ref>
+                </Ref-Array>
+              </dyn:HidingNodes>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Text="TextId:TIME_MINUTES" Renderer="Bitmap" Name="HoursText" Style="/TextStyles/P2">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-35;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

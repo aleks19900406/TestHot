@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="List_with_seperator">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+  </Group2D>
+  <Group2D IsRenderingEnabled="False" Name="Background">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;1;0;1}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsRenderingEnabled="False" Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:Size="{Vector2 1;1}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+  </Group2D>
+  <CompositeNode2D Name="Scrollbar_custom_min" CompositeName="../ScrollbarControls/Scrollbar_custom_min">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <CompositeNode2D.Behaviors>
+      <Behavior Name="Event Bridge" dyn:TargetNode="{Ref ./List_with_seperator}" TemplateName="/#Config/Behavior:EventBridgeBehavior" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="ListContentGroupAnchor" Node="./List_with_seperator/Group2D:Group" />
+  </Composite2D.Anchors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="Highlighted" Name="Highlighted" Description="If true, the controls state Highlighted is set to true." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focused." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:Handle Control State" />
+    <CompositePropertyDefinition SourceProperty="ScrollDirection" Name="ScrollDirection" Description="The direction in which the ListBehavior scrolls." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="Position" Name="Position" Description="The pixel position of the visible content within the list content." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="AnimationDuration" Name="AnimationDuration" Description="Duration of the scrolling animation." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="DecelerationFactor" Name="DecelerationFactor" Description="Loss of flick animation speed over time." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="MaxSpeedPerFlick" Name="MaxSpeedPerFlick" Description="Maximum amount of speed each flick motion adds to the flick animation." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="MinSpeedPerFlick" Name="MinSpeedPerFlick" Description="Minimum speed required to count a touch gesture as a flick and start or continue the flick animation." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="MinMovementToScrolling" Name="MinMovementToScrolling" Description="Minimum distance a touch gesture needs to move to start a scrolling animation." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="MaxTouchSampleAge" Name="MaxTouchSampleAge" Description="Maximum age in miliseconds of touch movement speed counted towards generating flick animation speed." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="Items" Name="Items" Description="The items property is used for binding of dynamic items. It can only be set via databinding. Only one visible list control should be bound to a fragment list in the model. Otherwise the list fragments in the model are not able to provide data for both list controls. Use a separate list model that is filled with the same data if such a use case is required." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="HandleKeyboardEvents" Name="HandleKeyboardEvents" Description="Makes the behavior handle KeyboardFocusNavigation events internally." SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+    <CompositePropertyDefinition SourceProperty="WrapAround" Name="WrapAround" Description="Set this flag to true for static list to wrap around the list items on the top and bottom of the list" SourceItem="./List_with_seperator/BehaviorCollection:Behaviors/Behavior:List Behavior" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="List Behavior" TemplateName="/#Config/Behavior:ListBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

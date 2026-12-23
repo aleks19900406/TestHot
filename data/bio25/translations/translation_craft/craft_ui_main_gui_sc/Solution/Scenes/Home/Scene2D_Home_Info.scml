@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Home_Info">
+  <Camera2D RenderTargetName="/Popups" ClearColor="0;0;0;1" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsRenderingEnabled="False" SequenceNumber="3002">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" dyn:Margin="{MarginI 10;10;10;10}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="background">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="background" IsRenderingEnabled="True">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0;0;0;0.55}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <RenderNode2D Name="icon_border_R8Bmp">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 5;5;5;5}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/icon_border_R8Bmp}" dyn:Color="{Color 0.141176477;0.141176477;0.149019614;1}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D Name="StackLayout" BoundingRectangle="0;0;768;128">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" dyn:HorizontalAlignment="HLeft" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout1" BoundingRectangle="0;0;26;-1" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 7;7;0;7}" dyn:Size="{Vector2 92;115}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="RecipeBitmap" BoundingRectangle="0;0;-1;-1" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 0;0;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/SAVED_AUTOPROGRAMS_LISTS/Icon_tiny_ovengrill/OvenGratingBmp}" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/SAVED_AUTOPROGRAMS_LISTS/Icon_tiny_ovengrill/OvenGratingBmp}" TemplateName="/#Config/Behavior:SetImageBehavior" dyn:BindableProperty="Image@/Commons/ProgramInfo/Icon" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <RenderNode2D Name="btn_r6_invertBmp" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6_invertBmp}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./Home_Info/Group2D:SceneLayout/Group2D:StackLayout/Group2D:OverlayLayout1/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./Home_Info/Group2D:SceneLayout/Group2D:StackLayout/Group2D:OverlayLayout1/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./Home_Info/Group2D:SceneLayout/Group2D:StackLayout/Group2D:OverlayLayout1/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked">
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./Home_Info/Group2D:SceneLayout/Group2D:StackLayout/Group2D:OverlayLayout1/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./Home_Info/Group2D:SceneLayout/Group2D:StackLayout/Group2D:OverlayLayout1/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+                <Ref>./Home_Info/Group2D:SceneLayout/Group2D:StackLayout/Group2D:OverlayLayout1/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <CompositeNode2D Name="ScrollableFocus_Left" CompositeName="/Controls/ScrollableFocus" SymbolicName="BUTTON_PROGRAM_INFO_1">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;7;0;0}" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 331;0}" dyn:MaximumSize="{Vector2 331;-1}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/Commons/ProgramInfo/Text_1" />
+        </CompositeNode2D.CompositeProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/ScrollableFocus" Name="ScrollableFocus_Right">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;7;2;0}" dyn:MaximumSize="{Vector2 340;-1}" dyn:MinimumSize="{Vector2 340;0}" dyn:Size="{Vector2 -1;-1}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/Commons/ProgramInfo/Text_2" />
+        </CompositeNode2D.CompositeProperties>
+      </CompositeNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+</Scene2D>

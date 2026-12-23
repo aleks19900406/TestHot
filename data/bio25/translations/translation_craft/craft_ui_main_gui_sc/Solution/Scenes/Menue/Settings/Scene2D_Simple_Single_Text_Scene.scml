@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" VerticalGuidelines="62" Name="Simple_Single_Text_Scene">
+  <Group2D Position="0;28" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;100}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Style="/TextStyles/P2" Text="Text" Name="TextNode" Renderer="Bitmap" IsTextLayoutingEnabled="True" WordWrap="True">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 680;-1}" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 20;0;0;10}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Multiline="{Boolean True}" dyn:Trimming="None" dyn:Alignment="Auto" dyn:LineSpacing="{UInt16 0}" dyn:WordWrap="{Boolean True}" dyn:BindableProperty="Text@/SettingsBindingSource/SingleTextScene/Value" dyn:Text="To acess the User Manua, go to the APP or scan the QR-code on the inner left edge of the door frame" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

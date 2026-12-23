@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="07_DateFormat">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="213" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Container">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 630;340}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Margin">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;10;20;10}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="DayMonthYear" CompositeName="/Controls/Settings/RadioButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_DMY" dyn:SplitterVisible="{Boolean True}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="MonthDayYear" CompositeName="/Controls/Settings/RadioButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_MDY" dyn:SplitterVisible="{Boolean True}">
+              <dyn:ConditionValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="YearMonthDay" CompositeName="/Controls/Settings/RadioButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_YMD" dyn:SplitterVisible="{Boolean False}">
+              <dyn:ConditionValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>2</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>2</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

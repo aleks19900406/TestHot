@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SearchFavoriteNoResultsScene">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="3" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" ClearColor="Transparent">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D BoundingRectangle="0;0;-1;-1" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 0;0}" dyn:Size="{Vector2 768;128}" dyn:VerticalAlignment="VTop" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsRenderingEnabled="True" Name="transparentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Overlay}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <TextNode2D Text="No Results" Renderer="Bitmap" IsTextLayoutingEnabled="True" MultiLine="True" WordWrap="True" TextAlignment="Left" Trimming="None" IsAsyncPreRenderingEnabled="False" IsSnapToDevicePixelEnabled="False" Name="TextNode" Style="/TextStyles/H1">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean False}" dyn:CachedLayout="{Boolean False}" dyn:MinimumSize="{Vector2 0;0}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" />
+      </TextNode2D.Effects>
+    </TextNode2D>
+    <Group2D Name="RightLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="LeftStackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 364;0}" dyn:Margin="{MarginI 0;0;10;0}" dyn:VerticalAlignment="VCenter" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="BitmapQuestionMark">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 70;0}" dyn:Margin="{MarginI 80;0;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_autoprogram_noresultsBmp}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D Name="RightStackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 600;0;0;0}" dyn:VerticalAlignment="VCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout" PivotPoint="422;0">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:Size="{Vector2 130;90}" />
+          </Group2D.LayoutProperties>
+          <Group2D BoundingRectangle="0;0;87;72" Name="ButtonStackLayout" SymbolicName="BUTTON_SEARCH_TRYAGAIN">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="SaveBitmap">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 44;-1}" dyn:Margin="{MarginI 0;15;0;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_program_AUTOPROGRAMBmp}" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <TextNode2D Text="TRY AGAIN" BoundingRectangle="0;0;-1;-1" Name="TextNode" Style="/TextStyles/NotoSansMedium20">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-4;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </TextNode2D.Effects>
+            </TextNode2D>
+            <Group2D.Behaviors>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./SearchFavoriteNoResultsScene/Group2D:OverlayLayout/Group2D:RightLayout/Group2D:RightStackLayout/Group2D:OverlayLayout/Group2D:ButtonStackLayout/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+              <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./SearchFavoriteNoResultsScene/Group2D:OverlayLayout/Group2D:RightLayout/Group2D:RightStackLayout/Group2D:OverlayLayout/Group2D:ButtonStackLayout/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./SearchFavoriteNoResultsScene/Group2D:OverlayLayout/Group2D:RightLayout/Group2D:RightStackLayout/Group2D:OverlayLayout/Group2D:ButtonStackLayout/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

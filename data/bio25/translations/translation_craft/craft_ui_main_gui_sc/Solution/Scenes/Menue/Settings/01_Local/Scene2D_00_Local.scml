@@ -1,0 +1,1438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="00_Local">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="30" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsRenderingEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/ListControls/List_custom" Position="1;27" Name="List_custom_test">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:ScrollbarVisibility="Visible" dyn:Focusable="{Boolean False}" dyn:AnimationDuration="{UInt32 100}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 766;100}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ListContentGroupAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="Language" SymbolicName="BUTTON_SETTINGS_LOCALE_LANGUAGE">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" dyn:Size="{Vector2 760;-1}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="False" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_LANGUAGE_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/Language">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>Čeština</String>
+                        <String>Dansk</String>
+                        <String>Deutsch</String>
+                        <String>Estonian</String>
+                        <String>English</String>
+                        <String>Español</String>
+                        <String>Français</String>
+                        <String>Hrvatski</String>
+                        <String>Italiano</String>
+                        <String>Latviešu</String>
+                        <String>Lietuvių</String>
+                        <String>Nederlands</String>
+                        <String>Norsk</String>
+                        <String>Polski</String>
+                        <String>Português</String>
+                        <String>Русский / Russkiy</String>
+                        <String>Slovenčina</String>
+                        <String>Slovenščina</String>
+                        <String>Српски / Srpski</String>
+                        <String>Suomi</String>
+                        <String>Svenska</String>
+                        <String>Українські</String>
+                        <String> 简体中文 / Jiǎntǐ Zhōngwén</String>
+                        <String> 繁體中文 / Fántǐ Zhōngwén</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language" Position="0;0" Name="LanguageLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:Language}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Name="AutomaticTimeDate" SymbolicName="BUTTON_SETTINGS_LOCALE_AUTOTIMEDATE">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="False" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_AUTO-TIME-DATE_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/AutomateTime">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>TextId:OFF_LOWERCASE</String>
+                        <String>TextId:ON_UPPERCASE</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate" Position="0;0" Name="AutomaticTimeDateLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:AutomaticTimeDate}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Name="DaylightSavings" SymbolicName="BUTTON_SETTINGS_LOCALE_DAYLIGHTSAVINGS">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="False" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DAYLIGHT-SAVINGS-TIME_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/DaylightSaving">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>TextId:OFF_LOWERCASE</String>
+                        <String>TextId:ON_UPPERCASE</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings" Position="0;0" Name="DaylightSavingsLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DaylightSavings}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Position="0;34" Name="TimeZone" SymbolicName="BUTTON_SETTINGS_LOCALE_TIMEZONE">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="False" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_TIME-ZONE_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/TimeZones">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>Utc-12</String>
+                        <String>Utc-11</String>
+                        <String>Utc-10</String>
+                        <String>Utc-9_30</String>
+                        <String>Utc-9</String>
+                        <String>Utc-8</String>
+                        <String>Utc-7</String>
+                        <String>Utc-6</String>
+                        <String>Utc-5</String>
+                        <String>Utc-4</String>
+                        <String>Utc-3_30</String>
+                        <String>Utc-3</String>
+                        <String>Utc-2</String>
+                        <String>Utc-1</String>
+                        <String>Utc+0</String>
+                        <String>Utc+1</String>
+                        <String>Utc+2</String>
+                        <String>Utc+3</String>
+                        <String>Utc+3_30</String>
+                        <String>Utc+4</String>
+                        <String>Utc+4_30</String>
+                        <String>Utc+5</String>
+                        <String>Utc+5_30</String>
+                        <String>Utc+5_45</String>
+                        <String>Utc+6</String>
+                        <String>Utc+6_30</String>
+                        <String>Utc+7</String>
+                        <String>Utc+8</String>
+                        <String>Utc+8_45</String>
+                        <String>Utc+9</String>
+                        <String>Utc+9_30</String>
+                        <String>Utc+10</String>
+                        <String>Utc+10_30</String>
+                        <String>Utc+11</String>
+                        <String>Utc+12</String>
+                        <String>Utc+12_45</String>
+                        <String>Utc+13</String>
+                        <String>Utc+14</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>2</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>2</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone" Position="0;0" Name="TimeZoneLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeZone}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Name="TimeFormat" SymbolicName="BUTTON_SETTINGS_LOCALE_TIMEFORMAT" IsRenderingEnabled="False">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="False" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/TimeFormat">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_12H</String>
+                        <String>TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_24H</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat" Position="0;0" Name="TimeFormatLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:TimeFormat}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Name="CurrentTime" SymbolicName="BUTTON_SETTINGS_LOCALE_CURRENTTIME">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="False" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_CURRENT-TIME_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text_1" dyn:Text="" dyn:BindableProperty="Text@/SettingsBindingSource/TimeString" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime" Position="0;0" Name="CurrentTimeLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentTime}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Name="DateFormat" SymbolicName="BUTTON_SETTINGS_LOCALE_DATEFORMAT">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="False" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/DateFormat">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>0</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                    <dyn:Texts>
+                      <String-Array>
+                        <String>TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_DAY-MONTH-YEAR</String>
+                        <String>TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_MONTH-DAY-YEAR</String>
+                        <String>TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_YEAR-MONTH-DAY</String>
+                      </String-Array>
+                    </dyn:Texts>
+                  </Behavior>
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat" Position="0;0" Name="DateFormatLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:DateFormat}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Name="CurrentDate" SymbolicName="BUTTON_SETTINGS_LOCALE_CURRENTDATE">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 3}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 3}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="False" Name="LeftText">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_CURRENT-DATE_TITLE" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="RigthContent">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text_1" dyn:Text="" dyn:BindableProperty="Text@/SettingsBindingSource/DateString" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <RenderNode2D Name="ArrowIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;1}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/BehaviorCollection:Behaviors/Behavior:Check Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+                <Ref>./00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+            <dyn:Value>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate" Position="0;0" Name="CurrentDateLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/01_Local/00_Local/CompositeNode2D:List_custom_test/Anchor2D:ListContentGroupAnchor/Group2D:CurrentDate}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

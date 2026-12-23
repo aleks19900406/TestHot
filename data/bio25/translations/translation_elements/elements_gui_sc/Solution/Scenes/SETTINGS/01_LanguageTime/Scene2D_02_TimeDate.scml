@@ -1,0 +1,874 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="02_TimeDate">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="213" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="24;13" Name="Settings3List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="AutomaticTimeElement" CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Name="TitledToggleButton" CompositeName="/Controls/Settings/TitledToggleButton">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Enabled="{Boolean True}" dyn:BindableProperty="Variant@/Settings/General/TimeDate/AutoTime/State" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_AUTO_TIME-DATE_TITLE">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Name="Infotab" Scale="1.001873;0.984516" IsRenderingEnabled="True">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_LANGUAGE-TIME_AUTO_TIME-DATE_DESC" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+        </Anchor2D>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+        </CompositeNode2D.CompositeProperties>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="SplitterSettingsItem" CompositeName="/Controls/Settings/SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="AutomaticSummerWinterTimeElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Settings/TitledToggleButton" Name="TitledToggleButton">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Settings/General/TimeDate/AutoDaylightSavingTime/State" dyn:Enabled="{Boolean True}" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DAYLIGHT-SAVINGS-TIME_TITLE">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Scale="1.001873;0.984516" IsRenderingEnabled="True" Name="Infotab">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_LANGUAGE-TIME_DAYLIGHT-SAVINGS-TIME_DESC" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="TimezoneElement" CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/Setting4Button" Name="TimeZoneButton" SymbolicName="_2_TIMEDATE_TIMEZONEBUTTON" BoundingRectangle="0;0;520;49">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:SETTINGS_LANGUAGE-TIME_TIME-ZONE_TITLE" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 520;40}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ValueAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="value">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;10;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Amber}" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Settings/General/TimeDate/TimeZoneValue" dyn:Text="UTC +0 (GMT)" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Anchor2D>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimezoneElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeZoneButton}">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimezoneElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeZoneButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                    <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimezoneElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeZoneButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Anchor2D>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="TimeFormatElement" IsRenderingEnabled="True">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/DropDown_StringArray" Name="TimeFormatDropDown">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_TITLE" dyn:BindableProperty_2="Variant@/Settings/General/TimeDate/TimeFormat/Group/Enabled" dyn:BindableProperty="Variant@/Settings/General/TimeDate/TimeFormat/Group/Value" dyn:Open="{Boolean False}">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_12H</String>
+                    <String>TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_24H</String>
+                  </String-Array>
+                </dyn:Texts>
+                <dyn:Enabled>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Enabled>
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>121</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+                <dyn:ConditionValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>121</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchorAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" Name="TimeFormat24" IsRenderingEnabled="True">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_24H">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                      <dyn:Value>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" Name="TimeFormat12" IsRenderingEnabled="True">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean False}" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_TIME-FORMAT_12H">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>0</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                      <dyn:Value>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>0</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Group2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Anchor2D>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="TimeElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/Setting4Button" Name="TimeButton" SymbolicName="_2_TIMEDATE_TIMEBUTTON">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:SETTINGS_LANGUAGE-TIME_CURRENT-TIME_TITLE" dyn:BindableProperty_2="Variant@/Settings/General/TimeDate/Time/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ValueAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="BaseLineLayout">
+                <Group2D.Layout>
+                  <BaseLineLayout Name="BaseLine" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;10;0}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Hours">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatHours" dyn:Text="%02d:" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Minutes">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMinutes" dyn:Text="%02d" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="" Name="AmPm">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="AmPmText" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/DynamicOvenData/timestamp">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton/Anchor2D:ValueAnchor/Group2D:BaseLineLayout/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt32">
+                        <Variant.Value>
+                          <UInt32>0</UInt32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time" dyn:BindableProperty="ShowFull24Hours@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:MinutesProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton/Anchor2D:ValueAnchor/Group2D:BaseLineLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:HoursProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton/Anchor2D:ValueAnchor/Group2D:BaseLineLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" dyn:DaysProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout/TextNode2D:Days/BehaviorCollection:Behaviors/Behavior:FormatDays}" dyn:MonthsProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout/TextNode2D:Months/BehaviorCollection:Behaviors/Behavior:FormatMonths}" dyn:YearsProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout/TextNode2D:Years/BehaviorCollection:Behaviors/Behavior:FormatYears}" dyn:AMText="AM" dyn:PMText="PM" dyn:AMPMTextBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton/Anchor2D:ValueAnchor/Group2D:BaseLineLayout/TextNode2D:AmPm/BehaviorCollection:Behaviors/Behavior:AmPmText}" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value_1" dyn:BindableProperty="Variant@/DynamicOvenData/timestamp">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton/Anchor2D:ValueAnchor/Group2D:BaseLineLayout/BehaviorCollection:Behaviors/Behavior:Date Time_1</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt32">
+                        <Variant.Value>
+                          <UInt32>0</UInt32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time_1" dyn:BindableProperty="ShowFull24Hours@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:DaysProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout_1/TextNode2D:Days/BehaviorCollection:Behaviors/Behavior:FormatDays}" dyn:MonthsProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout_1/TextNode2D:Months/BehaviorCollection:Behaviors/Behavior:FormatMonths}" dyn:YearsProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout_1/TextNode2D:Years/BehaviorCollection:Behaviors/Behavior:FormatYears}" dyn:AMText="AM" dyn:PMText="PM" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value_2" dyn:BindableProperty="Variant@/DynamicOvenData/timestamp">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton/Anchor2D:ValueAnchor/Group2D:BaseLineLayout/BehaviorCollection:Behaviors/Behavior:Date Time_2</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt32">
+                        <Variant.Value>
+                          <UInt32>0</UInt32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Date Time_2" dyn:BindableProperty="ShowFull24Hours@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:DaysProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout_2/TextNode2D:Days/BehaviorCollection:Behaviors/Behavior:FormatDays}" dyn:MonthsProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout_2/TextNode2D:Months/BehaviorCollection:Behaviors/Behavior:FormatMonths}" dyn:YearsProcessValueBehavior="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/Group2D:BaseLineLayout_2/TextNode2D:Years/BehaviorCollection:Behaviors/Behavior:FormatYears}" dyn:AMText="AM" dyn:PMText="PM" />
+                </Group2D.Behaviors>
+              </Group2D>
+            </Anchor2D>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:BindableProperty="Enabled@/Settings/General/TimeDate/Time/Enabled" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                    <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeButton}">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/General/UpdateTimeDate/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="DateFormatElement" IsRenderingEnabled="True">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/DropDown_StringArray" Name="FormatDropDown">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_TITLE" dyn:BindableProperty_2="Variant@/Settings/General/TimeDate/DateFormat/Group/Enabled" dyn:BindableProperty="Variant@/Settings/General/TimeDate/DateFormat/Group/Value">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_DMY</String>
+                    <String>TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_MDY</String>
+                    <String>TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_YMD</String>
+                  </String-Array>
+                </dyn:Texts>
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>122</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+                <dyn:ConditionValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>122</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchorAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" Name="DayMonthYear">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_DMY" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>0</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                      <dyn:Selected>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Selected>
+                      <dyn:Value>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>0</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" Name="MonthDayYear">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_MDY">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                      <dyn:Value>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                      <dyn:Selected>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Selected>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/Settings/RadioButton" Name="YearMonthDay">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean False}" dyn:BindableProperty_1="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected" dyn:Text="TextId:SETTINGS_LANGUAGE-TIME_DATE-FORMAT_YMD">
+                      <dyn:Value>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>2</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>2</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                      <dyn:Selected>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Selected>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HStretch" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Group2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Anchor2D>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="DateElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean False}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/Setting4Button" Name="DateButton" BoundingRectangle="0;0;550;-1" SymbolicName="_2_TIMEDATE_DATEBUTTON">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:SETTINGS_LANGUAGE-TIME_CURRENT-DATE_TITLE" dyn:BindableProperty_2="Variant@/Settings/General/TimeDate/Date/Enabled" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;-1}" dyn:Margin="{MarginI 0;-10;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ValueAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="BaseLineLayout">
+                  <Group2D.Layout>
+                    <BaseLineLayout Name="BaseLine" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;10;0}" dyn:HorizontalAlignment="HStretch" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Days">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatDays" dyn:Text="%02d·" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Months">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMonths" dyn:Text="%02d·" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Years">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatYears" dyn:Text="%02d" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+                <Group2D Name="BaseLineLayout_1">
+                  <Group2D.Layout>
+                    <BaseLineLayout Name="BaseLine" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 0;0;10;0}" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Months">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMonths" dyn:Text="%02d·" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Days">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatDays" dyn:Text="%02d·" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Years">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatYears" dyn:Text="%02d" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+                <Group2D Name="BaseLineLayout_2">
+                  <Group2D.Layout>
+                    <BaseLineLayout Name="BaseLine" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 0;0;10;0}" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Years">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatYears" dyn:Text="%02d·" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Months">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMonths" dyn:Text="%02d·" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="Text" Name="Days">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatDays" dyn:Text="%02d" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+                <Group2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/General/TimeDate/DateFormat/Settings/Selected">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="UInt32">
+                        <Variant.Value>
+                          <UInt32>0</UInt32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+                  <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:OutputType="UInt8Value">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/Anchor2D:ValueAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Operand>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>1</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Operand>
+                  </Behavior>
+                </Group2D.Behaviors>
+              </Group2D>
+            </Anchor2D>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:BindableProperty="Enabled@/Settings/General/TimeDate/Date/Enabled" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                    <Ref>./02_TimeDate/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:DateElement/Anchor2D:ContentAnchor/CompositeNode2D:DateButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/General/UpdateTimeDate/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

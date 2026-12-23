@@ -1,0 +1,970 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="2.P3MenuScene" VerticalGuidelines="384" HorizontalGuidelines="64">
+  <Camera2D RenderTargetName="/Popups" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="3005" IsRenderingEnabled="False" ClearColor="0.1411765;0.141176477;0.141176477;0.5" IsSwapEnabled="True">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="menueSceneConteiner">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="transparentBackground" IsRenderingEnabled="True">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.141176477;0.141176477;0.149019614;0}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Background" IsRenderingEnabled="False">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 333333}" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D IsRenderingEnabled="True" Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_Toggle_1" Name="RemoteStart" SymbolicName="BUTTON_P3_REMOTESTART" IsRenderingEnabled="True">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BackgroundColorFocused="{Color Focus}" dyn:OnImage="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_RemoteStartBmp}" dyn:OffImage="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_RemoteStartBmp}" dyn:BackgroundColorSelected="{Color 242426FF}" dyn:ContentColorSelected="{Color Accent_Ambar}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:BindableProperty_5="Variant@/P3MenuBindingSource/RemoteStart/Toggled">
+              <dyn:EnabledStatus>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:EnabledStatus>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/P3MenuBindingSource/RemoteStart/Enabled" dyn:EnableRendering="{Boolean True}" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D Name="Light" CompositeName="/Controls/ButtonControls/Button_margin_Toggle_1" SymbolicName="BUTTON_P3_LIGHT" IsRenderingEnabled="True">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OnImage="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_LightBmp}" dyn:OffImage="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_LightBmp}" dyn:BackgroundColorFocused="{Color Focus}" dyn:BackgroundColorSelected="{Color 242426FF}" dyn:ContentColorSelected="{Color Accent_Ambar}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:BindableProperty_5="Variant@/P3MenuBindingSource/Light/Toggled">
+              <dyn:EnabledStatus>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:EnabledStatus>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/P3MenuBindingSource/Light/Enabled" dyn:EnableRendering="{Boolean True}" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D Name="Timers" SymbolicName="BUTTON_P3_TIMERS">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Group">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="focus_state">
+                <dyn:Minimum>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="UInt32" />
+                    </Optional.Value>
+                  </Optional>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="UInt32">
+                        <Variant.Value>
+                          <UInt32>1</UInt32>
+                        </Variant.Value>
+                      </Variant>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:Maximum>
+                <dyn:Variant>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+                <Behavior.EditorLayouts>
+                  <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1750;3633" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                </Behavior.EditorLayouts>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D IsRenderingEnabled="True" Name="OverlayLayout_1">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="True" Name="Background">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 10;10}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.07058824;0.07058824;0.07058824;0}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <RenderNode2D Name="BitmapNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:Color="{Color 242426FF}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Background color when Focused}">
+                  <Behavior.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2770;2787.5" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                  </Behavior.EditorLayouts>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Selected" dyn:PropertyReference="Other" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Active and Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused}" />
+                <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color 333333}" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Enabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}">
+                  <Behavior.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1410;2502" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                  </Behavior.EditorLayouts>
+                </Behavior>
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <Group2D Name="NumOfActive">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/Text Value" Name="Text Value">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:TextColor="{Color Accent_Ambar}" dyn:FormatText="%d" dyn:Style="{Ref /TextStyles/P1}" dyn:BindableValueMinMax="Variant@/P3MenuBindingSource/EggTimers/ActiveTimersNum" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VBottom" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/P3MenuBindingSource/EggTimers/TimerMenu/Toggled">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/Group2D:NumOfActive/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D Name="ContentOverlayLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="Icon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+                  <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="Set Selected Image" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_TimersBmp}">
+                    <Behavior.EditorLayouts>
+                      <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;1521" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                    </Behavior.EditorLayouts>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="Set Unselected Image" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider Unselected Image}">
+                    <Behavior.EditorLayouts>
+                      <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;2114" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                    </Behavior.EditorLayouts>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide unselected Image" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider Unselected Image}" />
+                  <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider Unselected Image" dyn:PropertyDataType="Image" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_TimersBmp}">
+                    <Behavior.EditorLayouts>
+                      <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1410;2114" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                    </Behavior.EditorLayouts>
+                  </Behavior>
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:Color="{Color Focus_Ambar}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedColor" dyn:PropertyReference="Other" dyn:Color="{Color Accent_Ambar}" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Content color when Focused}" dyn:Levels="{Byte 3}">
+                  <Behavior.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="2770;3073" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                  </Behavior.EditorLayouts>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:AlignmentBehavior" Name="Provide Alignment" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedAndActiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Content color when Active}" dyn:Levels="{Byte 3}" />
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetSelectedColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Content color when Selected}" dyn:Levels="{Byte 3}">
+                  <Behavior.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1070;1726" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                  </Behavior.EditorLayouts>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color 1;1;1;1}" dyn:PropertyProvider="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Content color when Enabled}" dyn:Levels="{Byte 3}">
+                  <Behavior.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/ButtonControls/Button_margin_Toggle_1" Position="1410;2981.5" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref /Controls/ButtonControls/Button_margin_Toggle_1}" />
+                  </Behavior.EditorLayouts>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="390;50" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:If selected</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:else</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:set focus state to active</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <BehaviorBlock.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF325AA0" Position="390;299" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </BehaviorBlock.EditorLayouts>
+            </BehaviorBlock>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:If not selected</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:set focus state to unactive</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <BehaviorBlock.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF325AA0" Position="390;438" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </BehaviorBlock.EditorLayouts>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Enabled" dyn:Color="{Color 242426FF}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="1750;2502" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Focused" dyn:Color="{Color Focus}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="3110;2912" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Active and Focused" dyn:Color="{Color Available_Ambar}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="390;577" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Selected" dyn:Color="{Color 242426FF}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="390;738" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Enabled" dyn:Color="{Color White}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="1750;3300" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Focused" dyn:Color="{Color White}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="3110;3073" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Selected" dyn:Color="{Color Accent_Ambar}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="1410;1726" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Content color when Active" dyn:Color="{Color Accent_Ambar}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="390;899" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Selected" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Changed To True}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Selected Image</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetSelectedColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="730;1565" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Or Condition" dyn:Operation="Or">
+              <dyn:Conditions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Changed To True</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Changed To False</Ref>
+                </Ref-Array>
+              </dyn:Conditions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="730;1199" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Changed To True" dyn:StateCondition="ChangedToTrue">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="1070;1360" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Changed To False" dyn:StateCondition="ChangedToFalse">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="1070;1953" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/SetSelectState" Name="SetSelectState" dyn:BindableProperty="Variant@/P3MenuBindingSource/EggTimers/TimerMenu/Toggled">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <BehaviorBlock.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF325AA0" Position="390;1060" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </BehaviorBlock.EditorLayouts>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnStateChange" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Or Condition}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Selected</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Unselected</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="390;2568" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Unselected" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Changed To False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Unselected Image</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:if focused</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:if not focused</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="730;2945" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value on Click to State Machine" dyn:EventDispatchStrategy="Bubble">
+              <dyn:Value>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="390;4120" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value on Key to State Machine" dyn:EventDispatchStrategy="Bubble">
+              <dyn:Value>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="390;4347" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="If selected" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Check Control State Is True}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="3110;2729" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Check Control State Is True" dyn:StateCondition="IsTrue">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="3450;2729" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="else" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Check Control State Is False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="2430;2923" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="If not selected" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Check Control State Is False}">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="1750;2923" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="Check Control State Is False" dyn:StateCondition="IsFalse">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="2090;2934" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="set focus state to active" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:Group/BehaviorCollection:Behaviors/Behavior:focus_state}">
+              <dyn:Value>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="2090;3461" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="set focus state to unactive" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:Group/BehaviorCollection:Behaviors/Behavior:focus_state}">
+              <dyn:Value>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="2090;3688" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="if focused" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:focus active}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="1070;2319" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="focus active" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:Group/BehaviorCollection:Behaviors/Behavior:focus_state}">
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="2090;3915" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="if not focused" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:focus is not active}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/Group2D:ContentOverlayLayout/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="1070;3219.5" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="focus is not active" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/Group2D:Group/BehaviorCollection:Behaviors/Behavior:focus_state}">
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="1410;3688" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="On Click" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Check Click}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Send Value on Click to StateMachine</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="390;4779" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="AnyClick">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="730;4574" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="On Key Enter" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Send Value on KeyEnter to StateMachine</Ref>
+                  <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFB48C28" Position="390;5361" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF994D58" Position="730;5167" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value on Click to StateMachine" dyn:EventDispatchStrategy="Bubble">
+              <dyn:Value>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1005</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="730;4757" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value on KeyEnter to StateMachine" dyn:EventDispatchStrategy="Bubble">
+              <dyn:Value>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1005</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="730;5328" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="730;5006" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" dyn:IdType="Knob">
+              <Behavior.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FFBD5A1E" Position="730;5577" Name="Button_margin_Toggle_1Layout" dyn:TopSCObjectProp="{Ref }" />
+              </Behavior.EditorLayouts>
+            </Behavior>
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers" Position="0;0" Name="TimersLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Timers}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_Toggle_1" Name="PyroDoorLock" SymbolicName="BUTTON_P3_PYRODOORLOCK">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BackgroundColorFocused="{Color Focus}" dyn:OnImage="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_DoorlockBmp}" dyn:OffImage="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_DoorlockBmp}" dyn:BackgroundColorSelected="{Color 333333}" dyn:ContentColorSelected="{Color Accent_Ambar}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:BindableProperty_5="Variant@/P3MenuBindingSource/PyroLock/Toggled">
+              <dyn:TransactionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransactionIdOnClick>
+              <dyn:EnabledStatus>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:EnabledStatus>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/P3MenuBindingSource/PyroLock/Enabled" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_Toggle_1" Name="Lock" SymbolicName="BUTTON_P3_LOCK">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:BackgroundColorFocused="{Color Focus}" dyn:BackgroundColorSelected="{Color 333333}" dyn:ContentColorSelected="{Color Accent_Ambar}" dyn:OnImage="{Ref /Resources/Bitmaps/MENU P3/Icon_P3Menu_LockBmp}" dyn:OffImage="{Ref /Resources/Bitmaps/MENU P3/Icon_P3Menu_LockBmp}" dyn:BindableProperty_5="Variant@/P3MenuBindingSource/Lock/Toggled">
+              <dyn:EnabledStatus>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:EnabledStatus>
+              <dyn:TransactionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransactionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/P3MenuBindingSource/Lock/Enabled" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="LockOld" SymbolicName="BUTTON_P3_LOCK_OLD" IsRenderingEnabled="False">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:Icon="{Ref /Resources/Bitmaps/MENU P3/Icon_P3Menu_LockBmp}" dyn:BackgroundColorFocused="{Color Focus}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:EnableRendering="{Boolean True}">
+              <dyn:TransactionIdOnKeyEnter>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1003</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransactionIdOnKeyEnter>
+              <dyn:TransactionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1003</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransactionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Settings" SymbolicName="BUTTON_P3_SETTINGS" IsRenderingEnabled="True">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:Icon="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_SettingsBmp}" dyn:BackgroundColorFocused="{Color Focus}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:RenderIcon="{Boolean True}" dyn:EnableRendering="{Boolean True}">
+              <dyn:TransactionIdOnKeyEnter>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1006</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransactionIdOnKeyEnter>
+              <dyn:TransactionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1006</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransactionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;100}" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/P3MenuBindingSource/Settings/Enabled" dyn:EnableRendering="{Boolean True}" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D Name="Modes">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 40;100}" dyn:Margin="{MarginI 4;0;0;0}" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Button" SymbolicName="BUTTON_P3_MODES">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:BackgroundColorFocused="{Color Focus}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:BackgroundColorEnabled="{Color 242426FF}">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 40;-1}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 5;0;5;0}" dyn:Size="{Vector2 -1;-1}" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="Top">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;3;0;3}" dyn:HorizontalAlignment="HCenter" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/ICONS/SMALL/Icon_ecoBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 707070}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Status" dyn:DispatchStrategy="Direct" dyn:BindableProperty="Variant@/P3MenuBindingSource/EcoMode/Active">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:ChangeColor</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="TrueOFalse" dyn:Operation="Or">
+                  <dyn:Conditions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:True</Ref>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:False</Ref>
+                    </Ref-Array>
+                  </dyn:Conditions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Enabled" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:True}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:Set Color Enabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Enabled" dyn:Color="{Color 0.68;0.88;0;1}" />
+                <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Disabled" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:False}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:Set Color Disabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Disabled" dyn:Color="{Color 707070}" />
+                <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="ChangeColor" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:TrueOFalse}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:Enabled</Ref>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Top/BehaviorCollection:Behaviors/Behavior:Disabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="True" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="False" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <RenderNode2D Name="Middle" IsRenderingEnabled="True">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;3;0;3}" dyn:Collapsible="{Boolean True}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/ICONS/SMALL/Icon_sabbathBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 707070}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Status" dyn:BindableProperty="Variant@/P3MenuBindingSource/SabbathMode/Active" dyn:DispatchStrategy="Direct">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:ChangeColor</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="TrueOFalse" dyn:Operation="Or">
+                  <dyn:Conditions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:True</Ref>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:False</Ref>
+                    </Ref-Array>
+                  </dyn:Conditions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Enabled" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:True}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:Set Color Enabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Enabled" dyn:Color="{Color Accent_Ambar}" />
+                <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Disabled" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:False}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:Set Color Disabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Disabled" dyn:Color="{Color 707070}" />
+                <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="ChangeColor" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:TrueOFalse}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:Enabled</Ref>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Middle/BehaviorCollection:Behaviors/Behavior:Disabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="True" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="False" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/SettingsBindingSource/SabbathMode/Available" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <RenderNode2D Name="Bottom">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;3;0;3}" dyn:HorizontalAlignment="HCenter" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/ICONS/SMALL/Icon_nightBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 707070}" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Status" dyn:DispatchStrategy="Direct" dyn:BindableProperty="Variant@/P3MenuBindingSource/NightMode/Active">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:ChangeColor</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="TrueOFalse" dyn:Operation="Or">
+                  <dyn:Conditions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:True</Ref>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:False</Ref>
+                    </Ref-Array>
+                  </dyn:Conditions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Enabled" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:True}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:Set Color Enabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Enabled" dyn:Color="{Color 1;0.9764706;0.333333343;1}" />
+                <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Disabled" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:False}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:Set Color Disabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Disabled" dyn:Color="{Color 707070}" />
+                <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="ChangeColor" dyn:Condition="{Ref ./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:TrueOFalse}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:Enabled</Ref>
+                      <Ref>./2.P3MenuScene/Group2D:menueSceneConteiner/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Modes/Group2D:StackLayout/RenderNode2D:Bottom/BehaviorCollection:Behaviors/Behavior:Disabled</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="True" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="False" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/P3MenuBindingSource/Modes/Active" dyn:EnableRendering="{Boolean True}" />
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

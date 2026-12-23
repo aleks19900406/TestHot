@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="00_AutoProgramsMain">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="1" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="True" Name="Camera" ClearColor="0;0;0;1">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="FavouritesButton" Position="0;4">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 70;112}" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 4;8;0;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Button_margin_IconText" Position="3;0" SymbolicName="BUTTON_AUTOPROGRAMS_FAVORITES">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:ButtonColor="{Color 242426FF}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:Icon="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_autoprogram_heartBmp}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:BackgroundColorFocused="{Color Focus}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D Name="GridLayout">
+      <Group2D.Layout>
+        <GridLayout RowCount="2" RowHeights="-1;4" ColumnCount="2" ColumnWidths="-1;-1" Name="Grid" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;5;0;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="SingleIngredients" CompositeName="/Controls/ListControls/SpecificListItems/AutoPrograms_Category_Button" SymbolicName="BUTTON_AUTOPROGRAMS_SINGLEINGREDIENTS">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;3;3;3}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BackgroundImage="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Tiles/AUTOPROGRAM_TILE_SINGLE-INGREDIENTS-SALMONBmp}" />
+        </CompositeNode2D.CompositeProperties>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/AutoPrograms_Category_Button" Name="Bakary" SymbolicName="BUTTON_AUTOPROGRAMS_BREADPASTRY">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Label="TextId:AUTO_PROGRAM_G2_TITLE" dyn:BackgroundImage="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Tiles/AUTOPROGRAM_TILE_BREAD-PASTRYBmp}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 1}" dyn:Margin="{MarginI 3;3;0;3}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_AutoProgramsMain/Group2D:OverlayLayout/Group2D:GridLayout/CompositeNode2D:Bakary/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/AutoPrograms_Category_Button" Name="MultiIngredients" SymbolicName="BUTTON_AUTOPROGRAMS_MULTIINGREDIENTS">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Label="TextId:AUTO_PROGRAM_G3_TITLE" dyn:BackgroundImage="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Tiles/AUTOPROGRAM_TILE_MULTI-INGREDIENTSBmp}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 1}" dyn:Margin="{MarginI 0;3;3;3}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_AutoProgramsMain/Group2D:OverlayLayout/Group2D:GridLayout/CompositeNode2D:MultiIngredients/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/AutoPrograms_Category_Button" Name="ReadyMade" SymbolicName="BUTTON_AUTOPROGRAMS_READYMADE" IsRenderingEnabled="True">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BackgroundImage="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Tiles/AUTOPROGRAM_TILE_READY-MADEBmp}" dyn:Label="TextId:AUTO_PROGRAM_G4_TITLE" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Row="{Byte 1}" dyn:Column="{Byte 1}" dyn:Margin="{MarginI 3;3;0;3}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./00_AutoProgramsMain/Group2D:OverlayLayout/Group2D:GridLayout/CompositeNode2D:ReadyMade/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/AutoPrograms/ReadyMealsEnabled" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D Name="SearchButton" Position="690;4">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 70;112}" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;8;4;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Name="Button_margin_IconText" Position="3;0" SymbolicName="BUTTON_AUTOPROGRAMS_SEARCH">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:Icon="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_autoprogram_searchBmp}" dyn:ButtonColor="{Color 242426FF}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:BackgroundColorFocused="{Color Focus}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="03_ConnectInstructions">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <RenderNode2D Name="Background">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/ONBOARDING/CONNCTLIFE_BCKGBmp}" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Name="StackLayout" Position="3;-9">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Position="19;46" Name="TextNode_3" Description="Text Node: can be used to display a text by using a selected font." Style="/P3_extrasmall">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 10;20;0;5}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="CloudApp" TemplateName="/#Config/Behavior:ValueBehavior">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./03_ConnectInstructions/Group2D:StackLayout/TextNode2D:TextNode_3/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>0</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior Name="Switch Text" TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior">
+          <dyn:Texts>
+            <String-Array>
+              <String>TextId:ONBOARDING_CONNECTLIFE_TITLE</String>
+              <String>TextId:ONBOARDING_AIJIA_TITLE</String>
+            </String-Array>
+          </dyn:Texts>
+        </Behavior>
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D Name="Line1">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 25;3;0;3}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Dot">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;8;4}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Text/TextBulletBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <TextNode2D Style="/P3_extrasmall" Position="19;46" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Text="TextId:ONBOARDING_CONNECTLIFE_BENEFIT-A">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-10;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Name="Line2">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 25;3;0;3}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Dot">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;8;4}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Text/TextBulletBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <TextNode2D Style="/P3_extrasmall" Position="19;46" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Text="TextId:ONBOARDING_CONNECTLIFE_BENEFIT-B">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-10;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Name="Line3">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 25;3;0;3}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Dot">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;8;4}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Text/TextBulletBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <TextNode2D Style="/P3_extrasmall" Position="19;46" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." Text="TextId:ONBOARDING_CONNECTLIFE_BENEFIT-C">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-10;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

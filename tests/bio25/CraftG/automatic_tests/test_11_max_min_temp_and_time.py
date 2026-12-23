@@ -1,0 +1,86 @@
+import os
+import re
+from random import randint
+from time import sleep, time
+from types import MethodType
+from typing import Callable, cast
+import xlrd
+from tester.helpers.fileio import (
+    file_by_tag_and_extension,
+    sheet_by_tag,
+    tabular_sheet_to_dict,
+)
+from tester._doc._bio25 import Bio25
+from tester._device._bio25._device import _Bio25Base
+from bio25.CraftG import dc,test_base_factory
+from bio25 import DIGITAL_BOX_PATH
+from bio25.data import DATA_ROOT, SELECT_EXECUTOR, TEMP_RANGE,MODEL_SKIPPED_G
+from tester.helpers.reader import Engine
+from time import sleep,time
+from random import randint
+from tester.helpers.reader.engine import TesseractReader
+from tester.helpers.unittest_addons import (
+    TestCase,
+    create_test_case,
+    get_module,
+    get_parametrized_methods_array,
+    register_module_class,
+)
+import re
+from datetime import datetime
+
+AllLevels = ["normal", "minus", "plus"]
+OVEN_TYPE = dc.Type.CraftG
+OVEN_BRAND = dc.Brand.DEFAULT
+OVEN_MODEL = dc.ModelG.B_MF_SS_MW_60
+doc = Bio25(OVEN_TYPE, OVEN_MODEL, OVEN_BRAND)
+doc.configure(DATA_ROOT)
+function = ["Combi_microwave","Microwave","Oven","Steam","Combi_steam"]
+
+class AutoTestRunning:
+    model: str
+    def Combi_microwave(self):
+        self.combi_microwave_max_min()
+    def Microwave(self):
+        self.microwave_max_min()
+    def Oven(self):
+        self.oven_max_min()
+    def Steam(self):
+        self.steam_max_min()
+    def Combi_steam(self):
+        self.combi_steam_max_min()
+def generate_language_tests(all_models, all_function, class_name):
+
+    def method_generator(function_name: str) -> MethodType:
+        def auto_test(obj: AutoTestRunning) -> None:
+            if hasattr(obj, function_name):
+                getattr(obj, function_name)()
+            else:
+                raise AttributeError(f"{obj.__class__.__name__} has no method '{function_name}'")
+        return auto_test
+
+    # Add methods like , auto_function_zh_TW, etc.
+    # Now set up classes
+    module = get_module(__name__)
+    for index, model in enumerate(all_models):
+        if model in MODEL_SKIPPED_G:
+            continue
+        attributes = {
+            "model": model,
+            **get_parametrized_methods_array(
+                method_generator, all_function, [[s.strip()] for s in all_function]
+            ),
+        }
+        name_suffix = f"_{index}" if index >= 10 else ""
+        test_case = create_test_case(
+            f"M{eval(f'_Bio25Base.ModelG.{model}.value')}_{model}{name_suffix}",
+            attributes,
+            (
+                class_name,
+                test_base_factory(eval(f"dc.ModelG.{model}"), dc.Brand.DEFAULT),
+            ),
+        )
+        register_module_class(test_case, module)
+
+generate_language_tests([model.name for model in _Bio25Base.ModelG],
+                        function, AutoTestRunning)

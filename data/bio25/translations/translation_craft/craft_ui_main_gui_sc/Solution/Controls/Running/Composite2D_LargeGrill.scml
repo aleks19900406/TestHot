@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="LargeGrill">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 46;46}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Position="0;0" Name="ImageRenderBindable" CompositeName="../ImageControls/ImageRenderBindable">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/GRILL_INTENSITY/Icon_grill_1_41pxBmp}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <TextNode2D Text="Text" Position="0;0" Name="TextNode" Style="/TextStyles/GothicRegular32">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" dyn:Text="3" TemplateName="/#Config/Behavior:TextBehavior" dyn:Style="{Ref /TextStyles/GothicRegular32}" dyn:Alignment="Center" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./LargeGrill/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./LargeGrill/Group2D:OverlayLayout/CompositeNode2D:ImageRenderBindable" SourceProperty="BindableProperty_1" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./LargeGrill/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./LargeGrill/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="EnableRendering" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./LargeGrill/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./LargeGrill/Group2D:OverlayLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Style" Name="TextStyle" Description="The Style that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./LargeGrill/Group2D:OverlayLayout/CompositeNode2D:ImageRenderBindable" SourceProperty="Image" Name="Image" Description="The image to set on the effect." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+  </Composite2D.Behaviors>
+</Composite2D>

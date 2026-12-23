@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1080_2DigitHourValue">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;80}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="-20;-40" Name="TouchArea">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 160;160}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;80}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="00" IsTextLayoutingEnabled="True" Name="Rest" Style="/Resources/Fonts/NUMBER_XLarge">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Auto" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Text="12" IsTextLayoutingEnabled="True" Name="12">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1080_2DigitHourValue/BehaviorCollection:Behaviors/Behavior:SwitchRepresentation</Ref>
+          <Ref>./1080_2DigitHourValue/Group2D:Group/Group2D:OverlayLayout/TextNode2D:Rest/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SwitchRepresentation" dyn:Condition="{Ref ./1080_2DigitHourValue/BehaviorCollection:Behaviors/Behavior:Is0AndIs12hFormat}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./1080_2DigitHourValue/BehaviorCollection:Behaviors/Behavior:Render12</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./1080_2DigitHourValue/BehaviorCollection:Behaviors/Behavior:RenderRest</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Is0AndIs12hFormat">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./1080_2DigitHourValue/BehaviorCollection:Behaviors/Behavior:Is0</Ref>
+          <Ref>./1080_2DigitHourValue/BehaviorCollection:Behaviors/Behavior:Is12hFormat</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Is0" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SwitchActionBehavior" Name="Render12" dyn:OperationMode="SingleNode" dyn:TargetNode="{Ref ./1080_2DigitHourValue/Group2D:Group/Group2D:OverlayLayout}" dyn:Index="{Float 2.00}" />
+    <Behavior TemplateName="/#Config/Behavior:SwitchActionBehavior" Name="RenderRest" dyn:TargetNode="{Ref ./1080_2DigitHourValue/Group2D:Group/Group2D:OverlayLayout}" dyn:Index="{Float 1.00}" dyn:OperationMode="SingleNode" />
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Is12hFormat" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref ./1080_2DigitHourValue/BehaviorCollection:Behaviors/Behavior:Format}" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Format" dyn:BindableProperty="Variant@/Settings/General/TimeDate/TimeFormat/Settings/Selected" dyn:AcceptValueEvent="{Boolean False}">
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

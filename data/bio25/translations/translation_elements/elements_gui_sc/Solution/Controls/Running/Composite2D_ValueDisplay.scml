@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="ValueDisplay" CreateDefaultEventHandler="False">
+  <Group2D Position="29;0" Name="RunningValueDisplay">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="None" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Colorized">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout" Position="-59;0">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 140;-1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Text="≤" IsTextLayoutingEnabled="True" TextAlignment="Right" Position="-29;0" Name="Near" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" IsTextLayoutingEnabled="True" TextAlignment="Right" Position="-29;0" Name="Reading" Description="Text Node: can be used to display a text by using a selected font.">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Right" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+      <RenderNode2D Name="GrillPlate" Position="-7;55">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/Icon_Program_GrillPlateForTempBmp}" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowGrillPlateIcon" dyn:EnableRendering="{Boolean False}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D Name="Unit" Position="83;0">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="DegreeGroup">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Text="°" Name="Degree" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/UNIT_XLarge_Celsius" Position="0;5">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-9;0;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/LABEL_XSmall" Text="C" Position="0;5" Name="Celsius" Description="Text Node: can be used to display a text by using a selected font." Scale="1.1;1.1">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;2;0;0}" dyn:VerticalAlignment="VTop" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+        </Group2D>
+        <TextNode2D Style="/Resources/Fonts/UNIT_XXLarge" Text="W" Position="3;2" Name="Power" Description="Text Node: can be used to display a text by using a selected font.">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;4;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/UNIT_XXLarge" Text="%" Position="0;0" Name="Percentage" Description="Text Node: can be used to display a text by using a selected font.">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;4;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetDisabledColor" dyn:Color="{Color WhiteA30}" dyn:Levels="{Byte 10}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetEnabledColor" dyn:Levels="{Byte 10}" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Setpoint" Position="95;24">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="/" Name="Delim" Description="Text Node: can be used to display a text by using a selected font." Style="/Resources/Fonts/LABEL_XSmall">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color WhiteA30}" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <TextNode2D Position="25;6" Name="Setpoint" Description="Text Node: can be used to display a text by using a selected font." IsTextLayoutingEnabled="True" TextAlignment="Left" Style="/Resources/Fonts/NUMBER_Small">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:Color="{Color WhiteA30}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Small}" dyn:Alignment="Left" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/BehaviorCollection:Behaviors/Behavior:Setpoint" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/BehaviorCollection:Behaviors/Behavior:Unit" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Setpoint/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Colorized/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Near/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Colorized/RenderNode2D:GrillPlate/BehaviorCollection:Behaviors/Behavior:ShowGrillPlateIcon" SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Value" Description="Current value of the measured property." />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/BehaviorCollection:Behaviors/Behavior:Unit" SourceProperty="Variant" Name="Unit" Description="Specifies the index of the unit to be shown beside the value." />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Setpoint/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="SetpointVisible" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/BehaviorCollection:Behaviors/Behavior:Setpoint" SourceProperty="Variant" Name="Setpoint" Description="Setpoint value of the setpoint property." />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="Variant" Name="Enabled" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Colorized/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Near/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="IsNeared" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Colorized/RenderNode2D:GrillPlate/BehaviorCollection:Behaviors/Behavior:ShowGrillPlateIcon" SourceProperty="EnableRendering" Name="ShowGrillPlateIcon" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:AcceptValueEvent="{Boolean False}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Colorized/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Reading/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>100</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Unit" dyn:AcceptValueEvent="{Boolean False}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Colorized/Group2D:Unit/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>3</Byte>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Setpoint" dyn:AcceptValueEvent="{Boolean False}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Setpoint/TextNode2D:Setpoint/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>100</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Enabled" dyn:AcceptValueEvent="{Boolean False}">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./ValueDisplay/BehaviorCollection:Behaviors/Behavior:UpdateEnabledRepresentation</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEnabled" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="UpdateEnabledRepresentation" dyn:Condition="{Ref ./ValueDisplay/BehaviorCollection:Behaviors/Behavior:IsEnabled}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Colorized/BehaviorCollection:Behaviors/Behavior:SetEnabledColor</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./ValueDisplay/Group2D:RunningValueDisplay/Group2D:Colorized/BehaviorCollection:Behaviors/Behavior:SetDisabledColor</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

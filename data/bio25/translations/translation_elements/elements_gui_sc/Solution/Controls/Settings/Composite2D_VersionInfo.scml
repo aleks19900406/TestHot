@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="VersionInfo" CreateDefaultEventHandler="False">
+  <Group2D Name="DockLayout" Description="Dock Layout: Provides a layout area in which you can arrange child elements around the edge of the screen based on four directions: Top, Bottom, Left, and Right.">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Value">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:HorizontalAlignment="HRight" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Amber}" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Alignment="Right" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Name">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:HorizontalAlignment="HLeft" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./VersionInfo/Group2D:DockLayout/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./VersionInfo/Group2D:DockLayout/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./VersionInfo/Group2D:DockLayout/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Name" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./VersionInfo/Group2D:DockLayout/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Value" Description="The Text that will be set to the Text Node." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

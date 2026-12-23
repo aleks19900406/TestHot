@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="ShopMode">
+  <Group2D Name="ShopMode">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="BG" RenderOrderRank="127">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 768;128}" dyn:Collapsible="{Boolean False}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="BGCenter" BoundingRectangle="0;0;-1;-1" PivotOffset="0;0">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean False}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="BGimage" RenderOrderRank="-128">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean False}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image">
+              <dyn:Images>
+                <Ref-Array>
+                  <Ref>/Resources/Animations/Northern_Lights/Northern_Lights_animation_v2_768x128_00052BmpBmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-2Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-3Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-3-1Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-3-2Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-3-3Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-3-4Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-4Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-5Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-5Bmp</Ref>
+                  <Ref>/Resources/Bitmaps/SHOPMODE/Backgrounds/Scene-7Bmp</Ref>
+                </Ref-Array>
+              </dyn:Images>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ImageNum">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ShopMode/Group2D:ShopMode/Group2D:BG/Group2D:BGCenter/RenderNode2D:BGimage/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ScaleNumX" dyn:BroadcastProcessValueEvent="{Boolean False}">
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>1.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ShopMode/Group2D:ShopMode/Group2D:BG/Group2D:BGCenter/BehaviorCollection:Behaviors/Behavior:Scale_X</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ScaleNumY">
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>1.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ShopMode/Group2D:ShopMode/Group2D:BG/Group2D:BGCenter/BehaviorCollection:Behaviors/Behavior:ScaleY</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" Name="Scale_X" dyn:ScaleAlongY="{Boolean False}" />
+          <Behavior TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" Name="ScaleY" dyn:ScaleAlongX="{Boolean False}" dyn:ScaleAlongY="{Boolean True}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ShopMode_Background_Alpha">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./ShopMode/Group2D:ShopMode/Group2D:BG/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>1.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="CenterImage" RenderOrderRank="127">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="CenterImage">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image">
+            <dyn:Images>
+              <Ref-Array>
+                <Ref>/Resources/Bitmaps/SHOPMODE/BrandPayoffBmp</Ref>
+                <Ref>/Resources/Bitmaps/SHOPMODE/LogoBmp</Ref>
+              </Ref-Array>
+            </dyn:Images>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CenterImageNum">
+            <dyn:Variant>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>0</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ShopMode/Group2D:ShopMode/Group2D:CenterImage/RenderNode2D:CenterImage/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CenterImageValue">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./ShopMode/Group2D:ShopMode/Group2D:CenterImage/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>1.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Left" RenderOrderRank="127">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 50;16;0;0}" dyn:HorizontalAlignment="HLeft" dyn:VerticalAlignment="VTop" dyn:Collapsible="{Boolean True}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="TextHeaders">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;-3;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/H3" Text="Title" Name="Title" IsTextLayoutingEnabled="True" Renderer="Bitmap">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchTitle">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:SHOPMODE_SC2_TITLE</String>
+                  <String>TextId:SHOPMODE_SC3_TITLE</String>
+                  <String>TextId:SHOPMODE_SC4_TITLE</String>
+                  <String>TextId:SHOPMODE_SC5_TITLE</String>
+                  <String>TextId:SHOPMODE_SC6_TITLE</String>
+                  <String>TextId:SHOPMODE_SC7_TITLE</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SwitchTitleNum">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ShopMode/Group2D:ShopMode/Group2D:Left/Group2D:TextHeaders/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:SwitchTitle</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>0</SByte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/TextStyles/Base-regular" Name="Subtitle" Renderer="Bitmap" Text="Subtitle" IsTextLayoutingEnabled="True" IsAsyncPreRenderingEnabled="False">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-8;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchSubtitle">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:SHOPMODE_SC2_SUBTITLE</String>
+                  <String>TextId:SHOPMODE_SC3_SUBTITLE</String>
+                  <String>TextId:SHOPMODE_SC4_SUBTITLE</String>
+                  <String>TextId:SHOPMODE_SC5_SUBTITLE</String>
+                  <String>TextId:SHOPMODE_SC6_SUBTITLE</String>
+                  <String>TextId:SHOPMODE_SC7_SUBTITLE</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SwitchSubtitleNum" dyn:AcceptValueEvent="{Boolean True}">
+              <dyn:Variant>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>1</SByte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ShopMode/Group2D:ShopMode/Group2D:Left/Group2D:TextHeaders/TextNode2D:Subtitle/BehaviorCollection:Behaviors/Behavior:SwitchSubtitle</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="TextAlpha">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ShopMode/Group2D:ShopMode/Group2D:Left/Group2D:TextHeaders/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>0.01</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D Name="CenterText" RenderOrderRank="127">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="TextHeaders">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;28;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/H3" Text="Title" Renderer="Bitmap" IsTextLayoutingEnabled="True" Name="Title">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchCenterTitle">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:SHOPMODE_SC8_TITLE</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SwitchCenterTitleNum">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ShopMode/Group2D:ShopMode/Group2D:CenterText/Group2D:TextHeaders/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:SwitchCenterTitle</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>0</SByte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/TextStyles/Base-regular" Text="Subtitle" Renderer="Bitmap" Name="Subtitle">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 28;2;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchCenterSubtitle">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:SHOPMODE_SC8_SUBTITLE</String>
+                  <String>TextId:SHOPMODE_SC9_SUBTITLE</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SwitchCenterSubtitleNum">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./ShopMode/Group2D:ShopMode/Group2D:CenterText/Group2D:TextHeaders/TextNode2D:Subtitle/BehaviorCollection:Behaviors/Behavior:SwitchCenterSubtitle</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>0</SByte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="TextHeadersAlpha">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./ShopMode/Group2D:ShopMode/Group2D:CenterText/Group2D:TextHeaders/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>0.01</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <RenderNode2D Name="BlackSolid" RenderOrderRank="-128">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color 0;0;0;1}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="4000">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="ExtrasSequence" VerticalGuidelines="202">
+  <Camera2D RenderTargetName="../../01.Layer1" IsColorClearEnabled="False" SequenceNumber="151" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Buttons" Position="8;13">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="CancelButton" Position="57;247" SymbolicName="BUTTON_EM_SEQUENCE_CANCEL">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:ButtonName="TextId:BUTTON_CANCEL" dyn:NormalColor="{Color 1;0;0;1}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;1104;0}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./ExtrasSequence/Group2D:Buttons/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="OkButton" Position="1154;247" SymbolicName="BUTTON_EM_SEQUENCE_ACCEPT">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:ButtonName="TextId:BUTTON_OK" dyn:NormalColor="{Color Green}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./ExtrasSequence/Group2D:Buttons/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+  </Group2D>
+  <TextNode2D Style="/Resources/Fonts/TITLE_Small" Name="Title" Text="TextId:SETTINGS_CONTROL_EXTRAS-IN-HOME_ORGANIZE_TITLE" IsTextLayoutingEnabled="True" TextAlignment="Center">
+    <TextNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 1280;-1}" />
+    </TextNode2D.LayoutProperties>
+    <TextNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </TextNode2D.Effects>
+  </TextNode2D>
+  <RenderNode2D IsSnapToDevicePixelEnabled="False" Position="1280;400" Rotation="180.00" BoundingRectangle="0;0;-1;-1" RenderOrderRank="6" Name="Gradient Right" Description="Solid Color Node: can be used to display a colored form.">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:Size="{Vector2 40;400}" dyn:GradientCenter="{Vector2 0.5;0.5}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color 0;0;0;0}" dyn:NegativeColor="{Color 0;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendOperation="Add" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <RenderNode2D IsSnapToDevicePixelEnabled="False" BoundingRectangle="0;0;-1;-1" RenderOrderRank="6" Name="Gradient Right_1" Description="Solid Color Node: can be used to display a colored form.">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:Size="{Vector2 40;400}" dyn:GradientCenter="{Vector2 0.5;0.5}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color 0;0;0;0}" dyn:NegativeColor="{Color 0;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendOperation="Add" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Info">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-50;0;120}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Overlay">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 0;65}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D IsTextLayoutingEnabled="True" Name="Text" Style="/Resources/Fonts/INFO_Medium" TextAlignment="Center" WordWrap="True">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 20;10;20;15}" dyn:MaximumSize="{Vector2 850;-1}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Title text" dyn:Style="{Ref /Resources/Fonts/INFO_Medium}" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Text="TextId:SETTINGS_CONTROL_EXTRAS-IN-HOME_ORGANIZE_DESC" />
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.607843161;0.607843161;0.607843161;1}" />
+            <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+    </Group2D>
+    <Group2D Position="0;346" Name="List">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MaximumSize="{Vector2 1280;-1}" />
+      </Group2D.LayoutProperties>
+      <Group2D RenderOrderRank="1" Name="ListContentGroup">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D IsRenderingEnabled="True" Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ExtrasListBehavior" Name="Extras List" dyn:BindableProperty="ListChanged@/ExtrasMenuBindingSource/ExtrasMenuHomeList/State" dyn:AnchorIndex="{Int32 6}" dyn:AnchorX="{Float 640.00}" dyn:ListChanged="{Boolean False}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="11">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement11/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement11/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement11/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement11/Selected" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement11/HasValue" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement11/Selected" dyn:Text="11" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="9">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement9/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement9/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement9/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement9/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement9/Selected" dyn:Text="9" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="7">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement7/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement7/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement7/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement7/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement7/Selected" dyn:Text="7" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="5">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement5/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement5/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement5/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement5/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement5/Selected" dyn:Text="5" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="3">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement3/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement3/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement3/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement3/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement3/Selected" dyn:Text="3" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="1">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement1/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement1/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement1/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement1/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement1/Selected" dyn:Text="1" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="Plus">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Text="+" dyn:Focusable="{Boolean False}">
+              <dyn:HasValue>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:HasValue>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="2">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement2/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement2/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement2/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement2/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement2/Selected" dyn:Text="2" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="4">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement4/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement4/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement4/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement4/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement4/Selected" dyn:Text="4" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="6">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement6/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement6/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement6/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement6/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement6/Selected" dyn:Text="6" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="8">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement8/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement8/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement8/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement8/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement8/Selected" dyn:Text="8" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="10">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement10/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement10/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement10/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement10/Selected" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement10/Selected" dyn:Text="10" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/Extras/HomeTitle" Name="12">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement12/Value" dyn:BindableProperty_1="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement12/Visible" dyn:BindableProperty_2="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement12/Clicked" dyn:BindableProperty_3="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement12/Selected" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement12/HasValue" dyn:BindableProperty_5="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Items/ListElement1/Selected" dyn:Text="12" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D Name="RightOffset">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+      </Group2D>
+      <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/Scrollbar" Name="Scrollbar">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:ScrollbarVisibility="Collapsed" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" Name="Event Bridge" dyn:TargetNode="{Ref ./ExtrasSequence/Group2D:OverlayLayout/Group2D:List}" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ListBehavior" Name="ListBehavior" dyn:ScrollDirection="Horizontal" dyn:AnimationDuration="{UInt32 0}" dyn:DecelerationFactor="{Float 0.00000008}" dyn:MaxSpeedPerFlick="{Float 0.015}" dyn:MinSpeedPerFlick="{Float 0.001}" dyn:MinMovementToScrolling="{UInt32 10}" dyn:MaxTouchSampleAge="{UInt32 500}" dyn:Items="" dyn:HandleKeyboardEvents="{Boolean True}" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Focusable="{Boolean False}" />
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" />
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/04_Control/ExtrasSequence/Group2D:OverlayLayout/Group2D:List" Position="0;0" Name="ListLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/04_Control/ExtrasSequence/Group2D:OverlayLayout/Group2D:List}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <Group2D Name="Buttons" BoundingRectangle="0;0;-1;-1">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;200;0;0}" dyn:Size="{Vector2 -1;-1}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Extras/HomeTitleOrder" Name="Left" BoundingRectangle="0;0;90;90">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 90;90}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./ExtrasSequence/Group2D:OverlayLayout/Group2D:Buttons/CompositeNode2D:Left/BehaviorCollection:Behaviors/Behavior:Check Click}" dyn:ConsumeEvent="{Boolean False}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ExtrasSequence/Group2D:OverlayLayout/Group2D:Buttons/CompositeNode2D:Left/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./ExtrasSequence/Group2D:OverlayLayout/Group2D:Buttons}">
+            <dyn:Value>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>-1</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </CompositeNode2D.Behaviors>
+        <CompositeNode2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/04_Control/ExtrasSequence/Group2D:OverlayLayout/Group2D:Buttons/CompositeNode2D:Left" Position="0;0" Name="LeftLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/04_Control/ExtrasSequence/Group2D:OverlayLayout/Group2D:Buttons/CompositeNode2D:Left}" />
+        </CompositeNode2D.EditorLayouts>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Extras/HomeTitleOrder" Name="Right">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/OTHER/KEYBOARD/Icon_Keyboard_NavigateArrow-RightBmp}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./ExtrasSequence/Group2D:OverlayLayout/Group2D:Buttons/CompositeNode2D:Right/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref ./ExtrasSequence/Group2D:OverlayLayout/Group2D:Buttons}">
+            <dyn:Value>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>1</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/ExtrasMenuBindingSource/ExtrasMenuHomeList/Reordered">
+          <dyn:Variant>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+</Scene2D>

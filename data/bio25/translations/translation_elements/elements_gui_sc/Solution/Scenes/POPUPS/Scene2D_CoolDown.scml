@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="CoolDown">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="270;0;740;-1" IsColorClearEnabled="False" SequenceNumber="17000" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="SmallPopUpFrame" CompositeName="/Controls/PopUps/SmallPopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" Name="CurrentTemperatureLabel" Text="TextId:POP_CELSIUS-GRILL-PLATE_COOL-DOWN_CURRENT">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <Group2D Position="-40;0" Name="CurrentTemperature">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;60}" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="AlignmentHack">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 35;-1}" />
+                </Group2D.LayoutProperties>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Text="0" IsTextLayoutingEnabled="True" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Auto" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D Name="Unit">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 35;-1}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/UNIT_XLarge_Celsius" Text="°" Position="78;0" Name="Unit">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Margin="{MarginI 0;-10;0;0}" dyn:Collapsible="{Boolean False}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/UNIT_Medium_Celsius" Text="C" Position="78;0" Name="Celsius">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;-4;0;0}" dyn:Collapsible="{Boolean False}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Status/HighestTemperature">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:StackLayout/Group2D:CurrentTemperature/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Group">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;50}" />
+            </Group2D.LayoutProperties>
+          </Group2D>
+          <TextNode2D Style="/Resources/Fonts/INFO_Medium" Text="TextId:POP_CELSIUS-GRILL-PLATE_COOL-DOWN_GO-TO" IsTextLayoutingEnabled="True" WordWrap="True" Name="TargetLabel" Position="0;143">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <Group2D Position="-40;0" Name="TergetTemperature">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 200;60}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="AlignmentHack">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 28;-1}" />
+                </Group2D.LayoutProperties>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Text="0" IsTextLayoutingEnabled="True" Name="TextNode">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Auto" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D Name="Unit">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 35;-1}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/UNIT_XLarge_Celsius" Text="°" Position="78;0" Name="Unit">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Margin="{MarginI 0;-10;0;0}" dyn:Collapsible="{Boolean False}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/UNIT_Medium_Celsius" Text="C" Position="78;0" Name="Celsius">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;-4;0;0}" dyn:Collapsible="{Boolean False}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+              </Group2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/ProgramManager/Program/MaxStartTemperature">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:StackLayout/Group2D:TergetTemperature/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+        <Group2D Name="OverlayLayout_1" IsRenderingEnabled="False">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D IsRenderingEnabled="True" Name="Title" Style="/Resources/Fonts/BaseRegular">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="SwitchTitleText" TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:POP_RUNNING_ALMOST-FINISHED</String>
+                    <String>TextId:KITCHEN-TIMER_ELAPSED</String>
+                    <String>TextId:KITCHEN-TIMER_ELAPSED</String>
+                    <String>TextId:KITCHEN-TIMER_ELAPSED</String>
+                  </String-Array>
+                </dyn:Texts>
+              </Behavior>
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <CompositeNode2D IsRenderingEnabled="True" Name="Text Value" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text Value">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:FormatText="TextId:KITCHEN-TIMER_ELAPSED" dyn:Style="{Ref /Resources/Fonts/BaseRegular}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D.Behaviors>
+            <Behavior Name="Render Child Nodes" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <CompositeNode2D Name="HighlightableIconButton" CompositeName="/Controls/Button/BindableHighlightableIconButton" IsRenderingEnabled="True">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color Red}" dyn:Label="TextId:BUTTON_CANCEL" dyn:LabelColor="{Color GreyLight}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D Name="OverlayLayout" IsRenderingEnabled="False">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;110}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Position="52;0" IsRenderingEnabled="True" Name="ProgramRemainingTime" CompositeName="/Controls/Running/Duration">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ProgramManager/RunningScreen/ProgramRemainingTime" dyn:Color="{Color Amber}" dyn:DisabledColor="{Color AmberAlphaMed}" dyn:CenterAlign="{Boolean True}">
+                  <dyn:Time>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>300</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Time>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D Position="52;0" IsRenderingEnabled="True" Name="EggTimerDuration" CompositeName="/Controls/Running/Duration">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Timers/ElapsedPopup/Value" dyn:Color="{Color Amber}" dyn:DisabledColor="{Color AmberAlphaMed}" dyn:CenterAlign="{Boolean True}">
+                  <dyn:Time>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>1077</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Time>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D.Behaviors>
+              <Behavior Name="ShowDurationDisplay" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" Name="Label" Style="/Resources/Fonts/INFO_Medium">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="SwitchLableText" TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:POP_TIME-LEFT</String>
+                    <String>TextId:POP_TIME-ELAPSED</String>
+                  </String-Array>
+                </dyn:Texts>
+              </Behavior>
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D Text="+" Position="78;0" Name="Plus" Style="/Resources/Fonts/NUMBER_XLarge">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;165;0}" dyn:Collapsible="{Boolean True}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorDst="InverseSourceAlpha" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="ShowPlus" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              <Behavior Name="HidePlus" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior Name="Variant" dyn:BindableProperty="Variant@/PopUps/Layer3/Variant" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout_1/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:SwitchTitleText</Ref>
+          <Ref>./CoolDown/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+          <Ref>./CoolDown/BehaviorCollection:Behaviors/Behavior:Value</Ref>
+          <Ref>./CoolDown/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./CoolDown/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/TextNode2D:Plus/BehaviorCollection:Behaviors/Behavior:ShowPlus</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/TextNode2D:Plus/BehaviorCollection:Behaviors/Behavior:HidePlus</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/TextNode2D:Label/BehaviorCollection:Behaviors/Behavior:SwitchLableText</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt8" />
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="GreaterOrEqual">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>1</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ForwardValueBehavior" Name="Forward Value" dyn:TargetNode="{Ref ./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout_1/CompositeNode2D:Text Value}" />
+    <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          <Ref>./CoolDown/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ShowDurationDisplay</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Operand>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Operand>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

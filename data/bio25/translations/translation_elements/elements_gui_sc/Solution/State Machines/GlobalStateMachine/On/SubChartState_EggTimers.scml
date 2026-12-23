@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<SubChartState xmlns:dyn="dyn" Name="EggTimers" Description="Subchart">
+  
+  <InitialState Name="Initial State" Description="Initial State"><InitialState.EditorLayouts><SMItemLayout Width="50" Height="50" Position="225;75" Name="StateMachineItemLayout" /></InitialState.EditorLayouts></InitialState>
+  <State Name="State" Description="State"><State.EditorLayouts><SMItemLayout Width="100" Height="50" Position="200;150" Name="StateMachineItemLayout" /></State.EditorLayouts></State>
+  <State Name="State_1" Description="State">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/EGG_TIMERS/SetDurationPopUp}" />
+        <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" dyn:TargetNode="{Ref /Scenes/EGG_TIMERS/SetDurationPopUp/CompositeNode2D:InputField}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:State="KeyboardFocused" dyn:TargetNode="{Ref /Scenes/EGG_TIMERS/SetDurationPopUp/CompositeNode2D:InputField}" dyn:ChangeTo="{Boolean True}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+  <State.EditorLayouts><SMItemLayout Width="100" Height="50" Position="200;300" Name="StateMachineItemLayout" /></State.EditorLayouts></State>
+  <SubChartState.Behaviors>
+    <BehaviorGroup Name="OnEntry">
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/Background_GreyGradient}" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request_1" dyn:Identifier="{Ref /Scenes/NavigationCorner}" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request_2" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/Home_AnimatedBackgrounds_NEW}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:TargetNode="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/CompositeNode2D:HomeButton}" dyn:Visible="{Boolean True}" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request_3" dyn:Identifier="{Ref /Scenes/EGG_TIMERS/EggTimers}" />
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/DirectAccesMenu/Group2D:Top Icons}">
+        <dyn:Value>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>2.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+    </BehaviorGroup>
+    <BehaviorGroup Name="OnExit">
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/Background_GreyGradient}" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request_1" dyn:Identifier="{Ref /Scenes/NavigationCorner}" dyn:RequestType="Deactivate" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request_2" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/EGG_TIMERS/EggTimers}" />
+    </BehaviorGroup>
+  </SubChartState.Behaviors>
+<SubChartState.EditorLayouts><SMItemLayout Width="400" Height="600" LayoutType="Internal" Position="50;50" Name="StateMachineItemLayout" /></SubChartState.EditorLayouts></SubChartState>

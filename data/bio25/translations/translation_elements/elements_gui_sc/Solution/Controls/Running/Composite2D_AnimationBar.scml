@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="AnimationBar">
+  <Group2D Name="Running">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="None" />
+    </Group2D.LayoutProperties>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:IndefiniteRunningRingBehavior" Name="Indefinite Running Ring Behavior" dyn:StripeHeight="{Float 34.00}" dyn:Radius="{Float 137.00}" dyn:BackgroundTexture="{Ref /Resources/Bitmaps/OTHER/Icon_StatusStripe_solidBmp}" dyn:BackgroundColor="{Color WhiteA20}" dyn:HighlightTexture="{Ref /Resources/Bitmaps/OTHER/Icon_StatusStripe_solidBmp}" dyn:HighlightColor="{Color Amber}" dyn:HighlightTerminalAlpha="{Float 0.20}" dyn:HighlightedStripesHalfCount="{UInt32 8}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./AnimationBar/BehaviorCollection:Behaviors/Behavior:Style" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AnimationBar/BehaviorCollection:Behaviors/Behavior:Style" SourceProperty="Variant" Name="Style" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+  <Group2D Name="AddMoist">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="None" />
+    </Group2D.LayoutProperties>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:IndefiniteRunningRingBehavior" Name="Indefinite Running Ring Behavior" dyn:StripeHeight="{Float 34.00}" dyn:Radius="{Float 137.00}" dyn:BackgroundTexture="{Ref /Resources/Bitmaps/OTHER/Icon_StatusStripe_solidBmp}" dyn:BackgroundColor="{Color WhiteA20}" dyn:HighlightTexture="{Ref /Resources/Bitmaps/OTHER/Icon_StatusStripe_solidBmp}" dyn:HighlightColor="{Color Steam}" dyn:HighlightedStripesHalfCount="{UInt32 8}" dyn:HighlightTerminalAlpha="{Float 0.20}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D Name="RemoveMoist">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="None" />
+    </Group2D.LayoutProperties>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:IndefiniteRunningRingBehavior" Name="Indefinite Running Ring Behavior" dyn:StripeHeight="{Float 34.00}" dyn:Radius="{Float 137.00}" dyn:BackgroundTexture="{Ref /Resources/Bitmaps/OTHER/Icon_StatusStripe_solidBmp}" dyn:HighlightTexture="{Ref /Resources/Bitmaps/OTHER/Icon_StatusStripe_dashedBmp}" dyn:BackgroundColor="{Color WhiteA20}" dyn:HighlightColor="{Color Steam}" dyn:HighlightedStripesHalfCount="{UInt32 8}" dyn:HighlightTerminalAlpha="{Float 0.20}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Style">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./AnimationBar/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          <Ref>./AnimationBar/BehaviorCollection:Behaviors/Behavior:OnTypeChange</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt8" />
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>3</Byte>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnTypeChange" dyn:Condition="{Ref ./AnimationBar/BehaviorCollection:Behaviors/Behavior:IsGreaterThanZero}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./AnimationBar/BehaviorCollection:Behaviors/Behavior:StartAnimation</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./AnimationBar/BehaviorCollection:Behaviors/Behavior:StopAnimation</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsGreaterThanZero">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="StartAnimation" dyn:Animation="{Ref /Animations/Program/AnimationBar}">
+      <dyn:RepeatMode>
+        <Optional IsSet="True" />
+      </dyn:RepeatMode>
+      <dyn:RepeatCount>
+        <Optional IsSet="True" />
+      </dyn:RepeatCount>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="StopAnimation" dyn:Animation="{Ref /Animations/Program/AnimationBar}">
+      <dyn:Action>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Stop</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Action>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

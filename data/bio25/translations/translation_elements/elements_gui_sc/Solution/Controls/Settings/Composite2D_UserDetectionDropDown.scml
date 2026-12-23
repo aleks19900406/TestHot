@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="UserDetectionDropDown" CreateDefaultEventHandler="False">
+  <Group2D Name="Title bar">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="TitleBar">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;68}" dyn:MinimumSize="{Vector2 100;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Rotation="0.00" IsRenderingEnabled="True" Name="Closed">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 10;0;10;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ArrowBmp}" dyn:Color="{Color Amber}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetValueDisabledColor" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 10}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetValueEnabledColor" dyn:Color="{Color Amber}" dyn:Levels="{Byte 10}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="show close arrow" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="hide close arrow" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <RenderNode2D Rotation="90.00" IsRenderingEnabled="True" Name="Opened">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 10;0;10;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ArrowBmp}" dyn:Color="{Color Amber}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="show open arrow" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="hide open arrow" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+      </Group2D>
+      <TextNode2D Text="Distant user detection" Name="Title" Style="/Resources/Fonts/TITLE_Xsmall">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Text" dyn:Text="Distant user detection" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" TemplateName="/#Config/Behavior:TextBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+    <RenderNode2D Name="RenderNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushColorBlend" dyn:Color="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushColorBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnClick" dyn:Condition="{Ref ./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Click}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:OpenWhenClosed</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:CloseWhenOpened</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Click" dyn:ClickCount="SingleClick" />
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="OpenWhenClosed" dyn:Condition="{Ref ./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:IsClosed}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Select</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsClosed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./UserDetectionDropDown/Group2D:ScreenDrawer/BehaviorCollection:Behaviors/Behavior:Drawer state}">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" Name="Select" dyn:ChangeValue="Absolute" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Selected}">
+        <dyn:Value>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>0</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected" dyn:BindableProperty="Variant@/Settings/ExpandedDrawer" dyn:AcceptValueEvent="{Boolean True}">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>0</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:IfSelected}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:DrawerInfo/BehaviorCollection:Behaviors/Behavior:OpenInfoDrawer</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:ScreenDrawer/BehaviorCollection:Behaviors/Behavior:OpenScreenDrawer</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:LightDrawer/BehaviorCollection:Behaviors/Behavior:OpenLightDrawer</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:ScreenTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:HideScreenValue</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:LightTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:HideLightValue</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/Group2D:TitleBar/Group2D:OverlayLayout/RenderNode2D:Opened/BehaviorCollection:Behaviors/Behavior:show open arrow</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/Group2D:TitleBar/Group2D:OverlayLayout/RenderNode2D:Closed/BehaviorCollection:Behaviors/Behavior:hide close arrow</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:DrawerInfo/BehaviorCollection:Behaviors/Behavior:CloseInfoDrawer</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:ScreenDrawer/BehaviorCollection:Behaviors/Behavior:CloseScreenDrawer</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:LightDrawer/BehaviorCollection:Behaviors/Behavior:CloseLightDrawer</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:ScreenTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:ShowScreenValue</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:LightTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:ShowLightValue</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/Group2D:TitleBar/Group2D:OverlayLayout/RenderNode2D:Closed/BehaviorCollection:Behaviors/Behavior:show close arrow</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/Group2D:TitleBar/Group2D:OverlayLayout/RenderNode2D:Opened/BehaviorCollection:Behaviors/Behavior:hide open arrow</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IfSelected" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>0</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="CloseWhenOpened" dyn:Condition="{Ref ./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:IsOpened}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Deselect</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsOpened" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./UserDetectionDropDown/Group2D:ScreenDrawer/BehaviorCollection:Behaviors/Behavior:Drawer state}">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" Name="Deselect" dyn:ChangeValue="Absolute" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Selected}">
+        <dyn:Value>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>-1</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:Title bar/Group2D:TitleBar/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:DrawerInfo/CompositeNode2D:Setting3Info" SourceProperty="BindableProperty_1" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton" SourceProperty="BindableProperty_1" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton_1" SourceProperty="BindableProperty_1" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton" SourceProperty="BindableProperty_1" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton_1" SourceProperty="BindableProperty_1" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton_2" SourceProperty="BindableProperty_1" Name="BindableProperty_9" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenTitle/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:TextDisplayChange" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightTitle/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:TextLightChange" SourceProperty="BindableProperty" Name="BindableProperty_10" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightTitle/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_11" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:Title bar/Group2D:TitleBar/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Title" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:DrawerInfo/CompositeNode2D:Setting3Info" SourceProperty="BodyText" Name="Info" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="SelectedScreenValue" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton" SourceProperty="Selected" Name="SelectedScreen_1" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton_1" SourceProperty="Selected" Name="SelectedScreen_2" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton_2" SourceProperty="Selected" Name="SelectedScreen_3" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="SelectedLightValue" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton" SourceProperty="Selected" Name="SelectedLight_1" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightDrawer/Group2D:DockLayout/Group2D:Content/CompositeNode2D:RadioButton_1" SourceProperty="Selected" Name="SelectedLight_2" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Select" SourceProperty="Value" Name="Value" Description="The value of the event which gets sent." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:IfSelected" SourceProperty="ConditionValue" Name="ConditionValue" Description="The condition value." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:ScreenTitle/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:TextDisplayChange" SourceProperty="Text" Name="LabelDisplayChange" Description="Text that TextBehavior will change the Node to. Supports formatting for one variable that corresponds to the value TextProcessValueBehavior2D receives." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightTitle/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:TextLightChange" SourceProperty="Text" Name="LabelLightChange" Description="Text that TextBehavior will change the Node to. Supports formatting for one variable that corresponds to the value TextProcessValueBehavior2D receives." />
+    <CompositePropertyDefinition SourceItem="./UserDetectionDropDown/Group2D:LightTitle/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="DisplayLightChange" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <CompositeNode2D Name="SplitterSettingsDots" CompositeName="./SplitterSettingsDots">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+  <Group2D Name="DrawerInfo">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="Setting3Info" CompositeName="./Setting3Info">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BodyText="If the appliance is approached, a longer distance detection can be detected to have appliance state changed." />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Drawer Behavior" dyn:Open="{Boolean False}" dyn:AppearDirection="Top" TemplateName="//ConstructionKit/#Config/Behavior:DrawerBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:DrawerInfo/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior Name="InterpolateValue" dyn:AnimationMode="TimeBased" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 10.00}" TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:DrawerInfo/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior Name="OpenInfoDrawer" dyn:Action="Open" TemplateName="/#Config/Behavior:DrawerActionBehavior" />
+      <Behavior Name="CloseInfoDrawer" dyn:Action="Close" TemplateName="/#Config/Behavior:DrawerActionBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D IsRenderingEnabled="True" Name="ScreenTitle">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;68}" dyn:MinimumSize="{Vector2 100;0}" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Text="TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_CLOCK" Name="Value" Style="/Resources/Fonts/TITLE_Xsmall">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideScreenValue" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowScreenValue" dyn:Visible="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+          <dyn:Texts>
+            <String-Array>
+              <String>TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_NONE</String>
+              <String>TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_CLOCK</String>
+              <String>TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_HOME</String>
+            </String-Array>
+          </dyn:Texts>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./UserDetectionDropDown/Group2D:ScreenTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Name="Title" Style="/Resources/Fonts/TITLE_Xsmall" Text="Screen change to:">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="TextDisplayChange" dyn:Text="Display change to:" dyn:BindableProperty="" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Group2D IsRenderingEnabled="True" Name="ScreenDrawer">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="DockLayout">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="SplitterSettingsDots" CompositeName="./SplitterSettingsDots">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D Name="Content">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="RadioButton" CompositeName="./RadioButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_NONE">
+              <dyn:Selected>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Selected>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="RadioButton_1" CompositeName="./RadioButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_CLOCK">
+              <dyn:ConditionValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Selected>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Selected>
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="RadioButton_2" CompositeName="./RadioButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_HOME">
+              <dyn:ConditionValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>2</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>2</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:Selected>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Selected>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:DrawerBehavior" Name="Drawer Behavior" dyn:Open="{Boolean False}" dyn:AppearDirection="Top">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:ScreenDrawer/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+            <Ref>./UserDetectionDropDown/Group2D:ScreenDrawer/BehaviorCollection:Behaviors/Behavior:Drawer state</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="InterpolateValue" dyn:AnimationMode="TimeBased" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 10.00}">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:ScreenDrawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="OpenScreenDrawer" dyn:Action="Open" />
+      <Behavior TemplateName="/#Config/Behavior:DrawerActionBehavior" Name="CloseScreenDrawer" dyn:Action="Close" />
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Drawer state" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D IsRenderingEnabled="True" Name="LightTitle">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;68}" dyn:MinimumSize="{Vector2 100;0}" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Text="TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_NONE" Name="Value" Style="/Resources/Fonts/TITLE_Xsmall">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideLightValue" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowLightValue" dyn:Visible="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./UserDetectionDropDown/Group2D:LightTitle/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>0</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+          <dyn:Texts>
+            <String-Array>
+              <String>TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_NONE</String>
+              <String>TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_ON</String>
+            </String-Array>
+          </dyn:Texts>
+        </Behavior>
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Text="Light change to:" Name="Title" Style="/Resources/Fonts/TITLE_Xsmall">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="TextLightChange" dyn:Text="Screen change to:" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D IsRenderingEnabled="True" Name="LightDrawer">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="DockLayout">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="SplitterSettingsDots" CompositeName="./SplitterSettingsDots">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D Name="Content">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="RadioButton" CompositeName="./RadioButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_NONE" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="RadioButton_1" CompositeName="./RadioButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_CONTROL_PROXIMITY_CHANGE_ON" dyn:SplitterVisible="{Boolean False}">
+              <dyn:ConditionValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Drawer Behavior" dyn:Open="{Boolean False}" dyn:AppearDirection="Top" TemplateName="//ConstructionKit/#Config/Behavior:DrawerBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:LightDrawer/BehaviorCollection:Behaviors/Behavior:InterpolateValue</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior Name="InterpolateValue" dyn:AnimationMode="TimeBased" dyn:UnitsPerSecond="{Float 10.00}" dyn:FilterTimeConstant="{Float 10.00}" TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./UserDetectionDropDown/Group2D:LightDrawer/BehaviorCollection:Behaviors/Behavior:Drawer Behavior</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior Name="OpenLightDrawer" dyn:Action="Open" TemplateName="/#Config/Behavior:DrawerActionBehavior" />
+      <Behavior Name="CloseLightDrawer" dyn:Action="Close" TemplateName="/#Config/Behavior:DrawerActionBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Layout>
+    <StackLayout Arrangement="Vertical" Name="Stack" />
+  </Composite2D.Layout>
+</Composite2D>

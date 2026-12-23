@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="CoreGrillplateLevelGuide">
+  <Camera2D RenderTargetName="../03.Layer3" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="12010" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="WidePopUpFrame" CompositeName="/Controls/PopUps/WidePopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="List" CompositeName="/Controls/List">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 30;20;20;20}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ElementsAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:CachedLayout="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="DockLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="OverlayLayout">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 300;-1}" dyn:DockSide="DockRight" />
+                </Group2D.LayoutProperties>
+                <RenderNode2D Name="Probe">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_GrillPlate_info_plateBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+                <RenderNode2D Name="Temperature">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_GrillPlate_info_tempBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+              </Group2D>
+              <TextNode2D Text="TextId:PLUS_MENU_GRILL-PLATE-FAST-PREHEAT_GUIDE" Name="Title" Style="/Resources/Fonts/TITLE_POPUP_Small">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Text="TextId:PLUS_MENU_GRILL-PLATE_GUIDE_DESC" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Info" Style="/Resources/Fonts/INFO_Medium">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;10;0;0}" dyn:DockSide="DockLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+            </Group2D>
+            <RenderNode2D Name="Spacer">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0;0;0;0.01}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/Table_3column" Name="Table_3column">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+              <Anchor2D Name="Items">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="Fish">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_FISH">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>1</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>230</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="ToastedSandwiches">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_TOASTED-SANDWITCHES">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>2</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>180</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="Sausages">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_SAUSAGES">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>3</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>180</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties">
+                          <dyn:LineType>
+                            <Variant TypeName="Float">
+                              <Variant.Value>
+                                <Float>1.00</Float>
+                              </Variant.Value>
+                            </Variant>
+                          </dyn:LineType>
+                        </CompositeProperties>
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="Poultry">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_POULTRY">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>3</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>180</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties">
+                          <dyn:LineType>
+                            <Variant TypeName="Float">
+                              <Variant.Value>
+                                <Float>1.00</Float>
+                              </Variant.Value>
+                            </Variant>
+                          </dyn:LineType>
+                        </CompositeProperties>
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="Vegetabels">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_VEGETABLES">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>3</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>205</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="Pork chops">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_PORK-CHOPS">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>4</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>220</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="Steaks">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_STEAKS">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>5</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>270</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties">
+                          <dyn:LineType>
+                            <Variant TypeName="Float">
+                              <Variant.Value>
+                                <Float>1.00</Float>
+                              </Variant.Value>
+                            </Variant>
+                          </dyn:LineType>
+                        </CompositeProperties>
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="FrozenPizza">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_FROZEN-PIZZA">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>5</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>300</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties">
+                          <dyn:LineType>
+                            <Variant TypeName="Float">
+                              <Variant.Value>
+                                <Float>1.00</Float>
+                              </Variant.Value>
+                            </Variant>
+                          </dyn:LineType>
+                        </CompositeProperties>
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <CompositeNode2D CompositeName="/Controls/PopUps/CoreTemperatureGuide/ItemLine_3Columns" Name="Pizza">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Food="TextId:GRILL_PLATE_TEMP_GUIDE_PIZZA">
+                      <dyn:Intensity>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>5</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Intensity>
+                      <dyn:Temperature>
+                        <Variant TypeName="Int32">
+                          <Variant.Value>
+                            <Int32>300</Int32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Temperature>
+                    </CompositeProperties>
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="SplitterAnchorAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Common/Splitter/VerticalTableSplitter" Name="VerticalTableSplitter">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+              </Anchor2D>
+            </CompositeNode2D>
+            <RenderNode2D Name="Spacer_1">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color 0;0;0;0.01}" dyn:Size="{Vector2 50;50}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+          </Group2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

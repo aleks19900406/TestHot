@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="01_Brightness">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="281" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="24;13" Name="Settings3List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="BrightnessElement" CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="BrightnessDropdown" CompositeName="/Controls/Settings/DropDown_String">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/Settings/Light/Appearance/Brightness/Value" dyn:Title="TextId:SETTINGS_DISPLAY_VISIBILITY_BRIGHTNESS_TITLE">
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>710</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+                <dyn:ConditionValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>710</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="InfoTabElement">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="ContentAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Scale="1.001873;0.984516" Name="Infotab">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_LIGHT_APPEARANCE_BRIGHTNESS_DESC" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                  <Anchor2D Name="SplitterAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItemSmall" Name="SplitterSettingsItemSmall">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <Group2D Name="StackLayout">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Vertical" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="SliderValue">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Amber}" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Settings/Light/Appearance/Brightness/Value" dyn:Text="50%" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <Group2D Name="OverlayLayout">
+                    <Group2D.Layout>
+                      <OverlayLayout Name="Overlay" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                    </Group2D.LayoutProperties>
+                    <CompositeNode2D Name="Slider" CompositeName="/Controls/Settings/SettingsSlider">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Minimum@/Settings/Light/Appearance/Brightness/Slider/MinimumValue;Maximum@/Settings/Light/Appearance/Brightness/Slider/MaximumValue;Variant@/Settings/Light/Appearance/Brightness/Slider/Value">
+                          <dyn:Maximum>
+                            <Optional IsSet="True">
+                              <Optional.Value>
+                                <Variant TypeName="Int32">
+                                  <Variant.Value>
+                                    <Int32>100</Int32>
+                                  </Variant.Value>
+                                </Variant>
+                              </Optional.Value>
+                            </Optional>
+                          </dyn:Maximum>
+                        </CompositeProperties>
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 567;-1}" dyn:Collapsible="{Boolean True}" dyn:MaximumSize="{Vector2 567;-1}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                    <RenderNode2D Name="GreenLeaf">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 150;0;0;0}" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Green}" dyn:Image="{Ref /Resources/Bitmaps/STATUS_CORNER/Icon_SC_EcoModeBmp}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+                      </RenderNode2D.Effects>
+                    </RenderNode2D>
+                  </Group2D>
+                </Group2D>
+              </Group2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="SplitterSettingsItem" CompositeName="/Controls/Settings/SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="ColorTemperatureElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/DropDown_String" Name="ColorTemperatureDropdown">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/Settings/Light/Appearance/Temperature/Value" dyn:Title="TextId:SETTINGS_LIGHT_APPEARANCE_COLOR_TITLE">
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>711</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+                <dyn:ConditionValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>711</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+            </CompositeNode2D.LayoutProperties>
+            <Anchor2D Name="ContentAnchor">
+              <Anchor2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Anchor2D.LayoutProperties>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" IsRenderingEnabled="True" Name="InfoTabElement">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <Anchor2D Name="ContentAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Name="Infotab">
+                      <CompositeNode2D.CompositeProperties>
+                        <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_LIGHT_APPEARANCE_COLOR_DESC" />
+                      </CompositeNode2D.CompositeProperties>
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                  <Anchor2D Name="SplitterAnchor">
+                    <Anchor2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Anchor2D.LayoutProperties>
+                    <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItemSmall" Name="SplitterSettingsItemSmall">
+                      <CompositeNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" />
+                      </CompositeNode2D.LayoutProperties>
+                    </CompositeNode2D>
+                  </Anchor2D>
+                </CompositeNode2D>
+                <Group2D Name="StackLayout">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Vertical" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="SliderValue">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Settings/Light/Appearance/Temperature/Value" dyn:Text="50%" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <CompositeNode2D CompositeName="/Controls/Settings/SettingsSlider" Name="SettingsSlider_NEW">
+                    <CompositeNode2D.CompositeProperties>
+                      <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Minimum@/Settings/Light/Appearance/Temperature/Slider/MinimumValue;Maximum@/Settings/Light/Appearance/Temperature/Slider/MaximumValue;Variant@/Settings/Light/Appearance/Temperature/Slider/Value" dyn:Background="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_LightTemperatureBmp}">
+                        <dyn:Maximum>
+                          <Optional IsSet="True">
+                            <Optional.Value>
+                              <Variant TypeName="Int32">
+                                <Variant.Value>
+                                  <Int32>4</Int32>
+                                </Variant.Value>
+                              </Variant>
+                            </Optional.Value>
+                          </Optional>
+                        </dyn:Maximum>
+                        <dyn:Value>
+                          <Variant TypeName="Int32">
+                            <Variant.Value>
+                              <Int32>0</Int32>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Value>
+                      </CompositeProperties>
+                    </CompositeNode2D.CompositeProperties>
+                    <CompositeNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 567;-1}" dyn:MaximumSize="{Vector2 567;-1}" dyn:Collapsible="{Boolean True}" />
+                    </CompositeNode2D.LayoutProperties>
+                  </CompositeNode2D>
+                </Group2D>
+                <RenderNode2D Name="Spacer">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;65}" dyn:VerticalAlignment="VTop" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color 0;0;0;0.01}" />
+                  </RenderNode2D.Effects>
+                </RenderNode2D>
+              </Group2D>
+            </Anchor2D>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

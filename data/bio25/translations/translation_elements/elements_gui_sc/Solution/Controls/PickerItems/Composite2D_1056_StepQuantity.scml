@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1056_StepQuantity">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;80}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="-20;-40" Name="TouchArea">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 160;160}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="-40;0" Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;80}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D IsRenderingEnabled="False" Name="AlignmentHack">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 50;-1}" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+        <Group2D Name="Quntity">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <TextNode2D IsTextLayoutingEnabled="True" Name="Kg" Style="/Resources/Fonts/NUMBER_XLarge">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatKg" dyn:Text="%.1f" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Center" dyn:BindableProperty="Text@/ProgramManager/ProgramSettings/QuantityPicker/RangePicker/KgFormat" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D IsTextLayoutingEnabled="True" Name="Cm" Style="/Resources/Fonts/NUMBER_XLarge">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatCm" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Center" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <TextNode2D IsTextLayoutingEnabled="True" Name="Dl" Style="/Resources/Fonts/NUMBER_XLarge">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatDl" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Center" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="ShowNumberRepresentation" dyn:OperationMode="SingleNode" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D Name="Unit">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 50;-1}" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Text="" Position="78;0" Name="Unit" Style="/Resources/Fonts/UNIT_XXLarge">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 4;2;0;0}" dyn:Collapsible="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowUnit" dyn:Visible="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideUnit" />
+              <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:UNIT_KG</String>
+                    <String>TextId:UNIT_CM</String>
+                    <String>TextId:UNIT_DL</String>
+                  </String-Array>
+                </dyn:Texts>
+              </Behavior>
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="QuantityUnit" dyn:BindableProperty="Variant@/ProgramManager/ProgramSettings/QuantityPicker/RangePicker/Type">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./1056_StepQuantity/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Unit/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                <Ref>./1056_StepQuantity/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>1</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 6.00}" dyn:OutputType="UInt8Value">
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="UInt8" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>5</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./1056_StepQuantity/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Quntity/BehaviorCollection:Behaviors/Behavior:ShowNumberRepresentation</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="HandleNotScrolling" dyn:Condition="{Ref ./1056_StepQuantity/BehaviorCollection:Behaviors/Behavior:IsNotScrolling}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1056_StepQuantity/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Unit/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:ShowUnit</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="HandleScrolling" dyn:Condition="{Ref ./1056_StepQuantity/BehaviorCollection:Behaviors/Behavior:IsScrolling}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1056_StepQuantity/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Unit/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:HideUnit</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsNotScrolling" dyn:State="Idle" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsScrolling" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1056_StepQuantity/BehaviorCollection:Behaviors/Behavior:Map_g2kg</Ref>
+          <Ref>./1056_StepQuantity/BehaviorCollection:Behaviors/Behavior:Map_mm2cm</Ref>
+          <Ref>./1056_StepQuantity/BehaviorCollection:Behaviors/Behavior:Map_ml2dl</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>200.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map_g2kg" dyn:OutputMax="{Float 10.00}">
+      <dyn:InputMin>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="Int32" />
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMin>
+      <dyn:InputMax>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>10000</Int32>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMax>
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1056_StepQuantity/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Quntity/TextNode2D:Kg/BehaviorCollection:Behaviors/Behavior:FormatKg</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map_mm2cm" dyn:OutputMax="{Float 100.00}">
+      <dyn:InputMin>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="Int32" />
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMin>
+      <dyn:InputMax>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>1000</Int32>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMax>
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1056_StepQuantity/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Quntity/TextNode2D:Cm/BehaviorCollection:Behaviors/Behavior:FormatCm</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map_ml2dl" dyn:OutputMax="{Float 100.00}">
+      <dyn:InputMin>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMin>
+      <dyn:InputMax>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>10000</Int32>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:InputMax>
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1056_StepQuantity/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Quntity/TextNode2D:Dl/BehaviorCollection:Behaviors/Behavior:FormatDl</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

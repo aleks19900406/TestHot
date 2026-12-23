@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Layer2Navigation" HorizontalGuidelines="200">
+  <Camera2D RenderTargetName="../03.Layer3" Viewport="0;0;240;-1" IsColorClearEnabled="False" SequenceNumber="14000" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Position="0;160" Name="Layer2DockLayout">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 202;240}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D IsRenderingEnabled="True" Name="BackButton" CompositeName="/Controls/NavigationButton">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_6="EnableRendering@/PopUps/RejectButton/Visible" dyn:Visible="{Boolean True}" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_BackBmp}" dyn:ButtonName="TextId:BUTTON_BACK" dyn:BindableProperty_3="Variant@/PopUps/RejectButton/Clicked" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockTop" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <Group2D Name="Spacer">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+  </Group2D>
+</Scene2D>

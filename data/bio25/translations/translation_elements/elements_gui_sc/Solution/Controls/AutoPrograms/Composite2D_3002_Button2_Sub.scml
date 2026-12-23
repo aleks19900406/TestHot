@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="3002_Button2_Sub" CreateDefaultEventHandler="False">
+  <Group2D Name="Content">
+    <Group2D.Layout>
+      <DockPanelLayout Name="DockPanel" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;70}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Button">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;67}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="BEEF" Name="Title" Style="/Resources/Fonts/TITLE_Small">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;-5;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Text" dyn:Text="BEEF" TemplateName="/#Config/Behavior:TextBehavior" dyn:BindableProperty="Text@/RecipesTile2ListEntry/Name" dyn:Style="{Ref /Resources/Fonts/LISTITEM_LABEL_Small}" />
+          <Behavior Name="SetPressedColor" dyn:Color="{Color 1;0.7372549;0;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          <Behavior Name="SetNormalColor" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <RenderNode2D Name="RenderNode">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="SolidColorBrushColorBlend" dyn:Color="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushColorBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+          <dyn:Type>
+            <Optional IsSet="True" />
+          </dyn:Type>
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./3002_Button2_Sub/Group2D:Content/Group2D:Button/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnReleased">
+          <dyn:Type>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <String>Released</String>
+              </Optional.Value>
+            </Optional>
+          </dyn:Type>
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./3002_Button2_Sub/Group2D:Content/Group2D:Button/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./3002_Button2_Sub/Group2D:Content/Group2D:Button/BehaviorCollection:Behaviors/Behavior:SetSelectedDesignator</Ref>
+              <Ref>./3002_Button2_Sub/Group2D:Content/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetSelectedDesignator" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./3002_Button2_Sub/Group2D:Content/Group2D:Button/BehaviorCollection:Behaviors/Behavior:Designator}" dyn:DedicatedBehavior="{Ref ./3002_Button2_Sub/Group2D:Content/Group2D:Button/BehaviorCollection:Behaviors/Behavior:SelectedDesignator}" />
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Designator" dyn:BindableProperty="Value@/RecipesTile2ListEntry/Designator" dyn:PropertyDataType="Value">
+          <dyn:Value>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>0</UInt32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SelectedDesignator" dyn:BindableProperty="Variant@/RecipesMenu/Level2/Selected">
+          <dyn:Variant>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" dyn:SoundID="ShortPress" />
+        <Behavior TemplateName="/#Config/Behavior:DynamicControlStateBehavior" Name="Handle Dynamic Control State" dyn:Focusable="{Boolean False}" />
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/AutoPrograms/Button3/Group2D:Button3/Group2D:Button3/Group2D:TextNameButton" Position="0;0" Name="TextNameButtonLayout" dyn:TopSCObjectProp="{Ref /Controls/AutoPrograms/Button3/Group2D:Button3/Group2D:Button3/Group2D:TextNameButton}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <CompositeNode2D Name="SplitterSettingsDots" CompositeName="../Settings/SplitterSettingsDots">
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:DockSide="DockBottom" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior Name="SplitterVisible" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/RecipesTile2ListEntry/SplitterVisible" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+  </Group2D>
+</Composite2D>

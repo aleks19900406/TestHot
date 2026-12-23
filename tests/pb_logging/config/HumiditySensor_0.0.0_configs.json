@@ -1,0 +1,110 @@
+
+{
+    "FCTUC_cfg": {
+        "Complement": true,
+        "SendCommand": "FCTON",
+        "Relays":       { "LUT": "Relays",        "GetCommand": "RelayGet",     "SetCommand": "RelaySet",       "SetAllSubCmd": "99", "SetDelayCommand": "RelaySetDelay",  "StartupState": [ "EN_3V3_ESP32", "V_CAP_PROC" ],  "SetAllIgnore": [ "EN_3V3_ESP32", "V_CAP_PROC" ] },
+        "TempSensors":  { "LUT": "Analog",   "GetCommand": "AnalogGet",      "GetAllSubCmd": "98"},
+    },
+    "LogUC_cfg": {
+        "DropdownListGetSetModel": 
+            { "LUT": "Models",            "SelectedItem": "UNKNOWN",    "SendCommand": "GetModel"},
+        "DropdownListSendCommand": 
+            { "LUT": "SendCommands",       "SelectedItem": "Info",  "SendCommand": "Info"},
+        "ButtonSideStaticCmds": [
+            {"Name": "Reset",           "State": false, "SendCommand": "Reset", "AutoSendCmds": [] },
+        ],
+        "CheckBoxFilters": [
+            {"Name": "Peripherals",     "State": true,  "StartRngCmd": 0x1001, "EndRngCmd": 0x1FFF},
+            {"Name": "FCT",             "State": false, "StartRngCmd": 0x0302, "EndRngCmd": 0x0A02},
+        ]
+    },
+    "LUTS": {
+        "SendCommands":{
+            "Info":             "0x0002",
+            "GetModel":         "0x0020",
+            "AC":               "0x0100",
+            "DC":               "0x0200",
+            "HS":               "0x0300",
+            "RelaySet":         "0x0602",
+            "AnalogGet":        "0x0702",
+            "RelayGet":         "0x1001",
+            "FCTON":            "0xFFCA",
+            "Reset":            "0xFFFF"
+        },
+        "Models": [ "UNKNOWN" ],
+        "Systems": [ "None" ],
+        "Relays": [ "SENSOR_HEATER", "PWM_UP", "PWM_LOW"],
+        "Analog": [ "HUM_MID_AI", "HUM_UP_AI", "PTC_AI", "HUM_LOW_AI", "HUM_MID_ON", "HUM_MID_OFF", "HUM_UP_ON", "HUM_UP_OFF", "HUM_LOW_ON", "HUM_LOW_OFF"],
+        "States": ["OFF", "ON", "MTN"],
+    },
+    "Commands": {
+        "0x0002": {"Type": "String",    "String": "",                               "Formating": []},
+        "0x0702": {"Type": "FormatList","String": "AI: ",                           "Formating": [
+            {"LUT": null,               "before_value": "",                         "after_value": "  ",    "size": 1, "type_size": 1, "type": "hex",      "spacing": "",   "multiple": false }
+        ]},
+        "0x1001": {"Type": "Format",    "String": "Relay: ",                        "Formating": [
+            {"LUT": "Relays",           "before_value": "",                         "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "0x0000": {"Type": "Format",    "String": "OFF: ",                          "Formating": [
+            {"LUT": null,               "before_value": "Delay1: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Delay2: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Delay3: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_up: ",              "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_low: ",             "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumUp_on: ",               "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumUp_short: ",            "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumLow_on: ",              "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumLow_short: ",           "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_first: ",           "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_last: ",            "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Conv: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Ptc: ",                    "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Heater: ",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Samples: 2^",              "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "0x0100": {"Type": "Format",    "String": "AC: ",                           "Formating": [
+            {"LUT": null,               "before_value": "Delay1: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Delay2: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Delay3: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_up: ",              "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_low: ",             "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumUp_on: ",               "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumUp_short: ",            "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumLow_on: ",              "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumLow_short: ",           "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_first: ",           "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_last: ",            "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Conv: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Ptc: ",                    "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Heater: ",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Samples: 2^",              "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "0x0200": {"Type": "Format",    "String": "DC: ",                           "Formating": [
+            {"LUT": null,               "before_value": "Delay1: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Delay2: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Delay3: ",                 "after_value": " ms ",  "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_up: ",              "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_low: ",             "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumUp_on: ",               "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumUp_short: ",            "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumLow_on: ",              "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumLow_short: ",           "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_first: ",           "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "HumMid_last: ",            "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Conv: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Ptc: ",                    "after_value": " q ",   "size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": "States",           "before_value": "Heater: ",                 "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "Samples: 2^",              "after_value": " ",     "size": 1, "type_size": 1, "type": "unsigned", "spacing": "",   "multiple": false }
+        ]},
+        "0xFFCA": {"Type": "Format",    "String": "FCT: ",                          "Formating": [
+            {"LUT": "States",           "before_value": "",                         "after_value": "",      "size": 1, "type_size": 1, "type": "unsigned", "spacing": " ",   "multiple": false }
+        ]},
+        "0xFFFA": {"Type": "String",    "String": "Log: ",                          "Formating": []},
+        "0xFFFF": {"Type": "Format",    "String": "Reset: ",                        "Formating": [
+            {"LUT": null,               "before_value": "LINE: ",                   "after_value": ",     ","size": 2, "type_size": 2, "type": "unsigned", "spacing": "",   "multiple": false },
+            {"LUT": null,               "before_value": "FILE: ",                   "after_value": " ",     "size": 1, "type_size": 1, "type": "string",   "spacing": "",   "multiple": false }
+        ]},
+      }
+}

@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="4001_Tile">
+  <Group2D BoundingRectangle="0;0;-1;-1" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Button">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 4;4;4;4}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Representation">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 470;100}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="System">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Solid">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="None" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="UnknownBg">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:Color="{Color WhiteA20}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="OvenBg">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:Color="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="MicrowaveBg">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:Color="{Color MicrowALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="CombiMicrowaveBg">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="GlLinearGradientBitmapBrushBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color MicrowALow}" dyn:NegativeColor="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:GlLinearGradientBitmapBrushBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="SteamBg">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:Color="{Color SteamALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D Name="CombiSteamBg">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect Name="GlLinearGradientBitmapBrushBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:GradientDirection="{Vector2 1;0}" dyn:PositiveColor="{Color SteamALow}" dyn:NegativeColor="{Color OvenALow}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:GlLinearGradientBitmapBrushBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Background" dyn:BindableProperty="Variant@/ExtrasProgramTileListEntry/Type" TemplateName="/#Config/Behavior:ValueBehavior">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./4001_Tile/Group2D:OverlayLayout/Group2D:Button/Group2D:Representation/Group2D:System/Group2D:Solid/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior Name="RenderSystemIconBackground" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+              <Behavior Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 6.00}" dyn:OutputType="UInt8Value" TemplateName="/#Config/Behavior:MapProcessValueBehavior">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./4001_Tile/Group2D:OverlayLayout/Group2D:Button/Group2D:Representation/Group2D:System/Group2D:Solid/BehaviorCollection:Behaviors/Behavior:RenderSystemIconBackground</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:InputMin>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="UInt8" />
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMin>
+                <dyn:InputMax>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>5</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMax>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="Icon">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;0;6;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_35_KeepWarmBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_SYSTEM_92x92/Icon_Program_35_KeepWarmBmp}" dyn:BindableProperty="Image@/ExtrasProgramTileListEntry/Icon" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+            <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center" Name="Label">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;20;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Label" dyn:BindableProperty="Text@/ExtrasProgramTileListEntry/Label" dyn:Text="GROUP NAME" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Trimming="Ellipsis" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Group2D>
+        </Group2D>
+        <Group2D Name="Recipes">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Image">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D IsRenderingEnabled="True" Name="SolidColorNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:Color="{Color Black}" dyn:Mask="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <RenderNode2D IsRenderingEnabled="True" Name="BackgroundPhoto">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:GlBitmapBrushColorMaskBlend" Name="GlBitmapBrushColorMaskBlend" dyn:Color="{Color 1;1;1;0.45}" dyn:Mask="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+              <RenderNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:BindableProperty="Image@/ExtrasProgramTileListEntry/Icon" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/CategoryTiles/AUTO_PROGRAM_G_E1_TILEBmp}" />
+              </RenderNode2D.Behaviors>
+            </RenderNode2D>
+          </Group2D>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="Icon">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;0;6;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/HOME/HOME_EXTRAS_80x80/Icon_ExtrasMenu_AutoProgramsBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <TextNode2D Style="/Resources/Fonts/TITLE_Small" Text="" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Label">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;20;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Label" dyn:BindableProperty="Text@/ExtrasProgramTileListEntry/Label" dyn:Text="GROUP NAME" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Trimming="Ellipsis" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Group2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsDishTile" dyn:BindableProperty="Variant@/ExtrasProgramTileListEntry/IsDish">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./4001_Tile/Group2D:OverlayLayout/Group2D:Button/Group2D:Representation/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt32Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./4001_Tile/Group2D:OverlayLayout/Group2D:Button/Group2D:Representation/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="Hover">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D IsRenderingEnabled="True" Name="HoverOverlay">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Dummies/BUTTONS/ButtonMask470x100Bmp}" dyn:Color="{Color 1;1;1;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="SetAlpha" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./4001_Tile/Group2D:OverlayLayout/Group2D:Button/Group2D:Hover/BehaviorCollection:Behaviors/Behavior:SetAlpha</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>0.01</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./4001_Tile/BehaviorCollection:Behaviors/Behavior:SetSelectedDesignator</Ref>
+          <Ref>./4001_Tile/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <BehaviorBlock.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF325AA0" TopSCObjectProp="/Controls/Extras/4001_Tile" Position="-160;-580" Name="4001_TileLayout" dyn:TopSCObjectProp="{Ref /Controls/Extras/4001_Tile}" />
+      </BehaviorBlock.EditorLayouts>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetSelectedDesignator" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./4001_Tile/BehaviorCollection:Behaviors/Behavior:Designator}" dyn:DedicatedBehavior="{Ref ./4001_Tile/BehaviorCollection:Behaviors/Behavior:SelectedDesignator}">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/Extras/4001_Tile" Position="140;-466" Name="4001_TileLayout" dyn:TopSCObjectProp="{Ref /Controls/Extras/4001_Tile}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Designator" dyn:BindableProperty="Value@/ExtrasProgramTileListEntry/Designator" dyn:PropertyDataType="Value">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/Extras/4001_Tile" Position="600;-400" Name="4001_TileLayout" dyn:TopSCObjectProp="{Ref /Controls/Extras/4001_Tile}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SelectedDesignator" dyn:BindableProperty="Variant@/ExtrasProgram/ExtrasPrograms/Selected">
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>-1</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Controls/Extras/4001_Tile" Position="-179;320" Name="4001_TileLayout" dyn:TopSCObjectProp="{Ref /Controls/Extras/4001_Tile}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" dyn:SoundID="ShortPress">
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/Extras/4001_Tile" Position="140;-640" Name="4001_TileLayout" dyn:TopSCObjectProp="{Ref /Controls/Extras/4001_Tile}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./4001_Tile/BehaviorCollection:Behaviors/Behavior:Configure And Play Animation</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+      <BehaviorBlock.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF325AA0" TopSCObjectProp="/Controls/Extras/4001_Tile" Position="390;321" Name="4001_TileLayout" dyn:TopSCObjectProp="{Ref /Controls/Extras/4001_Tile}" />
+      </BehaviorBlock.EditorLayouts>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="Configure And Play Animation" dyn:Animation="{Ref /Animations/Buttons/ExtrasProgramTileButtonPress}">
+      <dyn:Action>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Start</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Action>
+      <Behavior.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FFBD5A1E" TopSCObjectProp="/Controls/Extras/4001_Tile" Position="730;299" Name="4001_TileLayout" dyn:TopSCObjectProp="{Ref /Controls/Extras/4001_Tile}" />
+      </Behavior.EditorLayouts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:DynamicControlStateBehavior" Name="Handle Dynamic Control State" dyn:Focusable="{Boolean False}" />
+  </Composite2D.Behaviors>
+  <Composite2D.EditorLayouts>
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/Extras/4001_Tile" Position="-620;-80" Name="4001_TileLayout" dyn:TopSCObjectProp="{Ref /Controls/Extras/4001_Tile}" />
+  </Composite2D.EditorLayouts>
+</Composite2D>

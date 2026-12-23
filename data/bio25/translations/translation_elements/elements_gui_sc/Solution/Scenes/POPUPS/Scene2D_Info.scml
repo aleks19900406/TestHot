@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Info">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="270;0;740;-1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="17000" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="SmallPopUpFrame" CompositeName="/Controls/PopUps/SmallPopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Name="Title" Style="/Resources/Fonts/BaseRegular" IsTextLayoutingEnabled="True" WordWrap="True">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="SwitchTitleText" TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:POP_SETTINGS_CONNECTION_SUCCESS_TITLE</String>
+                  <String>TextId:POP_PAIRED</String>
+                  <String>TextId:POP_UNPAIRED</String>
+                  <String>TextId:POP_OVEN-IS-HOT</String>
+                  <String>TextId:POP_POWER-FAILURE</String>
+                  <String>TextId:POP_RUNNING_DOOR-OPEN</String>
+                  <String>TextId:POP_ECO_APPLIED</String>
+                  <String>TextId:POP_FOOD-PROBE_OVEN_TOO_HOT_DESC</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <CompositeNode2D Name="Ok" CompositeName="/Controls/Button/BindableHighlightableIconButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:IconColor="{Color Green}" dyn:Label="TextId:BUTTON_OK" dyn:BindableProperty_5="Variant@/PopUps/ConfirmButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/ConfirmButton/Enabled" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior Name="Variant" TemplateName="/#Config/Behavior:ValueBehavior" dyn:BindableProperty="Variant@/PopUps/Layer3/Variant">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Info/CompositeNode2D:SmallPopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:SwitchTitleText</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

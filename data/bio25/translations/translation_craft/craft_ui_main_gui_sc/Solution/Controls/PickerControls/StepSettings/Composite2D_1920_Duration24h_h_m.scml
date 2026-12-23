@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1920_Duration24h_h_m">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <RenderNode2D IsRenderingEnabled="True" Name="ButtonImage">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_button_picker_darkBmp}" TemplateName="/#Config/Effect:BitmapBrushBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="Set ButtonImage IdleFocused" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_button_picker_focusBmp}" />
+      <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="Set ButtonImage ScrollingFocused" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_button_picker_whiteBmp}" />
+      <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="Set ButtonImage ScrollingNotFocused" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_button_picker_grey_optionBmp}" />
+      <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="Set ButtonImage IdleNotFocused" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_button_picker_darkBmp}" />
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="OnFocusedScrolling" dyn:Condition="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Set ButtonImage ScrollingFocused</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="OnUnfocusedScrolling" dyn:Condition="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:IsNotFocused}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Set ButtonImage ScrollingNotFocused</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetFocusedIdle" dyn:Condition="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Set ButtonImage IdleFocused</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetUnfocusedIdle" dyn:Condition="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:IsNotFocused}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Set ButtonImage IdleNotFocused</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Scrolling">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:OnScrollingChange</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnScrollingChange" dyn:Condition="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:IsTrue}">
+        <dyn:TrueActions>
+          <Ref-Array>
+            <Ref>./1920_Duration24h_h_m/Group2D:OverlayLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Scrolling Text Color</Ref>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:OnFocusedScrolling</Ref>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:OnUnfocusedScrolling</Ref>
+          </Ref-Array>
+        </dyn:TrueActions>
+        <dyn:FalseActions>
+          <Ref-Array>
+            <Ref>./1920_Duration24h_h_m/Group2D:OverlayLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Set Idle Text Color</Ref>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:SetFocusedIdle</Ref>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:SetUnfocusedIdle</Ref>
+          </Ref-Array>
+        </dyn:FalseActions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsTrue" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Focused">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:OnFocusChange</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnFocusChange" dyn:Condition="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:IsTrue}" />
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsFocused" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Focused}">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsNotFocused" dyn:ConditionOperator="Equal" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Focused}">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 120;46}" dyn:StretchBehavior="Fill" />
+    </Group2D.LayoutProperties>
+    <Group2D IsRenderingEnabled="True" Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 5;0;0;0}" dyn:Collapsible="{Boolean True}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Text="" IsRenderingEnabled="True" Name="Hours" Style="/TextStyles/GothicRegular32" Renderer="Bitmap">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%02d:" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyProvider="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Provide color}" dyn:PropertyReference="Other" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Text="" IsRenderingEnabled="True" Name="Minutes" Style="/TextStyles/GothicRegular32" Renderer="Bitmap">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%02d" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyProvider="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Provide color}" dyn:PropertyReference="Other" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Name="unit" Style="/TextStyles/GothicRegular14" Renderer="Bitmap">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Size="{Vector2 42;-1}" dyn:Margin="{MarginI 5;6;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehaviorExtended" Name="Provide Text Extended" dyn:Text="TextId:TIME_INDICATION_HM" dyn:ConvertTextCase="UPPERCASE" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyProvider="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Provide color}" dyn:PropertyReference="Other" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Scrolling Text Color" dyn:PropertyReference="Self" dyn:Color="{Color Black}" dyn:Levels="{Byte 2}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Idle Text Color" dyn:PropertyReference="Self" dyn:Color="{Color White}" dyn:Levels="{Byte 2}" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:IntervalHandling="Cycle">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt32" />
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>86400</UInt32>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+      <dyn:Variant>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock" dyn:MinutesProcessValueBehavior="{Ref ./1920_Duration24h_h_m/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:HoursProcessValueBehavior="{Ref ./1920_Duration24h_h_m/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:ShowSeconds="{Boolean False}" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPickerScrolling" dyn:Condition="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:IsPickerScrolling}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:SetScrolling</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPickerIdle" dyn:Condition="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:IsPickerIdle}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:SetIdle</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsPickerScrolling" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsPickerIdle" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetScrolling" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Scrolling}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetIdle" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Scrolling}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetFocused" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Focused}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetUnfocused" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Focused}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetFocusedScrolling" dyn:Condition="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:IsScrolling}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Set ButtonImage ScrollingFocused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsScrolling" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Scrolling}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetFocusedIdle" dyn:Condition="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:IsIdle}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Set ButtonImage IdleFocused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsIdle" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Scrolling}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetUnfocusedScrolling" dyn:Condition="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:IsScrolling}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Set ButtonImage ScrollingNotFocused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetUnfocusedIdle" dyn:Condition="{Ref ./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:IsIdle}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/RenderNode2D:ButtonImage/BehaviorCollection:Behaviors/Behavior:Set ButtonImage IdleNotFocused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:SetFocused</Ref>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:SetFocusedScrolling</Ref>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:SetFocusedIdle</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:SetUnfocused</Ref>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:SetUnfocusedScrolling</Ref>
+          <Ref>./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:SetUnfocusedIdle</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Highlighted="{Boolean False}" dyn:Selected="{Boolean False}" dyn:Enabled="{Boolean True}" />
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Provide color" dyn:Color="{Color White}" />
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Provide color" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="Value" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focused." />
+    <CompositePropertyDefinition SourceItem="./1920_Duration24h_h_m/BehaviorCollection:Behaviors/Behavior:Provide color" SourceProperty="Color" Name="Color" Description="The color which can be used from other Behaviors." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

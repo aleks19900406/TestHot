@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="2.2.1.EggTimersKeyboard" VerticalGuidelines="-86">
+  <Group2D Name="ContainerLeftSide">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 300;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="ItemsLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;20}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Clock/DigitalClock_Basic" Position="59;36" Name="DigitalClock_Basic">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:ShowFull24Hours="{Boolean True}" dyn:ShowSeconds="{Boolean False}" dyn:HoursTextStyle="{Ref /TextStyles/H1}" dyn:MinutesColonTextStyle="{Ref /TextStyles/H1}" dyn:MinutesTextStyle="{Ref /TextStyles/H1}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D Name="OverlayLayout_1" Position="21;79">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Clock/DigitalClock_Basic" Name="DigitalClock_Basic_left">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:ShowSeconds="{Boolean False}" dyn:ShowFull24Hours="{Boolean True}" dyn:MinutesColonTextStyle="{Ref /TextStyles/H2}" dyn:MinutesTextStyle="{Ref /TextStyles/H2}" dyn:HoursTextStyle="{Ref /TextStyles/H2}" dyn:HoursColor="{Color 797979}" dyn:MinutesColonColor="{Color 797979}" dyn:MinutesColor="{Color 797979}" dyn:SecondsColonColor="{Color 797979}" dyn:SecondsColor="{Color 797979}" dyn:AMPMColor="{Color 797979}">
+                <dyn:Time>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>60</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Time>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color Accent_Ambar}" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+          <TextNode2D Style="/TextStyles/H2" Text="-" Name="delimiter">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 797979}" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <CompositeNode2D CompositeName="/Controls/Clock/DigitalClock_Basic" Name="DigitalClock_Basic_right">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:ShowFull24Hours="{Boolean True}" dyn:ShowSeconds="{Boolean False}" dyn:HoursTextStyle="{Ref /TextStyles/H2}" dyn:MinutesColonTextStyle="{Ref /TextStyles/H2}" dyn:MinutesTextStyle="{Ref /TextStyles/H2}" dyn:HoursColor="{Color 797979}" dyn:MinutesColonColor="{Color 797979}" dyn:MinutesColor="{Color 797979}" dyn:SecondsColonColor="{Color 797979}" dyn:SecondsColor="{Color 797979}" dyn:AMPMColor="{Color 797979}">
+                <dyn:Time>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>86399</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Time>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:Color="{Color BBBBBB}" dyn:Levels="{Byte 2}" />
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="43" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsRenderingEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Position="316;7" Name="GridLayout" Description="Grid Layout: every node part of the layouted group is assigned to a cell of the grid." BoundingRectangle="0;0;-1;-1">
+    <Group2D.Layout>
+      <GridLayout RowCount="2" RowHeights="-1;-1" ColumnCount="6" ColumnWidths="-1;-1;-1;-1;-1;-1" Name="Grid" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_1">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="1" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 0}" dyn:Column="{Byte 0}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_1/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_2" Position="19;0">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="2" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 0}" dyn:Column="{Byte 1}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_2/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_3" Position="38;0">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="3" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 0}" dyn:Column="{Byte 2}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_3/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_4" Position="57;0">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="4" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 0}" dyn:Column="{Byte 3}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_4/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_5" Position="76;0">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="5" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 0}" dyn:Column="{Byte 4}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_5/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_6" Position="0;56">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="6" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 1}" dyn:Column="{Byte 0}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_6/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_7" Position="19;56">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="7" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 1}" dyn:Column="{Byte 1}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_7/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_8" Position="38;56">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="8" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 1}" dyn:Column="{Byte 2}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_8/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_9" Position="57;56">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="9" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 1}" dyn:Column="{Byte 3}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_9/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D Name="Button_margin_base" CompositeName="/Controls/ButtonControls/Button_margin_core" Position="76;56">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="0" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 1}" dyn:Column="{Byte 4}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_core" Name="Button_margin_base_10" Position="95;56">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:Text="OK" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 72;-1}" dyn:Row="{Byte 1}" dyn:Column="{Byte 5}" dyn:Margin="{MarginI 1;1;1;1}" />
+      </CompositeNode2D.LayoutProperties>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./2.2.1.EggTimersKeyboard/Group2D:GridLayout/CompositeNode2D:Button_margin_base_10/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+  </Group2D>
+  <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/ControlDevelopment/KeyboardKey" Position="228;75" Name="KeyboardKey" IsRenderingEnabled="False">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+  <Group2D Position="228;25" Name="StackLayout" Description="Stack Layout: Stacks items either in a horizontal or vertical direction." IsRenderingEnabled="False">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Style="/TextStyles/H1" Text="Text" Name="h_H">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%01d" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.2.1.EggTimersKeyboard/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Style="/TextStyles/H1" Text="Text" Name="h_L">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%01d" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.2.1.EggTimersKeyboard/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Style="/TextStyles/H1" Text=":" Name="dev">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.2.1.EggTimersKeyboard/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Style="/TextStyles/H1" Text="Text" Name="m_H">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%01d" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.2.1.EggTimersKeyboard/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <TextNode2D Style="/TextStyles/H1" Text="Text" Name="m_L">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%01d" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./2.2.1.EggTimersKeyboard/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider" dyn:Color="{Color White}" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="23LayerMask">
+  <Camera2D RenderTargetName="../01.Layer1" Viewport="185;60;1095;340" IsColorClearEnabled="False" SequenceNumber="398" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <RenderNode2D Position="-185;-60" Name="2LayerMask">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlBitmapBrushMaskBlend" Name="GlBitmapBrushMaskBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref ../00.BackgroundRT}" dyn:Mask="{Ref /Resources/Bitmaps/MASKS/Icon_SecondLayer_MaskBmp}" dyn:AlphaBlendFactorSrc="Zero" dyn:AlphaBlendFactorDst="Zero" dyn:MaskNode="{Ref ./23LayerMask/Group2D:2LayerMaskAnchor}" dyn:ColorBlendFactorSrc="Zero" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Position="22;-1" Name="2LayerMaskAnchor">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+  </Group2D>
+  <RenderNode2D Position="-185;-60" Name="3LayerMask">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlBitmapBrushMaskBlend" Name="GlBitmapBrushMaskBlend" dyn:Filter="NearestFilter" dyn:Image="{Ref ../00.BackgroundRT}" dyn:MaskNode="{Ref ./23LayerMask/Group2D:3LayerMaskAnchor}" dyn:Mask="{Ref /Resources/Bitmaps/MASKS/Icon_ThirdLayer_MaskBmp}" dyn:AlphaBlendFactorSrc="Zero" dyn:AlphaBlendFactorDst="Zero" dyn:ColorBlendFactorSrc="Zero" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Position="488;-1" Name="3LayerMaskAnchor">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+  </Group2D>
+</Scene2D>

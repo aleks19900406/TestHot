@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Microwave_QuickStart" HorizontalGuidelines="0;213">
+  <Camera2D RenderTargetName="../../04.Layer4" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="17000" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="OverlayProgramTransparentPopup" CompositeName="/Controls/UI/Overlay/OverlayProgramTransparentPopup">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:ShowOKButton="{Boolean False}" dyn:ShowCancelButton="{Boolean False}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Children">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;370}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/L21_ButtonLabelItalic" Name="Info" Text="TextId:SETTINGS_COOKING_DEFAULT_QUICK-START_DESC" BoundingRectangle="0;0;300;-1" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;-1}" dyn:LayoutDirection="AutomaticDirection" dyn:Margin="{MarginI 25;60;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 1;1;1;0.5}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <CompositeNode2D CompositeName="/Controls/Picker" Name="DurationPicker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1102}" dyn:ItemSize="{Vector2 130;80}" dyn:BindableProperty="CurrentValue@/Settings/Cooking/Default/QuickStartItems/TimePicker/Value;Minimum@/Settings/Cooking/Default/QuickStartItems/TimePicker/MinimumValue;Maximum@/Settings/Cooking/Default/QuickStartItems/TimePicker/MaximumValue;Step@/Settings/Cooking/Default/QuickStartItems/TimePicker/Step">
+              <dyn:CurrentValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>100</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>100</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Step>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+              <dyn:Maximum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>600</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 500;0;0;0}" dyn:VerticalAlignment="VCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Position="0;0" Name="Title" Description="Text Node: can be used to display a text by using a selected font." Text="TextId:SETTINGS_COOKING_DEFAULT_QUICK-START_POP-UP_TITLE">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 25;10;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Position="57;247" Name="CancelButton">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 35;0;1104;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <Group2D Position="0;0" Name="Group">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 1;0;0;1}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" />
+                  <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color GreyLight}" dyn:PropertyProvider="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font.">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:BUTTON_CANCEL" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PopUps/RejectButton/Clicked">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckPressed">
+              <dyn:Type>
+                <Optional IsSet="True" />
+              </dyn:Type>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckReleased">
+              <dyn:Type>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <String>Released</String>
+                  </Optional.Value>
+                </Optional>
+              </dyn:Type>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColorText" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" Name="DisableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick_1" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton/BehaviorCollection:Behaviors/Behavior:CancelButtonMessage</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="CancelButtonMessage" />
+            <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColorProvider" dyn:Color="{Color 1;0;0;1}" />
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value_1" dyn:BindableProperty="Variant@/Settings/Cooking/Default/QuickStartItems/Cancel/Clicked">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </Group2D.Behaviors>
+          <Group2D.EditorLayouts>
+            <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/02_Cooking/Microwave_QuickStart/CompositeNode2D:OverlayProgramPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton" Position="0;0" Name="CancelButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/02_Cooking/Microwave_QuickStart/CompositeNode2D:OverlayProgramPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:CancelButton}" />
+          </Group2D.EditorLayouts>
+        </Group2D>
+        <Group2D Position="1154;247" Name="OkButton">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;25;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <Group2D Position="0;0" Name="Group">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Vertical" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;120}" dyn:Margin="{MarginI 0;10;0;0}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0;1;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" IsTextLayoutingEnabled="True" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font.">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:BUTTON_OK" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckPressed">
+              <dyn:Type>
+                <Optional IsSet="True" />
+              </dyn:Type>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="CheckReleased">
+              <dyn:Type>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <String>Released</String>
+                  </Optional.Value>
+                </Optional>
+              </dyn:Type>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:CheckPressed}" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetPressedColorText</Ref>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:CheckReleased}" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColorText</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color 0;1;0;1}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColorText" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" dyn:Color="{Color Amber}" />
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColorText" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode}" dyn:Color="{Color 1;1;1;1}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" Name="DisableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColorText</Ref>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/PopUps/ConfirmButton/Clicked">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./Microwave_QuickStart/CompositeNode2D:OverlayProgramTransparentPopup/Anchor2D:Children/Group2D:OverlayLayout/Group2D:OkButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value_1" dyn:BindableProperty="Variant@/Settings/Cooking/Default/QuickStartItems/Confirm/Clicked">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <CompositeNode2D CompositeName="/Controls/Picker" Name="PowerPicker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OperationMode="BindableList" dyn:ItemTypeId="{UInt32 1060}" dyn:ItemSize="{Vector2 130;80}" dyn:BindableProperty="CurrentIndex@/Settings/Cooking/Default/QuickStartItems/PowerPicker/Index;Items@/Settings/Cooking/Default/QuickStartItems/PowerPicker/Items">
+              <dyn:CurrentValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>30</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>10</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>60</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>10</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 100;0;0;0}" dyn:VerticalAlignment="VCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

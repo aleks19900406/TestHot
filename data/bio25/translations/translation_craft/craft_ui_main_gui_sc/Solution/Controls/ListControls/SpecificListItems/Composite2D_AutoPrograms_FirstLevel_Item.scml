@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="AutoPrograms_FirstLevel_Item" CreateDefaultEventHandler="False">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 320;76}" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Button">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="ButtonBG">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 242426FF}" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBackgroundColorFocussed" dyn:Color="{Color Focus}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBackgroundColorDefault" dyn:Color="{Color 242426FF}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D Name="IconText">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 12;0;12;0}" dyn:HorizontalAlignment="HLeft" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;2;4;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Settings/Icon_MeatBmp}" dyn:Color="{Color 797979}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/Settings/Icon_MeatBmp}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <TextNode2D Text="Text" Renderer="Bitmap" IsTextLayoutingEnabled="True" Name="LeftText" Style="/TextStyles/P2">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 8;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color 797979}" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:Text="MEAT" TemplateName="/#Config/Behavior:TextBehavior" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Alignment="Left" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Content Focused Color" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Content Normal Color" dyn:Color="{Color BBBBBB}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsFocused">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsSelected">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="BindableProperty" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/Group2D:IconText/TextNode2D:LeftText/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/Group2D:IconText/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Clicked" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:SelectedIndex" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:ItemIndex" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Property Provider" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focused." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/Group2D:IconText/TextNode2D:LeftText/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="OptionText" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Set List Item Focus" SourceProperty="TargetNode" Name="TargetFocusList" Description="The Node which is modified. If not set, then the node where the behavior is attached to, will be modified." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/Group2D:IconText/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="IconImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Clicked" SourceProperty="Variant" Name="Clicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:SelectedIndex" SourceProperty="Variant" Name="SelectedIndex" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:ItemIndex" SourceProperty="Variant" Name="ItemIndex" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Property Provider" SourceProperty="Value" Name="Index" Description="The value that will be set to the Send Value as Event action." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key Or Click" dyn:Condition="{Ref ./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Check Or}" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Set List Item Focus</Ref>
+          <Ref>./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Set Clicked</Ref>
+          <Ref>./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+    <Behavior TemplateName="/#Config/Behavior:ListItemFocusActionBehavior" Name="Set List Item Focus" dyn:TargetNode="{Ref /Scenes/AutoPrograms/01_FirstSecondLevels/Group2D:OverlayLayout/CompositeNode2D:Submenu}" dyn:Index="{Byte 0}" />
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="Check Or" dyn:Operation="Or">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+          <Ref>./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Check Key Enter</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Enter" dyn:KeyCode="Key_Enter" />
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked">
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Set Clicked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Clicked}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SelectedIndex">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int8">
+          <Variant.Value>
+            <SByte>0</SByte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ItemIndex">
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Send Value As Event_1</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/Group2D:IconText/BehaviorCollection:Behaviors/Behavior:Set Content Normal Color</Ref>
+          <Ref>./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Send Value As Event_2</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:OperationMode="CompareProcessedValueWithExternalValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:ItemIndex}" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:Property Provider}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AutoPrograms_FirstLevel_Item/BehaviorCollection:Behaviors/Behavior:SelectedIndex}">
+      <dyn:Value>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider">
+      <dyn:Value>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>0</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_1" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IsSelected}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_2" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IsSelected}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/Group2D:IconText/BehaviorCollection:Behaviors/Behavior:Set Content Normal Color</Ref>
+          <Ref>./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/RenderNode2D:ButtonBG/BehaviorCollection:Behaviors/Behavior:SetBackgroundColorDefault</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/Group2D:IconText/BehaviorCollection:Behaviors/Behavior:Set Content Focused Color</Ref>
+          <Ref>./AutoPrograms_FirstLevel_Item/Group2D:OverlayLayout/Group2D:Button/RenderNode2D:ButtonBG/BehaviorCollection:Behaviors/Behavior:SetBackgroundColorFocussed</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+  </Composite2D.Behaviors>
+</Composite2D>

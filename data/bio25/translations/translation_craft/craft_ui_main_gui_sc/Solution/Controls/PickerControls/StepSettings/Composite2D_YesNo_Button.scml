@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="YesNo_Button" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" Name="Stack">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;20;25;0}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="BitmapNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;0;0;-3}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/POPUPS/Icon_ui_OKBmp}" dyn:Color="{Color 0.384313732;0.917647064;0.20784314;1}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.384313732;0.917647064;0.20784314;1}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <TextNode2D Renderer="Bitmap" Name="TextNode" Style="/TextStyles/GothicRegular14" Text="TextId:UI_YES">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_1" dyn:Color="{Color 9B9B9B}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <BehaviorBlock TemplateBlockName="/BuildingBlocks/OnClickOrEncoderPress" Name="OnClickOrEncoderPress">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./YesNo_Button/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+          <Ref>./YesNo_Button/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./YesNo_Button/Group2D:Stack/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./YesNo_Button/Group2D:Stack/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Set Color_1</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="YesOrNo">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./YesNo_Button/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+          <Ref>./YesNo_Button/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image" dyn:TargetNode="{Ref ./YesNo_Button/Group2D:Stack/RenderNode2D:BitmapNode}">
+      <dyn:Images>
+        <Ref-Array>
+          <Ref>/Resources/Bitmaps/POPUPS/Icon_ui_OKBmp</Ref>
+          <Ref>/Resources/Bitmaps/POPUPS/Icon_ui_CROSSBmp</Ref>
+        </Ref-Array>
+      </dyn:Images>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text" dyn:TargetNode="{Ref ./YesNo_Button/Group2D:Stack/TextNode2D:TextNode}">
+      <dyn:Texts>
+        <String-Array>
+          <String>TextId:UI_YES</String>
+          <String>TextId:UI_NO</String>
+        </String-Array>
+      </dyn:Texts>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./YesNo_Button/BehaviorCollection:Behaviors/Behavior:YesOrNo" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./YesNo_Button/Group2D:Stack/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./YesNo_Button/BehaviorCollection:Behaviors/Behavior:YesOrNo" SourceProperty="Variant" Name="YesOrNo" Description="0 for YES, 1 for NO" />
+    <CompositePropertyDefinition SourceItem="./YesNo_Button/Group2D:Stack/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="Color" Name="IconColor" Description="The color to set the icon to." />
+    <CompositePropertyDefinition SourceItem="./YesNo_Button/BehaviorCollection:Behaviors/Behavior:Play Sound" SourceProperty="SoundID" Name="SoundID" Description="ID of the sound to be played by the action." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

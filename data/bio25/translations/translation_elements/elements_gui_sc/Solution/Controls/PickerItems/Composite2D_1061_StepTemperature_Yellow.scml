@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1061_StepTemperature_Yellow">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;80}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="-20;-40" Name="TouchArea">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 160;160}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="-40;0" Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 200;80}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="AlignmentHack">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 35;-1}" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+        <TextNode2D Text="0" IsTextLayoutingEnabled="True" Name="TextNode" Style="/Resources/Fonts/NUMBER_XLarge">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Amber}" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Format String" dyn:Text="%d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Auto" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D Name="Unit">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 35;-1}" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Text="°" Position="78;0" Name="Unit" Style="/Resources/Fonts/UNIT_XLarge_Celsius">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Margin="{MarginI 0;-10;0;0}" dyn:Collapsible="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <TextNode2D Style="/Resources/Fonts/LABEL_Small" Text="C" Position="78;0" Name="Celsius">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Margin="{MarginI -2;1;0;0}" dyn:Collapsible="{Boolean False}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowUnit" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideUnit" />
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1061_StepTemperature_Yellow/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="HandleNotScrolling" dyn:Condition="{Ref ./1061_StepTemperature_Yellow/BehaviorCollection:Behaviors/Behavior:IsNotScrolling}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1061_StepTemperature_Yellow/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Unit/BehaviorCollection:Behaviors/Behavior:ShowUnit</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="HandleScrolling" dyn:Condition="{Ref ./1061_StepTemperature_Yellow/BehaviorCollection:Behaviors/Behavior:IsScrolling}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1061_StepTemperature_Yellow/Group2D:Group/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:Unit/BehaviorCollection:Behaviors/Behavior:HideUnit</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="IsNotScrolling" dyn:State="Idle" TemplateName="/#Config/Behavior:PickerStateConditionBehavior" />
+    <Behavior Name="IsScrolling" dyn:State="Scrolling" TemplateName="/#Config/Behavior:PickerStateConditionBehavior" />
+  </Composite2D.Behaviors>
+  <Composite2D.Layout>
+    <StackLayout Arrangement="Horizontal" Name="Stack" />
+  </Composite2D.Layout>
+</Composite2D>

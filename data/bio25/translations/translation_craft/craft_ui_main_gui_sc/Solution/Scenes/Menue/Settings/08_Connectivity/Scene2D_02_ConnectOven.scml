@@ -1,0 +1,616 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="02_ConnectOven">
+  <Group2D Name="OverlayLayout_1" Position="0;27">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="ContentStackLayout" Position="0;27">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 6;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Marketing_Mode">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 756;-1}" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D BoundingRectangle="0;0;690;-1" Name="OverlayLayout_1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;46}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="BitmapNode">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:Color="{Color 242426FF}" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetFocusedColor" dyn:Color="{Color Focus}" dyn:Levels="{Byte 1}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:Color="{Color 242426FF}" dyn:Levels="{Byte 1}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 400;-1}" dyn:Margin="{MarginI 8;0;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" Name="TextNodeDesc" Renderer="Bitmap" Text="WI-FI">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 8;0;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:ColorBlendFactorSrc="SourceAlpha" dyn:ColorBlendFactorDst="InverseSourceAlpha" dyn:AlphaBlendFactorDst="InverseSourceAlpha" dyn:AlphaBlendOperation="Add" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="WI-FI" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Group2D>
+          <Group2D Name="Right">
+            <Group2D.Layout>
+              <StackLayout Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 230;-1}" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Fill" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/TextStyles/Listitem_label" IsTextLayoutingEnabled="True" Name="TextNodeToggle" Text="" SymbolicName="" Trimming="Ellipsis">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;5;0}" dyn:MaximumSize="{Vector2 300;-1}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                  <dyn:Texts>
+                    <String-Array>
+                      <String>TextId:OFF_UPPERCASE</String>
+                      <String>TextId:ON_UPPERCASE</String>
+                    </String-Array>
+                  </dyn:Texts>
+                  <Behavior.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FFB48C28" TopSCObjectProp="/Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/TextNode2D:TextNodeToggle" Position="390;50" Name="TextNodeToggleLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/TextNode2D:TextNodeToggle}" />
+                  </Behavior.EditorLayouts>
+                </Behavior>
+              </TextNode2D.Behaviors>
+              <TextNode2D.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/TextNode2D:TextNodeToggle" Position="50;94" Name="TextNodeToggleLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/TextNode2D:TextNodeToggle}" />
+              </TextNode2D.EditorLayouts>
+            </TextNode2D>
+            <Group2D Name="OverlayLayout">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 50;-1}" dyn:Margin="{MarginI 0;0;10;0}" />
+              </Group2D.LayoutProperties>
+              <CompositeNode2D CompositeName="/Controls/SettingsMenuControls/ToggleButton" Name="ToggleButton" SymbolicName="BUTTON_SETTINGS_WIFI_TOGGLE">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/SettingsBindingSource/OnOff">
+                    <dyn:Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </CompositeNode2D.LayoutProperties>
+              </CompositeNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetDisabledColor" dyn:Color="{Color 0.325;0.325;0.325;1}" dyn:Levels="{Byte 2}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor_1" dyn:Levels="{Byte 2}" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Enabled="{Boolean True}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" />
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnClick" dyn:Condition="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/BehaviorCollection:Behaviors/Behavior:Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/BehaviorCollection:Behaviors/Behavior:ChangeValueRelative</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/SetSelectState" Name="SetSelectState">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </BehaviorBlock>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" Name="ChangeValueRelative" dyn:ChangeValue="Relative" dyn:EventDispatchStrategy="Direct">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Click" dyn:ClickCount="AnyClick" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="OnFocusLeave">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl" Name="DisableControl">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/BehaviorCollection:Behaviors/Behavior:SetDisabledColor</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl" Name="EnableControl">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/BehaviorCollection:Behaviors/Behavior:SetNormalColor_1</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider" dyn:PropertyDataType="Text" />
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" />
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="On Key Eneter" dyn:Condition="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/BehaviorCollection:Behaviors/Behavior:ChangeValueRelative</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+        </Group2D.Behaviors>
+        <Group2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout/Group2D:Marketing_Mode" Position="0;0" Name="Marketing_ModeLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout/Group2D:Marketing_Mode}" />
+        </Group2D.EditorLayouts>
+      </Group2D>
+      <Group2D Name="Content">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;3;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/P1_small" Name="WifiOffText" Renderer="Bitmap" IsRenderingEnabled="True" IsTextLayoutingEnabled="True" TextAlignment="Auto" Text="TextId:SETTINGS_CONNECT_OVEN_WI-FI_DESC">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 756;-1}" dyn:Margin="{MarginI 0;0;-408;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering OffText" dyn:Visible="{Boolean False}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering Offtext" dyn:Visible="{Boolean True}" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D Name="StackLayout" IsRenderingEnabled="True">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Buttons" SymbolicName="">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Name="Connect" CompositeName="/Controls/SettingsMenuControls/TextButtonWithTimeoutState" SymbolicName="BUTTON_SETTINGS_CONNECTION_SETUP" IsRenderingEnabled="True">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:MainText="TextId:SETTINGS_CONNECT_TITLE" dyn:BindableProperty_2="Text@/SettingsBindingSource/ConnectionButtonText" dyn:TimeoutText="" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+              <CompositeNode2D.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/CompositeNode2D:Connect" Position="0;0" Name="ConnectLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/CompositeNode2D:Connect}" />
+              </CompositeNode2D.EditorLayouts>
+            </CompositeNode2D>
+            <Group2D IsRenderingEnabled="True" Name="Timeout">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <Group2D Position="0;0" Name="PairButton">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 225;0}" dyn:MaximumSize="{Vector2 325;-1}" dyn:Margin="{MarginI 10;0;0;0}" />
+                </Group2D.LayoutProperties>
+                <Group2D Position="0;30" Name="ButtonController">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;46}" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Uniform" />
+                  </Group2D.LayoutProperties>
+                  <Group2D Name="OverlayLayout_1">
+                    <Group2D.Layout>
+                      <OverlayLayout Name="Overlay" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </Group2D.LayoutProperties>
+                    <RenderNode2D IsSnapToDevicePixelEnabled="True" IsRenderingEnabled="True" Name="SolidColorNode">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                      <RenderNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 0.07058824;0.07058824;0.07058824;0}" />
+                      </RenderNode2D.Behaviors>
+                    </RenderNode2D>
+                    <RenderNode2D Name="BitmapNode">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:Color="{Color 242426FF}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                      <RenderNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Enabled" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" />
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:Background color when Focused}" />
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Selected" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:Background color when Selected}" />
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background Active and Focused" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:Background color when Active and Focused}" />
+                        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color 333333}" dyn:PropertyProvider="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:Background color when Enabled}" />
+                        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Button Image" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" />
+                        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background TimeoutState" dyn:PropertyReference="Self" dyn:Color="{Color 0.5254902;0.945098042;0.2627451;1}" />
+                      </RenderNode2D.Behaviors>
+                    </RenderNode2D>
+                    <Group2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" />
+                      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsFocused">
+                        <dyn:Variant>
+                          <Variant TypeName="Bool">
+                            <Variant.Value>
+                              <Boolean>False</Boolean>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Variant>
+                      </Behavior>
+                    </Group2D.Behaviors>
+                  </Group2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Focusable="{Boolean True}" />
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:SetFocused</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </BehaviorBlock>
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:SetNotFocused</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </BehaviorBlock>
+                    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Enabled" dyn:Color="{Color 0.5254902;0.945098042;0.2627451;1}" />
+                    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Focused" dyn:Color="{Color Accent_Ambar}" />
+                    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Active and Focused" dyn:Color="{Color Available_Ambar}" />
+                    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Background color when Selected" dyn:Color="{Color White}" />
+                    <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+                    <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="AnyClick" />
+                    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+                      <dyn:Value>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+                      <dyn:Value>
+                        <Variant TypeName="UInt32">
+                          <Variant.Value>
+                            <UInt32>0</UInt32>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+                    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/SetSelectState" Name="TimeoutState">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </BehaviorBlock>
+                    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnTimeoutStateChanged" dyn:Condition="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:CheckTimeoutState}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:SetTimeoutState</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:SetNormalState</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="CheckTimeoutState" dyn:Operation="Or">
+                      <dyn:Conditions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:ToTrue</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:ToFalse</Ref>
+                        </Ref-Array>
+                      </dyn:Conditions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="ToTrue" dyn:State="Selected" />
+                    <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="ToFalse" dyn:State="Selected" dyn:StateCondition="ChangedToFalse" />
+                    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetTimeoutState" dyn:Condition="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:ToTrue}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Disable Rendering</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/TextNode2D:Timeout/BehaviorCollection:Behaviors/Behavior:Enable Rendering</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background TimeoutState</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetNormalState" dyn:Condition="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:ToFalse}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Enable Rendering</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/TextNode2D:Timeout/BehaviorCollection:Behaviors/Behavior:Disable Rendering</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:Conditional Action</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetFocused" dyn:TargetNode="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1}">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetNotFocused" dyn:TargetNode="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1}">
+                      <dyn:Value>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:Value>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="Conditional Action" dyn:Condition="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:CheckFocused}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:DisabledFocused</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:DisabledNotFocused</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="CheckFocused" dyn:Operation="Or">
+                      <dyn:Conditions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:IsFocused</Ref>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:NotFocused</Ref>
+                        </Ref-Array>
+                      </dyn:Conditions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsFocused" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>True</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="NotFocused" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+                      <dyn:ConditionValue>
+                        <Variant TypeName="Bool">
+                          <Variant.Value>
+                            <Boolean>False</Boolean>
+                          </Variant.Value>
+                        </Variant>
+                      </dyn:ConditionValue>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="DisabledFocused" dyn:Condition="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Focused</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="DisabledNotFocused" dyn:Condition="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/BehaviorCollection:Behaviors/Behavior:NotFocused}">
+                      <dyn:Actions>
+                        <Ref-Array>
+                          <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController/Group2D:OverlayLayout_1/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Color Background Enabled</Ref>
+                        </Ref-Array>
+                      </dyn:Actions>
+                    </Behavior>
+                  </Group2D.Behaviors>
+                  <Group2D.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController" Position="0;0" Name="ButtonControllerLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout/Group2D:PairButton/Group2D:ButtonController}" />
+                  </Group2D.EditorLayouts>
+                </Group2D>
+                <TextNode2D Style="/TextStyles/P2" Text="TextId:SETTINGS_UPDATE_RESET_FACTORY_RESET" Renderer="Bitmap" Position="85.5;37" Name="TextNode">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="" />
+                    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:Visible="{Boolean True}" />
+                    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/TextStyles/P2" Text="TextId:SETTINGS_UPDATE_RESET_FACTORY_RESET" Renderer="Bitmap" Position="85.5;37" IsRenderingEnabled="False" Name="Timeout">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Black}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/SettingsBindingSource/ConectPairUnpairOvenTimeout" dyn:Text="" />
+                    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:Visible="{Boolean True}" />
+                    <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <Group2D.EditorLayouts>
+                <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout" Position="0;0" Name="TimeoutLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/08_Connectivity/02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/Group2D:Timeout}" />
+              </Group2D.EditorLayouts>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/ConnectionSetupStatus">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}">
+                <dyn:InputMin>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>False</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMin>
+                <dyn:InputMax>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <Variant TypeName="Bool">
+                        <Variant.Value>
+                          <Boolean>True</Boolean>
+                        </Variant.Value>
+                      </Variant>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:InputMax>
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+              <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+              <BehaviorBlock TemplateBlockName="/BuildingBlocks/OnClickOrEncoderPress" Name="OnClickOrEncoderPress">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:Identifier="{Ref ./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/Group2D:StackLayout/Group2D:Buttons/CompositeNode2D:Connect}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <TextNode2D Style="/TextStyles/P2" Renderer="Bitmap" IsRenderingEnabled="True" Name="WifiOntext" Text="TextId:SETTINGS_CONNECT_OVEN_WI-FI_CONNECT_DESC" Position="237;9.5">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 12;0;-7;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering OnContent" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering OnContent" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/OnOff">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Marketing_Mode/Group2D:OverlayLayout_1/Group2D:Right/TextNode2D:TextNodeToggle/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="UInt8Value">
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./02_ConnectOven/Group2D:OverlayLayout_1/Group2D:ContentStackLayout/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

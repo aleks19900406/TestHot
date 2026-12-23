@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SteamClean">
+  <Camera2D RenderTargetName="../../03.Layer3" Viewport="240;0;1040;-1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="12015" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="CleaningWizardPopUp" CompositeName="/Controls/Extras/CleaningWizardPopUp">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_STEAM-CLEAN_TITLE" dyn:RunningIcon="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_INFO_145x145/Icon_ProgramInfo_25_SteamCleanBmp}" dyn:ElapsedColor="{Color SteamAMed}" dyn:RemainingColor="{Color Steam}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="StepsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="Preparation" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras/CleaningDuration" Name="CleaningDuration">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Cleaning/Menu/SteamClean/Duration" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_STEAM-CLEAN_PREPARE_TITLE" dyn:Info="TextId:CLEANING_STEAM-CLEAN_PREPARE_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="FillTheWater" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Streaming/SelectivelyReplayableStream" Name="OpenVideoStream">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#WaterTank_Open.mp4" dyn:BindableProperty_1="Variant@/Cleaning/Wizard/State">
+                  <dyn:Selector>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>0</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Selector>
+                  <dyn:SelectorMatch>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>1</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:SelectorMatch>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Streaming/SelectivelyReplayableStream" Name="CloseVideoStream">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#WaterTank_Close.mp4" dyn:BindableProperty_1="Variant@/Cleaning/Wizard/State">
+                  <dyn:Selector>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>0</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Selector>
+                  <dyn:SelectorMatch>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>1</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:SelectorMatch>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SteamDrawerState" dyn:BindableProperty="Variant@/Status/WaterTankEjected" dyn:AcceptValueEvent="{Boolean False}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:OnSteamDrawerStateChange</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnSteamDrawerStateChange" dyn:Condition="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IsOpened}">
+                <dyn:TrueActions>
+                  <Ref-Array>
+                    <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:HideOpen</Ref>
+                    <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ShowClose</Ref>
+                  </Ref-Array>
+                </dyn:TrueActions>
+                <dyn:FalseActions>
+                  <Ref-Array>
+                    <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:HideClose</Ref>
+                    <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:ShowOpen</Ref>
+                  </Ref-Array>
+                </dyn:FalseActions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsOpened" dyn:ConditionOperator="Equal">
+                <dyn:ConditionValue>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:ConditionValue>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowOpen" dyn:TargetNode="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/CompositeNode2D:OpenVideoStream}" dyn:Visible="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideOpen" dyn:TargetNode="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/CompositeNode2D:OpenVideoStream}" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowClose" dyn:TargetNode="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/CompositeNode2D:CloseVideoStream}" dyn:Visible="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideClose" dyn:TargetNode="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:LeftContentAnchor/Group2D:OverlayLayout/CompositeNode2D:CloseVideoStream}" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:WATER-TANK_FILL_TITLE" dyn:Info="TextId:CLEANING_STEAM-CLEAN_FILL-WATER-TANK_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D Name="HighlightableIconButton">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" />
+            </Group2D.LayoutProperties>
+            <Group2D Position="0;0" Name="WaterTankButton">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Vertical" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="Icon">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D IsRenderingEnabled="True" Name="Icon">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Steam}" />
+                    </RenderNode2D.Effects>
+                    <RenderNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="SetIconImage" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider}" dyn:UseAsDefault="{Boolean True}" />
+                    </RenderNode2D.Behaviors>
+                  </RenderNode2D>
+                  <RenderNode2D Name="Overlay">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </RenderNode2D.Effects>
+                    <RenderNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="SetOverlayImage" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider}" dyn:UseAsDefault="{Boolean True}" />
+                      <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                      <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="Interpolate Value" dyn:AnimationMode="TimeBased" dyn:InterpolationTime="{UInt32 100}">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                      </Behavior>
+                      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                        <dyn:Receivers>
+                          <Ref-Array>
+                            <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+                          </Ref-Array>
+                        </dyn:Receivers>
+                        <dyn:Variant>
+                          <Variant TypeName="Float">
+                            <Variant.Value>
+                              <Float>0.00</Float>
+                            </Variant.Value>
+                          </Variant>
+                        </dyn:Variant>
+                      </Behavior>
+                    </RenderNode2D.Behaviors>
+                  </RenderNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider" dyn:PropertyDataType="Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OpenCloseBmp}" />
+                  </Group2D.Behaviors>
+                </Group2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_XSmall" Name="Text" IsTextLayoutingEnabled="True" TextAlignment="Center">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;-6;0;0}" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 100;-1}" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+                      <dyn:Texts>
+                        <String-Array>
+                          <String>TextId:BUTTON_WATER-TANK_OPEN</String>
+                          <String>TextId:BUTTON_WATER-TANK_CLOSE</String>
+                        </String-Array>
+                      </dyn:Texts>
+                    </Behavior>
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+                  <dyn:Type>
+                    <Optional IsSet="True" />
+                  </dyn:Type>
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:Fade</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnReleased">
+                  <dyn:Type>
+                    <Optional IsSet="True">
+                      <Optional.Value>
+                        <String>Released</String>
+                      </Optional.Value>
+                    </Optional>
+                  </dyn:Type>
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:Unfade</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Fade" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+                  <dyn:Value>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>0.50</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Unfade" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+                  <dyn:Value>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>0.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ActualState" dyn:DedicatedBehavior="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:State}" dyn:BindableProperty="Variant@/Status/WaterTankEjected">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:ToggleState</Ref>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:Start Timer</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ToggleState" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:ChangeValue="Relative" dyn:DedicatedBehavior="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:State}">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="State" dyn:BindableProperty="Variant@/DirectAccessMenu/WaterTankButton/State">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="Start Timer" dyn:Delay="{UInt32 2000}" />
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:SetActiveIfActuallyActive</Ref>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:SetInactiveIfNotActuallyActive</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetActiveIfActuallyActive" dyn:Condition="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:IsActuallyActive}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:SetActive</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsActuallyActive" dyn:ConditionOperator="Equal" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:ActualState}">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetActive" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:State}">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetInactiveIfNotActuallyActive" dyn:Condition="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:IsNotActuallyActive}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:SetInactive</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:NotConditionBehavior" Name="IsNotActuallyActive" dyn:Condition="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:IsActuallyActive}" />
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetInactive" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton/Group2D:WaterTankButton/BehaviorCollection:Behaviors/Behavior:State}">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/EXTRAS/Cleaning/SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton" Position="0;0" Name="HighlightableIconButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/EXTRAS/Cleaning/SteamClean/CompositeNode2D:CleaningWizardPopUp/Anchor2D:StepsAnchor/CompositeNode2D:FillTheWater/Anchor2D:RightContentAnchor/Group2D:HighlightableIconButton}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Extras/RunningInfo" Name="Running">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties">
+            <dyn:Texts>
+              <String-Array>
+                <String>TextId:CLEANING_STEAM-CLEAN_WARNING</String>
+                <String>TextId:CLEANING_PROCESS-COMPLETE</String>
+              </String-Array>
+            </dyn:Texts>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 367;-1}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D Name="CleanCavity" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras/CleaningVideoStream" Name="CleaningVideoStream">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#Damp_Cloth.mp4">
+                <dyn:StateToPlayIn>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateToPlayIn>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_REMOVE-RESIDUE_TITLE" dyn:Info="TextId:CLEANING_REMOVE-RESIDUE_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="Camera" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras/CleaningVideoStream" Name="CleaningVideoStream">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#Cleaning_camera.mp4">
+                <dyn:StateToPlayIn>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>4</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateToPlayIn>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_CAMERA_TITLE" dyn:Info="TextId:CLEANING_CAMERA_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="Finished" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <RenderNode2D Name="Icon">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_Onboarding_finishedBmp}" dyn:Color="{Color WhiteA30}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_PROCESS-FINISHED_TITLE" dyn:Info="TextId:CLEANING_PROCESS-FINISHED_DESC2" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

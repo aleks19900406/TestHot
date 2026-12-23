@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Non-Food">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="1401" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="0;0;-1;-1" IsRenderingEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout" BoundingRectangle="0;0;-1;101">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;27;0;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="Icons_List" CompositeName="/Controls/ListControls/List_custom">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ListContentGroupAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="NonFood_PlateW" CompositeName="/Controls/ExtrasControls/ExtrasElement" SymbolicName="BUTTON_NONFOOD_PLATEWARMING">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:TextNodeEnable="{Ref ./Non-Food/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_PlateW/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Non-Food/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_PlateW/Group2D:OverlayLayout/TextNode2D:Title}" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/NonfoodSystems/Icon_system_warmplatesBmp}" dyn:IsEnabled="{Boolean True}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/NonFood/PlateWarming/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/NonFood/PlateWarming/FocusedOrClicked">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="NonFood_Oshibori" CompositeName="/Controls/ExtrasControls/ExtrasElement" SymbolicName="BUTTON_NONFOOD_OSHIBORI">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:TextNodeEnable="{Ref ./Non-Food/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_Oshibori/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Non-Food/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_Oshibori/Group2D:OverlayLayout/TextNode2D:Title}" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/NonfoodSystems/Icon_system_oshiboriBmp}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/NonFood/Oshibori/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/NonFood/Oshibori/FocusedOrClicked" dyn:IsEnabled="{Boolean True}">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="NonFood_HotStones" CompositeName="/Controls/ExtrasControls/ExtrasElement" SymbolicName="BUTTON_NONFOOD_HOTSTONES">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:TextNodeEnable="{Ref ./Non-Food/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_HotStones/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Non-Food/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_HotStones/Group2D:OverlayLayout/TextNode2D:Title}" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/NonfoodSystems/Icon_system_hotstonesBmp}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/NonFood/HotStones/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/NonFood/HotStones/FocusedOrClicked">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>2</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="NonFood_Sterilizing" CompositeName="/Controls/ExtrasControls/ExtrasElement" SymbolicName="BUTTON_NONFOOD_STERILIZING">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:TextNodeEnable="{Ref ./Non-Food/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_Sterilizing/Group2D:OverlayLayout/TextNode2D:Title}" dyn:TextNodeDisable="{Ref ./Non-Food/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:Titles_List/Anchor2D:ListContentGroupAnchor/Group2D:Title_Sterilizing/Group2D:OverlayLayout/TextNode2D:Title}" dyn:IconImage="{Ref /Resources/Bitmaps/OvenSystems/NonfoodSystems/Icon_system_sterilizingBmp}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/Extras/NonFood/Sterilizing/Enabled" dyn:BindableProperty_3="Variant@/ExtrasBindingSource/Extras/NonFood/Sterilizing/FocusedOrClicked" dyn:IsEnabled="{Boolean True}">
+                <dyn:TransitionId>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransitionId>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="Titles_List" CompositeName="/Controls/ListControls/List_custom">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;25}" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ListContentGroupAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="Title_PlateW" SymbolicName="TITLE_PLATEWARMING" IsRenderingEnabled="True">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/TextStyles/P2" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:EnableRendering="{Boolean True}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                  <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:SYSTEM_TITLE_PLATE_WARMING" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/NonFood/PlateWarming/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Title_Oshibori" SymbolicName="TITLE_OSHIBORI">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/TextStyles/P2" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:EnableRendering="{Boolean False}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                  <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:SYSTEM_TITLE_OSHIBORI" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/NonFood/Oshibori/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Title_HotStones" SymbolicName="TITLE_HOTSTONES">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/TextStyles/P2" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:EnableRendering="{Boolean False}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                  <Behavior Name="Provide Text" dyn:Style="{Ref /TextStyles/P2}" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:SYSTEM_TITLE_HOT_STONES" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/NonFood/HotStones/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="Title_Sterilizing" SymbolicName="TITLE_STERILIZING">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="OverlayLayout">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 80;75}" dyn:StretchBehavior="Fill" dyn:Collapsible="{Boolean False}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Name="Title" Style="/TextStyles/P2" Renderer="Bitmap">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-7;0;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="Render Node" dyn:EnableRendering="{Boolean False}" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+                  <Behavior Name="Provide Text" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="TextId:SYSTEM_TITLE_STERILIZING" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Render Node" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/ExtrasBindingSource/Extras/NonFood/Sterilizing/Enabled" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

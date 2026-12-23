@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="1013_Every_Seconds">
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 130;80}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Position="-15;-35" Name="TouchArea">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 160;160}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="-60;0" Name="OverlayLayout" BoundingRectangle="0;0;-1;-1">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 250;110}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Name="TextNode" Style="/Resources/Fonts/LABEL_XSmall" Text="TextId:SETTINGS_SOUND_INTERVAL_EVERY" IsRenderingEnabled="False">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-15;0;0}" dyn:VerticalAlignment="VTop" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 1;1;1;0.5}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <TextNode2D Style="/Resources/Fonts/LABEL_XSmall" Name="TextNode_1" Text="TextId:TIME_SECONDS" IsRenderingEnabled="False">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;8}" dyn:VerticalAlignment="VBottom" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 1;1;1;0.5}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D IsRenderingEnabled="True" Name="MinuteSecondsLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;25}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Value">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="MsStyle">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" IsRenderingEnabled="True" Name="Minutes">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;-1;0}" dyn:Collapsible="{Boolean True}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 1;0.7;0;1}" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Minutes" dyn:Text="%d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" dyn:Alignment="Right" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <TextNode2D Style="/Resources/Fonts/NUMBER_XLarge" Position="78;0" Name="Seconds">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 1;0.7;0;1}" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Seconds" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_XLarge}" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+          </Group2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock" dyn:SecondsProcessValueBehavior="{Ref ./1013_Every_Seconds/Group2D:Group/Group2D:OverlayLayout/Group2D:MinuteSecondsLayout/Group2D:Value/Group2D:MsStyle/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:Seconds}" dyn:MinutesProcessValueBehavior="{Ref ./1013_Every_Seconds/Group2D:Group/Group2D:OverlayLayout/Group2D:MinuteSecondsLayout/Group2D:Value/Group2D:MsStyle/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Minutes}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="HandleScrolling" dyn:Condition="{Ref ./1013_Every_Seconds/BehaviorCollection:Behaviors/Behavior:IsScrolling}" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="HandleNotScrolling" dyn:Condition="{Ref ./1013_Every_Seconds/BehaviorCollection:Behaviors/Behavior:IsNotScrolling}" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsScrolling" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="IsNotScrolling" dyn:State="Idle" />
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:DispatchStrategy="Direct">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./1013_Every_Seconds/Group2D:Group/Group2D:OverlayLayout/Group2D:MinuteSecondsLayout/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

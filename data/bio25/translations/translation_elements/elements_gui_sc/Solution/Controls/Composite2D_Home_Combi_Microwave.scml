@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Home_Combi_Microwave">
+  <Group2D Position="0;0" IsRenderingEnabled="True" Name="CombiMicrowave">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 96;-1}" dyn:Margin="{MarginI 20;0;20;0}" dyn:StretchBehavior="Fill" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="CombiMicro Icon">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D IsSnapToDevicePixelEnabled="False" Name="Box Oven">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 28;28}" dyn:StretchBehavior="Fill" dyn:CachedLayout="{Boolean False}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color OvenAMed}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <RenderNode2D IsSnapToDevicePixelEnabled="False" Position="12;12" Name="Box Microwave">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 28;28}" dyn:StretchBehavior="Fill" dyn:CachedLayout="{Boolean False}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color MicrowAMed}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+    <TextNode2D BoundingRectangle="0;0;-1;-1" Name="COMBI" Style="/Resources/Fonts/LABEL_XSmall_Light" Text="TextId:HOME_COMBI">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;10;0;0}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" dyn:Text="TextId:HOME_COMBI" TemplateName="/#Config/Behavior:TextBehavior" />
+      </TextNode2D.Behaviors>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color WhiteA50}" />
+      </TextNode2D.Effects>
+    </TextNode2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+  </Composite2D.Behaviors>
+</Composite2D>

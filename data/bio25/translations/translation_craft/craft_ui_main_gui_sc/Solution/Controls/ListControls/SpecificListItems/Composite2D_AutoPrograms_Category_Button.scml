@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="AutoPrograms_Category_Button">
+  <Group2D Position="0;0" Name="ButtonContainer">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 302;53}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Photo">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Tiles/AUTOPROGRAM_TILE_SINGLE-INGREDIENTSBmp}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Position="2;0" Name="Button_margin_IconText">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout_1">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;54}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Overlay" RenderOrderRank="0" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color 0;0;0;1}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="OverlayAlpha">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./AutoPrograms_Category_Button/Group2D:ButtonContainer/Group2D:Button_margin_IconText/Group2D:OverlayLayout_1/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.43</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+            <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="Interpolate Value" dyn:UnitsPerSecond="{Float 2.00}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./AutoPrograms_Category_Button/Group2D:ButtonContainer/Group2D:Button_margin_IconText/Group2D:OverlayLayout_1/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D Position="75;4" Name="Label">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Renderer="Bitmap" Name="TextNode" Style="/TextStyles/P2" IsTextLayoutingEnabled="True" Trimming="Ellipsis" WordWrap="False">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:MaximumSize="{Vector2 280;-1}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="Provide Text" dyn:Text="TextId:AUTO_PROGRAM_G1_TITLE" TemplateName="/#Config/Behavior:TextBehavior" dyn:Style="{Ref /ButtonLabelMedium}" dyn:Trimming="Ellipsis" />
+              <Behavior Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" TemplateName="/#Config/Behavior:MarginBehavior" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior Name="Provide Margin" dyn:Margin="{MarginI 0;0;0;0}" TemplateName="/#Config/Behavior:MarginBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <RenderNode2D Name="RoundCorners" IsRenderingEnabled="True">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6_invertBmp}" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_Category_Button/Group2D:ButtonContainer/RenderNode2D:Photo/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_Category_Button/Group2D:ButtonContainer/Group2D:Button_margin_IconText/Group2D:OverlayLayout_1/Group2D:Label/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_Category_Button/Group2D:ButtonContainer/RenderNode2D:Photo/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="BackgroundImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./AutoPrograms_Category_Button/Group2D:ButtonContainer/Group2D:Button_margin_IconText/Group2D:OverlayLayout_1/Group2D:Label/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Label" Description="The Text that will be set to the Text Node." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean True}" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_Category_Button/BehaviorCollection:Behaviors/Behavior:OverlayAlpha_11</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_Category_Button/BehaviorCollection:Behaviors/Behavior:OverlayAlpha_43</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key Enter" dyn:Condition="{Ref ./AutoPrograms_Category_Button/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_Category_Button/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+          <Ref>./AutoPrograms_Category_Button/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./AutoPrograms_Category_Button/BehaviorCollection:Behaviors/Behavior:Check Click}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AutoPrograms_Category_Button/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+          <Ref>./AutoPrograms_Category_Button/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+    <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="AnyClick" />
+    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" />
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="OverlayAlpha_11" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AutoPrograms_Category_Button/Group2D:ButtonContainer/Group2D:Button_margin_IconText/Group2D:OverlayLayout_1/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:OverlayAlpha}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.11</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="OverlayAlpha_43" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AutoPrograms_Category_Button/Group2D:ButtonContainer/Group2D:Button_margin_IconText/Group2D:OverlayLayout_1/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:OverlayAlpha}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.43</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

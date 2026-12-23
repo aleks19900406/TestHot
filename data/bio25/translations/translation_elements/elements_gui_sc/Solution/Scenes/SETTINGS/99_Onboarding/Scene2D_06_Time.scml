@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="06_Time">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="213" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="Container">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 630;340}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Margin">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;10;20;10}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="StackLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="HourPicker" CompositeName="/Controls/Picker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Time/HourPicker/Value;Maximum@/Settings/General/TimeDate/Time/HourPicker/MaximumValue" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1005}" dyn:ItemSize="{Vector2 120;80}">
+              <dyn:CurrentValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>23</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D Name="Colon">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 10;-1}" dyn:Margin="{MarginI -5;0;-5;0}" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Text=":" Name="Text" Style="/Resources/Fonts/NUMBER_XLarge">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+        </Group2D>
+        <CompositeNode2D Name="MinutePicker" CompositeName="/Controls/Picker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Time/MinutePicker/Value" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1005}" dyn:ItemSize="{Vector2 120;80}">
+              <dyn:CurrentValue>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>59</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>1</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D Name="AmPmPicker" CompositeName="/Controls/Picker">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentValue@/Settings/General/TimeDate/Time/AmPmPicker/Value" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1006}" dyn:ItemSize="{Vector2 120;80}">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>0</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>0</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior Name="Render Node" dyn:BindableProperty="EnableRendering@/Settings/General/TimeDate/Time/AmPmPicker/Visible" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

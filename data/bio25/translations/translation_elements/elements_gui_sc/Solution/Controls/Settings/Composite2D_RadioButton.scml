@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="RadioButton" HorizontalGuidelines="-33;-33" CreateDefaultEventHandler="False">
+  <CompositeNode2D CompositeName="./SettingsListElement" Name="SettingsListElement">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 550;-1}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="SolidColorNode" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:FillColor="{Color Transparent}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="LayoutHack">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 31;-1}" />
+            </Group2D.LayoutProperties>
+          </Group2D>
+          <TextNode2D Name="Text" TextAlignment="Center" IsTextLayoutingEnabled="False" Style="/Resources/Fonts/LABEL_Medium">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 5;12;5;0}" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VStretch" dyn:MinimumSize="{Vector2 0;55}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="adsf" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Alignment="Center" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Self" dyn:UseForChildNodes="{Boolean False}" dyn:Levels="{Byte 2}" />
+              <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetSelectedColor" dyn:Color="{Color Amber}" dyn:UseForChildNodes="{Boolean False}" dyn:Levels="{Byte 2}" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <RenderNode2D Name="CheckBmp" IsRenderingEnabled="False">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 31;-1}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_PlusMenu_CheckmarkBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideCheckmark" />
+              <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowCheckmark" dyn:Visible="{Boolean True}" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean False}" />
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnClick" dyn:Condition="{Ref ./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Click}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetSelected</Ref>
+                <Ref>./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Click" dyn:ClickCount="SingleClick" />
+          <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior" Name="SetSelected" dyn:ChangeValue="Absolute" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Selected}">
+            <dyn:Value>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected" dyn:AcceptValueEvent="{Boolean True}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IfSelected" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IfSelected}">
+            <dyn:TrueActions>
+              <Ref-Array>
+                <Ref>./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetSelectedColor</Ref>
+                <Ref>./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout/RenderNode2D:CheckBmp/BehaviorCollection:Behaviors/Behavior:ShowCheckmark</Ref>
+              </Ref-Array>
+            </dyn:TrueActions>
+            <dyn:FalseActions>
+              <Ref-Array>
+                <Ref>./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+                <Ref>./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout/RenderNode2D:CheckBmp/BehaviorCollection:Behaviors/Behavior:HideCheckmark</Ref>
+              </Ref-Array>
+            </dyn:FalseActions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+        </Group2D.Behaviors>
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+      </Group2D>
+    </Anchor2D>
+    <Anchor2D Name="SplitterAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D CompositeName="./SplitterSettingsItemSmall" Name="SplitterSettingsItemSmall">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./RadioButton/CompositeNode2D:SettingsListElement" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Selected" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./RadioButton/CompositeNode2D:SettingsListElement" SourceProperty="SplitterVisible" Name="SplitterVisible" Description="If true, splitter will be visible, else not." />
+    <CompositePropertyDefinition SourceItem="./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:IfSelected" SourceProperty="ConditionValue" Name="ConditionValue" Description="The condition value." />
+    <CompositePropertyDefinition SourceItem="./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:SetSelected" SourceProperty="Value" Name="Value" Description="The value of the event which gets sent." />
+    <CompositePropertyDefinition SourceItem="./RadioButton/CompositeNode2D:SettingsListElement/Anchor2D:ContentAnchor/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Selected" SourceProperty="Variant" Name="Selected" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

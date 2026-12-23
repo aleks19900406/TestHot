@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="1010_DurationValue">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <RenderNode2D Name="SolidColorNode">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 242426FF}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Self" dyn:Color="{Color 242426FF}" />
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsFocused">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CurrentIndex" dyn:BindableProperty="Variant@/OvenDurationSelectedIndex/Index">
+        <dyn:Variant>
+          <Variant TypeName="Int32">
+            <Variant.Value>
+              <Int32>0</Int32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;46}" dyn:StretchBehavior="Fill" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsRenderingEnabled="True" Name="RoundedCorner_ButtonImage">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color 242426FF}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background IdleFocused" dyn:PropertyReference="Self" dyn:Color="{Color 707070}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background ScrollingFocused" dyn:PropertyReference="Self" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background ScrollingNotFocused" dyn:PropertyReference="Self" dyn:Color="{Color BBBBBB}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color Background IdleNotFocused" dyn:PropertyReference="Self" dyn:Color="{Color 242426FF}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Name="BitmapNode" IsRenderingEnabled="True">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/ProgramScreen/Icon_durationBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide Duration Icon" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show Duration Icon" dyn:Visible="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 9B9B9B}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Focused Color" dyn:Color="{Color White}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Normal Color" dyn:Color="{Color 9B9B9B}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D IsRenderingEnabled="False" Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;46}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D IsRenderingEnabled="True" Name="Value" Style="/TextStyles/GothicRegular32" Text="23:59" Renderer="Bitmap">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Idle Text Color" dyn:Color="{Color White}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Scrolling Text Color" dyn:Color="{Color Black}" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" />
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/TextTextEntry/FirstText" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/TextStyles/GothicRegular14" IsRenderingEnabled="True" Name="Unit" Renderer="Bitmap">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Idle Text Color" dyn:Color="{Color White}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Scrolling Text Color" dyn:Color="{Color Black}" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" />
+          <Behavior TemplateName="/#Config/Behavior:TextBehaviorExtended" Name="Provide Text Extended" dyn:ConvertTextCase="UPPERCASE" dyn:Text="TextId:TIME_INDICATION_HM" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide Text" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show Text" dyn:Visible="{Boolean True}" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Set Is Focused</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:PickerScrolling_Focused Actions</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:PickerIdle_Focused Actions</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Set Not Focused</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:PickerScrolling_FocusLeave Actions</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:PickerIdle_FocusLeave Actions</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="PickerScrolling_Focused Actions" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:CheckScrolling_Focused}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:RoundedCorner_ButtonImage/BehaviorCollection:Behaviors/Behavior:Set Color Background ScrollingFocused</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Focused Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="Scrolling Picker" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="AND ScrollingNotFocused">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Scrolling Picker</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Check Not Focused</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="PickerIdle_Focused Actions" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:CheckIdle_Focused}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:RoundedCorner_ButtonImage/BehaviorCollection:Behaviors/Behavior:Set Color Background IdleFocused</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Focused Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Set Is Focused" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1010_DurationValue/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Set Not Focused" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./1010_DurationValue/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Not Focused" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1010_DurationValue/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="AND ScrollingFocused">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Scrolling Picker_Focused</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Check Focused</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="Scrolling Picker_Focused" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Focused" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1010_DurationValue/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="AND IdleNotFocused">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Idle Picker</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Check Not Focused_Idle</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Not Focused_Idle" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1010_DurationValue/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="AND IdleFocused">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Idle Picker</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Check Focused_Idle</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Focused_Idle" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1010_DurationValue/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:IsFocused}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="CheckScrolling_Focused" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="CheckIdle_Focused" />
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="PickerScrolling_FocusLeave Actions" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:CheckScrolling_FocusLeave}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:RoundedCorner_ButtonImage/BehaviorCollection:Behaviors/Behavior:Set Color Background ScrollingNotFocused</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="CheckScrolling_FocusLeave" dyn:State="Scrolling" />
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="PickerIdle_FocusLeave Actions" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:CheckIdle_FocusLeave}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Normal Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="CheckIdle_FocusLeave" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPicker Idle - No Duration Selected" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:AND Idle_Index0}" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Show Duration Icon</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Hide Text</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPicker Idle Focused" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:AND IdleFocused}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:RoundedCorner_ButtonImage/BehaviorCollection:Behaviors/Behavior:Set Color Background IdleFocused</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Set Idle Text Color</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:Set Idle Text Color</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Focused Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPicker Idle NOT Focused" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:AND IdleNotFocused}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:RoundedCorner_ButtonImage/BehaviorCollection:Behaviors/Behavior:Set Color Background IdleNotFocused</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Set Idle Text Color</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:Set Idle Text Color</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Set Normal Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPicker Scrolling" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Scrolling Picker_Focused}" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Hide Duration Icon</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Show Text</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPicker Scrolling Focused" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:AND ScrollingFocused}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:RoundedCorner_ButtonImage/BehaviorCollection:Behaviors/Behavior:Set Color Background ScrollingFocused</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Set Scrolling Text Color</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:Set Scrolling Text Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPicker Scrolling NOT Focused" dyn:Condition="{Ref ./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:AND ScrollingNotFocused}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/RenderNode2D:RoundedCorner_ButtonImage/BehaviorCollection:Behaviors/Behavior:Set Color Background ScrollingNotFocused</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Set Scrolling Text Color</Ref>
+          <Ref>./1010_DurationValue/Group2D:OverlayLayout/Group2D:StackLayout/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:Set Scrolling Text Color</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="AND Idle_Index0">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Check Index 0</Ref>
+          <Ref>./1010_DurationValue/BehaviorCollection:Behaviors/Behavior:Idle Picker</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PickerStateConditionBehavior" Name="Idle Picker" dyn:State="Idle" />
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Index 0" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./1010_DurationValue/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:CurrentIndex}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

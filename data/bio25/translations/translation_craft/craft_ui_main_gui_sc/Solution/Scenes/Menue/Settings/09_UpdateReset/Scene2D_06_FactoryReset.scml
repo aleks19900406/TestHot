@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="72" Name="06_FactoryReset">
+  <Group2D Position="0;27" Name="OverlayLayout_1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;101}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Info_and_LargeButton">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Position="0;0" Name="Buttons">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Position="57.42;0" Name="InfoButton1">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;0;0;0}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/SettingsMenuControls/SettingsInfoButton" Name="SettingsInfoButton">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" />
+            </CompositeNode2D.CompositeProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D Position="127.32;0" Name="StartButton" SymbolicName="">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 10;0;0;0}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText" Position="0;30" Name="StartButton" SymbolicName="BUTTON_SETTINGS_FACTORY_RESET">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:BackgroundColorEnabled="{Color 242426FF}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:Text="TextId:SETTINGS_UPDATE_RESET_FACTORY_RESET" dyn:BackgroundColorFocused="{Color Focus}" dyn:ContentMargin="{MarginI 16;0;16;0}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;46}" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Uniform" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./06_FactoryReset/Group2D:OverlayLayout_1/Group2D:Info_and_LargeButton/Group2D:Buttons/Group2D:StartButton/CompositeNode2D:StartButton/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+              <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/Settings/09_UpdateReset/06_FactoryReset/Group2D:OverlayLayout_1/Group2D:Info_and_LargeButton" Position="0;0" Name="Info_and_LargeButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/Settings/09_UpdateReset/06_FactoryReset/Group2D:OverlayLayout_1/Group2D:Info_and_LargeButton}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

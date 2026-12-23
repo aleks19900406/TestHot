@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="SteamCicle">
+  <Group2D Name="Timer">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Icon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;1;4;0}" dyn:Collapsible="{Boolean True}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/RUNNING/SteamcicleBmp}" dyn:Color="{Color Steam}" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="MS">
+      <Group2D.Layout>
+        <BaseLineLayout Name="BaseLine" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Renderer="Bitmap" Position="68;0" Name="Minutes" Style="/TextStyles/Numbers_Medium">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Steam}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Minutes" dyn:Text="%02d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Renderer="Bitmap" IsRenderingEnabled="True" Name="Seconds" Style="/TextStyles/Numbers_Medium">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:Color="{Color Steam}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Seconds" dyn:Text=":%02d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowSteamCicle" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value">
+      <dyn:ConditionValue>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>3599</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value_1" dyn:ConditionOperator="LowerThan">
+      <dyn:ConditionValue>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>3599</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./SteamCicle/Group2D:Timer/BehaviorCollection:Behaviors/Behavior:ShowSteamCicle" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./SteamCicle/Group2D:Timer/BehaviorCollection:Behaviors/Behavior:ShowSteamCicle" SourceProperty="EnableRendering" Name="ShowSteamCicle" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="2.2.EggTimers">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="EggTimer1">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;0;20;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean False}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="Picker">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;128}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:BindableProperty="CurrentValue@/P3MenuBindingSource/EggTimers/Timer1/Picker/Value;Minimum@/P3MenuBindingSource/EggTimers/Timer1/Picker/MinimumValue;Maximum@/P3MenuBindingSource/EggTimers/Timer1/Picker/MaximumValue;Step@/P3MenuBindingSource/EggTimers/Timer1/Picker/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1921}" dyn:ItemSize="{Vector2 120;46}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 0.80}" dyn:MinSpeed="{Float 500.00}" dyn:Focusable="{Boolean True}">
+                <dyn:CurrentValue>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>86400</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>60</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+        <CompositeNode2D Name="EggTimerDisplay_1" CompositeName="/Controls/EggTimerControls/EggTimerDisplay">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/P3MenuBindingSource/EggTimers/Timer1/DisplayedValue" dyn:BindableProperty_1="Variant@/P3MenuBindingSource/EggTimers/Timer1/Active" dyn:BindableProperty_2="Variant@/P3MenuBindingSource/EggTimers/Timer1/Picker/Clicked" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EggTimer1/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMax="{Float 2.00}" dyn:OutputMin="{Float 1.00}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:EggTimer1/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="OverlayLayout" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;0;20;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="EggTimer_1" Position="120;0">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;128}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:BindableProperty="CurrentValue@/P3MenuBindingSource/EggTimers/Timer2/Picker/Value;Minimum@/P3MenuBindingSource/EggTimers/Timer2/Picker/MinimumValue;Maximum@/P3MenuBindingSource/EggTimers/Timer2/Picker/MaximumValue;Step@/P3MenuBindingSource/EggTimers/Timer2/Picker/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1921}" dyn:ItemSize="{Vector2 120;46}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 0.80}" dyn:MinSpeed="{Float 500.00}" dyn:Focusable="{Boolean True}">
+                <dyn:CurrentValue>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>86400</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>60</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:EggTimer_1/BehaviorCollection:Behaviors/Behavior:Clicked}">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked" dyn:BindableProperty="Variant@/P3MenuBindingSource/EggTimers/Timer2/Picker/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:OverlayLayout/Group2D:EggTimer_1/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+                <dyn:Type>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <String>LongPressed</String>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:Type>
+              </BehaviorBlock>
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+        <CompositeNode2D Name="EggTimerDisplay" CompositeName="/Controls/EggTimerControls/EggTimerDisplay">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/P3MenuBindingSource/EggTimers/Timer2/DisplayedValue" dyn:BindableProperty_1="Variant@/P3MenuBindingSource/EggTimers/Timer2/Active" dyn:BindableProperty_2="Variant@/P3MenuBindingSource/EggTimers/Timer2/Picker/Clicked" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="OverlayLayout_1" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;0;20;0}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="EggTimer_2" Position="240;0">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;128}" dyn:Collapsible="{Boolean True}" />
+            </Group2D.LayoutProperties>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:BindableProperty="CurrentValue@/P3MenuBindingSource/EggTimers/Timer3/Picker/Value;Minimum@/P3MenuBindingSource/EggTimers/Timer3/Picker/MinimumValue;Maximum@/P3MenuBindingSource/EggTimers/Timer3/Picker/MaximumValue;Step@/P3MenuBindingSource/EggTimers/Timer3/Picker/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1921}" dyn:ItemSize="{Vector2 120;46}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 0.80}" dyn:MinSpeed="{Float 500.00}" dyn:Focusable="{Boolean True}">
+                <dyn:CurrentValue>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Minimum>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:Maximum>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>86400</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>60</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout_1/Group2D:OverlayLayout/Group2D:EggTimer_2/BehaviorCollection:Behaviors/Behavior:Clicked}">
+                <dyn:Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked" dyn:BindableProperty="Variant@/P3MenuBindingSource/EggTimers/Timer3/Picker/Clicked">
+                <dyn:Variant>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout_1/Group2D:OverlayLayout/Group2D:EggTimer_2/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+                <dyn:Type>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <String>LongPressed</String>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:Type>
+              </BehaviorBlock>
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+        <CompositeNode2D Name="EggTimerDisplay" CompositeName="/Controls/EggTimerControls/EggTimerDisplay">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/P3MenuBindingSource/EggTimers/Timer3/DisplayedValue" dyn:BindableProperty_1="Variant@/P3MenuBindingSource/EggTimers/Timer3/Active" dyn:BindableProperty_2="Variant@/P3MenuBindingSource/EggTimers/Timer3/Picker/Clicked" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./2.2.EggTimers/Group2D:OverlayLayout/Group2D:StackLayout/Group2D:OverlayLayout_1/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Group2D Name="GridLayout">
+    <Group2D.Layout>
+      <GridLayout RowCount="1" RowHeights="-1" ColumnCount="7" ColumnWidths="0.2;-1;0.1;-1;0.1;-1;0.2" Name="Grid" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Group">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 136;-1}" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+    <Group2D Name="Group_2">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+    <Group2D Name="Group_1">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+    <Group2D Name="Group_3">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 136;-1}" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="39" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsRenderingEnabled="False" ClearColor="Transparent" IsColorClearEnabled="True">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/ListControls/List_custom" Name="List_custom">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ListContentGroupAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

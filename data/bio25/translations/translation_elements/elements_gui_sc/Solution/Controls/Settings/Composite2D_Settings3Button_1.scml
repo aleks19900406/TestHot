@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="Settings3Button_1">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Position="0;0" Name="NameButton">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;65}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color Transparent}" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <TextNode2D IsTextLayoutingEnabled="True" MultiLine="True" WordWrap="True" LineHeight="23" TextAlignment="Auto" Trimming="Ellipsis" Name="Name" Style="/Resources/Fonts/LABEL_Medium">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 20;0;0;5}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 1;1;1;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior Name="Provide Text" dyn:Alignment="Left" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" TemplateName="/#Config/Behavior:TextBehavior" />
+        <Behavior Name="SetNormalColor" dyn:Color="{Color 1;1;1;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="SetPressedColor" dyn:Color="{Color 1;0.7372549;0;1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        <Behavior Name="MaxWidth" TemplateName="/#Config/Behavior:ValueBehavior">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Settings3Button_1/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior Name="Set Size" TemplateName="/#Config/Behavior:SetSizeProcessValueBehavior" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Settings3Button_1/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Settings3Button_1/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:MaxWidth" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." SourceItem="./Settings3Button_1/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:Provide Text" />
+    <CompositePropertyDefinition SourceProperty="Variant" Name="MaxWidth" Description="Specifies the type and the value to pass onto Process Value Behavior." SourceItem="./Settings3Button_1/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:MaxWidth" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="OnSelect" dyn:Condition="{Ref ./Settings3Button_1/BehaviorCollection:Behaviors/Behavior:Check Pressed}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Settings3Button_1/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OnDeselect" dyn:Condition="{Ref ./Settings3Button_1/BehaviorCollection:Behaviors/Behavior:Check Released}" dyn:ConsumeEvent="{Boolean False}" TemplateName="/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Settings3Button_1/Group2D:NameButton/TextNode2D:Name/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Check Pressed" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+    </Behavior>
+    <Behavior Name="Check Released" TemplateName="/#Config/Behavior:PressedConditionBehavior">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

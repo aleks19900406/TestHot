@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BehaviorBlock xmlns:dyn="dyn" Name="OnIntervalSwitch">
+  <BehaviorBlock.Behaviors>
+    <BehaviorGroup Name="Dependencies">
+      <Behavior Name="Check Interval Switch" TemplateName="/#Config/Behavior:IntervalSwitchConditionBehavior" />
+    </BehaviorGroup>
+    <Behavior Name="Event Handler" dyn:Condition="{Ref ./OnIntervalSwitch/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:Check Interval Switch}" TemplateName="/#Config/Behavior:TriggerBehavior" />
+  </BehaviorBlock.Behaviors>
+  <BehaviorBlock.BehaviorBlockPropertiesDef>
+    <BehaviorBlockPropertyDefinition SourceItem="./OnIntervalSwitch/BehaviorCollection:Behaviors/BehaviorGroup:Dependencies/Behavior:Check Interval Switch" SourceProperty="VisualizationState" Name="VisualizationState" Description="If the value (received by the IntervalSwitchConditionBehavior) matches the Visualization State set, it will return a positive response." />
+    <BehaviorBlockPropertyDefinition SourceItem="./OnIntervalSwitch/BehaviorCollection:Behaviors/Behavior:Event Handler" SourceProperty="Actions" Name="Actions" Description="The set of ActionBehaviors that TriggerBehavior invokes in the even that it receives a positive response from Condition." />
+    <BehaviorBlockPropertyDefinition SourceItem="./OnIntervalSwitch/BehaviorCollection:Behaviors/Behavior:Event Handler" SourceProperty="ConsumeEvent" Name="ConsumeEvent" Description="Set this flag to false if the event should not be consumed by the trigger. By default it is set to true and if the trigger evaluates to true the event will not be routed to any other behavior." />
+  </BehaviorBlock.BehaviorBlockPropertiesDef>
+</BehaviorBlock>

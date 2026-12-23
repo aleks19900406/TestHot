@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Descale_Connection">
+  <Camera2D RenderTargetName="../../03.Layer3" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="12011" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="CleaningWizardPopUp" CompositeName="/Controls/Extras/CleaningWizardPopUp">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_DESCALE_TITLE" dyn:RunningIcon="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_INFO_145x145/Icon_ProgramInfo_27_DescaleBmp}" dyn:ElapsedColor="{Color SteamAMed}" dyn:RemainingColor="{Color Steam}">
+        <dyn:ActiveStepIndex>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>1</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ActiveStepIndex>
+      </CompositeProperties>
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="StepsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="Preparation">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="Preparation" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="LeftContentAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <CompositeNode2D Name="CleaningDuration" CompositeName="/Controls/Extras/CleaningDuration">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Cleaning/Menu/Descale/Duration" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Anchor2D>
+          <Anchor2D Name="RightContentAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <CompositeNode2D Position="486;90" Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_DESCALE_PREPARE_TITLE" dyn:Info="TextId:CLEANING_DESCALE_PREPARE_DESC" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <TextNode2D Text="TextId:CLEANING_DESCALE_PREPARE_NOTE" Name="Note" Style="/Resources/Fonts/INFO_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Center">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 700;-1}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Red}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+      <CompositeNode2D Name="Finished" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="Not supported" dyn:Info="The fixed water connection steamer descaling is not yet supported." />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

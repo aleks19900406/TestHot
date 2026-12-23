@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="SavedProgram" CreateDefaultEventHandler="False" VerticalGuidelines="491">
+  <Group2D Name="Box">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 748;35}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="BitmapNode">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;1;0;1}" dyn:StretchBehavior="Fill" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:Color="{Color 242426FF}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior Name="SetFocusedBgColor" dyn:Color="{Color 707070}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          <Behavior Name="SetUnfocusedBgColor" dyn:Color="{Color 242426FF}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <TextNode2D Name="LeftText" Style="/TextStyles/NotoSansMedium20" IsTextLayoutingEnabled="True" Trimming="Ellipsis">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 7;0;0;0}" dyn:MaximumSize="{Vector2 384;-1}" dyn:Size="{Vector2 -1;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Text" dyn:Text="Stored Program" TemplateName="/#Config/Behavior:TextBehavior" dyn:BindableProperty="Text@/SavedProgramListEntry/Name" dyn:Trimming="Ellipsis" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D Name="RigthContent">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="StageCookingIcon" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Functions/Icon_Stagecooking_smallBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="IsStageCooking" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/SavedProgramListEntry/IsStageCooking" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <RenderNode2D Name="GrillIcon" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 5;0;5;0}" dyn:Collapsible="{Boolean True}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Other_icons/Icon_tiny_grillplateBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="UsesGrill" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/SavedProgramListEntry/UsesGrill" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <RenderNode2D Name="ProbeIcon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 3;0;3;0}" dyn:Collapsible="{Boolean True}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/ProgramScreen/Icon_tiny_probeBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior Name="UsesProbe" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/SavedProgramListEntry/UsesProbe" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D Name="Duration">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;0;0}" dyn:Collapsible="{Boolean True}" />
+          </Group2D.LayoutProperties>
+          <TextNode2D Text="~" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="Aproximately" Style="/TextStyles/NotoSansMedium20">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;3;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="IsDurationUncertain" TemplateName="/#Config/Behavior:RenderNodeBehavior" dyn:BindableProperty="EnableRendering@/SavedProgramListEntry/IsDurationUncertain" />
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <Group2D Name="Value">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="HmDisplay">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Text="~" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="Hours" Style="/TextStyles/NotoSansMedium20">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="FormatHours" dyn:Text="%d:" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Text="~" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="Minutes" Style="/TextStyles/NotoSansMedium20">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="FormatHmMinutes" dyn:Text="%02d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior Name="EnableHm" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+                <Behavior Name="DisableHm" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D Name="MsDisplay">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Text="~" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="Minutes" Style="/TextStyles/NotoSansMedium20">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="FormatMsMinutes" dyn:Text="%d:" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Text="~" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="Seconds" Style="/TextStyles/NotoSansMedium20">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior Name="FormatSeconds" dyn:Text="%02d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior Name="DisableMs" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+                <Behavior Name="EnableMs" dyn:Visible="{Boolean True}" TemplateName="/#Config/Behavior:ToggleActionBehavior" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior Name="Minutes" TemplateName="/#Config/Behavior:ValueBehavior">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/Group2D:HmDisplay/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatHmMinutes</Ref>
+                    <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/Group2D:MsDisplay/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMsMinutes</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+          <TextNode2D Name="TextNode" Style="/TextStyles/NotoSansMedium20">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 40;-1}" dyn:Margin="{MarginI 3;0;0;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+            <TextNode2D.Behaviors>
+              <Behavior Name="HmOrMs" TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior">
+                <dyn:Texts>
+                  <String-Array>
+                    <String>TextId:TIME_INDICATION_HM</String>
+                    <String>TextId:TIME_INDICATION_MS</String>
+                  </String-Array>
+                </dyn:Texts>
+              </Behavior>
+              <Behavior Name="Format" TemplateName="/#Config/Behavior:ValueBehavior">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:HmOrMs</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="UInt8">
+                    <Variant.Value>
+                      <Byte>0</Byte>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+            </TextNode2D.Behaviors>
+          </TextNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="IsTimed" />
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Duration" dyn:AcceptValueEvent="{Boolean False}" dyn:BindableProperty="Variant@/SavedProgramListEntry/Duration">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:SwitchRepresentation</Ref>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:SwitchVisibility</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>600</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock" dyn:SecondsProcessValueBehavior="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/Group2D:MsDisplay/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" dyn:MinutesProcessValueBehavior="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/BehaviorCollection:Behaviors/Behavior:Minutes}" dyn:HoursProcessValueBehavior="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/Group2D:HmDisplay/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" />
+            <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SwitchRepresentation" dyn:Condition="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:IfGE10minutes}">
+              <dyn:TrueActions>
+                <Ref-Array>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/Group2D:HmDisplay/BehaviorCollection:Behaviors/Behavior:EnableHm</Ref>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/Group2D:MsDisplay/BehaviorCollection:Behaviors/Behavior:DisableMs</Ref>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:SetHm</Ref>
+                </Ref-Array>
+              </dyn:TrueActions>
+              <dyn:FalseActions>
+                <Ref-Array>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/Group2D:HmDisplay/BehaviorCollection:Behaviors/Behavior:DisableHm</Ref>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/Group2D:Value/Group2D:MsDisplay/BehaviorCollection:Behaviors/Behavior:EnableMs</Ref>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:SetMs</Ref>
+                </Ref-Array>
+              </dyn:FalseActions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IfGE10minutes" dyn:ConditionOperator="GreaterOrEqual">
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>600</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetHm" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Format}">
+              <dyn:Value>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>0</SByte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetMs" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Format}">
+              <dyn:Value>
+                <Variant TypeName="Int8">
+                  <Variant.Value>
+                    <SByte>1</SByte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SwitchVisibility" dyn:Condition="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:IfDurationIs0}">
+              <dyn:TrueActions>
+                <Ref-Array>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:HideDuration</Ref>
+                </Ref-Array>
+              </dyn:TrueActions>
+              <dyn:FalseActions>
+                <Ref-Array>
+                  <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/Group2D:Duration/BehaviorCollection:Behaviors/Behavior:ShowDuration</Ref>
+                </Ref-Array>
+              </dyn:FalseActions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IfDurationIs0" dyn:ConditionOperator="Equal">
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideDuration" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowDuration" dyn:Visible="{Boolean True}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <RenderNode2D Name="ArrowIcon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;2;0;0}" dyn:StretchBehavior="None" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="SetFocusedContentColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          <Behavior Name="SetUnfocusedContenColor" dyn:Color="{Color 9B9B9B}" dyn:Levels="{Byte 3}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>550</UInt32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior Name="Set Size" TemplateName="/#Config/Behavior:SetSizeProcessValueBehavior" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./SavedProgram/BehaviorCollection:Behaviors/Behavior:SetFocusedSize</Ref>
+          <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetFocusedBgColor</Ref>
+          <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetFocusedContentColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./SavedProgram/BehaviorCollection:Behaviors/Behavior:SetUnfocusedSize</Ref>
+          <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetUnfocusedBgColor</Ref>
+          <Ref>./SavedProgram/Group2D:Box/Group2D:OverlayLayout/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetUnfocusedContenColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetFocusedSize" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>748</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetUnfocusedSize" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SavedProgram/Group2D:Box/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>550</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./SavedProgram/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SavedProgram/BehaviorCollection:Behaviors/Behavior:MyDesignator}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SavedProgram/BehaviorCollection:Behaviors/Behavior:Selected}">
+      <dyn:Value>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="MyDesignator" dyn:PropertyDataType="Value" dyn:BindableProperty="Value@/SavedProgramListEntry/Designator">
+      <dyn:Value>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected" dyn:DispatchStrategy="DedicatedBehavior" dyn:BindableProperty="Variant@/SavedPrograms/Selected">
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>-1</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="On Key Eneter" dyn:Condition="{Ref ./SavedProgram/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./SavedProgram/BehaviorCollection:Behaviors/Behavior:Send Value As Event_1</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_1" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SavedProgram/BehaviorCollection:Behaviors/Behavior:MyDesignator_1}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SavedProgram/BehaviorCollection:Behaviors/Behavior:Selected_1}">
+      <dyn:Value>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="MyDesignator_1" dyn:BindableProperty="Value@/SavedProgramListEntry/Designator" dyn:PropertyDataType="Value">
+      <dyn:Value>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected_1" dyn:BindableProperty="Variant@/SavedPrograms/Selected" dyn:DispatchStrategy="DedicatedBehavior">
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>-1</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+  </Composite2D.Behaviors>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./SavedProgram/BehaviorCollection:Behaviors/Behavior:Send Value As Event" SourceProperty="DedicatedBehavior" Name="SelectedValueBehavior" Description="The dedicated process value behavior that will receive the change value event." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

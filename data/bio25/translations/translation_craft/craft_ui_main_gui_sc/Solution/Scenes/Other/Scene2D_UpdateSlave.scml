@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="UpdateSlave">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Position="0;27" Name="OverlayLayout_1">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;101}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout" Position="15;41">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;15}" dyn:Size="{Vector2 -1;45}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="RigthContent" Position="69;-36">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-36;7;0}" dyn:StretchBehavior="None" dyn:Size="{Vector2 -1;65}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/P1" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode" Text="TextId:SETTINGS_UPDATE_SOFTWARE_INSTALLATION">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 1;0.7019608;0;1}" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/TextStyles/P1" Text=" %" Renderer="Bitmap" IsTextLayoutingEnabled="False" IsAsyncPreRenderingEnabled="False" PivotPoint="0;0" Name="TextNode_1">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 1;0.7019608;0;1}" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Other/ProgressText" dyn:Text="1/4 - 100%" dyn:Alignment="Center" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Color="{Color White}" dyn:Levels="{Byte 3}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Color="{Color 1;1;1;1}" dyn:Levels="{Byte 3}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="ProgressBar">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 738;16}" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="BitmapNode">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/17x16_circleBmp}" dyn:Color="{Color 333333}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="BitmapNode_1">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/17x16_circleBmp}" dyn:Color="{Color Accent_Ambar}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:NodeSizeProcessValueBehavior" Name="Set Node Size" dyn:SizeAxis="AxisX" />
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Other/ProgressValue">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./UpdateSlave/Group2D:OverlayLayout_1/Group2D:StackLayout/Group2D:ProgressBar/RenderNode2D:BitmapNode_1/BehaviorCollection:Behaviors/Behavior:xMaxSize</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="xMaxSize" dyn:Operation="Multiplication">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./UpdateSlave/Group2D:OverlayLayout_1/Group2D:StackLayout/Group2D:ProgressBar/RenderNode2D:BitmapNode_1/BehaviorCollection:Behaviors/Behavior:Div100</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Operand>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>738.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Operand>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Div100" dyn:Operation="Division">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./UpdateSlave/Group2D:OverlayLayout_1/Group2D:StackLayout/Group2D:ProgressBar/RenderNode2D:BitmapNode_1/BehaviorCollection:Behaviors/Behavior:Set Node Size</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Operand>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>100.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Operand>
+            </Behavior>
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

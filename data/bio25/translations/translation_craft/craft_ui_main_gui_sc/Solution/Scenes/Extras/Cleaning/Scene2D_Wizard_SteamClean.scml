@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Wizard_SteamClean">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsColorClearEnabled="True" ClearColor="Transparent" SequenceNumber="31" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="Wizard" CompositeName="/Controls/ExtrasControls/Wizard">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ExtrasBindingSource/CleaningWizard/CurrentStepIndex" dyn:LeftButtonIdentifier="{Ref ./Wizard_AquaClean/Group2D:PreviousButtonIdentifier}" dyn:RightButtonIdentifierIdentifier="{Ref ./Wizard_AquaClean/Group2D:NextButtonIdentifier}" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/CleaningWizard/PreviousButtonVisible" dyn:BindableProperty_2="EnableRendering@/ExtrasBindingSource/CleaningWizard/NextButtonVisible">
+        <dyn:SelectedIndex>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:SelectedIndex>
+      </CompositeProperties>
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="StepsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="Slide0">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="PopUp" CompositeName="/Controls/ExtrasControls/WizardPopUps/InfoPopUp">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:InfoText="TextId:CLEANING_STEAM_FILL-WATER-TANK" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="AdditionalContentAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="WaterLevelIcon">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/ICONS/SMALL/Icon_STATUS_water1Bmp}" dyn:Color="{Color Steam}" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <TextNode2D Style="/TextStyles/P2" Name="Info" Text="TextId:CLEANING_STEAM_WATER-INDICATION">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 10;0;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Steam}" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+            </Group2D>
+          </Anchor2D>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D Name="Slide1">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="SettingsBackground">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_box_smallBmp}" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D Name="Slide2">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="Slide3">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ExtrasControls/WizardPopUps/DetailedInfoPopUp" Name="PopUp">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:InfoText="TextId:CLEANING_WIPE-CLEAN" dyn:TitleText="TextId:CLEANING_REMOVE_FOOD" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D Name="Slide4">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ExtrasControls/WizardPopUps/FinishPopUp" Name="FinishPopUp">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:TitleText="TextId:CLEANING_EMPTY-WATER-TANK" dyn:InfoText="TextId:CLEANING_RINSE-SPONGE" dyn:FinishButtonIdentifier="{Ref ./Wizard_AquaClean/Group2D:FinishButtonIdentifier}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

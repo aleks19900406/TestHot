@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="WidePopUp_LeftRightContent" CreateDefaultEventHandler="False">
+  <Group2D Name="Left">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:DockSide="DockLeft" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Margin">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;15;15;15}" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:SetSizeProcessValueBehavior" Name="Set Size" />
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Size" dyn:AcceptValueEvent="{Boolean False}">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./WidePopUp_LeftRightContent/Group2D:Left/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>436.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D Name="Right">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:DockSide="DockRight" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Margin">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;15;15;15}" />
+      </Group2D.LayoutProperties>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Layout>
+    <DockPanelLayout Name="DockPanel" />
+  </Composite2D.Layout>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./WidePopUp_LeftRightContent/Group2D:Left/Group2D:Margin" Name="LeftContentAnchor" />
+    <AnchorDefinition Node="./WidePopUp_LeftRightContent/Group2D:Right/Group2D:Margin" Name="RightContentAnchor" />
+  </Composite2D.Anchors>
+</Composite2D>

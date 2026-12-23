@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="AquaClean">
+  <Camera2D RenderTargetName="../../03.Layer3" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="240;0;1040;-1" SequenceNumber="12010" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="CleaningWizardPopUp" CompositeName="/Controls/Extras/CleaningWizardPopUp">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_AQUA-CLEAN_TITLE" dyn:RunningIcon="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_INFO_145x145/Icon_ProgramInfo_23_AquaCleanBmp}" dyn:ElapsedColor="{Color SteamALow}" dyn:RemainingColor="{Color SteamAMed}" dyn:AwaytingStartAction="{Boolean False}" dyn:RunningActive="{Boolean False}">
+        <dyn:ActiveStepIndex>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>2</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:ActiveStepIndex>
+      </CompositeProperties>
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="StepsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D Name="Preparation" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras/CleaningDuration" Name="CleaningDuration">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Cleaning/Menu/AquaClean/Duration" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent" Position="486;90">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_AQUA-CLEAN_PREPARE_TITLE" dyn:Info="TextId:CLEANING_AQUA-CLEAN_PREPARE_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="AddTheWater" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras/CleaningVideoStream" Name="CleaningVideoStream">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#AddWater_OnBottom.mp4">
+                <dyn:StateToPlayIn>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateToPlayIn>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_ADD-WATER-TO-BOTTOM_TITLE" dyn:Info="TextId:CLEANING_ADD-WATER-TO-BOTTOM_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Extras/RunningInfo" Name="Running">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties">
+            <dyn:Texts>
+              <String-Array>
+                <String>TextId:CLEANING_AQUA-CLEAN_DESC</String>
+                <String>TextId:CLEANING_PROCESS-COMPLETE</String>
+              </String-Array>
+            </dyn:Texts>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D Name="CleanCavity" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras/CleaningVideoStream" Name="CleaningVideoStream">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#Damp_Cloth.mp4">
+                <dyn:StateToPlayIn>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>3</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateToPlayIn>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_REMOVE-RESIDUE_TITLE" dyn:Info="TextId:CLEANING_REMOVE-RESIDUE_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="Camera" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Extras/CleaningVideoStream" Name="CleaningVideoStream">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#Cleaning_camera.mp4">
+                <dyn:StateToPlayIn>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>4</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:StateToPlayIn>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_CAMERA_TITLE" dyn:Info="TextId:CLEANING_CAMERA_DESC" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D Name="Finished" CompositeName="/Controls/PopUps/WidePopUp_LeftRightContent">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="LeftContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <RenderNode2D Name="Icon">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_Onboarding_finishedBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color WhiteA30}" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Anchor2D>
+        <Anchor2D Name="RightContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D Name="WidePopUp_LeftRight_RightContent" CompositeName="/Controls/PopUps/WidePopUp_LeftRight_RightContent">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:Title="TextId:CLEANING_PROCESS-FINISHED_TITLE" dyn:Info="TextId:CLEANING_PROCESS-FINISHED_DESC2" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

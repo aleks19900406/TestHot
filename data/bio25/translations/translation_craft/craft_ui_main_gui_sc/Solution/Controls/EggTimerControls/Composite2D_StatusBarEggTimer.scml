@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="StatusBarEggTimer">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D IsRenderingEnabled="True" Name="StackLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Icon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 1;0;1;0}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Provide Image" TemplateName="/#Config/Behavior:SetImageBehavior" />
+        <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+        <Behavior Name="Set Scale" dyn:TargetNode="{Ref ./StatusBarEggTimer/Group2D:StackLayout/RenderNode2D:Icon}" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 0.5;0.5}" TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" />
+        <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="ClockLayout">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Text="%02d" Name="h" Style="/TextStyles/Numbers">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 2;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Format String" dyn:Text="%d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" dyn:Style="{Ref /TextStyles/Numbers}" />
+            <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text=":" Name="dots" Style="/TextStyles/Numbers">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean False}" dyn:Margin="{MarginI 0;0;1;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+            <Behavior TemplateName="/#Config/Behavior:IntervalSwitchBehavior" Name="Interval Switch" dyn:OnTimeMs="{UInt32 1000}" dyn:OffTimeMs="{UInt32 1000}" dyn:State="Blinking" />
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayout/TextNode2D:dots/BehaviorCollection:Behaviors/Behavior:Check Interval Switch}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayout/TextNode2D:dots/BehaviorCollection:Behaviors/Behavior:Enable Rendering</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Interval Switch" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler_1" dyn:Condition="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayout/TextNode2D:dots/BehaviorCollection:Behaviors/Behavior:Check Interval Switch_1}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayout/TextNode2D:dots/BehaviorCollection:Behaviors/Behavior:Disable Rendering</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Interval Switch_1" dyn:VisualizationState="Off" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Name="m" Style="/TextStyles/Numbers">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Format String" dyn:Text="%02d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+            <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="ClockLayoutMS">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/Numbers" Text="%02d" Name="m">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;0;0}" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatM" dyn:Text="%d" dyn:Style="{Ref /TextStyles/Numbers}" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/TextStyles/Numbers" Text=":" Name="dots">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;1;0}" dyn:Collapsible="{Boolean False}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+            <Behavior TemplateName="/#Config/Behavior:IntervalSwitchBehavior" Name="Interval Switch" dyn:State="Blinking" dyn:OnTimeMs="{UInt32 1000}" dyn:OffTimeMs="{UInt32 1000}" />
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayoutMS/TextNode2D:dots/BehaviorCollection:Behaviors/Behavior:Check Interval Switch}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayoutMS/TextNode2D:dots/BehaviorCollection:Behaviors/Behavior:Enable Rendering</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Interval Switch" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:Visible="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler_1" dyn:Condition="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayoutMS/TextNode2D:dots/BehaviorCollection:Behaviors/Behavior:Check Interval Switch_1}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayoutMS/TextNode2D:dots/BehaviorCollection:Behaviors/Behavior:Disable Rendering</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:IntervalSwitchConditionBehavior" Name="Check Interval Switch_1" dyn:VisualizationState="Off" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Style="/TextStyles/Numbers" Text="Text" Name="ss">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+            <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatSS" dyn:Text="%02d" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Scale" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:ClockValue" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:ShowNumClock" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Icon" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Provide Margin" SourceProperty="Margin" Name="controlMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Margin" SourceProperty="Margin" Name="IconMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Property Provider" SourceProperty="Color" Name="Color" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/Group2D:StackLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Set Scale" SourceProperty="ScaleVector2D" Name="ScaleVector2D" Description="This vector is multiplied by the received value and specifies the magnitude by which the node is scaled." />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:ClockValue" SourceProperty="Variant" Name="Time" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:ShowNumClock" SourceProperty="EnableRendering" Name="ShowNumClock" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ClockValue">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Clock</Ref>
+          <Ref>./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Clock_1</Ref>
+          <Ref>./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>36600</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock" dyn:MinutesProcessValueBehavior="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayout/TextNode2D:m/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:HoursProcessValueBehavior="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayout/TextNode2D:h/BehaviorCollection:Behaviors/Behavior:Format String}" dyn:ShowSeconds="{Boolean False}" />
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider" dyn:Color="{Color Accent_Ambar}" />
+    <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" />
+    <Behavior TemplateName="/#Config/Behavior:ClockProcessValueBehavior" Name="Clock_1" dyn:SecondsProcessValueBehavior="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayoutMS/TextNode2D:ss/BehaviorCollection:Behaviors/Behavior:FormatSS}" dyn:MinutesProcessValueBehavior="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/Group2D:ClockLayoutMS/TextNode2D:m/BehaviorCollection:Behaviors/Behavior:FormatM}" />
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowNumClock" dyn:EnableRendering="{Boolean True}" />
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./StatusBarEggTimer/BehaviorCollection:Behaviors/Behavior:Send Value As Event_1</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>1</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="GreaterOrEqual">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>3600</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event_1" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./StatusBarEggTimer/Group2D:StackLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>2</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

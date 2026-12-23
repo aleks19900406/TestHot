@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="01_ConnectLifeApp">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" ClearColor="Black">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="DescriptionText" Position="420;0">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;128}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Name="Description" Description="Text Node: can be used to display a text by using a selected font." Style="/TextStyles/P2" Text="TextId:SETTINGS_CONNECT_APP_DESC" IsTextLayoutingEnabled="True" TextAlignment="Left" WordWrap="True">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 360;-1}" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 321;-1}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+    </TextNode2D>
+  </Group2D>
+  <RenderNode2D Name="QRconnectlifeBmp" Position="289;17">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/Settings/QRconnectlifeBmp}" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CloudApp">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./01_ConnectLifeApp/RenderNode2D:QRconnectlifeBmp/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image">
+        <dyn:Images>
+          <Ref-Array>
+            <Ref>/Resources/Bitmaps/Settings/QRconnectlifeBmp</Ref>
+            <Ref>/Resources/Bitmaps/Settings/QRconnectlifeBmp</Ref>
+          </Ref-Array>
+        </dyn:Images>
+      </Behavior>
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <RenderNode2D Position="78;56" Name="Icon_connectlifeapp_logoBmp">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/Settings/Icon_connectlifeapp_logoBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+</Scene2D>

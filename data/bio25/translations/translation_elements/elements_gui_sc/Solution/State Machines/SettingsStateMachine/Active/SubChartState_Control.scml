@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SubChartState xmlns:dyn="dyn" Name="Control" Description="Control, sensors and time-out settings subchart" BackgroundColor="#FFF9F9F9">
+  <InitialState Name="OnSettingsControlInit" Description="Initial State" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="0;570" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State Name="Camera" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/01_Camera}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:CameraElement/Anchor2D:ContentAnchor/CompositeNode2D:CameraButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/01_Camera/CompositeNode2D:Settings3List}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/01_Camera}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:CameraElement/Anchor2D:ContentAnchor/CompositeNode2D:CameraButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="200;575" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="TimeOut" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/05_TimeOut}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeOutElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeOutButton}" dyn:ChangeTo="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/05_TimeOut/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/05_TimeOut}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:TimeOutElement/Anchor2D:ContentAnchor/CompositeNode2D:TimeOutButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="800;575" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="Proximity" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/02_Proximity}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ProximitySensorElement/Anchor2D:ContentAnchor/CompositeNode2D:ProximitySensorButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/02_Proximity/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/02_Proximity}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ProximitySensorElement/Anchor2D:ContentAnchor/CompositeNode2D:ProximitySensorButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="500;575" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="ActiveSensors" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/03_DoorSensor}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ActiveSensorsElement/Anchor2D:ContentAnchor/CompositeNode2D:ActiveSensorsButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/03_DoorSensor/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/03_DoorSensor}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ActiveSensorsElement/Anchor2D:ContentAnchor/CompositeNode2D:ActiveSensorsButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="350;575" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State Name="BrandSplash" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/04_BrandSplash}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:ChangeTo="{Boolean True}" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:BrandSplashElement/Anchor2D:ContentAnchor/CompositeNode2D:BrandSplashButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/04_BrandSplash/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/04_BrandSplash}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:BrandSplashElement/Anchor2D:ContentAnchor/CompositeNode2D:BrandSplashButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="650;575" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State BackgroundColor="#FFF9F9F9" Name="Lock" Description="State">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/06_Lock}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:LockElement/Anchor2D:ContentAnchor/CompositeNode2D:LockButton}" dyn:ChangeTo="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/06_Lock/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/06_Lock}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:LockElement/Anchor2D:ContentAnchor/CompositeNode2D:LockButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="950;575" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <State BackgroundColor="#FFF9F9F9" Name="Extras" Description="State">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/07_Extras}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ExtraElement/Anchor2D:ContentAnchor/CompositeNode2D:ExtraButton}" dyn:ChangeTo="{Boolean True}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/07_Extras/CompositeNode2D:Settings3List}" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/07_Extras}" />
+        <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="Set Control State" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List/Anchor2D:ElementsAnchor/CompositeNode2D:ExtraElement/Anchor2D:ContentAnchor/CompositeNode2D:ExtraButton}" />
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>-1</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="80;570" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <SubChartState.Behaviors>
+    <BehaviorGroup Name="OnEntry">
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateSettingGroup" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/00_MAIN}" />
+      <Behavior TemplateName="/#Config/Behavior:TextActionBehavior" Name="SetBreadcrumbSettingGroup" dyn:TargetNode="{Ref /Scenes/SETTINGS/Breadcrumb/Group2D:Settings_Title_2ndLayer/TextNode2D:SettingGroup}" dyn:Text="TextId:SETTINGS_CONTROL_TITLE" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateBreadcrumb" dyn:Identifier="{Ref /Scenes/SETTINGS/Breadcrumb}" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="ActivateInnerLayerMask" dyn:Identifier="{Ref /Scenes/SETTINGS/23LayerMask}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:TargetNode="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/CompositeNode2D:BackButton}" dyn:Visible="{Boolean True}" />
+      <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:Type="AbsolutePixelwise" dyn:Value="{Float 0.00}" dyn:TreatAnimationDurationZeroAsNotSet="{Boolean False}" dyn:TargetNode="{Ref /Scenes/SETTINGS/04_Control/00_MAIN/CompositeNode2D:Settings2List}" />
+      <Behavior TemplateName="/#Config/Behavior:InvalidateViewActionBehavior" Name="Invalidate View Action Behavior" dyn:Scene="{Ref /Scenes/NavigationCorner}" />
+    </BehaviorGroup>
+    <BehaviorGroup Name="OnExit">
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateSettingGroup" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/04_Control/00_MAIN}" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateBreadcrumb" dyn:Identifier="{Ref /Scenes/SETTINGS/Breadcrumb}" dyn:RequestType="Deactivate" />
+      <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="DeactivateInnerLayerMask" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/23LayerMask}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering" dyn:TargetNode="{Ref /Scenes/NavigationCorner/Group2D:DockLayout/CompositeNode2D:BackButton}" />
+    </BehaviorGroup>
+  </SubChartState.Behaviors>
+  <SubChartState.EditorLayouts>
+    <SMItemLayout Width="100" Height="50" Position="150;225" Name="StateMachineItemLayout" />
+    <SMItemLayout Width="1210" Height="270.294128417969" LayoutType="Internal" Position="-10;425" Name="StateMachineItemLayout" />
+  </SubChartState.EditorLayouts>
+</SubChartState>

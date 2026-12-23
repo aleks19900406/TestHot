@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StateMachine xmlns:dyn="dyn" Name="StateMachineStartupScene_Atag">
+  <InitialState BackgroundColor="#FFCCCCCC" Name="Initial State">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="0;0" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State BackgroundColor="#FFF9F9F9" Name="ActivateAnimation">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior Name="Start Timer" dyn:Delay="{UInt32 30}" TemplateName="/#Config/Behavior:TimerActionBehavior" />
+        <Behavior Name="Send Value As Event" dyn:TargetNode="{Ref /Scenes/Startup/00.StartupScene_Atag/Group2D:OverlayLayout}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+          <dyn:Value>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>0</UInt32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior Name="Play Sound" dyn:SoundID="StartUp" TemplateName="/#Config/Behavior:PlaySoundActionBehavior" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="-25;100" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" EventName="Clicked" ConnectionType="Polyline" Name="Transition" Source="./StateMachineStartupScene_Atag/InitialState:Initial State" Target="./StateMachineStartupScene_Atag/State:ActivateAnimation">
+    <Transition.EditorLayouts>
+      <SMTransitionLayout ConnectionType="Target" Position="0.5;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout Position="0.5;0.5" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <State BackgroundColor="#FFF9F9F9" Name="AnimationFinished" Description="State">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior Name="Send Identifier Message" dyn:Identifier="{Ref /Scenes/Startup/00.StartupScene_Atag}" TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="-25;210" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" EventName="Clicked" ConnectionType="Polyline" Name="Transition_1" Source="./StateMachineStartupScene_Atag/State:ActivateAnimation" Target="./StateMachineStartupScene_Atag/State:AnimationFinished">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior Name="Check Changed Value" dyn:ConditionOperator="GreaterOrEqual" TemplateName="/#Config/Behavior:ValueChangedConditionBehavior">
+            <dyn:ConditionValue>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>1</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.43;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.43;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+</StateMachine>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="FoodProbePlacement">
+  <Camera2D RenderTargetName="../03.Layer3" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="12010" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="WidePopUpFrame" CompositeName="/Controls/PopUps/WidePopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 30;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Name="Title" Text="TextId:PLUS_MENU_FOOD_PROBE_POSITION_INFO_TITLE">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <CompositeNode2D CompositeName="/Controls/List" Name="List">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:Size="{Vector2 500;-1}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ElementsAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Info" Style="/Resources/Fonts/INFO_Medium" Text="TextId:PLUS_MENU_FOOD_PROBE_POSITION_INFO_DESC">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;10;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+              </TextNode2D.Effects>
+            </TextNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/VideoStream" Name="VideoStream">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:VideoSource="asset://Resources#Videos#Food_probe_position.mp4" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="StreamTarget">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <RenderNode2D Name="BitmapNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 400;224}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+          </Anchor2D>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./FoodProbePlacement/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Check Video State}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./FoodProbePlacement/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/CompositeNode2D:VideoStream/BehaviorCollection:Behaviors/Behavior:Configure And Play Stream</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:VideoStateConditionBehavior" Name="Check Video State" dyn:VideoState="EndOfStream" />
+            <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="Configure And Play Stream" dyn:Action="Replay" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior" Name="Actions On Transition">
+      <dyn:OnActivateActions>
+        <Ref-Array>
+          <Ref>./FoodProbePlacement/BehaviorCollection:Behaviors/Behavior:StartVideo</Ref>
+        </Ref-Array>
+      </dyn:OnActivateActions>
+      <dyn:OnDeactivateActions>
+        <Ref-Array>
+          <Ref>./FoodProbePlacement/BehaviorCollection:Behaviors/Behavior:StopVideo</Ref>
+        </Ref-Array>
+      </dyn:OnDeactivateActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StartVideo" dyn:TargetNode="{Ref ./FoodProbePlacement/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/CompositeNode2D:VideoStream}" />
+    <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StopVideo" dyn:TargetNode="{Ref ./FoodProbePlacement/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/CompositeNode2D:VideoStream}" dyn:Action="Stop" />
+  </Scene2D.Behaviors>
+</Scene2D>

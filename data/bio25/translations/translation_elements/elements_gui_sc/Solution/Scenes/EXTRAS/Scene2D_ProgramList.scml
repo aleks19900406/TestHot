@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="ProgramList">
+  <Camera2D RenderTargetName="../01.Layer1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="210;60;1070;340" IsColorClearEnabled="False" SequenceNumber="187">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Name="List" Position="50;0">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="CategoriesBox">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 966;-1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Categories">
+          <Group2D.Layout>
+            <GridLayout RowCount="8" RowHeights="-1;-1;-1;-1;-1;-1;-1;-1" ColumnCount="2" ColumnWidths="-1;-1" Name="Grid" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:GridAutoArrangement="GridAutoArrangementHorizontal" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:DynamicNodesForListBehavior" Name="DynamicNodesForList" dyn:BindableProperty="Items@/ExtrasProgram/ExtrasPrograms/Items" dyn:ItemTypeId="{UInt32 4001}" />
+          </Group2D.Behaviors>
+        </Group2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="WaterTankOpenCloseStream">
+  <Group2D Position="0;0" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:DockSide="DockLeft" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="CloseStream" CompositeName="./SelectivelyReplayableStream">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Status/WaterTankEjected" dyn:VideoSource="asset://Resources#Videos#WaterTank_Close.mp4">
+          <dyn:Selector>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Selector>
+          <dyn:SelectorMatch>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:SelectorMatch>
+        </CompositeProperties>
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <CompositeNode2D Name="OpenStream" CompositeName="./SelectivelyReplayableStream">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Status/WaterTankEjected" dyn:VideoSource="asset://Resources#Videos#WaterTank_Open.mp4">
+          <dyn:Selector>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>False</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Selector>
+          <dyn:SelectorMatch>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:SelectorMatch>
+        </CompositeProperties>
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <Group2D.Behaviors>
+      <Behavior Name="WaterTankOpened" dyn:BindableProperty="Variant@/Status/WaterTankEjected" TemplateName="/#Config/Behavior:ValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./WaterTankOpenCloseStream/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="Int32Value" TemplateName="/#Config/Behavior:MapProcessValueBehavior">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./WaterTankOpenCloseStream/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool" />
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+      </Behavior>
+      <Behavior Name="Render Child Nodes" dyn:OperationMode="SingleNode" TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Composite2D>

@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" HorizontalGuidelines="64;50;77;7;24" VerticalGuidelines="383" Name="00_HOME">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="9" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsRenderingEnabled="False" ClearColor="0;0;0;0" IsSwapEnabled="True">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/ListControls/List_with_snapp" Name="List_with_snapp" RenderOrderRank="-128">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" dyn:ScrollbarVisibility="Collapsed" dyn:AnimationDuration="{UInt32 100}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;-1}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ListContentGroupAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" IsRenderingEnabled="True" Name="FunctionDefrost" SymbolicName="BUTTON_HOME_FUNCTIONDEFROST">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/Defrost/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/Defrost/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Defrost_bigBmp}" dyn:FunctionName="TextId:HOME_DEFROST" dyn:BackgroundImage="{Ref }">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>6</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>6</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" IsRenderingEnabled="True" Name="FunctionPreserving" SymbolicName="BUTTON_HOME_FUNCTIONPRESERVING">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/Preserving/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/Preserving/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Preserve_smallBmp}" dyn:FunctionName="TextId:HOME_PRESERVING">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>7</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>7</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" IsRenderingEnabled="True" Name="FunctionNonFood" SymbolicName="BUTTON_HOME_FUNCTIONNONFOOD">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/NonFood/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/NonFood/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Nonfood_smallBmp}" dyn:FunctionName="TextId:HOME_NONFOOD">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>8</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>8</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" IsRenderingEnabled="True" Name="FunctionWarming" SymbolicName="BUTTON_HOME_FUNCTIONWARMING">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/WarmingFood/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/WarmingFood/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Warming_smallBmp}" dyn:FunctionName="TextId:HOME_WARMING">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>9</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>9</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" IsRenderingEnabled="True" Name="FunctionCombiMW" SymbolicName="BUTTON_HOME_FUNCTIONCOMBIMW">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:FunctionName="TextId:HOME_COMBI-MICRO" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_CombiMW_smallBmp}" dyn:BackgroundImage="{Ref /Resources/Bitmaps/HomeGraphics/Thumbnail_cmicroBmp}" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/CombiMW/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/CombiMW/FocusedOrClicked">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:Size="{Vector2 -1;-1}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" IsRenderingEnabled="True" Name="FunctionMW" SymbolicName="BUTTON_HOME_FUNCTIONMW">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:FunctionName="TextId:HOME_MICROWAVE" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_MW_smallBmp}" dyn:BackgroundImage="{Ref /Resources/Bitmaps/HomeGraphics/Thumbnail_microBmp}" dyn:IsEnabled="{Boolean True}" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/MW/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/MW/FocusedOrClicked">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionOven" SymbolicName="BUTTON_HOME_FUNCTIONOVEN">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/Oven/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/Oven/FocusedOrClicked" dyn:FunctionName="TextId:HOME_OVEN" dyn:BackgroundImage="{Ref /Resources/Bitmaps/HomeGraphics/Thumbnail_ovenBmp}">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>3</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>3</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionSteam" SymbolicName="BUTTON_HOME_FUNCTIONSTEAM">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:FunctionName="TextId:HOME_STEAM" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_STEAM_smallBmp}" dyn:BackgroundImage="{Ref /Resources/Bitmaps/HomeGraphics/Thumbnail_steamBmp}" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/Steam/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/Steam/FocusedOrClicked">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionCombiST" SymbolicName="BUTTON_HOME_FUNCTIONCOMBIST">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:FunctionName="TextId:HOME_COMBI-STEAM" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_CombiST_smallBmp}" dyn:BackgroundImage="{Ref /Resources/Bitmaps/HomeGraphics/Thumbnail_csteamBmp}" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/CombiST/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/CombiST/FocusedOrClicked">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionAutoPrograms" SymbolicName="BUTTON_HOME_FUNCTIONAUTOPROGRAMS">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/AutoPrograms/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/AutoPrograms/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Autoprograms_smallBmp}" dyn:FunctionName="TextId:HOME_AUTOPROGRAMS">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionStageCooking" SymbolicName="BUTTON_HOME_FUNCTIONSTAGECOOKING">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/StageCooking/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/StageCooking/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Stagecooking_smallBmp}" dyn:FunctionName="TextId:HOME_STAGECOOKING">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>11</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>11</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionFastCool" SymbolicName="BUTTON_HOME_FUNCTIONFASTCOOL">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/FastCool/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/FastCool/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Fastcool_smallBmp}" dyn:FunctionName="TextId:HOME_FASTCOOL">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>4</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionCleaning" SymbolicName="BUTTON_HOME_FUNCTIONCLEANING">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/Cleaning/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/Cleaning/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Cleaning_smallBmp}" dyn:FunctionName="TextId:HOME_CLEANING">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>13</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>13</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionSaved" SymbolicName="BUTTON_HOME_FUNCTIONSAVED">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/Saved/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/Saved/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Saved_smallBmp}" dyn:FunctionName="TextId:HOME_SAVED">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>14</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>14</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/FunctionControls/FunctionControl_test" Name="FunctionCelsiusGrill" SymbolicName="BUTTON_HOME_FUNCTIONCELSIUSGRILL">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="EnableRendering@/HomeScreenBindingSource/HomeScreenList/CelsiusGrill/Enabled" dyn:BindableProperty_8="Variant@/HomeScreenBindingSource/HomeScreenList/CelsiusGrill/FocusedOrClicked" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_Celsiusgrillplate_smallBmp}" dyn:FunctionName="TextId:HOME_CELSIUSGRILL">
+              <dyn:TransitionIdOnKey>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>15</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnKey>
+              <dyn:TransitionIdOnClick>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>15</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:TransitionIdOnClick>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Anchor2D>
+    </CompositeNode2D>
+    <RenderNode2D Position="713;0" RenderOrderRank="127" Name="Right_gradientBmp">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:VerticalAlignment="VCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/Right_gradientBmp}" dyn:Color="{Color 0;0;0;1}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <RenderNode2D Position="0;0" RenderOrderRank="127" Name="Left_gradientBmp">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:VerticalAlignment="VCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/Left_gradientBmp}" dyn:Color="{Color 0;0;0;1}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <CompositeNode2D CompositeName="/Controls/PageIndicatorControls/PageIndicator_test" Name="PageIndicator_t">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:NumberOfPages="{Int32 5}" dyn:ActivePageIndex="{Int32 2}" dyn:BindableProperty="ActivePageIndex@/HomeScreenBindingSource/PageIndicator/ActivePage;NumberOfPages@/HomeScreenBindingSource/PageIndicator/NumOfPages" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-3;0;3}" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+  </Group2D>
+  <Scene2D.EditorLayouts>
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Home/00_HOME" Position="50;50" Name="00_HOMELayout" dyn:TopSCObjectProp="{Ref /Scenes/Home/00_HOME}" />
+  </Scene2D.EditorLayouts>
+</Scene2D>

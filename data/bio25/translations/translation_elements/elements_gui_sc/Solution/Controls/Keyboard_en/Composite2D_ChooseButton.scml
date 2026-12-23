@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="ChooseButton" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/Keyboard.ico">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <CompositeNode2D Name="Button" CompositeName="//ConstructionKit/ConstructionKit/Controls/Legacy/LegacyButton">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:NormalImage="{Ref /Resources/ImagesAnimatedBackgrounds/Microwave/transparentImg}" dyn:PressedImage="{Ref /Resources/Bitmaps/Keyboard/keyboardKeyPressedBmp}" dyn:Focusable="{Boolean False}" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 64;-1}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Content">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <TextNode2D Text="Text" Name="Text" Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans25">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="A" dyn:Style="{Ref /Resources/Fonts/KEYBOARD_Number}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <RenderNode2D Name="Image">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Anchor2D>
+    <CompositeNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./ChooseButton/CompositeNode2D:Button/Anchor2D:Content/TextNode2D:Text}" dyn:Color="{Color 0.125;0.008;0.008;1}" />
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler_1" dyn:Condition="{Ref ./ChooseButton/CompositeNode2D:Button/BehaviorCollection:Behaviors/Behavior:Check Pressed}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./ChooseButton/CompositeNode2D:Button/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler_2" dyn:Condition="{Ref ./ChooseButton/CompositeNode2D:Button/BehaviorCollection:Behaviors/Behavior:Check Pressed_1}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./ChooseButton/CompositeNode2D:Button/BehaviorCollection:Behaviors/Behavior:Set Color_1</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="Check Pressed">
+        <dyn:Type>
+          <Optional IsSet="True" />
+        </dyn:Type>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:PressedConditionBehavior" Name="Check Pressed_1">
+        <dyn:Type>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>Released</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Type>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color_1" dyn:TargetNode="{Ref ./ChooseButton/CompositeNode2D:Button/Anchor2D:Content/TextNode2D:Text}" dyn:Color="{Color 1;0.992156863;0.992156863;1}" />
+    </CompositeNode2D.Behaviors>
+  </CompositeNode2D>
+  <Composite2D.Behaviors>
+    <Behavior Name="Event Bridge" dyn:TargetNode="{Ref ./ChooseButton/CompositeNode2D:Button}" TemplateName="//ConstructionKit/#Config/Behavior:EventBridgeBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

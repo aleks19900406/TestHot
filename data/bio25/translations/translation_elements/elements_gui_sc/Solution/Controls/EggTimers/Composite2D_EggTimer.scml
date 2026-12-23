@@ -1,0 +1,480 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="EggTimer" CreateDefaultEventHandler="False">
+  <Group2D Name="Controls">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:BaseLineOffset="{Float 436.00}" dyn:HorizontalAlignment="HStretch" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D Name="CancelButton" CompositeName="../SingleColorPushButtonBase">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color Red}" dyn:DisabledColor="{Color Red}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 55;0;0;0}" dyn:HorizontalAlignment="HLeft" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContainerAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <RenderNode2D Scale="0.7;0.7" Name="Cancel">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:Color="{Color 1;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Anchor2D>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnClick" dyn:Condition="{Ref ./EggTimer/Group2D:Controls/Group2D:OverlayLayout/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:IsClick}" dyn:ConsumeEvent="{Boolean False}">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./EggTimer/Group2D:Controls/Group2D:OverlayLayout/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="IsClick" />
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:DedicatedBehavior="{Ref ./EggTimer/Group2D:Controls/Group2D:OverlayLayout/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Canceled}" dyn:EventDispatchStrategy="DedicatedBehavior">
+            <dyn:Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Canceled">
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <Group2D Name="AcceptOrEdit">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;55;0}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="../SingleColorPushButtonBase" Name="AcceptButton" IsRenderingEnabled="True">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color Green}" dyn:DisabledColor="{Color 0.6824;1;0.0039;0.47900027}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 80;0;0;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ContainerAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <RenderNode2D Name="Accept" Scale="0.7;0.7">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color Green}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+          </Anchor2D>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnClick" dyn:Condition="{Ref ./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:AcceptButton/BehaviorCollection:Behaviors/Behavior:IsClick}" dyn:ConsumeEvent="{Boolean True}">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:AcceptButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="IsClick" />
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:AcceptButton/BehaviorCollection:Behaviors/Behavior:Started}">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Started">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="../SingleColorPushButtonBase" Name="EditButton" RenderOrderRank="127">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:DisabledColor="{Color Amber}" dyn:NormalColor="{Color GreyMiddle}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 30;0;0;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ContainerAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <RenderNode2D Scale="0.7;0.7" Name="Edit">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_EggTimer_EditBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyMiddle}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+          </Anchor2D>
+          <CompositeNode2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:EditButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Edited">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:DedicatedBehavior="{Ref ./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:EditButton/BehaviorCollection:Behaviors/Behavior:Edited}" dyn:EventDispatchStrategy="DedicatedBehavior">
+              <dyn:Value>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>True</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+            </Behavior>
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderAcceptOrEdit" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderControls" dyn:OperationMode="SingleNode" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:EndTimePickerEnabled/CompositeNode2D:EndTimePicker" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:DurationPickerEnabled/CompositeNode2D:DurationPicker" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:AcceptButton/BehaviorCollection:Behaviors/Behavior:Started" SourceProperty="BindableProperty" Name="BindableProperty_10" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:EditButton/BehaviorCollection:Behaviors/Behavior:Edited" SourceProperty="BindableProperty" Name="BindableProperty_12" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Active/Group2D:ValueDisplay/CompositeNode2D:DurationDisplay" SourceProperty="BindableProperty" Name="BindableProperty_16" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Active/Group2D:ValueDisplay/CompositeNode2D:4097_EndtimeEggTimers" SourceProperty="BindableProperty" Name="BindableProperty_17" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Controls/Group2D:OverlayLayout/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Canceled" SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:AcceptButton" SourceProperty="BindableProperty_3" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/BehaviorCollection:Behaviors/Behavior:IsActive" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Mode" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:TypeButtons/CompositeNode2D:Duration" SourceProperty="BindableProperty_2" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:TypeButtons/CompositeNode2D:EndTime" SourceProperty="BindableProperty_2" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:DurationPickerEnabled/CompositeNode2D:DurationPicker" SourceProperty="CurrentValue" Name="DurationValue" Description="Currently applied value." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Active/Group2D:ValueDisplay/CompositeNode2D:DurationDisplay" SourceProperty="Time" Name="DurationDisplayValue" Description="Time to show on the clock" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Active/Group2D:ValueDisplay/CompositeNode2D:4097_EndtimeEggTimers" SourceProperty="Time" Name="EndTimeDisplayValue" Description="Time to show on the clock" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:EditButton/BehaviorCollection:Behaviors/Behavior:Edited" SourceProperty="Variant" Name="EditClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:AcceptButton/BehaviorCollection:Behaviors/Behavior:Started" SourceProperty="Variant" Name="AcceptClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/CompositeNode2D:AcceptButton" SourceProperty="Enabled" Name="AcceptEnabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Controls/Group2D:OverlayLayout/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Canceled" SourceProperty="Variant" Name="CancelClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Mode" SourceProperty="Variant" Name="Type" Description="0 - None, 1 - Duration, 2 - End Time" />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/BehaviorCollection:Behaviors/Behavior:IsActive" SourceProperty="Variant" Name="IsActive" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:TypeButtons/CompositeNode2D:Duration" SourceProperty="Clicked" Name="SetDurationClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:TypeButtons/CompositeNode2D:EndTime" SourceProperty="Clicked" Name="SetTimeClicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:EndTimePickerEnabled/CompositeNode2D:EndTimePicker" SourceProperty="CurrentValue" Name="SetTimeValue" Description="Currently applied value." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:EndTimePickerEnabled/CompositeNode2D:EndTimePicker" SourceProperty="Minimum" Name="SetTimeMin" Description="Minimal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:EndTimePickerEnabled/CompositeNode2D:EndTimePicker" SourceProperty="Maximum" Name="SetTimeMax" Description="Maximal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:DurationPickerEnabled/CompositeNode2D:DurationPicker" SourceProperty="PopUpId" Name="PopUpIdDuration" Description="Id of the pop-up to perform action on." />
+    <CompositePropertyDefinition SourceItem="./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:EndTimePickerEnabled/CompositeNode2D:EndTimePicker" SourceProperty="PopUpId" Name="PopUpIdSetTime" Description="Id of the pop-up to perform action on." />
+  </Composite2D.CompositeProperties>
+  <RenderNode2D RenderOrderRank="-128" Name="RenderNode">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_EggTimer_BackgroundBmp}" dyn:Color="{Color 1;1;1;0.05}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Name="Base">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Setup">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;285}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="TypeButtons">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;35;0;0}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="Duration" CompositeName="./TypeButton">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:KITCHEN-TIMERS_SET-DURATION" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;10}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <RenderNode2D Name="RenderNode" IsRenderingEnabled="True">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 260;-1}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:MaximumSize="{Vector2 260;-1}" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/DAM/Icon_DAM_DottedLineBmp}" dyn:Color="{Color GreyMiddle}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <CompositeNode2D Name="EndTime" CompositeName="./TypeButton">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Eggtimer_EndTimeBmp}" dyn:Text="TextId:KITCHEN-TIMERS_SET-TIME" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;10;0;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D IsRenderingEnabled="True" Name="DurationPickerEnabled">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Size="{Vector2 -1;-1}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="DurationPicker" CompositeName="../Picker">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 4096}" dyn:UpdateWhileScrolling="{Boolean True}" dyn:ItemSize="{Vector2 200;80}">
+                <dyn:Maximum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>86340</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>60</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+                <dyn:Minimum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+                <dyn:CurrentValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Controls/EggTimers/EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:DurationPickerEnabled/CompositeNode2D:DurationPicker" Position="0;0" Name="DurationPickerLayout" dyn:TopSCObjectProp="{Ref /Controls/EggTimers/EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/Group2D:DurationPickerEnabled/CompositeNode2D:DurationPicker}" />
+            </CompositeNode2D.EditorLayouts>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D IsRenderingEnabled="True" Name="EndTimePickerEnabled">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D Name="EndTimePicker" CompositeName="../Picker">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 4097}" dyn:ItemSize="{Vector2 200;80}">
+                <dyn:CurrentValue>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:CurrentValue>
+                <dyn:Maximum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>86400</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Maximum>
+                <dyn:Step>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>60</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Step>
+                <dyn:Minimum>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Minimum>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Mode">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+                <Ref>./EggTimer/Group2D:Controls/BehaviorCollection:Behaviors/Behavior:RenderControls</Ref>
+                <Ref>./EggTimer/Group2D:Base/Group2D:Active/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:RenderValueDisplay</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>1.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+          <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./EggTimer/Group2D:Base/Group2D:Setup/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Operand>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>1.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:Operand>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D Name="Active">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="ValueDisplay">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="./DurationDisplay" Name="DurationDisplay" IsRenderingEnabled="True">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 16;22;0;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" />
+          </CompositeNode2D.CompositeProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="./4097_EndtimeEggTimers" Name="4097_EndtimeEggTimers">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 33;24;0;0}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="RenderValueDisplay" dyn:OperationMode="SingleNode" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="IsActive">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./EggTimer/Group2D:Base/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./EggTimer/Group2D:Base/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+            <Ref>./EggTimer/Group2D:Controls/Group2D:OverlayLayout/Group2D:AcceptOrEdit/BehaviorCollection:Behaviors/Behavior:RenderAcceptOrEdit</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool" />
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+</Composite2D>

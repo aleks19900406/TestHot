@@ -1,0 +1,534 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="02_SoundInterval">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="274" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="24;13" Name="Settings3List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="EggTimer">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="KitchenTimer">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;-1}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Title bar" SymbolicName="SETTINGS_SOUND_INTERVAL_KITCHEN_TIMER_TITLE">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="TitleBar">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;68}" dyn:MinimumSize="{Vector2 100;0}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:SETTINGS_SOUND_INTERVAL_KITCHEN-TIMER_TITLE" Name="Title" IsTextLayoutingEnabled="True">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_SOUND_INTERVAL_KITCHEN-TIMER_TITLE" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <RenderNode2D Rotation="0.00" IsRenderingEnabled="True" Name="Closed">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 10;0;10;0}" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ArrowBmp}" dyn:Color="{Color Amber}" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetValueDisabledColor" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 10}" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetValueEnabledColor" dyn:Color="{Color Amber}" dyn:Levels="{Byte 10}" />
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+              </Group2D>
+              <RenderNode2D Name="RenderNode">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:SolidColorBrushColorBlend" Name="SolidColorBrushColorBlend" dyn:Color="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/Sound/SoundInterval/KitchenTimerTitle/Clicked">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="Direct">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D IsRenderingEnabled="True" Name="Every">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 100;0}" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 20;6;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Seconds" Text="TextId:TIME_SECONDS">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" dyn:Margin="{MarginI 0;0;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Value" Text="">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;6;0}" dyn:DockSide="DockRight" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Settings/Sound/SoundInterval/KitchenTimerEvery" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Text="0:10" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:SETTINGS_SOUND_INTERVAL_EVERY">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:Size="{Vector2 -1;-1}" dyn:VerticalAlignment="VCenter" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/Sound/SoundInterval/KitchenTimerTitle/Clicked">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer/Group2D:Every/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer/Group2D:Every/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="Direct">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:Identifier="{Ref ./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer/Group2D:Title bar}" />
+                <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D IsRenderingEnabled="True" Name="During">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 100;0}" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 0;0;0;6}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Minutes" Text="TextId:TIME_MINUTES">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Value">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;6;0}" dyn:DockSide="DockRight" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Settings/Sound/SoundInterval/KitchenTimerDuration" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Text="5:00" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:SETTINGS_SOUND_INTERVAL_DURING">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer/Group2D:During/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer/Group2D:During/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="Direct">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:Identifier="{Ref ./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer/Group2D:Title bar}" />
+                <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/Sound/SoundInterval/KitchenTimerTitle/Clicked">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots_1">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Scale="1.001873;0.984516" Name="Infotab">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_SOUND_INTERVAL_KITCHEN-TIMER_DESC" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/06_Sound/02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer" Position="0;0" Name="KitchenTimerLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/06_Sound/02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EggTimer/Anchor2D:ContentAnchor/Group2D:KitchenTimer}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsItem" Name="SplitterSettingsItem">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Settings/SettingsListElement" Name="FinishSound">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="ProgramEnd">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;-1}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Title bar" SymbolicName="SETTINGS_SOUND_INTERVAL_PROGRAM_END_TITLE">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="TitleBar">
+                <Group2D.Layout>
+                  <DockPanelLayout Name="DockPanel" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;68}" dyn:MinimumSize="{Vector2 100;0}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="TextId:SETTINGS_SOUND_INTERVAL_KITCHEN-TIMER_TITLE" Name="Title" IsTextLayoutingEnabled="True">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MinimumSize="{Vector2 0;0}" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" dyn:Text="TextId:SETTINGS_SOUND_INTERVAL_PROGRAM-END_TITLE" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <RenderNode2D Rotation="0.00" IsRenderingEnabled="True" Name="Closed">
+                  <RenderNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 10;0;10;0}" />
+                  </RenderNode2D.LayoutProperties>
+                  <RenderNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ArrowBmp}" dyn:Color="{Color Amber}" />
+                  </RenderNode2D.Effects>
+                  <RenderNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetValueDisabledColor" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 10}" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetValueEnabledColor" dyn:Color="{Color Amber}" dyn:Levels="{Byte 10}" />
+                  </RenderNode2D.Behaviors>
+                </RenderNode2D>
+              </Group2D>
+              <RenderNode2D Name="RenderNode">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:SolidColorBrushColorBlend" Name="SolidColorBrushColorBlend" dyn:Color="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/Sound/SoundInterval/ProgramEndTitle/Clicked">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:ProgramEnd/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:ProgramEnd/Group2D:Title bar/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D IsRenderingEnabled="True" Name="Every">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 100;0}" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 20;6;0;0}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Seconds" Text="TextId:TIME_SECONDS">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="0:10" Name="Value">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;6;0}" dyn:DockSide="DockRight" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Settings/Sound/SoundInterval/ProgramEndEvery" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:SETTINGS_SOUND_INTERVAL_EVERY">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:ProgramEnd/Group2D:Every/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:ProgramEnd/Group2D:Every/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="Direct">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:Identifier="{Ref ./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:ProgramEnd/Group2D:Title bar}" />
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/Sound/SoundInterval/ProgramEndTitle/Clicked">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D IsRenderingEnabled="True" Name="During">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 100;0}" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI 20;0;0;6}" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Minutes" Text="TextId:TIME_MINUTES">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:DockSide="DockRight" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Text="5:00" Name="Value">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;6;0}" dyn:DockSide="DockRight" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Settings/Sound/SoundInterval/ProgramEndDuration" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" Name="Title" Text="TextId:SETTINGS_SOUND_INTERVAL_DURING">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:ProgramEnd/Group2D:During/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+                      <Ref>./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:ProgramEnd/Group2D:During/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="Direct">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:Identifier="{Ref ./02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:ProgramEnd/Group2D:Title bar}" />
+                <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Settings/Sound/SoundInterval/ProgramEndTitle/Clicked">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots_1">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/Setting3Info" Scale="1.001873;0.984516" Name="Infotab">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_SOUND_INTERVAL_PROGRAM-END_DESC" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <Group2D.EditorLayouts>
+              <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/06_Sound/02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:KitchenTimer" Position="0;0" Name="KitchenTimerLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/06_Sound/02_SoundInterval/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:FinishSound/Anchor2D:ContentAnchor/Group2D:KitchenTimer}" />
+            </Group2D.EditorLayouts>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

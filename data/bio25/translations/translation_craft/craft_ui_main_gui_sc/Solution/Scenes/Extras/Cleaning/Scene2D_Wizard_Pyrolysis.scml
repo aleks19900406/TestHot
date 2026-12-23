@@ -1,0 +1,237 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Wizard_Pyrolysis">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsColorClearEnabled="True" ClearColor="Transparent" SequenceNumber="31" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="Wizard" CompositeName="/Controls/ExtrasControls/Wizard">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ExtrasBindingSource/CleaningWizard/CurrentStepIndex" dyn:BindableProperty_1="EnableRendering@/ExtrasBindingSource/CleaningWizard/PreviousButtonVisible" dyn:BindableProperty_2="EnableRendering@/ExtrasBindingSource/CleaningWizard/NextButtonVisible" dyn:LeftButtonIdentifier="{Ref ./Wizard_AquaClean/Group2D:PreviousButtonIdentifier}" dyn:RightButtonIdentifierIdentifier="{Ref ./Wizard_AquaClean/Group2D:NextButtonIdentifier}">
+        <dyn:SelectedIndex>
+          <Variant TypeName="UInt8">
+            <Variant.Value>
+              <Byte>0</Byte>
+            </Variant.Value>
+          </Variant>
+        </dyn:SelectedIndex>
+      </CompositeProperties>
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="StepsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="Slide0">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ExtrasControls/WizardPopUps/InfoPopUp_SingleText" Name="InfoPopUp_SingleText">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:InfoText="TextId:CLEANING_REMOVE_CRUMBS" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="AdditionalContentAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+          </Anchor2D>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D Name="Slide1">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ExtrasControls/WizardPopUps/InfoPopUp_SingleText" Name="InfoPopUp_SingleText">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:InfoText="TextId:CLEANING_REMOVE_GUIDES" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="AdditionalContentAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+          </Anchor2D>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D Name="Slide2">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ExtrasControls/WizardPopUps/InfoPopUp_SingleText" Name="InfoPopUp_SingleText">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:InfoText="TextId:CLEANING_REMOVE_TRAYS" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="AdditionalContentAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+          </Anchor2D>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D Name="Slide3">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ExtrasControls/WizardPopUps/InfoPopUp" Name="InfoPopUp">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:TextAlignment="Center" dyn:InfoText="TextId:CLEANING_PYRO_INTENSITY" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="AdditionalContentAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <Group2D Name="OptionList">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <CompositeNode2D CompositeName="/Controls/ExtrasControls/IntensitySelector" Name="LowIntensityDuration" SymbolicName="BUTTON_PYRO_LOW">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ExtrasBindingSource/CleaningWizard/PyroLevelLowDuration/PyroLevelLowDuration">
+                    <dyn:Time>
+                      <Variant TypeName="UInt32">
+                        <Variant.Value>
+                          <UInt32>7200</UInt32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Time>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+                </CompositeNode2D.LayoutProperties>
+                <CompositeNode2D.Behaviors>
+                  <BehaviorBlock TemplateBlockName="/BuildingBlocks/OnClickOrEncoderPress" Name="OnClickOrEncoderPress">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./Wizard_Pyrolysis/CompositeNode2D:Wizard/Anchor2D:StepsAnchor/Group2D:Slide3/CompositeNode2D:InfoPopUp/Anchor2D:AdditionalContentAnchor/Group2D:OptionList/CompositeNode2D:LowIntensityDuration/BehaviorCollection:Behaviors/Behavior:SendIdentifierMessage</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="SendIdentifierMessage" />
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/ExtrasControls/IntensitySelector" Name="MidIntensityDuration" SymbolicName="BUTTON_PYRO_MID">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ExtrasBindingSource/CleaningWizard/PyroLevelLowDuration/PyroLevelMidDuration">
+                    <dyn:Time>
+                      <Variant TypeName="UInt32">
+                        <Variant.Value>
+                          <UInt32>9000</UInt32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Time>
+                    <dyn:Intensity>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>1</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Intensity>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+                </CompositeNode2D.LayoutProperties>
+                <CompositeNode2D.Behaviors>
+                  <BehaviorBlock TemplateBlockName="/BuildingBlocks/OnClickOrEncoderPress" Name="OnClickOrEncoderPress">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./Wizard_Pyrolysis/CompositeNode2D:Wizard/Anchor2D:StepsAnchor/Group2D:Slide3/CompositeNode2D:InfoPopUp/Anchor2D:AdditionalContentAnchor/Group2D:OptionList/CompositeNode2D:MidIntensityDuration/BehaviorCollection:Behaviors/Behavior:SendIdentifierMessage</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="SendIdentifierMessage" />
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/ExtrasControls/IntensitySelector" Name="HighIntensityDuration" SymbolicName="BUTTON_PYRO_HIGH">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/ExtrasBindingSource/CleaningWizard/PyroLevelLowDuration/PyroLevelHighDuration">
+                    <dyn:Time>
+                      <Variant TypeName="UInt32">
+                        <Variant.Value>
+                          <UInt32>10800</UInt32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Time>
+                    <dyn:Intensity>
+                      <Variant TypeName="UInt8">
+                        <Variant.Value>
+                          <Byte>2</Byte>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Intensity>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 2;0;2;0}" />
+                </CompositeNode2D.LayoutProperties>
+                <CompositeNode2D.Behaviors>
+                  <BehaviorBlock TemplateBlockName="/BuildingBlocks/OnClickOrEncoderPress" Name="OnClickOrEncoderPress">
+                    <dyn:Actions>
+                      <Ref-Array>
+                        <Ref>./Wizard_Pyrolysis/CompositeNode2D:Wizard/Anchor2D:StepsAnchor/Group2D:Slide3/CompositeNode2D:InfoPopUp/Anchor2D:AdditionalContentAnchor/Group2D:OptionList/CompositeNode2D:HighIntensityDuration/BehaviorCollection:Behaviors/Behavior:SendIdentifierMessage</Ref>
+                      </Ref-Array>
+                    </dyn:Actions>
+                  </BehaviorBlock>
+                  <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="SendIdentifierMessage" />
+                </CompositeNode2D.Behaviors>
+              </CompositeNode2D>
+            </Group2D>
+          </Anchor2D>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D Name="Slide4">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="Slide5">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="FinishPopUp" CompositeName="/Controls/ExtrasControls/WizardPopUps/FinishPopUp">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:TitleText="TextId:CLEANING_REMOVE_ASHES" dyn:InfoText="TextId:CLEANING_WIPE-CLEAN" dyn:FinishButtonIdentifier="{Ref ./Wizard_AquaClean/Group2D:FinishButtonIdentifier}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

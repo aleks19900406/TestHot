@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="Line_3Column">
+  <Group2D Position="0;0" Name="StackLayout">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;6;0;6}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Food">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 420;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="Intensity">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 260;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="SetFASTPREHEAT">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 220;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Node="./Line_3Column/Group2D:StackLayout/Group2D:StackLayout/Group2D:Food" Name="FoodAnchor" />
+    <AnchorDefinition Node="./Line_3Column/Group2D:StackLayout/Group2D:StackLayout/Group2D:Intensity" Name="Intensity_Anchor" />
+    <AnchorDefinition Node="./Line_3Column/Group2D:StackLayout/Group2D:StackLayout/Group2D:SetFASTPREHEAT" Name="SetFASTPREHEAT_Anchor" />
+    <AnchorDefinition Node="./Line_3Column/Group2D:StackLayout" Name="SplitterAnchor" />
+  </Composite2D.Anchors>
+</Composite2D>

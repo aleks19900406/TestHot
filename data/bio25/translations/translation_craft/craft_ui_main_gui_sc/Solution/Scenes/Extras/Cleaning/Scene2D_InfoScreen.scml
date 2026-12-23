@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="InfoScreen">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" ClearColor="Transparent" SequenceNumber="3200" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D IsRenderingEnabled="True" Name="Root">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D IsRenderingEnabled="True" Name="Content" CompositeName="/Controls/ExtrasControls/WizardPopUps/StartPopUp">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Text@/ExtrasBindingSource/CleaningWizard/Title" dyn:BindableProperty_3="Text@/ExtrasBindingSource/CleaningWizard/Info" dyn:BindableProperty_1="Variant@/ExtrasBindingSource/CleaningWizard/MinimumDuration" dyn:BindableProperty_2="Variant@/ExtrasBindingSource/CleaningWizard/MaximumDuration" dyn:BindableProperty_4="EnableRendering@/ExtrasBindingSource/CleaningWizard/TitleInfoVisible" dyn:ShowTitleNote="{Boolean False}">
+          <dyn:MinimumDuration>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>7200</UInt32>
+              </Variant.Value>
+            </Variant>
+          </dyn:MinimumDuration>
+          <dyn:MaximumDuration>
+            <Variant TypeName="UInt32">
+              <Variant.Value>
+                <UInt32>10800</UInt32>
+              </Variant.Value>
+            </Variant>
+          </dyn:MaximumDuration>
+        </CompositeProperties>
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+    </CompositeNode2D>
+    <Group2D RenderOrderRank="127" Name="StartButton">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;18;0}" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D RenderOrderRank="127" IsRenderingEnabled="True" Name="Button_START" CompositeName="/Controls/ButtonControls/Button_START" SymbolicName="BUTTON_CLEANING_START_WIZARD">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BackgroundColor="{Color 0;0;0;1}" dyn:IconMargin="{MarginI 7;0;4;0}" dyn:Icon="{Ref /Resources/Bitmaps/ProgramScreen/Start_Play_WhiteBmp}" dyn:TextMargin="{MarginI 12;0;0;5}" dyn:TextStyle="{Ref /TextStyles/P1}" dyn:BackgroundColorEnabled="{Color Accent_Ambar}" dyn:BackgroundColorFocused="{Color Accent_Ambar}" dyn:ContentColorEnabled="{Color Black}" dyn:ContentColorFocused="{Color Black}" dyn:ContentColorSelected="{Color Black}" dyn:ContentColorActive="{Color Black}" dyn:ButtonImage="{Ref /Resources/Bitmaps/ProgramScreen/Icon_start_buttonBmp}" dyn:Text="TextId:PROGRAM_START">
+            <dyn:TransactionIdOnKeyEnter>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKeyEnter>
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

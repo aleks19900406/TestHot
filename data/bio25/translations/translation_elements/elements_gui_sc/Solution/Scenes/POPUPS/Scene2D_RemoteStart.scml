@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="RemoteStart">
+  <Camera2D RenderTargetName="../03.Layer3" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="12010" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="CleaningWizardPopUp">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/PopUps/WidePopUpFrame" Name="WidePopUpFrame">
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ContentAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <Group2D Position="0;0" Name="Content">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;15;15;15}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Button/BindableHighlightableIconButton" Name="No">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color Red}" dyn:Label="TextId:BUTTON_CANCEL" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;-10;0;0}" />
+            </Group2D.LayoutProperties>
+            <RenderNode2D Name="BitmapNode">
+              <RenderNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;10;0}" />
+              </RenderNode2D.LayoutProperties>
+              <RenderNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/STATUS_CORNER/Icon_SC_ConnectionsState_3_RemoteSBmp}" />
+              </RenderNode2D.Effects>
+            </RenderNode2D>
+            <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Name="Title" Text="TextId:REMOTE-START_TITLE">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+            </TextNode2D>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text=" | " Name="Pipe">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+              </TextNode2D>
+              <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Name="Subtitle">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:BindableProperty="Text@/Cleaning/Wizard/Subtitle" dyn:Text="" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/Cleaning/Wizard/Subtitle">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./RemoteStart/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:Content/Group2D:StackLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:SetSubtitleVisibility</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="String" />
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SetSubtitleVisibility" dyn:Condition="{Ref ./RemoteStart/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:Content/Group2D:StackLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./RemoteStart/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:Content/Group2D:StackLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Hide</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./RemoteStart/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:Content/Group2D:StackLayout/Group2D:StackLayout/BehaviorCollection:Behaviors/Behavior:Show</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEmpty" dyn:ConditionOperator="Equal">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="String" />
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Hide" />
+                <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Show" dyn:Visible="{Boolean True}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Group2D>
+          <Group2D Name="Content">
+            <Group2D.Layout>
+              <DockPanelLayout Name="DockPanel" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;40;0;0}" />
+            </Group2D.LayoutProperties>
+            <TextNode2D Style="/Resources/Fonts/INFO_Medium" Name="TextNode" IsTextLayoutingEnabled="True" WordWrap="True">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 960;-1}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color GreyLight}" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="InfoText">
+                  <dyn:Texts>
+                    <String-Array>
+                      <String>TextId:REMOTE-START_FROM-APP_DESC</String>
+                      <String>TextId:REMOTE-START_DESC</String>
+                    </String-Array>
+                  </dyn:Texts>
+                </Behavior>
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D Name="StackLayout">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;40}" dyn:VerticalAlignment="VCenter" />
+              </Group2D.LayoutProperties>
+              <CompositeNode2D CompositeName="/Controls/Button/HighlightableRadioButton" Name="Button24Hours">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color GreyLight}" dyn:SelectedColor="{Color Green}" dyn:BindableProperty_5="Variant@/PopUps/RemoteStartData/Selected" />
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+                </CompositeNode2D.LayoutProperties>
+                <Anchor2D Name="ContentAnchor">
+                  <Anchor2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Anchor2D.LayoutProperties>
+                  <CompositeNode2D CompositeName="/Controls/Button/TextContent" Name="TextContent">
+                    <CompositeNode2D.CompositeProperties>
+                      <CompositeProperties Name="CompositeProperties" dyn:TextStyle="{Ref /Resources/Fonts/LABELSUB_Small}" dyn:Color="{Color Black}" dyn:Text="TextId:REMOTE-START_24H" />
+                    </CompositeNode2D.CompositeProperties>
+                    <CompositeNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 300;0}" />
+                    </CompositeNode2D.LayoutProperties>
+                    <CompositeNode2D.EditorLayouts>
+                      <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+                    </CompositeNode2D.EditorLayouts>
+                  </CompositeNode2D>
+                </Anchor2D>
+              </CompositeNode2D>
+              <CompositeNode2D CompositeName="/Controls/Button/HighlightableRadioButton" Name="ButtonAlways">
+                <CompositeNode2D.CompositeProperties>
+                  <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color GreyLight}" dyn:SelectedColor="{Color Green}" dyn:BindableProperty_5="Variant@/PopUps/RemoteStartData/Selected">
+                    <dyn:ConditionValue>
+                      <Variant TypeName="Int32">
+                        <Variant.Value>
+                          <Int32>1</Int32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:ConditionValue>
+                    <dyn:Value>
+                      <Variant TypeName="Int32">
+                        <Variant.Value>
+                          <Int32>1</Int32>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Value>
+                  </CompositeProperties>
+                </CompositeNode2D.CompositeProperties>
+                <CompositeNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+                </CompositeNode2D.LayoutProperties>
+                <Anchor2D Name="ContentAnchor">
+                  <Anchor2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </Anchor2D.LayoutProperties>
+                  <CompositeNode2D CompositeName="/Controls/Button/TextContent" Name="TextContent">
+                    <CompositeNode2D.CompositeProperties>
+                      <CompositeProperties Name="CompositeProperties" dyn:TextStyle="{Ref /Resources/Fonts/LABELSUB_Small}" dyn:Color="{Color Black}" dyn:Text="TextId:REMOTE-START_ALWAYS" />
+                    </CompositeNode2D.CompositeProperties>
+                    <CompositeNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 300;0}" />
+                    </CompositeNode2D.LayoutProperties>
+                    <CompositeNode2D.EditorLayouts>
+                      <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+                    </CompositeNode2D.EditorLayouts>
+                  </CompositeNode2D>
+                </Anchor2D>
+              </CompositeNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" />
+            </Group2D.Behaviors>
+          </Group2D>
+        </Group2D>
+      </Anchor2D>
+    </CompositeNode2D>
+    <Group2D IsRenderingEnabled="True" Name="PreRunOverlay">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;400}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Signation">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;0;54}" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Name="TextNode" Text="TextId:POP_REMOTE-START_PRESS-START">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 0;0;10;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 308;-1}" dyn:Margin="{MarginI 0;0;0;16}" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="Dots">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_DottedLine_cornersBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+        </Group2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="EnableOverlay" dyn:EnableRendering="{Boolean True}" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/POPUPS/RemoteStart/Group2D:CleaningWizardPopUp" Position="0;0" Name="CleaningWizardPopUpLayout" dyn:TopSCObjectProp="{Ref /Scenes/POPUPS/RemoteStart/Group2D:CleaningWizardPopUp}" />
+    </Group2D.EditorLayouts>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Variant">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./RemoteStart/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:Content/Group2D:Content/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:InfoText</Ref>
+          <Ref>./RemoteStart/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>1</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:OutputType="UInt8Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./RemoteStart/Group2D:CleaningWizardPopUp/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:Content/Group2D:Content/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Operand>
+        <Variant TypeName="UInt8">
+          <Variant.Value>
+            <Byte>1</Byte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Operand>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

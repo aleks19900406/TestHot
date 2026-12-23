@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Solution Name="CraftV1" Version="3130100" PlatformName="Renesas RZA1H" Guid="7d83c8d7-cc70-48d3-a66d-06ce8ad8f165">
+  <Solution.Config>
+    <Config IsDesignMasterEnabled="False" DesignMasterPosition="Background" DesignMasterTransparency="0.00" Name="#Config" DefaultRenderTarget="/RenderTarget/DisplayRenderTarget" SolutionId="0" IsScl="False" SclName="CraftV1" ApplicationNetworkPort="13048" IntegratedPlayerPath="..\Player\CGIPanel.exe" IntegratedPlayerPathType="2" IntegratedPlayerDefaultScene="" SafetyCustomId="0" DefaultBRDFTexture="//ConstructionKit/ConstructionKit/Resources/Textures/IBL/BRDF/BRDF" DefaultDiffuseTexture="//ConstructionKit/ConstructionKit/Resources/Textures/IBL/Irradiance/Irradiance" DefaultSpecularTexture="//ConstructionKit/ConstructionKit/Resources/Textures/IBL/Radiance/Radiance" IsUniformAutoActivationEnabled="False" IsBitmapPixelsCffAlignmentEnabled="True" MaxNumberOfScenesRenderedOnDisplay="15" ShowMasterTextWhenNoText="True" ExportOnlyMasterCulture="False" ActivateCameraOnAddToDefaultRenderTarget="False" PreserveSCMLDocumentFormatting="True" DefaultTextStyle="/TextStyles/H1" DefaultBitmapMemoryPool="ClientMemory" BitmapPixelsCffAlignment="32" DefaultBidiBaseLevel="Deprecated" DefaultLayoutDirection="AutomaticDirection" IsAutomaticImportEnabled="True">
+      <Config.DevicePackage>
+        <DevicePackage Name="DevicePackage" />
+      </Config.DevicePackage>
+      <Config.DefaultShaderConfig>
+        <DefaultShaderConfig Name="DefaultShaderConfig">
+          <ShaderConfig Name="Billboard" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefTrans_RefTex">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/TransShaderParamSetter" Name="TransShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="CanvasSpriteWith1Texture" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefCanvasTrans_RefTex">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/CanvasTransShaderParamSetter" Name="CanvasTransShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="CanvasSpriteWithNoTexture" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefCanvasTrans_RefTex">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/CanvasTransShaderParamSetter" Name="CanvasTransShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="CanvasText">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/TransLightShaderParamSetter" Name="TransLightShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+            <ShaderConfig.AppearanceCollection>
+              <AppearanceCollection TemplateName="//ConstructionKit/ConstructionKit/Resources/Appearances/CanvasText" Name="CanvasText">
+                <Appearance TemplateName="//ConstructionKit/ConstructionKit/Resources/Appearances/CanvasText/Appearance:CanvasText" Name="CanvasText">
+                  <Appearance.RenderMode>
+                    <RenderMode TemplateName="//ConstructionKit/ConstructionKit/Resources/Appearances/CanvasText/Appearance:CanvasText/RenderMode:RenderMode" Name="RenderMode" />
+                  </Appearance.RenderMode>
+                  <Appearance.UniformSetter>
+                    <UniformSetter TemplateName="//ConstructionKit/ConstructionKit/Resources/Appearances/CanvasText/Appearance:CanvasText/UniformSetter:UniformSetter" Name="UniformSetter" />
+                  </Appearance.UniformSetter>
+                  <Appearance.KnownTemplateNodes>
+                    <String>:RenderMode</String>
+                    <String>:UniformSetter</String>
+                  </Appearance.KnownTemplateNodes>
+                </Appearance>
+                <AppearanceCollection.KnownTemplateNodes>
+                  <String>Appearance:CanvasText</String>
+                </AppearanceCollection.KnownTemplateNodes>
+              </AppearanceCollection>
+            </ShaderConfig.AppearanceCollection>
+          </ShaderConfig>
+          <ShaderConfig Name="MeshWith1Texture" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefTransLight1_RefColorTex">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/TransLightShaderParamSetter" Name="TransLightShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="MeshWithNoTexture" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefTransLight1_RefColor">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/TransLightShaderParamSetter" Name="TransLightShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="MorphingMeshWith1Texture" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefTransLight1Morph_RefColorTex">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/TransMorphingMeshTexShaderParamSetter" Name="TransMorphingMeshTexShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="MorphingMeshWithNoTexture" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefTransLight1Morph_RefColor">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/TransMorphingMeshShaderParamSetter" Name="TransMorphingMeshShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="PlanarShadow" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefTrans_RefUniDiffuseMat">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/TransUniDiffuseMatShaderParamSetter" Name="TransUniDiffuseMatShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="PointSprite" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefTransPointSprite_RefPointSprite">
+            <ShaderConfig.UniformSetter>
+              <UniformSetter SharedInstanceId="0" TemplateName="//ConstructionKit/ConstructionKit/Resources/Shaders/UniformSetters/TransPointSpriteShaderParamSetter" Name="TransPointSpriteShaderParamSetter" />
+            </ShaderConfig.UniformSetter>
+          </ShaderConfig>
+          <ShaderConfig Name="SkyBox" ShaderProgram="//ConstructionKit/ConstructionKit/Resources/Shaders/ShaderPrograms/RefTransCubeMap_RefCubeMapTex" />
+        </DefaultShaderConfig>
+      </Config.DefaultShaderConfig>
+      <Config.DefaultRenderMode>
+        <RenderMode CullModeInherited="False" WindModeInherited="False" ColorWriteEnabledInherited="False" IsDepthWriteEnabledInherited="False" IsDepthTestEnabledInherited="False" DepthComparisonFunctionInherited="False" DepthBiasInherited="False" IsBlendingEnabledInherited="False" BlendColorInherited="False" BlendModeInherited="False" IsStencilTestEnabledInherited="False" StencilFrontFunctionInherited="False" StencilFrontOperationInherited="False" StencilFrontWriteMaskInherited="False" StencilBackFunctionInherited="False" StencilBackOperationInherited="False" StencilBackWriteMaskInherited="False" Name="DefaultRenderMode" />
+      </Config.DefaultRenderMode>
+      <Config.DefaultBitmapProfile>
+        <BitmapProfile Name="DefaultBitmapProfile" Converter="RZA1HBitmapConverter" Format="RZA1HExtendedBitmapFormatARGB8888" />
+      </Config.DefaultBitmapProfile>
+      <Config.ThemeInterface>
+        <ThemeInterface Name="ThemeInterface">
+          <ThemeEntryInterfaceCollection EntryItemType="Bitmap" Name="Bitmaps" />
+          <ThemeEntryInterfaceCollection EntryItemType="Composite" Name="Composites" />
+          <ThemeEntryInterfaceCollection EntryItemType="Composite2D" Name="Composites2D" />
+          <ThemeEntryInterfaceCollection EntryItemType="Appearance" Name="Appearances" />
+          <ThemeEntryInterfaceCollection EntryItemType="Material" Name="Materials" />
+          <ThemeEntryInterfaceCollection EntryItemType="RenderMode" Name="RenderModes" />
+          <ThemeEntryInterfaceCollection EntryItemType="UniformSetter" Name="UniformSetters" />
+          <ThemeEntryInterfaceCollection EntryItemType="Texture" Name="Textures" />
+          <ThemeEntryInterfaceCollection EntryItemType="AppearanceCollection" Name="AppearanceCollections" />
+          <ThemeEntryInterfaceCollection EntryItemType="RawResource" Name="RawResources" />
+          <ThemeEntryInterfaceCollection EntryItemType="TextStyle" Name="TextStyles" />
+        </ThemeInterface>
+      </Config.ThemeInterface>
+      <Config.ColorPalette>
+        <ColorInfoCollection Name="ColorPalette">
+          <ColorInfo Name="White">
+            <ColorInfo.Color>
+              <Color Red="1.00" Green="1.00" Blue="1.00" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="D9D9D9">
+            <ColorInfo.Color>
+              <Color Red="0.8509804" Green="0.8509804" Blue="0.8509804" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="BBBBBB">
+            <ColorInfo.Color>
+              <Color Red="0.733333349" Green="0.733333349" Blue="0.733333349" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="9B9B9B">
+            <ColorInfo.Color>
+              <Color Red="0.607843161" Green="0.607843161" Blue="0.607843161" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="797979">
+            <ColorInfo.Color>
+              <Color Red="0.4745098" Green="0.4745098" Blue="0.482352942" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="707070">
+            <ColorInfo.Color>
+              <Color Red="0.4392157" Green="0.4392157" Blue="0.4392157" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="333333">
+            <ColorInfo.Color>
+              <Color Red="0.20" Green="0.20" Blue="0.20" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="242426FF">
+            <ColorInfo.Color>
+              <Color Red="0.141176477" Green="0.141176477" Blue="0.149019614" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Black">
+            <ColorInfo.Color>
+              <Color Red="0.07058824" Green="0.07058824" Blue="0.07058824" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Accent_Ambar">
+            <ColorInfo.Color>
+              <Color Red="1.00" Green="0.7019608" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Focus_Ambar">
+            <ColorInfo.Color>
+              <Color Red="0.7490196" Green="0.533333361" Blue="0.113725491" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Available_Ambar">
+            <ColorInfo.Color>
+              <Color Red="0.5803922" Green="0.41568628" Blue="0.09411765" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Accent_Grellow">
+            <ColorInfo.Color>
+              <Color Red="0.8352941" Green="0.8862745" Blue="0.447058827" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Focus_Grellow">
+            <ColorInfo.Color>
+              <Color Red="0.7411765" Green="0.784313738" Blue="0.40" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Available_Grellow">
+            <ColorInfo.Color>
+              <Color Red="0.6313726" Green="0.6666667" Blue="0.3529412" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Oven">
+            <ColorInfo.Color>
+              <Color Red="0.8117647" Green="0.1254902" Blue="0.152941182" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Steam">
+            <ColorInfo.Color>
+              <Color Red="0.149019614" Green="0.7176471" Blue="0.7764706" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="MW">
+            <ColorInfo.Color>
+              <Color Red="0.65882355" Green="0.247058824" Blue="0.65882355" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Connectivity">
+            <ColorInfo.Color>
+              <Color Red="0.3529412" Green="0.521568656" Blue="1.00" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="SteamBlend">
+            <ColorInfo.Color>
+              <Color Red="0.0627" Green="0.2824" Blue="0.2824" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="InfoText_Gray">
+            <ColorInfo.Color>
+              <Color Red="0.4745098" Green="0.4745098" Blue="0.4745098" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="IconBlend62">
+            <ColorInfo.Color>
+              <Color Red="1.00" Green="1.00" Blue="1.00" Alpha="0.62" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Aquamarine">
+            <ColorInfo.Color>
+              <Color Red="0.368627459" Green="1.00" Blue="0.7647059" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Lime">
+            <ColorInfo.Color>
+              <Color Red="0.68235296" Green="0.882352948" Blue="0.003921569" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Transparent">
+            <ColorInfo.Color>
+              <Color Alpha="0.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="PopUpOpaque">
+            <ColorInfo.Color>
+              <Color Red="0.1411765" Green="0.1411765" Blue="0.1411765" Alpha="0.50" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Focus">
+            <ColorInfo.Color>
+              <Color Red="0.309803933" Green="0.309803933" Blue="0.309803933" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Preheat">
+            <ColorInfo.Color>
+              <Color Red="0.5372549" Green="0.03529412" Blue="0.05490196" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Cleaning">
+            <ColorInfo.Color>
+              <Color Red="0.101960786" Green="0.5294118" Blue="0.368627459" Alpha="1.00" />
+            </ColorInfo.Color>
+          </ColorInfo>
+          <ColorInfo Name="Overlay">
+            <ColorInfo.Color>
+              <Color Alpha="0.82" />
+            </ColorInfo.Color>
+          </ColorInfo>
+        </ColorInfoCollection>
+      </Config.ColorPalette>
+      <Config.FontPalette>
+        <FontInfoCollection Name="FontPalette">
+          <FontInfo FontName="/Resources/Fonts/Century Gothic Bold " Size="62" Name="T1" />
+          <FontInfo FontName="/Resources/Fonts/Century Gothic Bold " Size="28" Name="T2" />
+          <FontInfo FontName="/Resources/Fonts/Century Gothic  " Size="22" Name="T3" />
+          <FontInfo FontName="/Resources/Fonts/Century Gothic  " Size="36" Name="D1" />
+          <FontInfo FontName="/Resources/Fonts/Century Gothic  " Size="16" Name="D2" />
+          <FontInfo FontName="/Resources/Fonts/Century Gothic  " Size="32" Name="D3" />
+          <FontInfo FontName="/Resources/Fonts/Century Gothic  " Size="14" Name="D4" />
+          <FontInfo FontName="/Resources/Fonts/Noto Sans  " Size="32" Name="H1" />
+          <FontInfo FontName="/Resources/Fonts/Noto Sans  " Size="28" Name="H2" />
+          <FontInfo FontName="/Resources/Fonts/Noto Sans  " Size="22" Name="P1" />
+          <FontInfo FontName="/Resources/Fonts/Noto Sans Bold " Size="22" Name="P1B" FaceIndex="0" Scale="1;1" />
+          <FontInfo FontName="/Resources/Fonts/Noto Sans  " Size="18" Name="P2" />
+          <FontInfo FontName="/Resources/Fonts/Noto Sans Bold " Size="20" Name="T4" />
+          <FontInfo FontName="/Resources/Fonts/Noto Sans  " Size="20" Name="NotoSansMedium20" />
+        </FontInfoCollection>
+      </Config.FontPalette>
+      <Config.Scopes>
+        <Scope Bits="1" Name="Scope1" />
+        <Scope Bits="2" Name="Scope2" />
+        <Scope Bits="4" Name="Scope3" />
+        <Scope Bits="8" Name="Scope4" />
+        <Scope Bits="16" Name="Scope5" />
+        <Scope Bits="32" Name="Scope6" />
+        <Scope Bits="64" Name="Scope7" />
+        <Scope Bits="128" Name="Scope8" />
+        <Scope Bits="256" Name="Scope9" />
+        <Scope Bits="512" Name="Scope10" />
+        <Scope Bits="1024" Name="Scope11" />
+        <Scope Bits="2048" Name="Scope12" />
+        <Scope Bits="4096" Name="Scope13" />
+        <Scope Bits="8192" Name="Scope14" />
+        <Scope Bits="16384" Name="Scope15" />
+        <Scope Bits="32768" Name="Scope16" />
+        <Scope Bits="65536" Name="Scope17" />
+        <Scope Bits="131072" Name="Scope18" />
+        <Scope Bits="262144" Name="Scope19" />
+        <Scope Bits="524288" Name="Scope20" />
+        <Scope Bits="1048576" Name="Scope21" />
+        <Scope Bits="2097152" Name="Scope22" />
+        <Scope Bits="4194304" Name="Scope23" />
+        <Scope Bits="8388608" Name="Scope24" />
+        <Scope Bits="16777216" Name="Scope25" />
+        <Scope Bits="33554432" Name="Scope26" />
+        <Scope Bits="67108864" Name="Scope27" />
+        <Scope Bits="134217728" Name="Scope28" />
+        <Scope Bits="268435456" Name="Scope29" />
+        <Scope Bits="536870912" Name="Scope30" />
+        <Scope Bits="1073741824" Name="Scope31" />
+        <Scope Bits="2147483648" Name="Scope32" />
+      </Config.Scopes>
+      <Config.Displays>
+        <Display ResolutionX="768" ResolutionY="128" Name="Display" IsPreviewEnabled="False" />
+      </Config.Displays>
+      <Config.References>
+        <Reference FilePath="ConstructionKit.scl" Name="ConstructionKit" LookupDirectory="LibraryPlatform" />
+      </Config.References>
+      <Config.Cultures>
+        <CultureInfoCollection Name="Cultures">
+          <CultureInfo TextDirection="LeftToRight" Name="00" />
+          <CultureInfo TextDirection="LeftToRight" Name="es" />
+          <CultureInfo TextDirection="LeftToRight" Name="nl" />
+          <CultureInfo TextDirection="LeftToRight" Name="de" />
+          <CultureInfo TextDirection="LeftToRight" Name="fr" />
+          <CultureInfo TextDirection="LeftToRight" Name="it" />
+          <CultureInfo TextDirection="LeftToRight" Name="da" />
+          <CultureInfo TextDirection="LeftToRight" Name="no" />
+          <CultureInfo TextDirection="LeftToRight" Name="fi" />
+          <CultureInfo TextDirection="LeftToRight" Name="sv" />
+          <CultureInfo TextDirection="LeftToRight" Name="hr" />
+          <CultureInfo TextDirection="LeftToRight" Name="sl" />
+          <CultureInfo TextDirection="LeftToRight" Name="sr" />
+          <CultureInfo TextDirection="LeftToRight" Name="ru" />
+          <CultureInfo TextDirection="LeftToRight" Name="cs" />
+          <CultureInfo TextDirection="LeftToRight" Name="sk" />
+          <CultureInfo TextDirection="LeftToRight" Name="pt" />
+          <CultureInfo TextDirection="LeftToRight" Name="lv" />
+          <CultureInfo TextDirection="LeftToRight" Name="pl" />
+          <CultureInfo TextDirection="LeftToRight" Name="et" />
+          <CultureInfo TextDirection="LeftToRight" Name="zh-TW" />
+          <CultureInfo TextDirection="LeftToRight" Name="zh-CN" />
+          <CultureInfo TextDirection="LeftToRight" Name="lt" />
+          <CultureInfo TextDirection="LeftToRight" Name="uk" />
+          <CultureInfo TextDirection="LeftToRight" Name="Lokalise" />
+        </CultureInfoCollection>
+      </Config.Cultures>
+    </Config>
+  </Solution.Config>
+</Solution>

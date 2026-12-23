@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SabbathProgram">
+  <Camera2D RenderTargetName="../02.Layer2" Viewport="210;0;1070;-1" IsColorClearEnabled="False" SequenceNumber="5020" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Position="0;0" IsRenderingEnabled="True" Name="Sabbath">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1070;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Right">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:HorizontalAlignment="HRight" />
+      </Group2D.LayoutProperties>
+      <Group2D IsRenderingEnabled="True" Name="EndTime">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;210;10;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon" Scale="0.7;0.7" PivotOffset="0;21">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Filter="BilinearFilter" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Sabbath_ReminderBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <CompositeNode2D CompositeName="/Controls/Running/Duration" IsRenderingEnabled="True" Name="Duration" Position="40;0">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="Variant@/Settings/Modes/SabbathMode/SabbathActive/Value" dyn:IsDuration="{Boolean True}" dyn:CenterAlign="{Boolean False}" dyn:Color="{Color Amber}" dyn:DisabledColor="{Color Amber}">
+              <dyn:Time>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>64860</Int32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Time>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

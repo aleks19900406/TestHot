@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="Text_Data_Item" HorizontalGuidelines="22">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;35}" dyn:StretchBehavior="Fill" dyn:Margin="{MarginI 0;1;0;1}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.247058824;0.247058824;0.247058824;1}" dyn:Size="{Vector2 10;10}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Provide Color" dyn:Color="{Color 0.254901975;0.254901975;0.254901975;0}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Name="BitmapNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/Button/btn_r6Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:Color="{Color 242426FF}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgNormalColor" dyn:Levels="{Byte 3}" dyn:Color="{Color 242426FF}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetBgFocusedColor" dyn:Levels="{Byte 3}" dyn:Color="{Color Focus}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="Content">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/TextStyles/NotoSansMedium20" Text="Text" Name="LeftText" Renderer="Bitmap" IsTextLayoutingEnabled="True">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 8;0;0;0}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:MaximumSize="{Vector2 370;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="LANGUAGE" dyn:Trimming="Ellipsis" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D Name="RigthContent">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;7;0}" dyn:StretchBehavior="None" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/TextStyles/Listitem_label" Text="English" Name="TextNode" IsTextLayoutingEnabled="True" IsAsyncPreRenderingEnabled="False" Renderer="Bitmap" PivotPoint="0;0" Trimming="Ellipsis">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;8;0}" dyn:StretchBehavior="UniformToFill" dyn:LayoutDirection="AutomaticDirection" dyn:HorizontalAlignment="HRight" dyn:MaximumSize="{Vector2 370;-1}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text_1" dyn:Text="English" dyn:Trimming="Ellipsis" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <RenderNode2D Name="ArrowIcon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="None" dyn:Margin="{MarginI 0;2;0;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_arrowhead_box_go-toBmp}" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentFocusedColor" dyn:Levels="{Byte 3}" />
+          <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetContentNormalColor" dyn:Levels="{Byte 3}" dyn:Color="{Color 9B9B9B}" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor" SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="BindableProperty" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="BindableProperty" Name="BindableProperty_9" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/TextNode2D:LeftText/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text_1" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/RenderNode2D:SolidColorNode/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="Color" Name="BackGroundColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focused." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor" SourceProperty="Color" Name="NormalColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor" SourceProperty="Color" Name="FocusedColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Handle Control State" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Provide Margin" SourceProperty="Margin" Name="ButtonMargin" Description="Provides property to set the Margin (especially for Controls)." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="Color" Name="ButtonColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Send Value On Click" SourceProperty="Value" Name="TransactionIdOnClick" Description="The value of the event which gets sent." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Send Value On Key" SourceProperty="Value" Name="TransactionIdOnKey" Description="The value of the event which gets sent." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/TextNode2D:LeftText/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="OptionText" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text_1" SourceProperty="Text" Name="DataText" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="EnableRendering" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentFocusedColor</Ref>
+          <Ref>./Text_Data_Item/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgFocusedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave" Name="FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Text_Data_Item/Group2D:OverlayLayout/Group2D:Content/Group2D:RigthContent/BehaviorCollection:Behaviors/Behavior:SetContentNormalColor</Ref>
+          <Ref>./Text_Data_Item/Group2D:OverlayLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:SetBgNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Key" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Key" dyn:Condition="{Ref ./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Send Value On Key</Ref>
+          <Ref>./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler On Click" dyn:Condition="{Ref ./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Check Click}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Send Value On Click</Ref>
+          <Ref>./Text_Data_Item/BehaviorCollection:Behaviors/Behavior:Send Identifier Message_1</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" Name="Check Key Release Input" dyn:KeyCode="Key_Enter" />
+    <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" dyn:ClickCount="SingleClick" />
+    <Behavior TemplateName="/#Config/Behavior:ValueChangedActionBehavior" Name="Send Value On Click" dyn:EventDispatchStrategy="Bubble">
+      <dyn:Value>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" dyn:IdType="Knob" />
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message_1" />
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+  </Composite2D.Behaviors>
+</Composite2D>

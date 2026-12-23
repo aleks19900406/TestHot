@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Menu3">
+  <Camera2D RenderTargetName="../01.Layer1" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="187" IsColorClearEnabled="False" Viewport="210;60;1070;340">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:CachedLayout="{Boolean True}" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="38;0" Name="List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 -1;335}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="TopSpacer">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;26}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="Dishes">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:GridAutoArrangement="GridAutoArrangementHorizontal" dyn:Size="{Vector2 1000;-1}" dyn:CachedLayout="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:DynamicNodesForListBehavior" Name="DynamicNodesForList" dyn:ItemTypeId="{UInt32 3004}" dyn:BindableProperty="Items@/RecipesMenu/Dishes/Items" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="BottomSpacer">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;26}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <RenderNode2D Position="-210;-60" Name="Mask">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlBitmapBrushMaskBlend" Name="GlBitmapBrushMaskBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Mask="{Ref /Resources/Bitmaps/MASKS/Icon_AutoProgList_MaskBmp}" dyn:MaskNode="{Ref ./Menu3/Group2D:MaskAnchor}" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Background_GeneralBmp}" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Name="MaskAnchor">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+  </Group2D>
+</Scene2D>

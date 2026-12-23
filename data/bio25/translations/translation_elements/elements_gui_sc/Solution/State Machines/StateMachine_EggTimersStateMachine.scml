@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StateMachine xmlns:dyn="dyn" Name="EggTimersStateMachine">
+  <InitialState Name="InitialState" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="75;50" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State Name="Main State" BackgroundColor="#FFF9F9F9">
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="50;175" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition Source="./EggTimersStateMachine/InitialState:InitialState" Target="./EggTimersStateMachine/State:Main State" Name="Transition" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.5;0.9969317" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.47;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+</StateMachine>

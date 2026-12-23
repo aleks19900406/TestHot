@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" VerticalGuidelines="62" Name="01_ApplianceInfo">
+  <Group2D Position="0;28" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;100}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/ListControls/List_scrollable_no_focus" Name="List_scrollable_no_focus">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:AutoFocusable="{Boolean True}" dyn:ScrollAmount="{Float 32.00}" dyn:ChangeFocusOnKnobPress="{Boolean False}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;100}" dyn:Margin="{MarginI 1;0;1;0}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ListContentGroupAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <CompositeNode2D Name="ModelName" CompositeName="/Controls/ListControls/SpecificListItems/Grayed_And_White_Texts">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:GrayText="TextId:SETTINGS_INFO-SUPPORT_INFO_MODEL-NAME" dyn:WhiteText="" dyn:BindableProperty_1="Text@/SettingsBindingSource/ModelName" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Grayed_And_White_Texts" Name="WiFi">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:WhiteText="" dyn:BindableProperty_1="Text@/SettingsBindingSource/WiFi" dyn:GrayText="WiFi:" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Grayed_And_White_Texts" Name="PowerBoardApplication">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:GrayText="TextId:SETTINGS_INFO-SUPPORT_INFO_PB-APPLICATION" dyn:BindableProperty_1="Text@/SettingsBindingSource/PowerBoardApplication" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Grayed_And_White_Texts" Name="PowerBoardSafety">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:GrayText="TextId:SETTINGS_INFO-SUPPORT_INFO_PB-SAFETY" dyn:BindableProperty_1="Text@/SettingsBindingSource/PowerBoardSafety" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Grayed_And_White_Texts" Name="PowerBoardEX">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:GrayText="TextId:SETTINGS_INFO-SUPPORT_INFO_PB-EX" dyn:BindableProperty_1="Text@/SettingsBindingSource/PowerBoardEX" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Grayed_And_White_Texts" Name="UserInterfaceApplication">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:GrayText="TextId:SETTINGS_INFO-SUPPORT_INFO_APPLICATION" dyn:BindableProperty_1="Text@/SettingsBindingSource/UserInterfaceApplication" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Grayed_And_White_Texts" Name="UserInterfaceTouch">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:GrayText="TextId:SETTINGS_INFO-SUPPORT_INFO_UI-TOUCH" dyn:BindableProperty_1="Text@/SettingsBindingSource/UserInterfaceTouch" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Anchor2D>
+    </CompositeNode2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

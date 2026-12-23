@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="RunningTest" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen" >
+	<Camera2D RenderTargetName="./RenderTarget" IsRenderingInDisplayDesignEnabled="True" Name="Camera" SequenceNumber="2" >
+		<Camera2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</Camera2D.LayoutProperties>
+		<RenderNode2D Name="Running_LineGraphics" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_LineGraphics" >
+			<RenderNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_LineGraphics/LayoutProperties:LayoutProperties" />
+			</RenderNode2D.LayoutProperties>
+			<RenderNode2D.Effects>
+				<Effect Name="BitmapBrushColorBlend" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_LineGraphics/EffectCollection:Effects/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+			</RenderNode2D.Effects>
+		</RenderNode2D>
+		<CompositeNode2D CompositeName="/Controls/RunningValueDisplay" Name="Temperature" Position="277;127" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" >
+					<dyn:Reading>
+						<Variant TypeName="Int32" >
+							<Variant.Value>
+								<Int32>145</Int32>
+							</Variant.Value>
+						</Variant>
+					</dyn:Reading>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/RunningValueDisplay" Name="Humidity" Position="278;202" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" >
+					<dyn:Unit>
+						<Variant TypeName="String" >
+							<Variant.Value>
+								<String>%</String>
+							</Variant.Value>
+						</Variant>
+					</dyn:Unit>
+					<dyn:Setpoint>
+						<Variant TypeName="Int32" >
+							<Variant.Value>
+								<Int32>80</Int32>
+							</Variant.Value>
+						</Variant>
+					</dyn:Setpoint>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/EndTime" Name="EndTime" Position="858;205" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:ShowFull24Hours="{Boolean False}" >
+					<dyn:Time>
+						<Variant TypeName="UInt32" >
+							<Variant.Value>
+								<UInt32>69180</UInt32>
+							</Variant.Value>
+						</Variant>
+					</dyn:Time>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/CircularProgressBar" Name="TemperatureBar" Position="539;99" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:BackgroundImage="{Ref /Resources/PSD/RunningScreen/Running_InnerRing}" dyn:ActiveImage="{Ref /Resources/PSD/RunningScreen/Running_InnerRing}" dyn:ActiveColor="{Color 0.9;0.1;0.1;1}" dyn:BackgroundColor="{Color 0.6392157;0.5803922;0.56078434;1}" >
+					<dyn:Value>
+						<Variant TypeName="Float" >
+							<Variant.Value>
+								<Float>80.00</Float>
+							</Variant.Value>
+						</Variant>
+					</dyn:Value>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/CircularProgressBar" Name="HumidityBar" Position="525;85" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" dyn:BackgroundImage="{Ref /Resources/PSD/RunningScreen/Running_OuterRing}" dyn:ActiveImage="{Ref /Resources/PSD/RunningScreen/Running_OuterRing}" dyn:ActiveColor="{Color 0.1;0.6;0.9;1}" >
+					<dyn:Value>
+						<Variant TypeName="Float" >
+							<Variant.Value>
+								<Float>12.00</Float>
+							</Variant.Value>
+						</Variant>
+					</dyn:Value>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+		</CompositeNode2D>
+		<CompositeNode2D Name="RunningCircularProgressBar" CompositeName="/Controls/RunningCircularProgressBar" Position="489;49" >
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" >
+					<dyn:Value>
+						<Variant TypeName="UInt32" >
+							<Variant.Value>
+								<UInt32>12</UInt32>
+							</Variant.Value>
+						</Variant>
+					</dyn:Value>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+		</CompositeNode2D>
+		<Group2D Name="Running_Program_Icon" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Group2D:Running_Program_Icon" >
+			<Group2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Group2D:Running_Program_Icon/LayoutProperties:LayoutProperties" />
+			</Group2D.LayoutProperties>
+			<RenderNode2D Name="Running_HotAir_Icon" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Group2D:Running_Program_Icon/RenderNode2D:Running_HotAir_Icon" >
+				<RenderNode2D.LayoutProperties>
+					<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Group2D:Running_Program_Icon/RenderNode2D:Running_HotAir_Icon/LayoutProperties:LayoutProperties" />
+				</RenderNode2D.LayoutProperties>
+				<RenderNode2D.Effects>
+					<Effect Name="BitmapBrushColorBlend" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Group2D:Running_Program_Icon/RenderNode2D:Running_HotAir_Icon/EffectCollection:Effects/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+				</RenderNode2D.Effects>
+			</RenderNode2D>
+			<RenderNode2D Name="Running_Cavity_Icon" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Group2D:Running_Program_Icon/RenderNode2D:Running_Cavity_Icon" >
+				<RenderNode2D.LayoutProperties>
+					<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Group2D:Running_Program_Icon/RenderNode2D:Running_Cavity_Icon/LayoutProperties:LayoutProperties" />
+				</RenderNode2D.LayoutProperties>
+				<RenderNode2D.Effects>
+					<Effect Name="BitmapBrushColorBlend" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Group2D:Running_Program_Icon/RenderNode2D:Running_Cavity_Icon/EffectCollection:Effects/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+				</RenderNode2D.Effects>
+			</RenderNode2D>
+			<Group2D.KnownTemplateNodes>
+				<String>RenderNode2D:Running_HotAir_Icon</String>
+				<String>RenderNode2D:Running_Cavity_Icon</String>
+			</Group2D.KnownTemplateNodes>
+		</Group2D>
+	</Camera2D>
+	<Camera2D Name="DocumentView" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Camera2D:DocumentView" >
+		<Camera2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/Camera2D:DocumentView/LayoutProperties:LayoutProperties" />
+		</Camera2D.LayoutProperties>
+	</Camera2D>
+	<RenderNode2D Name="Running_InnerRing" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_InnerRing" IsLocked="True" IsRenderingEnabled="False" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_InnerRing/LayoutProperties:LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect Name="BitmapBrushColorBlend" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_InnerRing/EffectCollection:Effects/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D Name="Running_OuterRing" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_OuterRing" IsLocked="True" IsRenderingEnabled="False" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_OuterRing/LayoutProperties:LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect Name="BitmapBrushColorBlend" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_OuterRing/EffectCollection:Effects/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D Name="Running_RadialRing" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_RadialRing" IsLocked="True" IsRenderingEnabled="False" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_RadialRing/LayoutProperties:LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect Name="BitmapBrushColorBlend" TemplateName="/Resources/PSD/RunningScreen/ImportedScenes/RunningScreen/RenderNode2D:Running_RadialRing/EffectCollection:Effects/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorDst="InverseSourceAlpha" dyn:Color="{Color 1;1;1;1}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D PivotPoint="368;59" Name="Value&apos;s" Position="284;142" IsRenderingEnabled="False" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/PSD/RunningScreen/Value&apos;s}" dyn:AlphaBlendFactorDst="InverseSourceAlpha" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<Scene2D.KnownTemplateNodes>
+		<String>Camera2D:DocumentView</String>
+		<String>Group2D:Running_Program_Icon</String>
+		<String>RenderNode2D:Running_InnerRing</String>
+		<String>RenderNode2D:Running_OuterRing</String>
+		<String>RenderNode2D:Running_LineGraphics</String>
+		<String>RenderNode2D:Running_RadialRing</String>
+		<String>RenderNode2D:Value's</String>
+	</Scene2D.KnownTemplateNodes>
+</Scene2D>

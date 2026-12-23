@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="TemperatureTiny">
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Temperature/Group2D:TemperatureGroup/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Temperature" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/TextNode2D:SavedTemperature/BehaviorCollection:Behaviors/Behavior:SavedTemperature" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/BehaviorCollection:Behaviors/Behavior:ShowSavedTemperature" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Temperature/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/BehaviorCollection:Behaviors/Behavior:ShowFoodProbe" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Temperature/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="SystemIcon" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Temperature/Group2D:TemperatureGroup/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Temperature" SourceProperty="Variant" Name="Temperature" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/TextNode2D:SavedTemperature/BehaviorCollection:Behaviors/Behavior:SavedTemperature" SourceProperty="Variant" Name="SavedTemperature" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/BehaviorCollection:Behaviors/Behavior:ShowSavedTemperature" SourceProperty="EnableRendering" Name="ShowSavedTemperature" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/BehaviorCollection:Behaviors/Behavior:ShowFoodProbe" SourceProperty="EnableRendering" Name="EnableRendering" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="ProbeConnected" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+  <Group2D Name="Temperature">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;8;0}" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Icon">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;12;4;0}" dyn:Collapsible="{Boolean False}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Icon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" />
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./TemperatureTiny/BehaviorCollection:Behaviors/Behavior:Property Provider Main Collor}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+    </Group2D>
+    <TextNode2D Style="/TextStyles/Numbers_Medium" Text="---" Name="TextNode">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./TemperatureTiny/BehaviorCollection:Behaviors/Behavior:Property Provider Main Collor}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D Name="TemperatureGroup">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Renderer="Bitmap" Position="0;0" Name="Temperature" Style="/TextStyles/Numbers_Medium">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;6;0}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%01d" dyn:Style="{Ref /TextStyles/Numbers_Medium}" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Temperature">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./TemperatureTiny/Group2D:Temperature/Group2D:TemperatureGroup/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./TemperatureTiny/BehaviorCollection:Behaviors/Behavior:Property Provider Main Collor}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/TextStyles/Base-regular" Renderer="Bitmap" Position="0;0" Name="TemperatureCelsius" Text="ºC">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;6;0}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./TemperatureTiny/BehaviorCollection:Behaviors/Behavior:Property Provider Main Collor}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Name="SavedTemperatureGroup">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Renderer="Bitmap" Name="SavedTemperature" Scale="0.7;0.7">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;3;0;0}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%01d" dyn:Style="{Ref /TextStyles/Numbers_Medium}" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SavedTemperature">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/TextNode2D:SavedTemperature/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Renderer="Bitmap" Scale="0.7;0.7" Name="SavedTemperatureCelsius">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;5;0;0}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Celsius" dyn:Text="ºC" dyn:Style="{Ref /P3_small}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowSavedTemperature" dyn:EnableRendering="{Boolean True}" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Group2D Name="Group">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Action On True</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Action On False</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On True" dyn:Condition="{Ref ./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Check if True}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Disable Rendering of dots</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Enable Rendering Temp</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Enable Rendering Saved</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Enable Rendering of celsius</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Enable Rendering of saved celsius</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="Action On False" dyn:Condition="{Ref ./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Check if False}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Disable Rendering Temp</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Disable Rendering Saved</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Enable Rendering of dots</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Disable Rendering of celsius</Ref>
+            <Ref>./TemperatureTiny/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Disable Rendering of saved celsius</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering Temp" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/Group2D:TemperatureGroup/TextNode2D:Temperature}" dyn:Visible="{Boolean True}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering Saved" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/TextNode2D:SavedTemperature}" dyn:Visible="{Boolean True}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering of dots" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/TextNode2D:TextNode}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering Temp" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/Group2D:TemperatureGroup/TextNode2D:Temperature}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering Saved" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/TextNode2D:SavedTemperature}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering of dots" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/TextNode2D:TextNode}" dyn:Visible="{Boolean True}" />
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check if True" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check if False" dyn:ConditionOperator="Equal">
+        <dyn:ConditionValue>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>False</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:ConditionValue>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering of celsius" dyn:Visible="{Boolean True}" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/Group2D:TemperatureGroup/TextNode2D:TemperatureCelsius}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering of celsius" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/Group2D:TemperatureGroup/TextNode2D:TemperatureCelsius}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Enable Rendering of saved celsius" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/TextNode2D:SavedTemperatureCelsius}" dyn:Visible="{Boolean True}" />
+      <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="Disable Rendering of saved celsius" dyn:TargetNode="{Ref ./TemperatureTiny/Group2D:Temperature/Group2D:SavedTemperatureGroup/TextNode2D:SavedTemperatureCelsius}" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider Main Collor" dyn:Color="{Color Accent_Ambar}" />
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowFoodProbe" dyn:EnableRendering="{Boolean True}" />
+  </Composite2D.Behaviors>
+</Composite2D>

@@ -1,0 +1,276 @@
+connections:
+  lb:
+    type: socket | termination
+    parameters:
+      - baudrate: 1000000
+  pb:
+    type: socket | hisense
+    parameters:
+      - baudrate: 230400
+      - device_family:
+          !!python/object/apply:stream.specializations.hisense.DeviceFamily
+          - 0x27
+        checksum_type:
+          !!python/object/apply:stream.specializations.hisense.ChecksumType
+          - 1
+entities:
+  display:
+    - connection: lb
+      grab: "!gl"
+      width: 320
+      height: 124
+      depth: 1
+      displayConfig: [[407.0, 332.0], [1540.0, 327.0], [1538.0, 783.0], [406.0, 786.0]] #[[587, 386], [1319, 379], [1322, 663], [584, 669]]
+      type: "565"
+  icon:
+    - connection: lb # K00 ALL_LED
+      grab:
+        command: "RAW LEDS ALL"
+        index: 0
+    - connection: lb # K01 burger
+      grab:
+        command: "RAW LEDS"
+        index: 2
+
+    - connection: lb # K02 LED_LEFT
+      grab:
+        command: "RAW LEDS"
+        index: 8
+
+    - connection: lb # K03 LED_RIGHT
+      grab:
+        command: "RAW LEDS"
+        index: 22
+
+    - connection: lb # K04 LED_PLUS
+      grab:
+        command: "RAW LEDS"
+        index: 4
+
+    - connection: lb # K05 LED_WIFI
+      grab:
+        command: "RAW LEDS"
+        index: 9
+
+    - connection: lb # K06 LED_LEFT
+      grab:
+        command: "RAW LEDS"
+        index: 10
+
+    - connection: lb # K07 LED_RIGHT
+      grab:
+        command: "RAW LEDS"
+        index: 20
+
+    - connection: lb # K08 LED_TIME
+      grab:
+        command: "RAW LEDS"
+        index: 5
+
+    - connection: lb # K09 LED_LIGHT
+      grab:
+        command: "RAW LEDS"
+        index: 3
+
+    - connection: lb # K10 LED_BACK
+      grab:
+        command: "RAW LEDS"
+        index: 11
+
+    - connection: lb # K11 LED_LEFT
+      grab:
+        command: "RAW LEDS"
+        index: 12
+
+    - connection: lb # K12 LED_RIGHT
+      grab:
+        command: "RAW LEDS"
+        index: 14
+
+    - connection: lb # K13 LED_ADD_STEAM
+      grab:
+        command: "RAW LEDS"
+        index: 15
+
+    - connection: lb # K14 LED_LEFT
+      grab:
+        command: "RAW LEDS"
+        index: 16
+
+    - connection: lb # K15 LED_RIGHT
+      grab:
+        command: "RAW LEDS"
+        index: 18
+
+    - connection: lb # K16 LED_OK
+      grab:
+        command: "RAW LEDS"
+        index: 19
+
+    - connection: lb # K17 LED_START_STOP
+      grab:
+        command: "RAW LEDS"
+        index: 6
+
+    - connection: lb # K18 LED_X
+      grab:
+        command: "RAW LEDS"
+        index: 21
+
+    - connection: lb # K19 LED_PREHEAT
+      grab:
+        command: "RAW LEDS"
+        index: 21
+
+    - connection: lb # K20 LED_CLOCK
+      grab:
+        command: "RAW LEDS"
+        index: 13
+    - connection: lb # K21 0:00
+      grab:
+        command: "RAW LEDS"
+        index: 17
+    - connection: lb # K22 LED_MISSING_7
+      grab:
+        command: "RAW LEDS"
+        index: 7
+    - connection: lb # K23 LED_23
+      grab:
+        command: "RAW LEDS"
+        index: 23
+    - connection: lb # K24 LED_24
+      grab:
+        command: "RAW LEDS"
+        index: 24
+    - connection: lb # K25 LED_25
+      grab:
+        command: "RAW LEDS"
+        index: 25
+    - connection: lb # K26 LED_26
+      grab:
+        command: "RAW LEDS"
+        index: 26
+    - connection: lb # K27 LED_27
+      grab:
+        command: "RAW LEDS"
+        index: 27
+    - connection: lb # K28 LED_28
+      grab:
+        command: "RAW LEDS"
+        index: 28
+    - connection: lb # K29 LED_29
+      grab:
+        command: "RAW LEDS"
+        index: 29
+    - connection: lb # K30 LED_30
+      grab:
+        command: "RAW LEDS"
+        index: 30
+  button:
+    - connection: lb # not implemented
+      control:
+        address:  "RAW TOUCH" # 
+        index: 9
+    - connection: lb # T1 Menu
+      control:
+        address:  "RAW TOUCH" # 
+        index: 1
+    - connection: lb # T2 step back 1
+      control:
+        address:  "RAW TOUCH" # 
+        index: 2
+    - connection: lb # T3 step forward 1
+      control:
+        address:  "RAW TOUCH" # 
+        index: 3
+    - connection: lb # T4 multi time
+      control:   
+        address:  "RAW TOUCH" # 
+        index: 8
+    - connection: lb # T5 wifi/remote
+      control:
+        address:  "RAW TOUCH" # 
+        index: 5
+    - connection: lb # T6 preheat
+      control:
+        address:  "RAW TOUCH" # 
+        index: 6
+    - connection: lb # T7 steam
+      control:    
+        address:  "RAW TOUCH" # 
+        index: 7
+    - connection: lb # T8 plus menu
+      control:
+        address:  "RAW TOUCH" # 
+        index: 4
+    - connection: lb # T9 On/Off
+      control:
+        address:  "RAW TOUCH" # 
+        index: 9
+    - connection: lb # T10 back
+      control:
+        address:  "RAW TOUCH" # 
+        index: 10
+    - connection: lb # T11 start/stop
+      control:
+        address:  "RAW TOUCH" # 
+        index: 16
+    - connection: lb # T12 light
+      control:
+        address:  "RAW TOUCH" # 
+        index: 17
+    - connection: lb # T13 c/w
+      control:
+        address:  "RAW TOUCH" # 
+        index: 18
+    - connection: lb # T14 delete x
+      control:
+        address:  "RAW TOUCH" # 
+        index: 19
+    #################### these index is used only to convert button H800 ti encoder G800################
+    - connection: lb # T15 step forward 4
+      control:  
+        address:  "RAW TOUCH" # 
+        index: 15
+    - connection: lb # T16 OK
+      control:
+        address:  "RAW TOUCH" # 
+        index: 30
+    - connection: lb # T17 start/stop
+      control:
+        address:  "RAW TOUCH" # 
+        index: 16
+    - connection: lb # T18 celsius/watt
+      control:
+        address:  "RAW TOUCH" # 
+        index: 18
+    - connection: lb # T19 delete/cancel
+      control:
+        address:  "RAW TOUCH" # 
+        index: 19
+    - connection: lb # T20 fast preheat
+      control: 
+        address:  "RAW TOUCH" # 
+        index: 20
+    - connection: lb # T21 reset time
+      control:
+        address:  "RAW TOUCH" # 
+        index: 21
+    - connection: lb # T22 unlock display
+      control:
+        address:  "RAW UNLOCK" # 
+        index: 0
+  ###################################################
+  encoder:
+    - connection: lb # rotate left
+      control:
+        address:  "RAW ENCO" # 
+        index: 1
+    - connection: lb # rotate right
+      control:
+        address:  "RAW ENCO" # 
+        index: 2
+    - connection: lb # encoder push
+      control:
+        address:  "RAW ENCO" # 
+        index: 3

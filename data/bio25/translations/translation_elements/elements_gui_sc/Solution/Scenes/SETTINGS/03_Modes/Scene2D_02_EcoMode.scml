@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="02_EcoMode">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="650;60;630;340" IsColorClearEnabled="False" SequenceNumber="232" IsRenderingInDisplayDesignEnabled="False" Name="Settings3Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/List" Position="24;13" Name="Settings3List">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 590;327}" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ElementsAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <CompositeNode2D IsRenderingEnabled="True" Name="EcoModeElement" CompositeName="/Controls/Settings/SettingsListElement">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean False}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </CompositeNode2D.LayoutProperties>
+        <Anchor2D Name="ContentAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <Group2D Name="StackLayout">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="DockLayout">
+              <Group2D.Layout>
+                <DockPanelLayout Name="DockPanel" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 550;-1}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="BitmapNode">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 16;4;0;0}" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/STATUS_CORNER/Icon_SC_EcoMode_ActiveBmp}" dyn:Color="{Color Green}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+              <Group2D Name="TitledToggleButton">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI -15;0;0;0}" dyn:DockSide="DockRight" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="OverlayLayout">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;68}" dyn:MaximumSize="{Vector2 550;-1}" />
+                  </Group2D.LayoutProperties>
+                  <Group2D Name="DockLayout">
+                    <Group2D.Layout>
+                      <DockPanelLayout Name="DockPanel" />
+                    </Group2D.Layout>
+                    <Group2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                    </Group2D.LayoutProperties>
+                    <TextNode2D Style="/Resources/Fonts/LABEL_Medium" Name="Title">
+                      <TextNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" />
+                      </TextNode2D.LayoutProperties>
+                      <TextNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                      </TextNode2D.Effects>
+                      <TextNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="TextId:SETTINGS_MODES_ECO_SETTING_TITLE" dyn:Style="{Ref /Resources/Fonts/TITLE_POPUP_Small}" />
+                      </TextNode2D.Behaviors>
+                    </TextNode2D>
+                    <RenderNode2D Position="237;191" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+                      <RenderNode2D.LayoutProperties>
+                        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockLeft" />
+                      </RenderNode2D.LayoutProperties>
+                      <RenderNode2D.Effects>
+                        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/STATUS_CORNER/Icon_SC_EcoModeBmp}" dyn:Color="{Color 0.68;0.88;0;1}" dyn:AlphaBlendFactorSrc="Zero" dyn:AlphaBlendFactorDst="One" />
+                      </RenderNode2D.Effects>
+                      <RenderNode2D.Behaviors>
+                        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+                      </RenderNode2D.Behaviors>
+                    </RenderNode2D>
+                  </Group2D>
+                </Group2D>
+                <Group2D.EditorLayouts>
+                  <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/03_Modes/02_EcoMode/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EcoModeElement/Anchor2D:ContentAnchor/Group2D:StackLayout/Group2D:DockLayout/Group2D:TitledToggleButton" Position="0;0" Name="TitledToggleButtonLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/03_Modes/02_EcoMode/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EcoModeElement/Anchor2D:ContentAnchor/Group2D:StackLayout/Group2D:DockLayout/Group2D:TitledToggleButton}" />
+                </Group2D.EditorLayouts>
+              </Group2D>
+            </Group2D>
+            <CompositeNode2D CompositeName="/Controls/Settings/SplitterSettingsDots" Name="SplitterSettingsDots">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D IsRenderingEnabled="True" Name="InfoTabElement" CompositeName="/Controls/Settings/SettingsListElement">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:SplitterVisible="{Boolean True}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </CompositeNode2D.LayoutProperties>
+              <Anchor2D Name="ContentAnchor">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+                <CompositeNode2D Scale="1.001873;0.984516" Name="Infotab" CompositeName="/Controls/Settings/Setting3Info">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:BodyText="TextId:SETTINGS_MODES_ECO_DESC" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                </CompositeNode2D>
+              </Anchor2D>
+              <Anchor2D Name="SplitterAnchor">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+              </Anchor2D>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Button/HighlightableButton" Position="154;265" IsRenderingEnabled="True" Name="NextButton" RenderOrderRank="127">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_3="EnableRendering@/Settings/Modes/EcoMode/Visible" dyn:BindableProperty_4="Variant@/Settings/Modes/EcoMode/Enabled" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+              </CompositeNode2D.LayoutProperties>
+              <Anchor2D Name="ContentAnchor">
+                <Anchor2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Anchor2D.LayoutProperties>
+                <CompositeNode2D CompositeName="/Controls/Button/TextContent" Name="TextContent">
+                  <CompositeNode2D.CompositeProperties>
+                    <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:SETTINGS_MODES_ECO_SETTING_TITLE" dyn:TextStyle="{Ref /Resources/Fonts/LABELSUB_Small}" dyn:Color="{Color Black}" />
+                  </CompositeNode2D.CompositeProperties>
+                  <CompositeNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" />
+                  </CompositeNode2D.LayoutProperties>
+                  <CompositeNode2D.EditorLayouts>
+                    <FusionLayout HeaderNodeColor="#FF3C9592" Position="0;0" Name="Layout" />
+                  </CompositeNode2D.EditorLayouts>
+                </CompositeNode2D>
+              </Anchor2D>
+              <CompositeNode2D.Behaviors>
+                <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+                  <dyn:Actions>
+                    <Ref-Array>
+                      <Ref>./02_EcoMode/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EcoModeElement/Anchor2D:ContentAnchor/Group2D:StackLayout/CompositeNode2D:NextButton/BehaviorCollection:Behaviors/Behavior:SetClicked</Ref>
+                    </Ref-Array>
+                  </dyn:Actions>
+                </BehaviorBlock>
+                <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetClicked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./02_EcoMode/CompositeNode2D:Settings3List/Anchor2D:ElementsAnchor/CompositeNode2D:EcoModeElement/Anchor2D:ContentAnchor/Group2D:StackLayout/CompositeNode2D:NextButton/BehaviorCollection:Behaviors/Behavior:Clicked}">
+                  <dyn:Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Value>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked" dyn:BindableProperty="Variant@/Settings/Modes/EcoMode/Clicked">
+                  <dyn:Variant>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>False</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+              </CompositeNode2D.Behaviors>
+            </CompositeNode2D>
+          </Group2D>
+        </Anchor2D>
+        <Anchor2D Name="SplitterAnchor">
+          <Anchor2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </Anchor2D.LayoutProperties>
+          <CompositeNode2D Name="SplitterSettingsItemSmall" CompositeName="/Controls/Settings/SplitterSettingsItemSmall">
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Anchor2D>
+      </CompositeNode2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.EditorLayouts>
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SETTINGS/03_Modes/02_EcoMode" Position="50;50" Name="02_EcoModeLayout" dyn:TopSCObjectProp="{Ref /Scenes/SETTINGS/03_Modes/02_EcoMode}" />
+  </Scene2D.EditorLayouts>
+</Scene2D>

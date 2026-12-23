@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="TimeValuePickerSingle">
+  <Group2D Position="0;0" Name="ControlStack">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;100}" />
+    </Group2D.LayoutProperties>
+    <TextNode2D Text="START TIME" Position="19;6" PivotOffset="0;-4" Name="TopCenter" Style="/TextStyles/Base-bold">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;10;0;0}" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextBehaviorExtended" Name="Provide Text Extended" dyn:Style="{Ref /TextStyles/P2}" dyn:ConvertTextCase="UPPERCASE" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D PivotOffset="-16;0" Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="BitmapNode" PivotOffset="0;20">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;5;0}" dyn:HorizontalAlignment="HStretch" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_TimersBmp}" TemplateName="/#Config/Effect:BitmapBrushBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/MENU P3/Icon_P3MENU_TimersBmp}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D Name="Group" PivotOffset="0;-25">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 90;220}" />
+        </Group2D.LayoutProperties>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:ItemSize="{Vector2 90;46}" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1009}" dyn:PeripheralItemAlpha="{Float 0.80}" dyn:MinSpeed="{Float 50,000.00}" dyn:PeripheralItemScale="{Float 1.00}">
+            <dyn:CurrentValue>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:CurrentValue>
+            <dyn:Minimum>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Minimum>
+            <dyn:Maximum>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Maximum>
+            <dyn:Step>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>60</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Step>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/Group2D:StackLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/Group2D:StackLayout/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/TextNode2D:TopCenter/BehaviorCollection:Behaviors/Behavior:Provide Text Extended" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/Group2D:StackLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Image" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/Group2D:StackLayout/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="CurrentValue" Name="CurrentValue" Description="Currently applied value." />
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/Group2D:StackLayout/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Minimum" Name="Minimum" Description="Minimal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/Group2D:StackLayout/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Picker" SourceProperty="Maximum" Name="Maximum" Description="Maximal value to be available (inclusive)." />
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/TextNode2D:TopCenter/BehaviorCollection:Behaviors/Behavior:Provide Text Extended" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./TimeValuePickerSingle/Group2D:ControlStack/TextNode2D:TopCenter/BehaviorCollection:Behaviors/Behavior:Provide Text Extended" SourceProperty="Style" Name="TextStyle" Description="The Style that will be set to the Text Node." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="SmallPopUpFrame">
+  <Group2D Position="0;0" Name="Container">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 740;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Margin">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;50;20;50}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Frame">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="MVGRectBrush" dyn:LineWidth="{Float 4.00}" dyn:StrokeColor="{Color WhiteA50}" dyn:Size="{Vector2 696;296}" dyn:TopLeftRadius="{Float 15.00}" dyn:TopRightRadius="{Float 15.00}" dyn:BottomLeftRadius="{Float 15.00}" dyn:BottomRightRadius="{Float 15.00}" dyn:PaintMode="Stroke" TemplateName="/#Config/Effect:MVGRectBrush" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Anchors>
+    <AnchorDefinition Name="ContentAnchor" Node="./SmallPopUpFrame/Group2D:Container/Group2D:Margin" />
+  </Composite2D.Anchors>
+</Composite2D>

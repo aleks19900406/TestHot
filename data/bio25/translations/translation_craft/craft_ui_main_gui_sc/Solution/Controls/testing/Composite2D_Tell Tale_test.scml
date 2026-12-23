@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="Tell Tale_test" OrderIndex="4" Icon="//ConstructionKit/ConstructionKit/Resources/Icons/Control icons/Tell Tale Control icon.png" >
+	<Composite2D.LayoutCache>
+		<LayoutCache/>
+	</Composite2D.LayoutCache>
+	<RenderNode2D Name="TellTaleBitmap" >
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+		</RenderNode2D.Effects>
+		<RenderNode2D.Behaviors>
+			<Behavior Name="Set On Image" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Telltales/break_onBmp}" dyn:UseAsDefault="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+			<Behavior Name="Set Off Image" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/Telltales/break_offBmp}" dyn:UseAsDefault="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+			<Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+		</RenderNode2D.Behaviors>
+	</RenderNode2D>
+	<Composite2D.CompositeProperties>
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableState" Description="Define bindings from data items in the model to bindable properties of this Control." SourceItem="./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:IntervalSwitch" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Tell Tale_test/RenderNode2D:TellTaleBitmap/BehaviorCollection:Behaviors/Behavior:Set On Image" />
+		<CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Tell Tale_test/RenderNode2D:TellTaleBitmap/BehaviorCollection:Behaviors/Behavior:Set Off Image" />
+		<CompositePropertyDefinition SourceProperty="State" Name="State" Description="If set to On, sends only On value to Trigger Behaviors in the same node. If set to Off, sends only Off value to Trigger Behaviors in the same node. If set to Blinking, alternates between sending On or Off values. Use On Time Ms and Off Time Ms to specify the speed of blinking." SourceItem="./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:IntervalSwitch" />
+		<CompositePropertyDefinition SourceProperty="OnTimeMs" Name="OnTimeMs" Description="If State is set to Blinking, IntervalSwitchBehavior will be sending On value for On Time Ms miliseconds before switching to sending Off value." SourceItem="./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:IntervalSwitch" />
+		<CompositePropertyDefinition SourceProperty="OffTimeMs" Name="OffTimeMs" Description="If State is set to Blinking, IntervalSwitchBehavior will be sending Off value for Off Time Ms miliseconds before switching to sending On value." SourceItem="./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:IntervalSwitch" />
+		<CompositePropertyDefinition SourceProperty="Image" Name="OnStateImage" Description="Tell Tale control displays selected image on its On state." SourceItem="./Tell Tale_test/RenderNode2D:TellTaleBitmap/BehaviorCollection:Behaviors/Behavior:Set On Image" />
+		<CompositePropertyDefinition SourceProperty="Image" Name="OffStateImage" Description="Tell Tale control displays selected image on its Off state." SourceItem="./Tell Tale_test/RenderNode2D:TellTaleBitmap/BehaviorCollection:Behaviors/Behavior:Set Off Image" />
+		<CompositePropertyDefinition SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set on the affected nodes." SourceItem="./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+	</Composite2D.CompositeProperties>
+	<Composite2D.Behaviors>
+		<Behavior Name="Handle On" dyn:Condition="{Ref ./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:Check On}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./Tell Tale_test/RenderNode2D:TellTaleBitmap/BehaviorCollection:Behaviors/Behavior:Set On Image</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</Behavior>
+		<Behavior Name="Check On" TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchConditionBehavior" />
+		<Behavior Name="Handle Off" dyn:Condition="{Ref ./Tell Tale_test/BehaviorCollection:Behaviors/Behavior:Check Off}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" >
+			<dyn:Actions>
+				<Ref-Array>
+					<Ref>./Tell Tale_test/RenderNode2D:TellTaleBitmap/BehaviorCollection:Behaviors/Behavior:Set Off Image</Ref>
+				</Ref-Array>
+			</dyn:Actions>
+		</Behavior>
+		<Behavior Name="Check Off" dyn:VisualizationState="Off" TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchConditionBehavior" />
+		<Behavior Name="IntervalSwitch" dyn:OnTimeMs="{UInt32 500}" dyn:OffTimeMs="{UInt32 500}" TemplateName="//ConstructionKit/#Config/Behavior:IntervalSwitchBehavior" />
+		<Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+	</Composite2D.Behaviors>
+</Composite2D>

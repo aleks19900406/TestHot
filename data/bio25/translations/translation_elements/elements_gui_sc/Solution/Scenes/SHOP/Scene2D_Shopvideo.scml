@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Shopvideo">
+  <Camera2D RenderTargetName="../01.Layer1" IsSwapEnabled="False" IsRenderingInDisplayDesignEnabled="False" Name="Camera" SequenceNumber="11" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="VideoStream">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="VideoBitmap">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPlaying" dyn:Condition="{Ref ./Shopvideo/Group2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IsPlaying}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./Shopvideo/Group2D:VideoStream/BehaviorCollection:Behaviors/Behavior:StartAnimation</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:VideoStateConditionBehavior" Name="IsPlaying" dyn:VideoState="Playing" />
+      <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="StartAnimation" dyn:Animation="{Ref /Animations/Shop/Shopvideo}">
+        <dyn:Action>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <String>Start</String>
+            </Optional.Value>
+          </Optional>
+        </dyn:Action>
+        <dyn:Direction>
+          <Optional IsSet="True" />
+        </dyn:Direction>
+        <dyn:Speed>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Float>1.00</Float>
+            </Optional.Value>
+          </Optional>
+        </dyn:Speed>
+        <dyn:SequenceDurationTime>
+          <Optional>
+            <Optional.Value>
+              <Int32>64000</Int32>
+            </Optional.Value>
+          </Optional>
+        </dyn:SequenceDurationTime>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnEnd" dyn:Condition="{Ref ./Shopvideo/Group2D:VideoStream/BehaviorCollection:Behaviors/Behavior:IsAtEnd}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./Shopvideo/Group2D:VideoStream/BehaviorCollection:Behaviors/Behavior:StartVideo</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:VideoStateConditionBehavior" Name="IsAtEnd" dyn:VideoState="EndOfStream" />
+      <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StartVideo" dyn:TargetNode="{Ref ./Shopvideo/Group2D:VideoStream}" />
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" />
+      <Behavior TemplateName="/#Config/Behavior:GStreamBehavior" Name="GStream Behavior" dyn:VideoSource="asset://Resources#Videos#Shop#Shopmode.mp4" dyn:ScaleToVideoSource="{Boolean False}" />
+    </Group2D.Behaviors>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/SHOP/Shopvideo/Group2D:VideoStream" Position="0;0" Name="VideoStreamLayout" dyn:TopSCObjectProp="{Ref /Scenes/SHOP/Shopvideo/Group2D:VideoStream}" />
+    </Group2D.EditorLayouts>
+  </Group2D>
+  <Group2D Name="Titles" RenderOrderRank="127">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Logo">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;70}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="ASKO">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon_Logo_ASKOBmp" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_Logo_ASKOBmp}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D Name="ATAG">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon_Logo_ATAGBmp" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_Logo_ATAGBmp}" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes_1" dyn:OperationMode="SingleNode" />
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="LogoSwitch" dyn:BindableProperty="Variant@/Status/Configuration/Brand">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Shopvideo/Group2D:Titles/Group2D:Logo/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="RenderLogo" dyn:EnableRendering="{Boolean False}" />
+        <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:OutputType="UInt8Value">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./Shopvideo/Group2D:Titles/Group2D:Logo/BehaviorCollection:Behaviors/Behavior:Render Child Nodes_1</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Operand>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>1</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Operand>
+        </Behavior>
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Center">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 1100;-1}" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text="Text" Name="TextNode" IsTextLayoutingEnabled="True" WordWrap="True">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="CenterTitleNum">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Shopvideo/Group2D:Titles/Group2D:Center/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>0</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+            <dyn:Texts>
+              <String-Array>
+                <String>TextId:SHOPMODE_SC1_TITLE</String>
+                <String>TextId:SHOPMODE_SC2_TITLE</String>
+                <String>TextId:SHOPMODE_SC3_TITLE</String>
+                <String>TextId:SHOPMODE_SC4_TITLE</String>
+                <String>TextId:SHOPMODE_SC5_TITLE</String>
+                <String>TextId:SHOPMODE_SC6_TITLE</String>
+                <String>TextId:SHOPMODE_SC7_TITLE</String>
+                <String>TextId:SHOPMODE_SC8_TITLE</String>
+                <String>TextId:SHOPMODE_SC9_TITLE</String>
+                <String>TextId:SHOPMODE_SC10_TITLE</String>
+                <String>TextId:SHOPMODE_SC11_TITLE</String>
+                <String>TextId:SHOPMODE_SC12_TITLE</String>
+                <String>TextId:SHOPMODE_SC13_TITLE</String>
+                <String>TextId:SHOPMODE_SC14_TITLE</String>
+                <String>TextId:SHOPMODE_SC15_TITLE</String>
+                <String>TextId:SHOPMODE_SC16_TITLE</String>
+                <String>TextId:SHOPMODE_SC17_TITLE</String>
+              </String-Array>
+            </dyn:Texts>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:AlignmentBehavior" Name="Provide Alignment" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="TopMargin" />
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="RenderCenterTitle" dyn:EnableRendering="{Boolean False}" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Left">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 720;-1}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text="Text" IsTextLayoutingEnabled="True" WordWrap="True" Name="TextNode">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 75;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="LeftTitleNum">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Shopvideo/Group2D:Titles/Group2D:Left/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>0</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+            <dyn:Texts>
+              <String-Array>
+                <String>TextId:SHOPMODE_SC1_TITLE</String>
+                <String>TextId:SHOPMODE_SC2_TITLE</String>
+                <String>TextId:SHOPMODE_SC3_TITLE</String>
+                <String>TextId:SHOPMODE_SC4_TITLE</String>
+                <String>TextId:SHOPMODE_SC5_TITLE</String>
+                <String>TextId:SHOPMODE_SC6_TITLE</String>
+                <String>TextId:SHOPMODE_SC7_TITLE</String>
+                <String>TextId:SHOPMODE_SC8_TITLE</String>
+                <String>TextId:SHOPMODE_SC9_TITLE</String>
+                <String>TextId:SHOPMODE_SC10_TITLE</String>
+                <String>TextId:SHOPMODE_SC11_TITLE</String>
+                <String>TextId:SHOPMODE_SC12_TITLE</String>
+                <String>TextId:SHOPMODE_SC13_TITLE</String>
+                <String>TextId:SHOPMODE_SC14_TITLE</String>
+                <String>TextId:SHOPMODE_SC15_TITLE</String>
+                <String>TextId:SHOPMODE_SC16_TITLE</String>
+              </String-Array>
+            </dyn:Texts>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:AlignmentBehavior" Name="Provide Alignment" dyn:HorizontalAlignment="HLeft" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="RenderLeftTitle" dyn:EnableRendering="{Boolean False}" />
+        <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="TitleLeftMargin" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D Name="Right">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 600;-1}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text="TextId:SHOPMODE_SC11_TITLE" IsTextLayoutingEnabled="True" WordWrap="True" Name="TextNode">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;75;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="RenderRightTitle" dyn:EnableRendering="{Boolean False}" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="TitlesAlpha">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./Shopvideo/Group2D:Titles/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>1.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior" Name="Actions On Transition">
+      <dyn:OnActivateActions>
+        <Ref-Array>
+          <Ref>./Shopvideo/BehaviorCollection:Behaviors/Behavior:StartVideo</Ref>
+        </Ref-Array>
+      </dyn:OnActivateActions>
+      <dyn:OnDeactivateActions>
+        <Ref-Array>
+          <Ref>./Shopvideo/BehaviorCollection:Behaviors/Behavior:StopVideo</Ref>
+          <Ref>./Shopvideo/BehaviorCollection:Behaviors/Behavior:StopAnimation</Ref>
+        </Ref-Array>
+      </dyn:OnDeactivateActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="StopAnimation" dyn:Animation="{Ref /Animations/Shop/Shopvideo}">
+      <dyn:Action>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Stop</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Action>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StartVideo" dyn:TargetNode="{Ref ./Shopvideo/Group2D:VideoStream}" />
+    <Behavior TemplateName="/#Config/Behavior:VideoStreamActionBehavior" Name="StopVideo" dyn:TargetNode="{Ref ./Shopvideo/Group2D:VideoStream}" dyn:Action="Stop" />
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./Shopvideo/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+    <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="ResetAnimation" dyn:Animation="{Ref /Animations/Shop/Shopvideo}">
+      <dyn:SequenceStartTime>
+        <Optional IsSet="True" />
+      </dyn:SequenceStartTime>
+      <dyn:SequenceDurationTime>
+        <Optional IsSet="True" />
+      </dyn:SequenceDurationTime>
+      <dyn:Direction>
+        <Optional IsSet="True" />
+      </dyn:Direction>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

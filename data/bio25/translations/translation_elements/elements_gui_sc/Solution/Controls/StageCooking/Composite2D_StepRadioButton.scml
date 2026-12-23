@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="StepRadioButton" OrderIndex="3">
+  <Group2D Name="Container">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Frame">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PROGRAM_SETTINGS/PROGRAM_SETTINGS_STAGE_COOKING/Icon_Program_StageBoxSmallBmp}" dyn:Color="{Color GreyMiddle}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SwitchColorProcessValueBehavior" Name="Switch Color">
+          <dyn:Colors>
+            <Color-Array>
+              <Color>GreyMiddle</Color>
+              <Color>Amber</Color>
+            </Color-Array>
+          </dyn:Colors>
+        </Behavior>
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <TextNode2D Style="/Resources/Fonts/TITLE_Xsmall" IsTextLayoutingEnabled="False" TextAlignment="Center" Name="Text">
+      <TextNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </TextNode2D.LayoutProperties>
+      <TextNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </TextNode2D.Effects>
+      <TextNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:PropertyReference="Self" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" />
+      </TextNode2D.Behaviors>
+    </TextNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Enabled" dyn:AcceptValueEvent="{Boolean False}">
+        <dyn:Variant>
+          <Variant TypeName="Bool">
+            <Variant.Value>
+              <Boolean>True</Boolean>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./StepRadioButton/Group2D:Container/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 0.50}" dyn:OutputMax="{Float 1.00}">
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool" />
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./StepRadioButton/Group2D:Container/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./StepRadioButton/Group2D:Container/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StepRadioButton/BehaviorCollection:Behaviors/Behavior:Highlighted" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StepRadioButton/Group2D:Container/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./StepRadioButton/Group2D:Container/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./StepRadioButton/BehaviorCollection:Behaviors/Behavior:SendIndex" SourceProperty="Value" Name="Index" Description="The value of the event which gets sent." />
+    <CompositePropertyDefinition SourceItem="./StepRadioButton/BehaviorCollection:Behaviors/Behavior:SendIndex" SourceProperty="DedicatedBehavior" Name="EditAtIndexValueBehavior" Description="The dedicated process value behavior that will receive the change value event." />
+    <CompositePropertyDefinition SourceItem="./StepRadioButton/Group2D:Container/BehaviorCollection:Behaviors/Behavior:Enabled" SourceProperty="Variant" Name="Enabled" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./StepRadioButton/BehaviorCollection:Behaviors/Behavior:Highlighted" SourceProperty="Variant" Name="Highlighted" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="HandleControlState" dyn:Highlighted="{Boolean False}" />
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="OnClick" dyn:Condition="{Ref ./StepRadioButton/BehaviorCollection:Behaviors/Behavior:Click}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./StepRadioButton/BehaviorCollection:Behaviors/Behavior:SendIndex</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" Name="Click" dyn:Sender="{Ref ./StepRadioButton}" dyn:ClickCount="SingleClick" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendIndex" dyn:EventDispatchStrategy="DedicatedBehavior">
+      <dyn:Value>
+        <Variant TypeName="Int8">
+          <Variant.Value>
+            <SByte>0</SByte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Highlighted">
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./StepRadioButton/Group2D:Container/RenderNode2D:Frame/BehaviorCollection:Behaviors/Behavior:Switch Color</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="TimeBox" CreateDefaultEventHandler="False">
+  <Group2D Position="0;0" Name="StartTimeBox">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Vertical" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 267;-1}" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="0;87" IsRenderingEnabled="True" Name="StartTime">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Position="0;14.7072754" Name="IconStartTime">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 0;0;5;0}" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="PlayOrStop" IsRenderingEnabled="True">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_Program_StartTime_playBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <RenderNode2D Name="Clock">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/PLUS_MENU/Icon_Program_StartTime_clockBmp}" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="StartOrEnd">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/Group2D:IconStartTime/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image" dyn:TargetNode="{Ref ./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/Group2D:IconStartTime/RenderNode2D:PlayOrStop}">
+            <dyn:Images>
+              <Ref-Array>
+                <Ref>/Resources/Bitmaps/PLUS_MENU/Icon_Program_StartTime_playBmp</Ref>
+                <Ref>/Resources/Bitmaps/PLUS_MENU/Icon_Program_EndTime_stopBmp</Ref>
+              </Ref-Array>
+            </dyn:Images>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image_1" dyn:TargetNode="{Ref ./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/Group2D:IconStartTime/RenderNode2D:Clock}">
+            <dyn:Images>
+              <Ref-Array>
+                <Ref>/Resources/Bitmaps/PLUS_MENU/Icon_Program_StartTime_clockBmp</Ref>
+                <Ref>/Resources/Bitmaps/PLUS_MENU/Icon_Program_EndTime_clockBmp</Ref>
+              </Ref-Array>
+            </dyn:Images>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMax="{Float 1.00}">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/Group2D:IconStartTime/BehaviorCollection:Behaviors/Behavior:Switch Image_1</Ref>
+                <Ref>./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/Group2D:IconStartTime/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:InputMin>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool" />
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMin>
+            <dyn:InputMax>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </Optional.Value>
+              </Optional>
+            </dyn:InputMax>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+      <CompositeNode2D Position="52;0" IsRenderingEnabled="True" Name="Time" CompositeName="../Running/Time">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:ShowFull24Hours="{Boolean True}">
+            <dyn:Time>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>81000</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Time>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Column="{Byte 1}" dyn:HorizontalAlignment="HCenter" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <CompositeNode2D Name="WeekDay" CompositeName="./WeekDay">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties">
+            <dyn:DayIndex>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>5</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:DayIndex>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Row="{Byte 1}" dyn:Column="{Byte 1}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D.Layout>
+        <GridLayout RowCount="2" RowHeights="-1;-1" ColumnCount="2" ColumnWidths="-1;-1" Name="Grid" />
+      </Group2D.Layout>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/Group2D:IconStartTime/BehaviorCollection:Behaviors/Behavior:StartOrEnd" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/CompositeNode2D:Time" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/CompositeNode2D:WeekDay" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/Group2D:IconStartTime/BehaviorCollection:Behaviors/Behavior:StartOrEnd" SourceProperty="Variant" Name="IsEnd" Description="Otherwise start" />
+    <CompositePropertyDefinition SourceItem="./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/CompositeNode2D:WeekDay" SourceProperty="DayIndex" Name="DayIndex" Description="Monday=0, Sunday=6" />
+    <CompositePropertyDefinition SourceItem="./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/CompositeNode2D:Time" SourceProperty="Time" Name="Time" Description="Time to show on the clock" />
+    <CompositePropertyDefinition SourceItem="./TimeBox/Group2D:StartTimeBox/Group2D:StartTime/CompositeNode2D:Time" SourceProperty="TimeZoneCorrection" Name="TimeZoneCorrection" Description="Whether or not the time zone info should be taken into account." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

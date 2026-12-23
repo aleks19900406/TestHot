@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="NavigationButton" CreateDefaultEventHandler="False">
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;120}" />
+    </Group2D.LayoutProperties>
+    <Group2D Position="0;0" Name="Group">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;10;0;0}" dyn:MinimumSize="{Vector2 0;120}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Position="47;275" Name="BitmapNode" Description="Bitmap Node: can be associated with any type of images.">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="NormalColorProvider" dyn:Color="{Color White}" />
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <TextNode2D Style="/Resources/Fonts/LABELSUB_XSmall" Position="68;346" Name="TextNode" Description="Text Node: can be used to display a text by using a selected font." IsTextLayoutingEnabled="True">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;8;0;0}" dyn:MaximumSize="{Vector2 145;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color WhiteA90}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="HOME" dyn:Alignment="Center" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean False}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./NavigationButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/BehaviorCollection:Behaviors/Behavior:HCS_NavigationButton" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:NormalColorProvider" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/BehaviorCollection:Behaviors/Behavior:Clicked" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/BehaviorCollection:Behaviors/Behavior:Clicked" SourceProperty="Variant" Name="Clicked" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/BehaviorCollection:Behaviors/Behavior:HCS_NavigationButton" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="Visible" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:NormalColorProvider" SourceProperty="Color" Name="NormalColor" Description="The color which can be used from other Behaviors." />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Image" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="ButtonName" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./NavigationButton/Group2D:OverlayLayout/Group2D:Group/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="HasLabel" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="HCS_NavigationButton" dyn:Enabled="{Boolean True}" />
+    <BehaviorGroup Name="DisableControl">
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Disable" dyn:Condition="{Ref ./NavigationButton/BehaviorCollection:Behaviors/BehaviorGroup:DisableControl/Behavior:Disabled}" dyn:ConsumeEvent="{Boolean False}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./NavigationButton/BehaviorCollection:Behaviors/Behavior:Set Color</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Disabled" dyn:State="Enabled" dyn:StateCondition="ChangedToFalse" />
+    </BehaviorGroup>
+    <BehaviorGroup Name="EnableControl">
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior" Name="Enable" dyn:Condition="{Ref ./NavigationButton/BehaviorCollection:Behaviors/BehaviorGroup:EnableControl/Behavior:Enabled}" dyn:ConsumeEvent="{Boolean False}">
+        <dyn:Actions>
+          <Ref-Array>
+            <Ref>./NavigationButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+          </Ref-Array>
+        </dyn:Actions>
+      </Behavior>
+      <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Enabled" dyn:State="Enabled" dyn:StateCondition="ChangedToTrue" />
+      <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="NotPressed" dyn:State="Pressed" dyn:StateCondition="IsFalse" />
+    </BehaviorGroup>
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnReleased" dyn:Condition="{Ref ./NavigationButton/BehaviorCollection:Behaviors/Behavior:Released}" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./NavigationButton/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:TargetNode="{Ref ./NavigationButton/Group2D:OverlayLayout/Group2D:Group}" dyn:Color="{Color GreyLight}" dyn:Levels="{Byte 1}" />
+    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetPressedColor" dyn:TargetNode="{Ref ./NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:Color="{Color Amber}" />
+    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:TargetNode="{Ref ./NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode}" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./NavigationButton/Group2D:OverlayLayout/Group2D:Group/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:NormalColorProvider}" />
+    <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPressed" dyn:Condition="{Ref ./NavigationButton/BehaviorCollection:Behaviors/Behavior:Pressed}" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./NavigationButton/BehaviorCollection:Behaviors/Behavior:SetPressedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick" dyn:ConsumeEvent="{Boolean False}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./NavigationButton/BehaviorCollection:Behaviors/Behavior:CancelButtonMessage</Ref>
+          <Ref>./NavigationButton/BehaviorCollection:Behaviors/Behavior:MarkClicked</Ref>
+          <Ref>./NavigationButton/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="CancelButtonMessage" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkClicked" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./NavigationButton/BehaviorCollection:Behaviors/Behavior:Clicked}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Clicked">
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Pressed" dyn:State="Pressed" dyn:StateCondition="ChangedToTrue" />
+    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" Name="Released" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+  </Composite2D.Behaviors>
+</Composite2D>

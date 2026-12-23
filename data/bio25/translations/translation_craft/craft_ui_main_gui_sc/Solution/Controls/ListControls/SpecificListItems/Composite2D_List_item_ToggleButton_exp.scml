@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="List_item_ToggleButton_exp">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Provide Color" dyn:Color="{Color 0.2509804;0.2509804;0.2509804;1}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="DockLayout">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;0;15;0}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="left">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+        </Group2D.LayoutProperties>
+        <TextNode2D IsTextLayoutingEnabled="True" Name="TextNode" Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/OpenSans25">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 0;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Provide Text" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Property Provider}" TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" />
+            <Behavior Name="SetTextOn" dyn:Text="TextId:ON_UPPERCASE" TemplateName="//ConstructionKit/#Config/Behavior:TextActionBehavior" />
+            <Behavior Name="SetTextOff" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Property Provider}" TemplateName="//ConstructionKit/#Config/Behavior:TextActionBehavior" />
+            <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior Name="SetNormalColor" dyn:Levels="{Byte 1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          <Behavior Name="SetPressedColor" dyn:Color="{Color Focus_Ambar}" dyn:Levels="{Byte 1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+          <Behavior Name="SetFocusedColor" dyn:Color="{Color Accent_Ambar}" dyn:Levels="{Byte 1}" TemplateName="/#Config/Behavior:ColorActionBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="Right">
+        <Group2D.Layout>
+          <StackLayout Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 5;5;5;5}" dyn:DockSide="DockRight" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OverlayLayout">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D IsSnapToDevicePixelEnabled="True" Name="ToggleButtonNode" Description="Bitmap Node: can be associated with any type of images.">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="Fill" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect Name="BitmapBrushColorBlend" dyn:Filter="BilinearFilter" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior Name="SetActiveImage" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/ToggleButton/ToggleButtonActiveBmp}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+              <Behavior Name="SetInactiveImage" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/ToggleButton/ToggleButtonInactiveBmp}" dyn:UseAsDefault="{Boolean True}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+              <Behavior Name="SetNormalColor" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+              <Behavior Name="SetActivePressedImage" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/ToggleButton/ToggleButtonActivePressedBmp}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+              <Behavior Name="SetInactivePressedImage" dyn:Image="{Ref //ConstructionKit/ConstructionKit/Controls/Images/ToggleButton/ToggleButtonInactivePressedBmp}" TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" />
+              <Behavior Name="Blend Mode" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider}" TemplateName="//ConstructionKit/#Config/Behavior:BlendOptionBehavior" />
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior Name="SetDisabledColor" dyn:Color="{Color 0.325;0.325;0.325;1}" dyn:Levels="{Byte 2}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+          <Behavior Name="SetNormalColor_1" dyn:Levels="{Byte 2}" TemplateName="//ConstructionKit/#Config/Behavior:ColorActionBehavior" />
+        </Group2D.Behaviors>
+      </Group2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Provide Margin" TemplateName="/#Config/Behavior:MarginBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableValue" Description="Define bindings from data items in the model to bindable properties of this Control." SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/BehaviorBlock:SetSelectState" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableFirstText" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Property Provider" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableSecondText" Description="Define bindings from data items in the model to bindable properties of this Control." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:SetTextOn" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:HandleControlState" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/BehaviorCollection:Behaviors/Behavior:SetDisabledColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetActiveImage" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetInactiveImage" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetActivePressedImage" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_6" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetInactivePressedImage" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_8" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_7" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/BehaviorCollection:Behaviors/Behavior:SetNormalColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_9" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/BehaviorCollection:Behaviors/Behavior:SetPressedColor" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_10" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/BehaviorCollection:Behaviors/Behavior:SetFocusedColor" />
+    <CompositePropertyDefinition SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:HandleControlState" />
+    <CompositePropertyDefinition SourceProperty="Focusable" Name="Focusable" Description="If true, the control is focusable. Otherwise the control can not be focued." SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:HandleControlState" />
+    <CompositePropertyDefinition SourceProperty="Value" Name="Value" Description="Toggled or not (true/false)." SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/BehaviorBlock:SetSelectState" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="FirstText" Description="The Text that will be set with the first toggle image." SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Property Provider" />
+    <CompositePropertyDefinition SourceProperty="Text" Name="SecondText" Description="The Text that will be set with the second toggle image." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:SetTextOn" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="FirstImage" Description="The image which is used as ToggleButton Image if the first state applies." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetInactiveImage" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="FirstPressedImage" Description="The image which is used as ToggleButton Image if the first toggle image is pressed." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetInactivePressedImage" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="SecondImage" Description="The image which is used as ToggleButton Image if the second toggle state applies." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetActiveImage" />
+    <CompositePropertyDefinition SourceProperty="Image" Name="SecondPressedImage" Description="The image which is used as ToggleButton Image if the second toggle image is pressed." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetActivePressedImage" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="DisabledColor" Description="The color which is used as disabled color for blending with the first and second toggle image." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/BehaviorCollection:Behaviors/Behavior:SetDisabledColor" />
+    <CompositePropertyDefinition SourceProperty="ClickCount" Name="ClickCount" Description="If the value ClickConditionBehavior receives matches the Click Count set, it will return a positive response." SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Click" />
+    <CompositePropertyDefinition SourceProperty="BlendType" Name="BlendType" Description="The blend type that will be set on the affected nodes." SourceItem="./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Blend Mode Provider" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="NormalColor" Description="The color to set on normal state." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/BehaviorCollection:Behaviors/Behavior:SetNormalColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="PressedColor" Description="The color to set when pressed." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/BehaviorCollection:Behaviors/Behavior:SetPressedColor" />
+    <CompositePropertyDefinition SourceProperty="Color" Name="FocusedColor" Description="The color to set when focused." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/BehaviorCollection:Behaviors/Behavior:SetFocusedColor" />
+    <CompositePropertyDefinition SourceProperty="Margin" Name="ButtonMargin" Description="Provides property to set the Margin (especially for Controls)." SourceItem="./List_item_ToggleButton_exp/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Provide Margin" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="HandleControlState" dyn:Highlighted="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" />
+    <Behavior Name="OnClick" dyn:Condition="{Ref ./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:Click}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:ChangeValueRelative</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <BehaviorBlock Name="SetSelectState" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/SetSelectState">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </BehaviorBlock>
+    <Behavior Name="ChangeValueRelative" dyn:ChangeValue="Relative" dyn:EventDispatchStrategy="Direct" TemplateName="//ConstructionKit/#Config/Behavior:ChangeValueActionBehavior">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior Name="Click" TemplateName="//ConstructionKit/#Config/Behavior:ClickConditionBehavior" />
+    <BehaviorBlock Name="OnFocusLeave" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/FocusLeave">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock Name="Focus" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/BehaviorCollection:Behaviors/Behavior:SetFocusedColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior Name="OnStates" dyn:Condition="{Ref ./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:OrCondition}" dyn:ConsumeEvent="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:TriggerBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:SetSelected</Ref>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:SetNormal</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="OrCondition" dyn:Operation="Or" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:SelectedToTrue</Ref>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:SelectedToFalse</Ref>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:PressedToTrue</Ref>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:PressedToFalse</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="SelectedToTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="SelectedToFalse" dyn:StateCondition="ChangedToFalse" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="PressedToTrue" dyn:State="Pressed" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="PressedToFalse" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="SetSelected" dyn:Condition="{Ref ./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:SelectedReleased}" dyn:Postpone="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetActiveImage</Ref>
+          <Ref>./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:SetTextOn</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="SetNormal" dyn:Condition="{Ref ./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:NormalReleased}" dyn:Postpone="{Boolean False}" TemplateName="//ConstructionKit/#Config/Behavior:ConditionalActionBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/Group2D:OverlayLayout/RenderNode2D:ToggleButtonNode/BehaviorCollection:Behaviors/Behavior:SetInactiveImage</Ref>
+          <Ref>./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:left/TextNode2D:TextNode/BehaviorCollection:Behaviors/Behavior:SetTextOff</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="SelectedReleased" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:PressedFalse</Ref>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:SelectedTrue</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="NormalReleased" TemplateName="//ConstructionKit/#Config/Behavior:LogicConditionBehavior">
+      <dyn:Conditions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:PressedFalse</Ref>
+          <Ref>./List_item_ToggleButton_exp/BehaviorCollection:Behaviors/Behavior:SelectedFalse</Ref>
+        </Ref-Array>
+      </dyn:Conditions>
+    </Behavior>
+    <Behavior Name="SelectedTrue" dyn:StateCondition="IsTrue" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="PressedFalse" dyn:State="Pressed" dyn:StateCondition="IsFalse" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <Behavior Name="SelectedFalse" dyn:StateCondition="IsFalse" TemplateName="//ConstructionKit/#Config/Behavior:StateConditionBehavior" />
+    <BehaviorBlock Name="DisableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/DisableControl">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/BehaviorCollection:Behaviors/Behavior:SetDisabledColor</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock Name="EnableControl" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/EnableControl">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./List_item_ToggleButton_exp/Group2D:OverlayLayout/Group2D:DockLayout/Group2D:Right/BehaviorCollection:Behaviors/Behavior:SetNormalColor_1</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior Name="Property Provider" dyn:PropertyDataType="Text" dyn:Text="TextId:e8115fe7-2c16-40b7-8beb-2038cb7607ac" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+    <Behavior Name="Blend Mode Provider" dyn:PropertyDataType="BlendType" dyn:BlendType="Off" TemplateName="//ConstructionKit/#Config/Behavior:PropertyProviderBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

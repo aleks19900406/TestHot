@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="0X_Template">
+  <Group2D Name="Scene_state">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D.Behaviors>
+      <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+        <dyn:Variant>
+          <Variant TypeName="UInt32">
+            <Variant.Value>
+              <UInt32>0</UInt32>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Camera2D RenderTargetName="/Popups" SequenceNumber="3103" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera" ClearColor="0.1411765;0.1411765;0.1411765;0.5" IsSwapEnabled="True">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayouter">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Scale="15.36;2.56" Name="TransperentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.1;0.1;0.1;0.5}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="4;4" Name="ContentOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 760;120}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="background">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="background">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Size="{Vector2 760;120}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_box_9Bmp}" dyn:Color="{Color 0;0;0;1}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText_Horizontal" RenderOrderRank="127" Name="button_cancel" SymbolicName="BUTTON_PLUS_MENU_TEMPLATE_BUTTON_CANCEl">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;0;0;0}" dyn:Text="TextId:UI_NO" dyn:TextStyle="{Ref /Controls/ButtonControls/ButtonLabelRegular}" dyn:BackgroundColorEnabled="{Color 0.141176477;0.141176477;0.149019614;1}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:RenderIcon="{Boolean False}" dyn:EnableRendering="{Boolean True}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 197;46}" dyn:Margin="{MarginI 175;18;0;8}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./0X_Template/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:button_cancel/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_margin_IconText_Horizontal" RenderOrderRank="127" Name="button_confirm_1" SymbolicName="BUTTON_PLUS_MENU_TEMPLATE_BUTTON_CONFIRM">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 0;0;0;0}" dyn:Text="TextId:UI_YES" dyn:TextStyle="{Ref /Controls/ButtonControls/ButtonLabelRegular}" dyn:BackgroundColorEnabled="{Color 0.141176477;0.141176477;0.149019614;1}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}" dyn:RenderIcon="{Boolean False}" dyn:EnableRendering="{Boolean True}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 197;46}" dyn:Margin="{MarginI 0;18;175;8}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./0X_Template/Group2D:SceneLayouter/Group2D:ContentOverlayLayout/CompositeNode2D:button_confirm_1/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+          <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <TextNode2D Style="/TextStyles/P1" Renderer="Surface" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Trimming="Ellipsis" RenderOrderRank="127" Name="Title" Text="Title">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:MaximumSize="{Vector2 548;90}" dyn:Margin="{MarginI 50;7;50;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./0X_Template/BehaviorCollection:Behaviors/Behavior:Action On Value</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>1</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="Action On Value" dyn:Condition="{Ref ./0X_Template/BehaviorCollection:Behaviors/Behavior:Check Processed Value}" TemplateName="/#Config/Behavior:TriggerProcessValueBehavior">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./0X_Template/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+          <Ref>./0X_Template/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior Name="Check Processed Value" dyn:ConditionOperator="GreaterOrEqual" TemplateName="/#Config/Behavior:ValueConditionBehavior">
+      <dyn:ConditionValue>
+        <Variant TypeName="UInt32">
+          <Variant.Value>
+            <UInt32>0</UInt32>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior Name="Send Value As Event" dyn:TargetNode="{Ref ./0X_Template/Group2D:Scene_state}" TemplateName="/#Config/Behavior:ChangeValueActionBehavior">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior Name="Send Value Changed As Event" dyn:TargetNode="{Ref ./0X_Template/Group2D:Scene_state}" TemplateName="/#Config/Behavior:ValueChangedActionBehavior">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

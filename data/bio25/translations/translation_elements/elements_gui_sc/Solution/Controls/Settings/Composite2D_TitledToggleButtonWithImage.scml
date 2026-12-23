@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="TitledToggleButtonWithImage">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:MinimumSize="{Vector2 0;66}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="DockLayout">
+      <Group2D.Layout>
+        <DockPanelLayout Name="DockPanel" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="BitmapNode" Scale="0.6;0.6">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockLeft" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/HOME/HOME_EXTRAS_80x80/Icon_ExtrasMenu_AutoProgramsBmp}" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <CompositeNode2D Name="ToggleButton" CompositeName="../ToggleButton">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:DockSide="DockRight" dyn:Margin="{MarginI 0;0;0;0}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <TextNode2D Name="Title" Style="/Resources/Fonts/LABEL_Medium" IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;0;0;0}" dyn:DockSide="DockLeft" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 380;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Text" dyn:Style="{Ref /Resources/Fonts/TITLE_Xsmall}" TemplateName="/#Config/Behavior:TextBehavior" dyn:Text="Super long and large label until the basment" dyn:Multiline="{Boolean True}" dyn:WordWrap="{Boolean True}" dyn:Alignment="Left" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./TitledToggleButtonWithImage/Group2D:OverlayLayout/Group2D:DockLayout/CompositeNode2D:ToggleButton" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TitledToggleButtonWithImage/Group2D:OverlayLayout/Group2D:DockLayout/CompositeNode2D:ToggleButton" SourceProperty="BindableProperty_1" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TitledToggleButtonWithImage/Group2D:OverlayLayout/Group2D:DockLayout/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TitledToggleButtonWithImage/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./TitledToggleButtonWithImage/Group2D:OverlayLayout/Group2D:DockLayout/CompositeNode2D:ToggleButton" SourceProperty="Value" Name="Value" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./TitledToggleButtonWithImage/Group2D:OverlayLayout/Group2D:DockLayout/CompositeNode2D:ToggleButton" SourceProperty="Enabled" Name="Enabled" Description="If set to false it will not react on focus events and does not have to support different visualizations for the different states." />
+    <CompositePropertyDefinition SourceItem="./TitledToggleButtonWithImage/Group2D:OverlayLayout/Group2D:DockLayout/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./TitledToggleButtonWithImage/Group2D:OverlayLayout/Group2D:DockLayout/RenderNode2D:BitmapNode/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="Image" Description="The image to set on the effect." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

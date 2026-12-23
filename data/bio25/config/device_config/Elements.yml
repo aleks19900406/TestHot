@@ -1,0 +1,561 @@
+connections:
+  wifi:
+    type: socket
+    parameters:
+      - ip: 192.168.88.222  # 192.168.88.224 # 192.168.1.191 
+      - port: 9005
+
+entities:
+  display:
+    - connection: camera
+      grab: "!gl"
+      width: 1280
+      height: 400
+      depth: 1
+      displayConfig: [[140.0, 333.0], [1810.0, 320.0], [1813.0, 857.0], [139.0, 870.0]] #[[152.0, 345.0], [1796.0, 326.0], [1809.0, 858.0], [148.0, 871.0]]  #
+      type: "565"
+  icon:
+    - connection: wifi # K00 ALL_LED
+      grab:
+        command: "RAW LEDS ALL"
+        index: 0
+  
+      grab:
+        command: "RAW LEDS"
+        index: 22
+  button:
+    - connection: wifi # T0 -> On/Off display
+      control:
+        index: 2
+    - connection: wifi # T1 -> start/stop
+      control:
+        index: 0
+    - connection: wifi # T2 -> door open
+      control:
+        index: 1
+  touch:
+    ############ slide touch display ############
+    - connection: wifi # slide_0 ->left up/down slide display 
+      control:
+        tstart: [300,300]
+    - connection: wifi # slide_1 -> center up/down slide display
+      control:
+        tstart: [600,200]
+
+    - connection: wifi # slide_2 -> right up/down slide display
+      control:
+        tstart: [1100,200]
+       
+    - connection: wifi # slide_3 -> + menu slide up/down 
+      control:
+        tstart: [1170,200]
+       
+    - connection: wifi # slide_4 -> system up_down / normal system
+      control:
+        tstart: [370,200]
+       
+    - connection: wifi # slide_5 ->temp up_down / normal system
+      control:
+        tstart: [640,200]
+
+    - connection: wifi # slide_6 -> time up_down / normal system
+      control:
+        tstart:  [900,200]    
+    - connection: wifi # slide_7 ->system up_down / combi system
+      control:
+        tstart: [320,200]
+
+    - connection: wifi # slide_8 ->temp up_down / combi system
+      control:
+        tstart: [530,200]
+       
+    - connection: wifi # slide_9 -> power/humidity up_down / combi system
+      control:
+        tstart: [750,200]
+       
+
+    - connection: wifi # slide_10 -> time up_down / combi system
+      control:
+        tstart: [965,200]
+       
+    - connection: wifi # slide_11 ->
+      control:
+        tstart: [50,100]
+       
+    - connection: wifi # slide_12 ->
+      control:
+        tstart: [50,100]
+
+    - connection: wifi # slide_13 ->
+      control:
+        tstart: [50,100]
+
+    - connection: wifi # slide_14 ->
+      control:
+        tstart: [50,100]
+
+    - connection: wifi # slide_15 ->
+      control:
+        tstart: [50,100]
+
+    - connection: wifi # slide_16 ->
+      control:
+        tstart: [50,100]
+
+    - connection: wifi # slide_17 ->
+      control:
+        tstart: [50,100]
+
+    - connection: wifi # slide_18 ->
+      control:
+        tstart: [50,100]
+
+    - connection: wifi # slide_19 ->
+      control:
+        tstart: [50,100]
+       
+    ############ touch push display ############
+    - connection: wifi # t20 -> go to idle menu
+      control:
+        tstart: [160,80]
+       
+
+    - connection: wifi # t21 -> settings
+      control:
+        tstart: [360,32]
+       
+
+    - connection: wifi # t22 -> steam program / program left
+      control:
+        tstart: [330,235]
+       
+
+    - connection: wifi # t23 -> combi system left
+      control:
+        tstart: [470,235]
+       
+
+    - connection: wifi # t24 -> oven program / program center
+      control:
+        tstart: [650,235]
+       
+
+    - connection: wifi # t25 -> combi system right
+      control:
+        tstart: [795,235]
+       
+
+    - connection: wifi # t26 -> microwave program / program right
+      control:
+        tstart: [960,235]
+       
+
+    - connection: wifi # t27 -> + menu extra program
+      control:
+        tstart: [640,350] 
+       
+
+    - connection: wifi # t28 -> go to idle menu from settings
+      control:
+        tstart: [600,20]
+       
+    - connection: wifi # t29 -> home button / bottom left menu 
+      control:
+        tstart: [77,300]
+       
+
+    - connection: wifi # t30 -> extra home / back / middle left menu
+      control:
+        tstart: [90,190]
+       
+
+    - connection: wifi # t31 -> auto programs
+      control:
+        tstart: [450,90]
+       
+
+    - connection: wifi # t32 -> save programs
+      control:
+        tstart: [450,200]
+       
+
+    - connection: wifi # t33 -> stage cooking
+      control:
+        tstart: [450,320]
+       
+
+    - connection: wifi # t34 -> cleaning
+      control:
+        tstart: [850,90]
+       
+
+    - connection: wifi # t35 -> non-food
+      control:
+        tstart: [850,200]
+       
+
+    - connection: wifi # t36 -> warming
+      control:
+        tstart: [850,320]
+       
+
+    - connection: wifi # t37 -> preserving
+      control:
+        tstart: [1150,90]
+       
+
+    - connection: wifi # t38 -> cool down
+      control:
+        tstart: [1150,200]
+       
+
+    - connection: wifi # t39 -> defrost
+      control:
+        tstart: [1150,320]
+       
+
+    - connection: wifi # t40 -> system up / normal system
+      control:
+        tstart: [374,94]
+       
+
+    - connection: wifi # t41 -> system down / normal system
+      control:
+        tstart: [374,305]
+       
+
+    - connection: wifi # t42 -> temp up  / normal system
+      control:
+        tstart: [638,95]
+       
+
+    - connection: wifi # t43 -> temp down / normal system
+      control:
+        tstart: [638,305]
+       
+
+    - connection: wifi # t44 -> time up / normal system
+      control:
+        tstart: [905,95]
+       
+
+    - connection: wifi # t45 -> time down / normal system
+      control:
+        tstart: [905,305]
+       
+
+    - connection: wifi # t46 -> time meddle / normal system
+      control:
+        tstart: [905,200]
+       
+
+    - connection: wifi # t47 -> temp middle /normal system
+      control:
+        tstart: [650,200]
+       
+
+    - connection: wifi # t48 -> system middle / normal system
+      control:
+        tstart: [370,200]
+       
+
+    - connection: wifi # t49 -> info system text open
+      control:
+        tstart: [690,380]
+       
+
+    - connection: wifi # t50 -> info system text close
+      control:
+        tstart: [679,50]
+       
+
+    - connection: wifi  # t51 ->  system up / combo system
+      control:
+        tstart: [320,87]
+       
+
+    - connection: wifi  # t52 -> system down / combo system
+      control:
+        tstart: [320,305]
+       
+
+    - connection: wifi  # t53 -> temp down / combo system
+      control:
+        tstart: [530,305]
+       
+
+    - connection: wifi  # t54 -> temp up / combo system
+      control:
+        tstart: [530,90]
+       
+
+    - connection: wifi  # t55 ->  humidity/power down / combo system
+      control:
+        tstart: [745,305]
+       
+
+    - connection: wifi  # t56 -> humidity/power up  / combo system
+      control:
+        tstart: [740,90]
+       
+
+    - connection: wifi  # t57 -> time down / combo system
+      control:
+        tstart: [960,90]
+       
+
+    - connection: wifi  # t58 -> time up / combo system 
+      control:
+        tstart: [955,305]
+       
+
+    - connection: wifi  # t59 -> time middle / combo system
+      control:
+        tstart: [965,200]
+       
+
+    - connection: wifi  # t60 -> humidity middle / combo system
+      control:
+        tstart: [750,200]
+       
+
+    - connection: wifi  # t61 -> temp middle / combo system 
+      control:
+        tstart: [530,200]
+       
+
+    - connection: wifi  # t62 -> system middle / combo system
+      control:
+        tstart: [310,200]
+       
+
+    - connection: wifi  # t63 -> extra button 1 / left upper
+      control:
+        tstart: [470,120]
+       
+
+    - connection: wifi  # t64 -> extra button 2 / right upper
+      control:
+        tstart: [970,120]
+       
+
+    - connection: wifi  # t65 -> extra button 3 / left middle
+      control:
+        tstart: [470,220]
+       
+
+    - connection: wifi  # t66 -> extra button 4 / right middle
+      control:
+        tstart: [970,220]
+       
+
+    - connection: wifi  # t67 -> extra button 5 / left down
+      control:
+        tstart: [470,330]
+       
+
+    - connection: wifi  # t68 -> extra button 6 / right down
+      control:
+        tstart: [970,330]
+       
+
+    - connection: wifi  # t69 -> set duration tempt/time 0
+      control:
+        tstart: [847,302]
+       
+
+    - connection: wifi  # t70 -> set duration tempt/time 1
+      control:
+        tstart: [843,235]
+       
+
+    - connection: wifi  # t71 -> set duration tempt/time 2
+      control:
+        tstart: [925,229]
+       
+
+    - connection: wifi  # t72 -> set duration tempt/time 3
+      control:
+        tstart: [1000,229]
+       
+
+    - connection: wifi  # t73 -> set duration tempt/time 4
+      control:
+        tstart: [843,160]
+       
+
+    - connection: wifi  # t74 -> set duration tempt/time 5
+      control:
+        tstart: [922,160]
+       
+
+    - connection: wifi  # t75 -> set duration tempt/time 6
+      control:
+        tstart: [1000,160]
+       
+
+    - connection: wifi  # t76 -> set duration tempt/time 7
+      control:
+        tstart: [842,90]
+       
+
+    - connection: wifi  # t77 -> set duration tempt/time 8
+      control:
+        tstart: [920,90]
+       
+
+    - connection: wifi  # t78 -> set duration tempt/time 9
+      control:
+        tstart: [1000,90]
+       
+    - connection: wifi  # t79 -> set duration delete(x)
+      control:
+        tstart: [965,300]
+       
+    - connection: wifi  # t80 ->set duration cancel(X)
+      control:
+        tstart: [253,305]
+       
+
+    - connection: wifi  # t81 -> set duration ok (✓)
+      control:
+        tstart: [1200,290]
+    
+    - connection: wifi  # t82 -> Descale
+      control:
+        tstart: [950,160]
+    
+    - connection: wifi  # t83 -> steam clean
+      control:
+        tstart: [950,308]
+    - connection: wifi  # t84 -> pyrolysis
+      control:
+        tstart: [950,344]
+    - connection: wifi  # t85 -> PLATE WARMING / REHEAT PROGRAMS / DRYING PROGRAMS /DEFROST PROGRAM
+      control:
+        tstart: [457,120]
+    - connection: wifi  # t86 -> HOT STONES /REHEAT WITH HOT AIR + STEAM /DRYING /DEFROST WITH MICROWAVE  
+      control:
+        tstart: [950,120]
+    - connection: wifi  # t87 -> OSHIBORI / KEEP WARM /DRYING HERBS / DEFROST WITH STEAM / DEFROST WITH STEAM
+      control:
+        tstart: [457,222]
+    - connection: wifi  # t88 -> STERILIZING / CANNING
+      control:
+        tstart: [950,223] 
+    - connection: wifi  # t89 -> PASTEURIZATION
+      control:
+        tstart: [460,332] 
+    - connection: wifi  # t90 -> stop program
+      control:
+        tstart: [386,305] 
+    - connection: wifi  # t91 -> continue program
+      control:
+        tstart: [903,305] 
+    - connection: wifi  # t92 -> cancel steam
+      control:
+        tstart: [315,297] 
+    - connection: wifi  # t93 -> cancel open
+      control:
+        tstart: [1190,305]
+    ### plus menu
+    - connection: wifi  # t94 -> start | stop
+      control:
+        tstart: [1160,40]
+    - connection: wifi  # t95 -> remove steam
+      control:
+        tstart: [1160,152]
+    - connection: wifi  # t96 -> fast preheat
+      control:
+        tstart: [1160,255]
+    - connection: wifi  # t97 -> menu TRAYS / FOOT PROBE / ADD STEAM ...
+      control:
+        tstart: [1160,350]
+    - connection: wifi  # t98 -> 1 LEVEL TRAYS  
+      control:
+        tstart: [850,115]
+    - connection: wifi  # t99 -> 2 LEVEL TRAYS
+      control:
+        tstart: [850,205]
+    - connection: wifi  # t100 ->  MULTIPLE TRAYS
+      control:
+        tstart: [850,300]
+    - connection: wifi  # t101 ->  end time up
+      control:
+        tstart: [895,103]
+    - connection: wifi  # t102 ->  PREHEAT ON
+      control:
+        tstart: [1027,40]
+    - connection: wifi  # t103 -> FAST PREHEAT ON
+      control:
+        tstart: [1022,220]
+    - connection: wifi  # t104 -> center
+      control:
+        tstart: [600,200]
+    - connection: wifi  # t105 -> system down running normal
+      control:
+        tstart: [377,317]
+    - connection: wifi  # t106 -> system down running combo
+      control:
+        tstart: [328,317]
+    - connection: wifi  # t107 -> ok running
+      control:
+        tstart: [1008,316]
+    - connection: wifi  # t108 -> reserve
+      control:
+        tstart: [0,0]
+    - connection: wifi  # t109 -> reserve
+      control:
+        tstart: [0,0]
+    - connection: wifi  # t110 -> button auto recipes main 0
+      control:
+        tstart: [500,180]
+    - connection: wifi  # t111 -> button auto recipes main 1
+      control:
+        tstart: [1000,180]
+    - connection: wifi  # t112 -> button auto recipes main 2
+      control:
+        tstart: [500,275]
+    - connection: wifi  # t113 -> button auto recipes main 3
+      control:
+        tstart: [1000,275]
+    - connection: wifi  # t114 -> button auto recipes child 0
+      control:
+        tstart: [750,70]
+    - connection: wifi  # t115 -> button auto recipes child 1
+      control:
+        tstart: [750,140]
+    - connection: wifi  # t116 -> button auto recipes child 2
+      control:
+        tstart: [750,205]
+    - connection: wifi  # t117 -> button auto recipes child 3
+      control:
+        tstart: [750,275]
+    - connection: wifi  # t118 -> button auto recipes child 4
+      control:
+        tstart: [750,350]
+    - connection: wifi  # t119 -> pre running intensity down / weight not showed
+      control:
+        tstart: [480,320]
+    - connection: wifi  # t120 -> pre running intensity up / weight not showed
+      control:
+        tstart: [480,100]
+    - connection: wifi  # t121 -> pre running intensity down / weight showed
+      control:
+        tstart: [630,320]
+    - connection: wifi  # t122 -> pre running intensity up / weight showed
+      control:
+        tstart: [630,100]
+    - connection: wifi  # t123 -> ok grill plate conform
+      control:
+        tstart: [1212,314]
+    - connection: wifi  # t124 -> close upper menu settings,lock,light,...
+      control:
+        tstart: [634,40]
+    - connection: wifi  # t125 -> place your food yes
+      control:
+        tstart: [941,267]
+    - connection: wifi  # t126 -> place your food no
+      control:
+        tstart: [342,271]
+

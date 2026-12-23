@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="AMPMKeyboardButton">
+  <Composite2D.Layout>
+    <OverlayLayout Name="Overlay" />
+  </Composite2D.Layout>
+  <Group2D Position="0;0" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:MinimumSize="{Vector2 62;62}" dyn:Margin="{MarginI 2;2;2;2}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Background" IsRenderingEnabled="True">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:CachedLayout="{Boolean False}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color Amber}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetNormalColor" dyn:PropertyReference="Other" dyn:Color="{Color White}" dyn:PropertyProvider="{Ref ./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:Property Provider}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetSelectedColor" dyn:Color="{Color AmberAlphaMed}" />
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider" dyn:Color="{Color WhiteA30}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Name="Overlay" IsRenderingEnabled="True">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="Fill" dyn:CachedLayout="{Boolean False}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/SETTINGS/Icon_SettingsMenu_ExecuteButtonBmp}" dyn:Color="{Color WhiteA50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior Name="Value" TemplateName="/#Config/Behavior:ValueBehavior">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>0.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior Name="Interpolate Value" dyn:AnimationMode="TimeBased" dyn:InterpolationTime="{UInt32 200}" TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+        </Behavior>
+        <Behavior Name="Set Alpha Value" TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" />
+        <Behavior Name="OverlayColor" dyn:Color="{Color AmberAlphaMed}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D Name="Content">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Name="Text" Style="/Resources/Fonts/KEYBOARD_Number">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Amber}" dyn:PropertyProvider="{Ref ./AMPMKeyboardButton/Group2D:OverlayLayout/Group2D:Content/BehaviorCollection:Behaviors/Behavior:SymbolColor}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+          <Behavior Name="Provide Text" dyn:Text="AM" TemplateName="/#Config/Behavior:TextBehavior" dyn:Style="{Ref /Resources/Fonts/BaseRegular}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <RenderNode2D Scale="0.8;0.8" Name="Image">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior Name="Provide Color" dyn:PropertyReference="Other" dyn:Color="{Color Amber}" dyn:PropertyProvider="{Ref ./AMPMKeyboardButton/Group2D:OverlayLayout/Group2D:Content/BehaviorCollection:Behaviors/Behavior:SymbolColor}" TemplateName="/#Config/Behavior:EffectColorBehavior" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="SymbolColor" dyn:Color="{Color White}" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="BackgroundColor" dyn:Color="{Color WhiteA30}" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/Group2D:OverlayLayout/Group2D:Content/BehaviorCollection:Behaviors/Behavior:BackgroundColor" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:OverlayColor" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Visible" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Selected" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/Group2D:OverlayLayout/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Visible" SourceProperty="EnableRendering" Name="Visible" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/Group2D:OverlayLayout/Group2D:Content/BehaviorCollection:Behaviors/Behavior:BackgroundColor" SourceProperty="Color" Name="BackgroundColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:OverlayColor" SourceProperty="Color" Name="OverlayColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Selected" SourceProperty="Variant" Name="IsAMSelected" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event" SourceProperty="Value" Name="IsAM" Description="The value of the event which gets sent." />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Check Processed Value" SourceProperty="ConditionValue" Name="ConditionValue" Description="The condition value." />
+    <CompositePropertyDefinition SourceItem="./AMPMKeyboardButton/Group2D:OverlayLayout/Group2D:Content/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Provide Text" SourceProperty="Text" Name="Text" Description="The Text that will be set to the Text Node." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendPressed" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>1.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SendReleased" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}" />
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Visible" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnRelease">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:SendReleased</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPress">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:SendPressed</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Send Value As Event</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Selected}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Selected">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Actions On Value Event</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="Actions On Value Event" dyn:Condition="{Ref ./AMPMKeyboardButton/BehaviorCollection:Behaviors/Behavior:Check Processed Value}">
+      <dyn:TrueActions>
+        <Ref-Array>
+          <Ref>./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SetSelectedColor</Ref>
+        </Ref-Array>
+      </dyn:TrueActions>
+      <dyn:FalseActions>
+        <Ref-Array>
+          <Ref>./AMPMKeyboardButton/Group2D:OverlayLayout/RenderNode2D:Background/BehaviorCollection:Behaviors/Behavior:SetNormalColor</Ref>
+        </Ref-Array>
+      </dyn:FalseActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Check Processed Value" dyn:ConditionOperator="Equal">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

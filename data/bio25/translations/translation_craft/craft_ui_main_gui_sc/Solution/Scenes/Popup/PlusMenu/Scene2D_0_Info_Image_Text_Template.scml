@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" VerticalGuidelines="613" Name="0_Info_Image_Text_Template">
+  <Camera2D RenderTargetName="/Popups" Viewport="0;0;-1;-1" SequenceNumber="3003" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OpaqueBg">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="SolidColorNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:FillColor="{Color 0.1;0.1;0.1;0.5}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="SceneLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 -1;-1}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Background">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 718;111}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_box_9Bmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <TextNode2D Text="Remote Stasrt ON" Renderer="Surface" IsTextLayoutingEnabled="True" WordWrap="True" Trimming="Ellipsis" Name="InfoText" Style="/TextStyles/P1" TextAlignment="Center">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:MaximumSize="{Vector2 548;90}" dyn:Margin="{MarginI 180;0;0;0}" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 520;-1}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Bind Text" dyn:Text="Text to be bound" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <RenderNode2D Name="Icon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 54;0;0;0}" dyn:StretchBehavior="UniformToFill" dyn:HorizontalAlignment="HLeft" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/UI_COMPONENTS/BigIcons/BigIcon_RemoteStartBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./0_Info_Image_Text_Template/Group2D:OpaqueBg/Group2D:SceneLayout/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior Name="Handle Control State" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+        <Behavior Name="Event Handler Key Enter" dyn:Condition="{Ref ./0_Info_Image_Text_Template/Group2D:OpaqueBg/Group2D:SceneLayout/BehaviorCollection:Behaviors/Behavior:Check Key Release Input}" TemplateName="/#Config/Behavior:TriggerBehavior">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./0_Info_Image_Text_Template/Group2D:OpaqueBg/Group2D:SceneLayout/BehaviorCollection:Behaviors/Behavior:Send Value Changed As Event</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior Name="Send Value Changed As Event" dyn:EventDispatchStrategy="Bubble" TemplateName="/#Config/Behavior:ValueChangedActionBehavior">
+          <dyn:Value>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>5014</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+        <Behavior Name="Check Key Release Input" dyn:KeyCode="Key_Enter" TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+</Scene2D>

@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="PreRunScreen">
+  <Camera2D RenderTargetName="/RenderTarget_1" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" IsColorClearEnabled="True" SequenceNumber="1302" ClearColor="Transparent" ApplyCameraAlpha="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Alignment">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 150;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D IsRenderingEnabled="True" Name="TemperatureSelection" SymbolicName="CLEANING_TEMP_PICKER">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 90;128}" dyn:Margin="{MarginI 2;0;2;0}" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:BindableProperty="CurrentValue@/ProgramSelection/TemperatureSelection/Value;Minimum@/ProgramSelection/TemperatureSelection/Min;Maximum@/ProgramSelection/TemperatureSelection/Max;Step@/ProgramSelection/TemperatureSelection/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1007}" dyn:ItemSize="{Vector2 90;50}" dyn:ItemTransitionSpeed="{Float 3,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}" dyn:Focusable="{Boolean True}">
+            <dyn:CurrentValue>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>180</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:CurrentValue>
+            <dyn:Minimum>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>30</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Minimum>
+            <dyn:Maximum>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>300</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Maximum>
+            <dyn:Step>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>5</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Step>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/TemperatureSelection/Enabled" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <CompositeNode2D CompositeName="/Controls/PickerControls/ResizablePickerControl" IsRenderingEnabled="True" Name="WattSelector">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:BindableProperty="CurrentIndex@/ProgramSelection/WatSelectionList/SelectedIndex;Items@/ProgramSelection/WatSelectionList/Content" dyn:BindableProperty_1="EnableRendering@/ProgramSelection/WatSelectionList/Enabled" dyn:ItemSize="{Vector2 56;46}" dyn:OperationMode="BindableList" dyn:TemplateId="{UInt32 1917}" dyn:EnableRendering="{Boolean False}">
+            <dyn:UnfocusedValue>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>100.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:UnfocusedValue>
+            <dyn:FocusedValue>
+              <Variant TypeName="Float">
+                <Variant.Value>
+                  <Float>100.00</Float>
+                </Variant.Value>
+              </Variant>
+            </dyn:FocusedValue>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;128}" dyn:Margin="{MarginI 2;-2;2;0}" dyn:Collapsible="{Boolean True}" dyn:CachedLayout="{Boolean False}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Extras/Cleaning/PreRunScreen/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:WattSelector" Position="0;0" Name="WattSelectorLayout" dyn:TopSCObjectProp="{Ref /Scenes/Extras/Cleaning/PreRunScreen/Group2D:OverlayLayout/Group2D:StackLayout/CompositeNode2D:WattSelector}" />
+        </CompositeNode2D.EditorLayouts>
+      </CompositeNode2D>
+      <Group2D IsRenderingEnabled="True" Name="MoistSelector">
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 100;128}" dyn:Margin="{MarginI 2;0;2;0}" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:BindableProperty="CurrentValue@/ProgramSelection/MoistSelection/Value;Minimum@/ProgramSelection/MoistSelection/Min;Maximum@/ProgramSelection/MoistSelection/Max;Step@/ProgramSelection/MoistSelection/Step" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1915}" dyn:ItemSize="{Vector2 100;50}" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}" dyn:Focusable="{Boolean True}">
+            <dyn:CurrentValue>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>80</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:CurrentValue>
+            <dyn:Minimum>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>20</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Minimum>
+            <dyn:Maximum>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>100</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Maximum>
+            <dyn:Step>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>20</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Step>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/MoistSelection/Enabled" dyn:EnableRendering="{Boolean True}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="DurationPicker">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 120;128}" dyn:Margin="{MarginI 2;0;2;0}" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:PickerBehavior" Name="Picker" dyn:BindableProperty="CurrentValue@/ProgramSelection/DurationSelection/Value;Minimum@/ProgramSelection/DurationSelection/Min;Maximum@/ProgramSelection/DurationSelection/Max" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 1912}" dyn:ItemSize="{Vector2 120;50}" dyn:ItemTransitionSpeed="{Float 1,500.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 0.80}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}">
+            <dyn:CurrentValue>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>3600</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:CurrentValue>
+            <dyn:Minimum>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>0</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Minimum>
+            <dyn:Maximum>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>80000</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Maximum>
+            <dyn:Step>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>60</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Step>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/DurationSelection/Enabled" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="StartButtonBox" SymbolicName="">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 150;-1}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="Group">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:VerticalAlignment="VCenter" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/ButtonControls/Button_START" IsRenderingEnabled="True" Name="Button_START" SymbolicName="BUTTON_CLEANING_START">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_17="Variant@/StartButton/Focused" dyn:BackgroundColor="{Color 0.07058824;0.07058824;0.07058824;0}" dyn:IconMargin="{MarginI 7;0;4;0}" dyn:Icon="{Ref /Resources/Bitmaps/ProgramScreen/Start_Play_WhiteBmp}" dyn:Text="TextId:PROGRAM_START" dyn:TextMargin="{MarginI 12;0;0;5}" dyn:TextStyle="{Ref /TextStyles/P1}" dyn:BackgroundColorFocused="{Color Accent_Ambar}" dyn:ContentColorEnabled="{Color Accent_Ambar}" dyn:ContentColorFocused="{Color 0;0;0;1}" dyn:ButtonImage="{Ref /Resources/Bitmaps/ProgramScreen/Icon_start_buttonBmp}">
+                <dyn:TransactionIdOnKeyEnter>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnKeyEnter>
+                <dyn:TransactionIdOnClick>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>1</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:TransactionIdOnClick>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Collapsible="{Boolean True}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+</Scene2D>

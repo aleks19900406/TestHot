@@ -1,0 +1,646 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SetDuration">
+  <Camera2D RenderTargetName="../../03.Layer3" IsColorClearEnabled="False" SequenceNumber="10103" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="210;0;1070;-1">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D CompositeName="/Controls/PopUps/ProgramSettingsFrame" IsRenderingEnabled="True" Name="ProgramSettingsFrame">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:PROGRAM_POPUP_DURATION_TITLE" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Children">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D RenderOrderRank="127" Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;370}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/NavigationButton" Position="57;247" Name="CancelButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color Red}" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:ButtonName="TextId:BUTTON_CANCEL" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 35;0;1104;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Pop Up Request</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:PopUpRequestActionBehavior" Name="Pop Up Request" dyn:PopUpId="DurationSelection" dyn:Action="Dismiss" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D Name="Content">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D IsRenderingEnabled="True" Name="ValueDisplay">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 350;-1}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Value">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D IsRenderingEnabled="False" Name="AlignmentHack">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 40;-1}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/Vera25" Text="" Renderer="Glyph" IsTextLayoutingEnabled="False" IsRenderingEnabled="False" Name="TextNode">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0;0;0;1}" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="" dyn:Alignment="Auto" dyn:Multiline="{Boolean False}" dyn:WordWrap="{Boolean True}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:LayoutDirection="RightToLeftDirection" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Units" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatUnits" dyn:Text="%d" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetUnitsActiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:ActiveColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetUnitsInactiveColor" dyn:PropertyReference="Other" dyn:Color="{Color GreyLight}" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:InactiveColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:InactiveColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Tens" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatTens" dyn:Text="%d" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTensActiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:ActiveColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetTensInactiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:InactiveColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:InactiveColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Text=":" Name="Colon">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Hundreds" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatHundreds" dyn:Text="%d" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetHundredsActiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:ActiveColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetHundredsInactiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:InactiveColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:InactiveColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+                <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Thoudsands" Description="Text Node: can be used to display a text by using a selected font.">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatThousands" dyn:Text="%d" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetThousandsActiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:ActiveColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="SetThousandsInactiveColor" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:InactiveColor}" />
+                    <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:InactiveColor}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/UNIT_XLarge" Text="TextId:UNIT_HOUR_MINUTE" Name="Unit">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;18;0;0}" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:ActionsOnDurationFormatBehavior" Name="Actions On Duration Format" dyn:BindableProperty="DurationFormat@/ProgramManager/ProgramSettings/DurationPicker/Format" dyn:DurationFormat="HM">
+                    <dyn:HmActions>
+                      <Ref-Array>
+                        <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:SetHm</Ref>
+                      </Ref-Array>
+                    </dyn:HmActions>
+                    <dyn:MsActions>
+                      <Ref-Array>
+                        <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/TextNode2D:Unit/BehaviorCollection:Behaviors/Behavior:SetMs</Ref>
+                      </Ref-Array>
+                    </dyn:MsActions>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:TextBehavior" Name="Provide Text" />
+                  <Behavior TemplateName="/#Config/Behavior:TextActionBehavior" Name="SetHm" dyn:Text="TextId:UNIT_HOUR_MINUTE" />
+                  <Behavior TemplateName="/#Config/Behavior:TextActionBehavior" Name="SetMs" dyn:Text="TextId:UNIT_MINUTE_SECOND" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Units" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Units/BehaviorCollection:Behaviors/Behavior:FormatUnits</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Operand>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>10</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Operand>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:EnsureNumericBehavior" Name="Ensure Numeric" dyn:OutputType="Int32Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:Units</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:SetUnitsColor</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:EliminateUnits</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:Digits To Time</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="EliminateUnits" dyn:Operation="Division" dyn:OutputType="Int32Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:Tens</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:SetTensColor</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:EliminateTens</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Operand>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>10</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Operand>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Tens" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Tens/BehaviorCollection:Behaviors/Behavior:FormatTens</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Operand>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>10</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Operand>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="EliminateTens" dyn:Operation="Division" dyn:OutputType="Int32Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:Hundreds</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:SetHundredsColor</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:EliminateHundreds</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Operand>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>10</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Operand>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Hundreds" dyn:Operation="Modulo" dyn:OutputType="Int32Value">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Hundreds/BehaviorCollection:Behaviors/Behavior:FormatHundreds</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Operand>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>10</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Operand>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SetUnitsColor" dyn:Condition="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:IsMoreThan0}">
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Units/BehaviorCollection:Behaviors/Behavior:SetUnitsActiveColor</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Units/BehaviorCollection:Behaviors/Behavior:SetUnitsInactiveColor</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsMoreThan0">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>0</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SetTensColor" dyn:Condition="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:IsMoreThan0}">
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Tens/BehaviorCollection:Behaviors/Behavior:SetTensActiveColor</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Tens/BehaviorCollection:Behaviors/Behavior:SetTensInactiveColor</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="ActiveColor" dyn:Color="{Color White}" />
+                <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="InactiveColor" dyn:Color="{Color GreyLight}" />
+                <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SetHundredsColor" dyn:Condition="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:IsMoreThan0}">
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Hundreds/BehaviorCollection:Behaviors/Behavior:SetHundredsActiveColor</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Hundreds/BehaviorCollection:Behaviors/Behavior:SetHundredsInactiveColor</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="CheckValid" dyn:Condition="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:IsInPickerRange}">
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:EnableOkButton</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:DisableOkButton</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="IsInPickerRange">
+                  <dyn:Conditions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:IsGreaterOrEqualMin</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:IsLowerOrEqualMax</Ref>
+                    </Ref-Array>
+                  </dyn:Conditions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsGreaterOrEqualMin" dyn:OperationMode="CompareProcessedValueWithExternalValue" dyn:ConditionOperator="GreaterOrEqual" dyn:ValueBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:PickerMin}" />
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="PickerMin" dyn:BindableProperty="Variant@/ProgramManager/ProgramSettings/DurationPicker/Picker/MinimumValue" dyn:AcceptValueEvent="{Boolean False}">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MinLayouter/Group2D:Min/BehaviorCollection:Behaviors/Behavior:Min</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>0</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsLowerOrEqualMax" dyn:OperationMode="CompareProcessedValueWithExternalValue" dyn:ConditionOperator="LowerOrEqual" dyn:ValueBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:PickerMax}">
+                  <dyn:ConditionValue>
+                    <Variant TypeName="UInt32">
+                      <Variant.Value>
+                        <UInt32>0</UInt32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:ConditionValue>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="PickerMax" dyn:BindableProperty="Variant@/ProgramManager/ProgramSettings/DurationPicker/Picker/MaximumValue" dyn:AcceptValueEvent="{Boolean False}">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/BehaviorCollection:Behaviors/Behavior:Max</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>0</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="EnableOkButton" dyn:TargetNode="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:OkButton}" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" />
+                <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="DisableOkButton" dyn:TargetNode="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:OkButton}" dyn:State="Enabled" />
+                <Behavior TemplateName="/#Config/Behavior:DigitsToTimeBehavior" Name="Digits To Time" dyn:Format="HM" dyn:BindableProperty="Format@/ProgramManager/ProgramSettings/DurationPicker/Format">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:CheckValid</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="EliminateHundreds" dyn:Operation="Division" dyn:OutputType="Int32Value">
+                  <dyn:Operand>
+                    <Variant TypeName="Int32">
+                      <Variant.Value>
+                        <Int32>10</Int32>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Operand>
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:Thousands</Ref>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:SetThousandsColor</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="SetThousandsColor" dyn:Condition="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:IsMoreThan0}">
+                  <dyn:TrueActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Thoudsands/BehaviorCollection:Behaviors/Behavior:SetThousandsActiveColor</Ref>
+                    </Ref-Array>
+                  </dyn:TrueActions>
+                  <dyn:FalseActions>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Thoudsands/BehaviorCollection:Behaviors/Behavior:SetThousandsInactiveColor</Ref>
+                    </Ref-Array>
+                  </dyn:FalseActions>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Thousands">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/TextNode2D:Thoudsands/BehaviorCollection:Behaviors/Behavior:FormatThousands</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                </Behavior>
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D Name="Range">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D Name="MinLayouter">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 150;-1}" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="Min">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Horizontal" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Hours">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatHours" dyn:Text="%d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Minutes">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMinutes" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Seconds">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatSeconds" dyn:Text=":%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Min" dyn:HoursProcessValueBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" dyn:MinutesProcessValueBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:SecondsProcessValueBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" dyn:TimeZoneCorrection="{Boolean False}" dyn:IsDuration="{Boolean True}" dyn:BindableProperty="DurationFormat@/ProgramManager/ProgramSettings/DurationPicker/Format" dyn:HoursNode="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Hours}" dyn:SecondsNode="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MinLayouter/Group2D:Min/TextNode2D:Seconds}" dyn:DurationFormat="HM" />
+                  </Group2D.Behaviors>
+                </Group2D>
+              </Group2D>
+              <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Text="-" Name="-">
+                <TextNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </TextNode2D.LayoutProperties>
+                <TextNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </TextNode2D.Effects>
+                <TextNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                </TextNode2D.Behaviors>
+              </TextNode2D>
+              <Group2D Name="MaxLayouter">
+                <Group2D.Layout>
+                  <OverlayLayout Name="Overlay" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 150;-1}" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="Max">
+                  <Group2D.Layout>
+                    <StackLayout Arrangement="Horizontal" Name="Stack" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+                  </Group2D.LayoutProperties>
+                  <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Hours">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatHours" dyn:Text="%d:" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Minutes">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatMinutes" dyn:Text="%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <TextNode2D Style="/Resources/Fonts/NUMBER_Medium" Name="Seconds">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/BehaviorCollection:Behaviors/Behavior:RangeColor}" />
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="FormatSeconds" dyn:Text=":%02d" dyn:Style="{Ref /Resources/Fonts/NUMBER_Medium}" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                  <Group2D.Behaviors>
+                    <Behavior TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" Name="Max" dyn:SecondsProcessValueBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:FormatSeconds}" dyn:MinutesProcessValueBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:FormatMinutes}" dyn:HoursProcessValueBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Hours/BehaviorCollection:Behaviors/Behavior:FormatHours}" dyn:IsDuration="{Boolean True}" dyn:BindableProperty="DurationFormat@/ProgramManager/ProgramSettings/DurationPicker/Format" dyn:SecondsNode="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Seconds}" dyn:HoursNode="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Range/Group2D:MaxLayouter/Group2D:Max/TextNode2D:Hours}" dyn:DurationFormat="HM" />
+                  </Group2D.Behaviors>
+                </Group2D>
+              </Group2D>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="RangeColor" dyn:Color="{Color GreyLight}" />
+              </Group2D.Behaviors>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnFocused" dyn:Condition="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:CheckIfFocused}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Keyboard Action</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="CheckIfFocused" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="Keyboard Action" dyn:Action="Open" dyn:KeyboardNode="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:OverlayLayout/CompositeNode2D:NumericKeyboard}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:EditTextBehavior" Name="Edit Text" dyn:TextNode="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:AlignmentHack/TextNode2D:TextNode}" dyn:SetValueOnEnter="{Boolean True}" dyn:SetValueOnEachChange="{Boolean True}" dyn:MaxTextLength="{UInt16 4}" dyn:JustDigits="{Boolean True}" dyn:AllowLeadingZeros="{Boolean False}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Ensure Numeric</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:OnChangeReceivers>
+                  <Ref-Array>
+                    <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/BehaviorCollection:Behaviors/Behavior:Ensure Numeric</Ref>
+                  </Ref-Array>
+                </dyn:OnChangeReceivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:EnsureNumericBehavior" Name="Ensure Numeric">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Digits To Time</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/ProgramManager/ProgramSettings/DurationPicker/Picker/Value">
+                <dyn:Variant>
+                  <Variant TypeName="UInt32">
+                    <Variant.Value>
+                      <UInt32>0</UInt32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:DigitsToTimeBehavior" Name="Digits To Time" dyn:Format="HM" dyn:BindableProperty="Format@/ProgramManager/ProgramSettings/DurationPicker/Format">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Value</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 350;-1}" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Keyboard/NumericKeyboard" Name="NumericKeyboard">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+        </Group2D>
+        <CompositeNode2D CompositeName="/Controls/NavigationButton" Name="OkButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color Green}" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:ButtonName="TextId:BUTTON_OK" dyn:Enabled="{Boolean False}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;35;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:ConfirmInputValue</Ref>
+                  <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:Pop Up Request</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:PopUpRequestActionBehavior" Name="Pop Up Request" dyn:PopUpId="DurationSelection" dyn:Action="Dismiss" />
+            <Behavior TemplateName="/#Config/Behavior:KeyEventActionBehavior" Name="ConfirmInputValue" dyn:TargetBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Edit Text}" dyn:KeyCode="Key_Enter" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior" Name="Actions On Transition">
+      <dyn:OnActivateActions>
+        <Ref-Array>
+          <Ref>./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+          <Ref>./SetDuration/BehaviorCollection:Behaviors/Behavior:ResetInput</Ref>
+        </Ref-Array>
+      </dyn:OnActivateActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ResetInput" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetDuration/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Edit Text}">
+      <dyn:Value>
+        <Variant TypeName="String" />
+      </dyn:Value>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

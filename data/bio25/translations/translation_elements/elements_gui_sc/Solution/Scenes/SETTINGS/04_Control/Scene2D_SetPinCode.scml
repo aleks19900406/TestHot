@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="SetPinCode">
+  <Camera2D RenderTargetName="../../03.Layer3" Viewport="210;0;1070;-1" IsColorClearEnabled="False" SequenceNumber="10108" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D IsRenderingEnabled="True" Name="ProgramSettingsFrame" CompositeName="/Controls/PopUps/ProgramSettingsFrame">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Text="" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Children">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D RenderOrderRank="127" Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1040;370}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Position="57;247" Name="CancelButton" CompositeName="/Controls/NavigationButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color Red}" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:ButtonName="TextId:BUTTON_CANCEL" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:Margin="{MarginI 35;0;1104;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Pop Up Request</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Pop Up Request" dyn:PopUpId="UnlockPinSelection" dyn:Action="Dismiss" TemplateName="/#Config/Behavior:PopUpRequestActionBehavior" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+        <Group2D Name="Content">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Horizontal" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </Group2D.LayoutProperties>
+          <Group2D IsRenderingEnabled="True" Name="ValueDisplay">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Vertical" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 350;-1}" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Icon">
+              <Group2D.Layout>
+                <OverlayLayout Name="Overlay" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 29;20;0;20}" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Name="Locked">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/OTHER/Icon_Lock_ClosedBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                </RenderNode2D.Effects>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D Name="Value">
+              <Group2D.Layout>
+                <StackLayout Arrangement="Horizontal" Name="Stack" />
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+              </Group2D.LayoutProperties>
+              <Group2D IsRenderingEnabled="False" Name="Text">
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 30;-1}" dyn:Collapsible="{Boolean True}" />
+                </Group2D.LayoutProperties>
+                <TextNode2D Style="//ConstructionKit/ConstructionKit/Resources/TextStyles/Vera25" Text="" Renderer="Glyph" IsTextLayoutingEnabled="False" IsRenderingEnabled="False" Name="TextNode">
+                  <TextNode2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+                  </TextNode2D.LayoutProperties>
+                  <TextNode2D.Effects>
+                    <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color 0;0;0;1}" />
+                  </TextNode2D.Effects>
+                  <TextNode2D.Behaviors>
+                    <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TextBehavior" Name="Provide Text" dyn:Text="" dyn:Alignment="Auto" dyn:Multiline="{Boolean False}" dyn:WordWrap="{Boolean True}" />
+                  </TextNode2D.Behaviors>
+                </TextNode2D>
+              </Group2D>
+              <Group2D Name="StackLayout">
+                <Group2D.Layout>
+                  <StackLayout Arrangement="Horizontal" Name="Stack" />
+                </Group2D.Layout>
+                <Group2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </Group2D.LayoutProperties>
+                <Group2D Name="Char1">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Name="Locked">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char1" dyn:Text="%s" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+                <Group2D Name="Char2">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Name="Locked">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char2" dyn:Text="%s" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+                <Group2D Name="Char3">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Name="Locked">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char3" dyn:Text="%s" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+                <Group2D Name="Char4">
+                  <Group2D.Layout>
+                    <OverlayLayout Name="Overlay" />
+                  </Group2D.Layout>
+                  <Group2D.LayoutProperties>
+                    <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 5;0;5;0}" />
+                  </Group2D.LayoutProperties>
+                  <RenderNode2D Name="Locked">
+                    <RenderNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" />
+                    </RenderNode2D.LayoutProperties>
+                    <RenderNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:MVGEllipseBrush" Name="MVGEllipseBrush" dyn:LineWidth="{Float 3.00}" dyn:StrokeColor="{Color Amber}" dyn:Size="{Vector2 75;75}" dyn:FillColor="{Color WhiteA10}" />
+                    </RenderNode2D.Effects>
+                  </RenderNode2D>
+                  <TextNode2D Style="/Resources/Fonts/LABEL_XXXLarge" Name="Value" Description="Text Node: can be used to display a text by using a selected font.">
+                    <TextNode2D.LayoutProperties>
+                      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;-10;0;0}" />
+                    </TextNode2D.LayoutProperties>
+                    <TextNode2D.Effects>
+                      <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+                    </TextNode2D.Effects>
+                    <TextNode2D.Behaviors>
+                      <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Char4" dyn:Text="%s" />
+                    </TextNode2D.Behaviors>
+                  </TextNode2D>
+                </Group2D>
+              </Group2D>
+            </Group2D>
+            <TextNode2D Style="/Resources/Fonts/INFO_Medium" Name="Pin" Text="">
+              <TextNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;33;0;0}" />
+              </TextNode2D.LayoutProperties>
+              <TextNode2D.Effects>
+                <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+              </TextNode2D.Effects>
+              <TextNode2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/Status/DeveloperView" />
+                <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="PinValue" dyn:BindableProperty="Variant@/Settings/Control/Lock/Pin/Value" dyn:AcceptValueEvent="{Boolean False}">
+                  <dyn:Receivers>
+                    <Ref-Array>
+                      <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/TextNode2D:Pin/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+                    </Ref-Array>
+                  </dyn:Receivers>
+                  <dyn:Variant>
+                    <Variant TypeName="String" />
+                  </dyn:Variant>
+                </Behavior>
+                <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="TextId:SETTINGS_CONTROL_PIN_CURRENT-PIN" />
+              </TextNode2D.Behaviors>
+            </TextNode2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnFocused" dyn:Condition="{Ref ./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:CheckIfFocused}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:ActivateKeyboard</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="CheckIfFocused" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:KeyboardActionBehavior" Name="ActivateKeyboard" dyn:Action="Open" dyn:KeyboardNode="{Ref ./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:OverlayLayout/CompositeNode2D:NumericKeyboard}" dyn:Layout="" dyn:AutoHideKeyboard="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:EditTextBehavior" Name="Edit Text" dyn:InputText="" dyn:TextNode="{Ref ./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:Text/TextNode2D:TextNode}" dyn:SetValueOnEnter="{Boolean True}" dyn:SetValueOnEachChange="{Boolean True}" dyn:MaxTextLength="{UInt16 4}" dyn:JustDigits="{Boolean True}" dyn:AllowLeadingZeros="{Boolean True}">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/TextNode2D:Pin/BehaviorCollection:Behaviors/Behavior:PinValue</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:OnChangeReceivers>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Dispatch String Characters</Ref>
+                  </Ref-Array>
+                </dyn:OnChangeReceivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:DispatchStringCharactersBehavior" Name="Dispatch String Characters">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char1</Ref>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char2</Ref>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char3</Ref>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Char4</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char4">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char4/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char4</Ref>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:OnChar4Change</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="String" />
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnChar4Change" dyn:Condition="{Ref ./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:IsEmpty}">
+                <dyn:TrueActions>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:DisableOkButton</Ref>
+                  </Ref-Array>
+                </dyn:TrueActions>
+                <dyn:FalseActions>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:EnableOkButton</Ref>
+                  </Ref-Array>
+                </dyn:FalseActions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsEmpty" dyn:ConditionOperator="Equal">
+                <dyn:ConditionValue>
+                  <Variant TypeName="String" />
+                </dyn:ConditionValue>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="DisableOkButton" dyn:TargetNode="{Ref ./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:OkButton}" dyn:State="Enabled" />
+              <Behavior TemplateName="/#Config/Behavior:SetControlStateActionBehavior" Name="EnableOkButton" dyn:TargetNode="{Ref ./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:OkButton}" dyn:State="Enabled" dyn:ChangeTo="{Boolean True}" />
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char1">
+                <dyn:Variant>
+                  <Variant TypeName="String" />
+                </dyn:Variant>
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char1/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char1</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char2">
+                <dyn:Variant>
+                  <Variant TypeName="String" />
+                </dyn:Variant>
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char2/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char2</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Char3">
+                <dyn:Variant>
+                  <Variant TypeName="String" />
+                </dyn:Variant>
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/Group2D:Value/Group2D:StackLayout/Group2D:Char3/TextNode2D:Value/BehaviorCollection:Behaviors/Behavior:Char3</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+              </Behavior>
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D Name="OverlayLayout">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 350;-1}" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Keyboard/NumericKeyboard" Name="NumericKeyboard">
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+        </Group2D>
+        <CompositeNode2D Name="OkButton" CompositeName="/Controls/NavigationButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:NormalColor="{Color Green}" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OKBmp}" dyn:ButtonName="TextId:BUTTON_OK" dyn:Enabled="{Boolean False}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;35;0}" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <BehaviorBlock Name="OnClick" TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:ConfirmInputValue</Ref>
+                  <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:OkButton/BehaviorCollection:Behaviors/Behavior:Pop Up Request</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior Name="Pop Up Request" dyn:PopUpId="UnlockPinSelection" dyn:Action="Dismiss" TemplateName="/#Config/Behavior:PopUpRequestActionBehavior" />
+            <Behavior Name="ConfirmInputValue" dyn:TargetBehavior="{Ref ./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Edit Text}" dyn:KeyCode="Key_Enter" TemplateName="/#Config/Behavior:KeyEventActionBehavior" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+      <Group2D Name="Title">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Horizontal" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text="TextId:SETTINGS_CONTROL_LOCK_TITLE" Position="230;29" Scale="1;1" Name="Title" Description="Text Node: can be used to display a text by using a selected font.">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 20;10;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text="|" Name="Splitter">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 8;10;8;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+        <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text="TextId:SETTINGS_CONTROL_PIN_ENTER-PIN" Name="SubTitle">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;10;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Scene2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ActionsOnTransitionBehavior" Name="Actions On Transition">
+      <dyn:OnActivateActions>
+        <Ref-Array>
+          <Ref>./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+        </Ref-Array>
+      </dyn:OnActivateActions>
+      <dyn:OnDeactivateActions>
+        <Ref-Array>
+          <Ref>./SetPinCode/BehaviorCollection:Behaviors/Behavior:SetEmptyPin</Ref>
+        </Ref-Array>
+      </dyn:OnDeactivateActions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetEmptyPin" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./SetPinCode/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/Group2D:Content/Group2D:ValueDisplay/BehaviorCollection:Behaviors/Behavior:Edit Text}">
+      <dyn:Value>
+        <Variant TypeName="String" />
+      </dyn:Value>
+    </Behavior>
+  </Scene2D.Behaviors>
+</Scene2D>

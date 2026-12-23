@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="IconMultiColor" CreateDefaultEventHandler="False">
+  <Group2D Name="Front">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="FrontIcon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="FrontIcon" dyn:Image="{Ref /Resources/Bitmaps/ICONS/SMALL/Icon_STATUS_endat_squareBmp}" />
+        <Behavior TemplateName="/#Config/Behavior:ColorActionBehavior" Name="Set Color" dyn:Color="{Color Accent_Ambar}" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+  </Group2D>
+  <Group2D Name="Back">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="BackIcon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color D9D9D9}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="BackIcon" dyn:Image="{Ref /Resources/Bitmaps/ICONS/SMALL/Icon_STATUS_endatBmp}" />
+        <Behavior TemplateName="/#Config/Behavior:EffectColorBehavior" Name="Provide Color" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./IconMultiColor/Group2D:Front/RenderNode2D:FrontIcon/BehaviorCollection:Behaviors/Behavior:FrontIcon" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./IconMultiColor/Group2D:Back/RenderNode2D:BackIcon/BehaviorCollection:Behaviors/Behavior:BackIcon" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./IconMultiColor/Group2D:Front/RenderNode2D:FrontIcon/BehaviorCollection:Behaviors/Behavior:Set Color" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./IconMultiColor/Group2D:Back/RenderNode2D:BackIcon/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./IconMultiColor/Group2D:Front/RenderNode2D:FrontIcon/BehaviorCollection:Behaviors/Behavior:FrontIcon" SourceProperty="Image" Name="FrontImage" Description="FrontImage" />
+    <CompositePropertyDefinition SourceItem="./IconMultiColor/Group2D:Front/RenderNode2D:FrontIcon/BehaviorCollection:Behaviors/Behavior:Set Color" SourceProperty="Color" Name="FrontIconColor" Description="The color to set." />
+    <CompositePropertyDefinition SourceItem="./IconMultiColor/Group2D:Back/RenderNode2D:BackIcon/BehaviorCollection:Behaviors/Behavior:BackIcon" SourceProperty="Image" Name="BackImage" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./IconMultiColor/Group2D:Back/RenderNode2D:BackIcon/BehaviorCollection:Behaviors/Behavior:Provide Color" SourceProperty="Color" Name="BackIconColor" Description="The color to set." />
+  </Composite2D.CompositeProperties>
+</Composite2D>

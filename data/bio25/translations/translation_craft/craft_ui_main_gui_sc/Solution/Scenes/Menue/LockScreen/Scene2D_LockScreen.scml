@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="LockScreen">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" Name="Camera" ClearColor="Black">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="LockScreenLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Lock-backgroundBmp">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/LOCK SCREEN/Lock-backgroundBmp}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Name="LockSlider">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Position="18;3" Name="ControlBoundary">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Target">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;-29;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Image="{Ref /Resources/Bitmaps/LOCK SCREEN/Lock-openBmp}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideTarget" />
+            <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowTarget" dyn:Visible="{Boolean True}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D Position="18;3" Name="SliderElements">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+          </Group2D.LayoutProperties>
+          <RenderNode2D Name="Background">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 600;10}" dyn:FillColor="{Color Transparent}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+          </RenderNode2D>
+          <Group2D Name="ValueBar">
+            <Group2D.Layout>
+              <OverlayLayout Name="Overlay" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Group2D.LayoutProperties>
+            <Group2D.Behaviors>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnReleased">
+                <dyn:Type>
+                  <Optional IsSet="True">
+                    <Optional.Value>
+                      <String>Released</String>
+                    </Optional.Value>
+                  </Optional>
+                </dyn:Type>
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/RenderNode2D:Target/BehaviorCollection:Behaviors/Behavior:ShowTarget</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+                <dyn:Type>
+                  <Optional IsSet="True" />
+                </dyn:Type>
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/RenderNode2D:Target/BehaviorCollection:Behaviors/Behavior:HideTarget</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+            </Group2D.Behaviors>
+          </Group2D>
+          <RenderNode2D Name="Knob" IsSnapToDevicePixelEnabled="True">
+            <RenderNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </RenderNode2D.LayoutProperties>
+            <RenderNode2D.Effects>
+              <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+            </RenderNode2D.Effects>
+            <RenderNode2D.Behaviors>
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetNormalImage" dyn:PropertyReference="Self" dyn:Image="{Ref /Resources/Bitmaps/LOCK SCREEN/Lock_gripBmp}" dyn:UseAsDefault="{Boolean True}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ImageActionBehavior" Name="SetPressedImage" dyn:Image="{Ref /Resources/Bitmaps/LOCK SCREEN/Lock_grip_pressesBmp}" />
+              <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Knob State" dyn:Highlighted="{Boolean False}" dyn:Focusable="{Boolean False}" />
+              <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI -29;0;-29;0}" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnPress" dyn:Condition="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:IsPressed}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:SetPressedImage</Ref>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/RenderNode2D:Target/BehaviorCollection:Behaviors/Behavior:HideTarget</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsPressed" dyn:State="Pressed" />
+              <Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="OnRelease" dyn:Condition="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:IsReleased}">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:SetNormalImage</Ref>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/RenderNode2D:Target/BehaviorCollection:Behaviors/Behavior:ShowTarget</Ref>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:Start Timer</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:StateConditionBehavior" Name="IsReleased" dyn:State="Pressed" dyn:StateCondition="ChangedToFalse" />
+              <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ResetSlider" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/BehaviorCollection:Behaviors/Behavior:SliderValue}">
+                <dyn:Value>
+                  <Variant TypeName="Int32">
+                    <Variant.Value>
+                      <Int32>0</Int32>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Value>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="Start Timer" dyn:Delay="{UInt32 10}" />
+              <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+                <dyn:Actions>
+                  <Ref-Array>
+                    <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob/BehaviorCollection:Behaviors/Behavior:ResetSlider</Ref>
+                  </Ref-Array>
+                </dyn:Actions>
+              </BehaviorBlock>
+            </RenderNode2D.Behaviors>
+          </RenderNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NormalizedMapProcessValueBehavior" Name="Value Output Map" dyn:Reverse="{Boolean True}" dyn:ValueForRange="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/BehaviorCollection:Behaviors/Behavior:SliderValue}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/BehaviorCollection:Behaviors/Behavior:SliderValue</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Focusable="{Boolean True}" />
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:TrackPositionProcessValueBehavior" Name="Track Position" dyn:TargetNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Background}" dyn:UseExclusiveMode="{Boolean True}" dyn:DraggedNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob}" dyn:OnKnobDragOnly="{Boolean True}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:Value Output Map</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="//ConstructionKit/#Config/Behavior:NormalizedMapProcessValueBehavior" Name="Value Input Map">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:Linear Slider</Ref>
+                  <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:TextSlider/BehaviorCollection:Behaviors/Behavior:TextSlider</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:SliderBehavior" Name="Linear Slider" dyn:KnobNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Knob}" dyn:SliderBarNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/Group2D:ValueBar}" dyn:BackgroundNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/RenderNode2D:Background}" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:MarginBehavior" Name="Provide Margin" dyn:Margin="{MarginI 29;0;29;0}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideLockSlider" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowLockSlider" dyn:Visible="{Boolean True}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <RenderNode2D Name="TargetAchieved">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="//ConstructionKit/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/LOCK SCREEN/Lock-openedBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowTargetAchieved" dyn:Visible="{Boolean True}" />
+          <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideTargetAchieved" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Unlocked" dyn:BindableProperty="Variant@/LockBindingSource/SliderUnlocked">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/RenderNode2D:TargetAchieved/BehaviorCollection:Behaviors/Behavior:OnUnlock</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>False</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ActionsOnValueEventBehavior" Name="OnUnlock" dyn:Condition="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/RenderNode2D:TargetAchieved/BehaviorCollection:Behaviors/Behavior:IsFinished}">
+            <dyn:TrueActions>
+              <Ref-Array>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/RenderNode2D:TargetAchieved/BehaviorCollection:Behaviors/Behavior:ShowTargetAchieved</Ref>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/BehaviorCollection:Behaviors/Behavior:HideLockSlider</Ref>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:TextSlider/BehaviorCollection:Behaviors/Behavior:HideTextSlider</Ref>
+              </Ref-Array>
+            </dyn:TrueActions>
+            <dyn:FalseActions>
+              <Ref-Array>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/RenderNode2D:TargetAchieved/BehaviorCollection:Behaviors/Behavior:HideTargetAchieved</Ref>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/BehaviorCollection:Behaviors/Behavior:ShowLockSlider</Ref>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:TextSlider/BehaviorCollection:Behaviors/Behavior:ShowTextSlider</Ref>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/RenderNode2D:Target/BehaviorCollection:Behaviors/Behavior:ShowTarget</Ref>
+                <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/RenderNode2D:TargetAchieved/BehaviorCollection:Behaviors/Behavior:ResetValue</Ref>
+              </Ref-Array>
+            </dyn:FalseActions>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsFinished" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Bool">
+                <Variant.Value>
+                  <Boolean>True</Boolean>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+          <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ResetValue" dyn:EventDispatchStrategy="Direct" dyn:TargetNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider}">
+            <dyn:Value>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>0</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Value>
+          </Behavior>
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="//ConstructionKit/#Config/Behavior:ValueBehavior" Name="SliderValue" dyn:AcceptValueEvent="{Boolean True}">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/Group2D:ControlBoundary/Group2D:SliderElements/BehaviorCollection:Behaviors/Behavior:Value Input Map</Ref>
+              <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/BehaviorCollection:Behaviors/Behavior:MarkUnlockedWhenOnEnd</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Minimum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>0</Int32>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Minimum>
+          <dyn:Maximum>
+            <Optional IsSet="True">
+              <Optional.Value>
+                <Variant TypeName="Int32">
+                  <Variant.Value>
+                    <Int32>600</Int32>
+                  </Variant.Value>
+                </Variant>
+              </Optional.Value>
+            </Optional>
+          </dyn:Maximum>
+          <dyn:Variant>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>0</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:TriggerProcessValueBehavior" Name="MarkUnlockedWhenOnEnd" dyn:Condition="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/BehaviorCollection:Behaviors/Behavior:IsOnEnd}">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/BehaviorCollection:Behaviors/Behavior:MarkUnlocked</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsOnEnd" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int32">
+              <Variant.Value>
+                <Int32>600</Int32>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="MarkUnlocked" dyn:TargetNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:LockSlider/RenderNode2D:TargetAchieved}" dyn:EventDispatchStrategy="Direct">
+          <dyn:Value>
+            <Variant TypeName="Bool">
+              <Variant.Value>
+                <Boolean>True</Boolean>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </Group2D.Behaviors>
+      <Group2D.EditorLayouts>
+        <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/Menue/LockScreen/LockScreen_1/Group2D:LockScreenLayout/Group2D:Slider" Position="0;0" Name="SliderLayout" dyn:TopSCObjectProp="{Ref /Scenes/Menue/LockScreen/LockScreen_1/Group2D:LockScreenLayout/Group2D:Slider}" />
+      </Group2D.EditorLayouts>
+    </Group2D>
+    <Group2D Name="TextSlider">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VBottom" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Track">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 600;-1}" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <Group2D Name="ValueBar">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+      </Group2D>
+      <TextNode2D Style="/TextStyles/Base-regular" Name="Text" IsTextLayoutingEnabled="True" TextAlignment="Left" Text="TextId:DAM_UNLOCK_HINT" Position="-82;0">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 232;-1}" dyn:Margin="{MarginI -82;0;-150;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Accent_Ambar}" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SliderBehavior" Name="TextSlider" dyn:KnobNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:TextSlider/TextNode2D:Text}" dyn:SliderBarNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:TextSlider/Group2D:ValueBar}" dyn:BackgroundNode="{Ref ./LockScreen/Group2D:LockScreenLayout/Group2D:TextSlider/Group2D:Track}" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="HideTextSlider" />
+        <Behavior TemplateName="/#Config/Behavior:ToggleActionBehavior" Name="ShowTextSlider" dyn:Visible="{Boolean True}" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+</Scene2D>

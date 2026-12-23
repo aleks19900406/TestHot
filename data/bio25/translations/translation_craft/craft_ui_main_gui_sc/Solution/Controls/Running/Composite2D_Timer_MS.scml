@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" IsTemplate="True" Name="Timer_MS">
+  <Group2D Name="TimerContainer">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:StretchBehavior="None" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="TimerStack">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Icon_Running_TimerBmp">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 4;0;12;0}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/RUNNING/Icon_Running_TimerBmp}" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushBlend" />
+        </RenderNode2D.Effects>
+      </RenderNode2D>
+      <Group2D Name="RenderTimer">
+        <Group2D.Layout>
+          <BaseLineLayout Name="BaseLine" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <TextNode2D Renderer="Bitmap" Position="68;0" Name="Minutes" Style="/TextStyles/Numbers_Medium">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Minutes" dyn:Text="%02d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D Text="Text" Renderer="Bitmap" IsRenderingEnabled="True" Name="Seconds" Style="/TextStyles/Numbers_Medium">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior Name="Seconds" dyn:Text=":%02d" TemplateName="/#Config/Behavior:TextProcessValueBehavior" />
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+      </Group2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Timer_MS/BehaviorCollection:Behaviors/Behavior:Timer" />
+    <CompositePropertyDefinition SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" SourceItem="./Timer_MS/BehaviorCollection:Behaviors/Behavior:Date Time" />
+    <CompositePropertyDefinition SourceProperty="Variant" Name="Time" Description="Specifies the type and the value to pass onto Process Value Behavior." SourceItem="./Timer_MS/BehaviorCollection:Behaviors/Behavior:Timer" />
+    <CompositePropertyDefinition SourceProperty="ShowSeconds" Name="ShowSeconds" Description="If true, seconds will be shown." SourceItem="./Timer_MS/BehaviorCollection:Behaviors/Behavior:Date Time" />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior Name="Timer" TemplateName="/#Config/Behavior:ValueBehavior">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./Timer_MS/BehaviorCollection:Behaviors/Behavior:Date Time</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Int32">
+          <Variant.Value>
+            <Int32>0</Int32>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior Name="Date Time" dyn:SecondsProcessValueBehavior="{Ref ./Timer_MS/Group2D:TimerContainer/Group2D:TimerStack/Group2D:RenderTimer/TextNode2D:Seconds/BehaviorCollection:Behaviors/Behavior:Seconds}" dyn:MinutesProcessValueBehavior="{Ref ./Timer_MS/Group2D:TimerContainer/Group2D:TimerStack/Group2D:RenderTimer/TextNode2D:Minutes/BehaviorCollection:Behaviors/Behavior:Minutes}" dyn:TimeZoneCorrection="{Boolean False}" dyn:ShowSeconds="{Boolean True}" dyn:SecondsNode="{Ref ./Timer_MS/Group2D:TimerContainer/Group2D:TimerStack/Group2D:RenderTimer/TextNode2D:Seconds}" TemplateName="/#Config/Behavior:DateTimeProcessValueBehavior" />
+  </Composite2D.Behaviors>
+</Composite2D>

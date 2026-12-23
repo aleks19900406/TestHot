@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" IsTemplate="False" Name="X">
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" ClearColor="0.1411765;0.1411765;0.1411765;0.5" SequenceNumber="3105" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="SceneLayouter">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 768;128}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Scale="15.36;2.56" IsRenderingEnabled="False" Name="TransperentBackground">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="SolidColorBrushBlend" dyn:FillColor="{Color 0.1;0.1;0.1;0.5}" dyn:Size="{Vector2 50;50}" TemplateName="/#Config/Effect:SolidColorBrushBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D Position="4;4" Name="ContentOverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 750;112}" />
+      </Group2D.LayoutProperties>
+      <Group2D IsRenderingEnabled="True" Name="background">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D IsRenderingEnabled="True" Name="background">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:StretchBehavior="Fill" dyn:Size="{Vector2 750;112}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/WIZARD/popup/Wizard_popup_box_9Bmp}" dyn:Color="{Color 0;0;0;1}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </RenderNode2D.Effects>
+        </RenderNode2D>
+      </Group2D>
+      <CompositeNode2D Position="48;44" Name="button_cancle" CompositeName="/Controls/ButtonControls/Button_margin_IconText">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 10;10;10;10}" dyn:Icon="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_CROSSBmp}" dyn:BackgroundColorEnabled="{Color 0;0;0;1}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}">
+            <dyn:TransactionIdOnKeyEnter>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5016</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKeyEnter>
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5016</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 5;0;0;0}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+      <Group2D IsRenderingEnabled="True" Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="StackLayout">
+          <Group2D.Layout>
+            <DockPanelLayout Name="DockPanel" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 450;-1}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D IsRenderingEnabled="True" Name="PickerStartTime" CompositeName="/Controls/PlusMenueControls/TimeValuePickerSingle">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="CurrentValue@/ProgramSelection/PlusMenuOptions/SartEnd/StartPicker/Value;Minimum@/ProgramSelection/PlusMenuOptions/SartEnd/StartPicker/Min;Maximum@/ProgramSelection/PlusMenuOptions/SartEnd/StartPicker/Max" dyn:Text="TextId:PLUSMENU_START-END_START-TIME" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/PLUS_SETTINGS_PROGRAM_SCREEN/Icon_plussetting_startatBmp}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 200;-1}" dyn:DockSide="DockLeft" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D IsRenderingEnabled="True" Name="PickerEndTime" CompositeName="/Controls/PlusMenueControls/TimeValuePickerSingle">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_2="CurrentValue@/ProgramSelection/PlusMenuOptions/SartEnd/EndPicker/Value;Minimum@/ProgramSelection/PlusMenuOptions/SartEnd/EndPicker/Min;Maximum@/ProgramSelection/PlusMenuOptions/SartEnd/EndPicker/Max" dyn:Text="TextId:PLUSMENU_START-END_END-TIME" dyn:Image="{Ref /Resources/Bitmaps/PLUSMENU/PLUS_SETTINGS_PROGRAM_SCREEN/Icon_plussetting_endatBmp}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HRight" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" dyn:DockSide="DockRight" />
+            </CompositeNode2D.LayoutProperties>
+            <CompositeNode2D.Behaviors>
+              <Behavior Name="Render Node" dyn:BindableProperty="EnableRendering@/ProgramSelection/PlusMenuOptions/SartEnd/EndPicker/Enabled" TemplateName="/#Config/Behavior:RenderNodeBehavior" />
+            </CompositeNode2D.Behaviors>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+      <CompositeNode2D Position="48;44" Name="button_confirm" CompositeName="/Controls/ButtonControls/Button_margin_IconText">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:IconMargin="{MarginI 10;10;10;10}" dyn:Icon="{Ref /Resources/Bitmaps/UI_COMPONENTS/Icon_ui_OKBmp}" dyn:BackgroundColorEnabled="{Color 0;0;0;1}" dyn:ButtonImage="{Ref /Resources/Bitmaps/Button/btn_r3Bmp}">
+            <dyn:TransactionIdOnKeyEnter>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5015</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnKeyEnter>
+            <dyn:TransactionIdOnClick>
+              <Variant TypeName="UInt32">
+                <Variant.Value>
+                  <UInt32>5015</UInt32>
+                </Variant.Value>
+              </Variant>
+            </dyn:TransactionIdOnClick>
+          </CompositeProperties>
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;5;0}" />
+        </CompositeNode2D.LayoutProperties>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior Name="Handle Control State" dyn:Focusable="{Boolean False}" TemplateName="/#Config/Behavior:ControlStateBehavior" />
+      <Behavior Name="Event Handler" dyn:Condition="{Ref ./X/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Logic Condition}" TemplateName="/#Config/Behavior:TriggerBehavior" />
+      <Behavior Name="Check Logic Condition" dyn:Operation="Or" TemplateName="/#Config/Behavior:LogicConditionBehavior">
+        <dyn:Conditions>
+          <Ref-Array>
+            <Ref>./X/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Click</Ref>
+            <Ref>./X/Group2D:SceneLayouter/BehaviorCollection:Behaviors/Behavior:Check Key Release Input</Ref>
+          </Ref-Array>
+        </dyn:Conditions>
+      </Behavior>
+      <Behavior Name="Check Click" TemplateName="/#Config/Behavior:ClickConditionBehavior" />
+      <Behavior Name="Check Key Release Input" dyn:KeyCode="Key_Enter" TemplateName="/#Config/Behavior:KeyReleaseConditionBehavior" />
+    </Group2D.Behaviors>
+  </Group2D>
+</Scene2D>

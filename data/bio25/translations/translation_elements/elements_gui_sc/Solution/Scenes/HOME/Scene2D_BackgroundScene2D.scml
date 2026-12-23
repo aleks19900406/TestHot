@@ -1,0 +1,801 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="BackgroundScene2D" VerticalGuidelines="1294;640;-170" HorizontalGuidelines="199;292">
+  <Camera2D RenderTargetName="../00.BackgroundRT" Name="Camera" IsRenderingInDisplayDesignEnabled="True" SequenceNumber="0" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="OverlayLayout" Position="0;-10">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Group" Position="24;0" IsRenderingEnabled="True">
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 1280;400}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="OverlaySteam" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VStretch" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="SteamPosition" IsRenderingEnabled="True">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 500;400}" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI -100;0;-100;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Position="-6;-55" PivotPoint="250;250" Name="SteamBackground">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+            </Group2D.LayoutProperties>
+            <Group2D PivotPoint="250;260" Name="Steam" Position="38;0">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D PivotPoint="238.5;149.5" TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam1" Name="Steam1" IsRenderingEnabled="True">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam1/LayoutProperties:LayoutProperties" Name="LayoutProperties" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam1/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color SteamBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlaySteam/Group2D:SteamPosition/Group2D:SteamBackground/Group2D:Steam/RenderNode2D:Steam1/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.90</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D PivotPoint="203;171" TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam2" Name="Steam2" Position="50;100" IsRenderingEnabled="True">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam2/LayoutProperties:LayoutProperties" Name="LayoutProperties" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam2/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color SteamBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlaySteam/Group2D:SteamPosition/Group2D:SteamBackground/Group2D:Steam/RenderNode2D:Steam2/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.80</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D PivotPoint="226;181" TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam3" Name="Steam3" IsRenderingEnabled="True">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam3/LayoutProperties:LayoutProperties" Name="LayoutProperties" dyn:StretchBehavior="None" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Steam/ImportedScenes/Steam/RenderNode2D:Steam3/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color SteamBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlaySteam/Group2D:SteamPosition/Group2D:SteamBackground/Group2D:Steam/RenderNode2D:Steam3/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.70</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlaySteam/Group2D:SteamPosition/Group2D:SteamBackground/BehaviorCollection:Behaviors/Behavior:Set Scale</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>0.70</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" Name="Set Scale" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 1;1}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="XPositionSteam">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlaySteam/Group2D:SteamPosition/BehaviorCollection:Behaviors/Behavior:Set Position</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PositionProcessValueBehavior" Name="Set Position" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/HomeScene/Items/SteamBg/Enabled" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="OverlayOven" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="OvenPosition">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 500;400}" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI -100;0;-100;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D Name="OvenBackground" Position="-185.28244;-4.749374" PivotPoint="435.7061;204.373489">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+            </Group2D.LayoutProperties>
+            <Group2D Name="Oven" Position="0;-236" PivotPoint="435;440">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 4" Name="Oven 4" PivotPoint="83.62549;87.03992">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 4/LayoutProperties:LayoutProperties" Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 4/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color OvenBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayOven/Group2D:OvenPosition/Group2D:OvenBackground/Group2D:Oven/RenderNode2D:Oven 4/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.12</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 3" Name="Oven 3" PivotPoint="245.264;223.520981" Position="191;216.999985">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 3/LayoutProperties:LayoutProperties" Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 3/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color OvenBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayOven/Group2D:OvenPosition/Group2D:OvenBackground/Group2D:Oven/RenderNode2D:Oven 3/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.55</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 1" Name="Oven 1" PivotPoint="411.08847;417.08252">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 1/LayoutProperties:LayoutProperties" Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Oven/ImportedScenes/Oven 2/RenderNode2D:Oven 1/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color OvenBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayOven/Group2D:OvenPosition/Group2D:OvenBackground/Group2D:Oven/RenderNode2D:Oven 1/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.40</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D PivotPoint="289;256.942932" Name="Oven 5" Position="146;184">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/ImagesAnimatedBackgrounds/Oven/Oven 5}" dyn:Color="{Color OvenBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayOven/Group2D:OvenPosition/Group2D:OvenBackground/Group2D:Oven/RenderNode2D:Oven 5/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.60</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayOven/Group2D:OvenPosition/Group2D:OvenBackground/BehaviorCollection:Behaviors/Behavior:Set Scale</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>0.50</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" Name="Set Scale" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 1;1}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="XPositionOven">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayOven/Group2D:OvenPosition/BehaviorCollection:Behaviors/Behavior:Set Position</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PositionProcessValueBehavior" Name="Set Position" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/HomeScene/Items/OvenBg/Enabled" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D Name="OverlayMicrowave" IsRenderingEnabled="True">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" dyn:HorizontalAlignment="HStretch" dyn:VerticalAlignment="VStretch" />
+        </Group2D.LayoutProperties>
+        <Group2D IsRenderingEnabled="True" Name="MicrowavePosition">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 500;400}" dyn:Collapsible="{Boolean True}" dyn:Margin="{MarginI -100;0;-100;0}" />
+          </Group2D.LayoutProperties>
+          <Group2D PivotPoint="280;200" Name="MicrowaveBackground" Position="-30;10">
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:VerticalAlignment="VCenter" />
+            </Group2D.LayoutProperties>
+            <Group2D PivotPoint="280;200" Name="Microwave">
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" />
+              </Group2D.LayoutProperties>
+              <RenderNode2D Position="83;31" PivotPoint="210;180" TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave1" Name="Microwave1">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave1/LayoutProperties:LayoutProperties" Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave1/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color MicroBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayMicrowave/Group2D:MicrowavePosition/Group2D:MicrowaveBackground/Group2D:Microwave/RenderNode2D:Microwave1/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.80</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D Position="255;27" PivotPoint="145;160" TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave2" Name="Microwave2">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave2/LayoutProperties:LayoutProperties" Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave2/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color MicroBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayMicrowave/Group2D:MicrowavePosition/Group2D:MicrowaveBackground/Group2D:Microwave/RenderNode2D:Microwave2/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.60</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+              <RenderNode2D Position="10;75" PivotPoint="200;150" TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave3" Name="Microwave3">
+                <RenderNode2D.LayoutProperties>
+                  <LayoutProperties TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave3/LayoutProperties:LayoutProperties" Name="LayoutProperties" />
+                </RenderNode2D.LayoutProperties>
+                <RenderNode2D.Effects>
+                  <Effect TemplateName="/Resources/ImagesAnimatedBackgrounds/Microwave/ImportedScenes/Microwave/RenderNode2D:Microwave3/EffectCollection:Effects/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color MicroBG}" />
+                </RenderNode2D.Effects>
+                <RenderNode2D.Behaviors>
+                  <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+                  <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+                    <dyn:Receivers>
+                      <Ref-Array>
+                        <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayMicrowave/Group2D:MicrowavePosition/Group2D:MicrowaveBackground/Group2D:Microwave/RenderNode2D:Microwave3/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                      </Ref-Array>
+                    </dyn:Receivers>
+                    <dyn:Variant>
+                      <Variant TypeName="Float">
+                        <Variant.Value>
+                          <Float>0.70</Float>
+                        </Variant.Value>
+                      </Variant>
+                    </dyn:Variant>
+                  </Behavior>
+                  <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+                </RenderNode2D.Behaviors>
+              </RenderNode2D>
+            </Group2D>
+            <Group2D.Behaviors>
+              <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+                <dyn:Receivers>
+                  <Ref-Array>
+                    <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayMicrowave/Group2D:MicrowavePosition/Group2D:MicrowaveBackground/BehaviorCollection:Behaviors/Behavior:Set Scale</Ref>
+                  </Ref-Array>
+                </dyn:Receivers>
+                <dyn:Variant>
+                  <Variant TypeName="Float">
+                    <Variant.Value>
+                      <Float>0.60</Float>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Variant>
+              </Behavior>
+              <Behavior TemplateName="/#Config/Behavior:ScaleProcessValueBehavior" Name="Set Scale" dyn:ScaleAlongY="{Boolean True}" dyn:ScaleVector2D="{Vector2 1;1}" />
+            </Group2D.Behaviors>
+          </Group2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="XPositionMicrowave">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/Group2D:OverlayMicrowave/Group2D:MicrowavePosition/BehaviorCollection:Behaviors/Behavior:Set Position</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:PositionProcessValueBehavior" Name="Set Position" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:EnableRendering="{Boolean True}" dyn:BindableProperty="EnableRendering@/HomeScene/Items/MicrowaveBg/Enabled" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="WidthX">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./BackgroundScene2D/Group2D:OverlayLayout/Group2D:Group/BehaviorCollection:Behaviors/Behavior:Set Size</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="Float">
+              <Variant.Value>
+                <Float>1,280.00</Float>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:SetSizeProcessValueBehavior" Name="Set Size" />
+      </Group2D.Behaviors>
+    </Group2D>
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+  </Group2D>
+  <Group2D Position="0;0" Name="OverlayLayout_OvenFunctions" IsRenderingEnabled="True">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 1280;400}" dyn:Margin="{MarginI 0;0;0;0}" />
+    </Group2D.LayoutProperties>
+    <Group2D PivotPoint="0;0" AlphaValue="1.00" Name="StackLayout_OvenFunctions">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;20;0;0}" dyn:StretchBehavior="None" />
+      </Group2D.LayoutProperties>
+      <CompositeNode2D CompositeName="/Controls/Home_MainFunction" Position="0;0" Name="SteamFunction" SymbolicName="BUTTON_PROGRAM_STEAM">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FunctionIcon="{Ref /Resources/Bitmaps/HOME/Icon_Home_MainFunction_SteamBmp}" dyn:IconColor="{Color White}" dyn:BoxColor="{Color SteamALow}" dyn:FunctionName="TextId:HOME_STEAM" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/HomeScene/Items/Steam/Enabled" dyn:EnableRendering="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:SteamFunction/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:SteamFunction/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+          <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Home_Combi_Steam" Name="CombiSteam" SymbolicName="BUTTON_PROGRAM_COMBI_STEAM">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:StretchBehavior="None" dyn:Margin="{MarginI 0;94;0;0}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/HomeScene/Items/CombiSteam/Enabled" dyn:EnableRendering="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:CombiSteam/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:CombiSteam/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+          <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Home_MainFunction" Position="287;0" Name="OvenFunction" SymbolicName="BUTTON_PROGRAM_OVEN">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FunctionIcon="{Ref /Resources/Bitmaps/HOME/Icon_Home_MainFunction_OvenBmp}" dyn:IconColor="{Color White}" dyn:FunctionName="TextId:HOME_OVEN" dyn:BoxColor="{Color OvenALow}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;0;0;0}" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/HomeScene/Items/Oven/Enabled" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:OvenFunction/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:OvenFunction/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+          <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Home_Combi_Microwave" IsRenderingEnabled="True" Name="CombiMicrowave" SymbolicName="BUTTON_PROGRAM_COMBI_MICROWAVE">
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;94;0;0}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/HomeScene/Items/CombiMicrowave/Enabled" dyn:EnableRendering="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:CombiMicrowave/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:CombiMicrowave/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+          <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+        </CompositeNode2D.Behaviors>
+      </CompositeNode2D>
+      <CompositeNode2D CompositeName="/Controls/Home_MainFunction" Name="Microwave" SymbolicName="BUTTON_PROGRAM_MICROWAVE">
+        <CompositeNode2D.CompositeProperties>
+          <CompositeProperties Name="CompositeProperties" dyn:FunctionIcon="{Ref /Resources/Bitmaps/HOME/Icon_Home_MainFunction_MicrowaveBmp}" dyn:IconColor="{Color White}" dyn:FunctionName="TextId:HOME_MICROWAVE" dyn:BoxColor="{Color MicrowALow}" />
+        </CompositeNode2D.CompositeProperties>
+        <CompositeNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+        </CompositeNode2D.LayoutProperties>
+        <CompositeNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/HomeScene/Items/Microwave/Enabled" dyn:EnableRendering="{Boolean True}" />
+          <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+            <dyn:Actions>
+              <Ref-Array>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:Microwave/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:Microwave/BehaviorCollection:Behaviors/Behavior:Play Sound</Ref>
+              </Ref-Array>
+            </dyn:Actions>
+          </BehaviorBlock>
+          <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+          <Behavior TemplateName="/#Config/Behavior:PlaySoundActionBehavior" Name="Play Sound" />
+        </CompositeNode2D.Behaviors>
+        <CompositeNode2D.EditorLayouts>
+          <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/HOME/Main/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:Microwave" Position="0;0" Name="MicrowaveLayout" dyn:TopSCObjectProp="{Ref /Scenes/HOME/Main/Group2D:OverlayLayout_OvenFunctions/Group2D:StackLayout_OvenFunctions/CompositeNode2D:Microwave}" />
+        </CompositeNode2D.EditorLayouts>
+      </CompositeNode2D>
+    </Group2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/StatusCorner/SabbathModeImageIndex">
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>2.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputType="Int8Value" dyn:OutputMax="{Float 1.00}" dyn:OutputMin="{Float -1.00}">
+        <dyn:InputMax>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>2</Byte>
+                </Variant.Value>
+              </Variant>
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMax>
+        <dyn:InputMin>
+          <Optional IsSet="True">
+            <Optional.Value>
+              <Variant TypeName="UInt8" />
+            </Optional.Value>
+          </Optional>
+        </dyn:InputMin>
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/BehaviorCollection:Behaviors/Behavior:Arithmetic Operation</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:ArithmeticProcessValueBehavior" Name="Arithmetic Operation" dyn:Operation="Absolute" dyn:OutputType="UInt8Value">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./BackgroundScene2D/Group2D:OverlayLayout_OvenFunctions/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <CompositeNode2D Name="HorizontalStripe_Left" CompositeName="/Controls/Home_HorizontalStripe" Position="10;198">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+  <CompositeNode2D CompositeName="/Controls/Home_HorizontalStripe" Position="1070;198" Name="HorizontalStripe_Right">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+  </CompositeNode2D>
+  <RenderNode2D Name="TopGradient" Description="Solid Color Node: can be used to display a colored form.">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="Uniform" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:Size="{Vector2 1280;75}" dyn:GradientDirection="{Vector2 0;1}" dyn:NegativeColor="{Color Black}" dyn:PositiveColor="{Color 0;0;0;0}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <RenderNode2D Name="BottomGradient" Description="Solid Color Node: can be used to display a colored form." Position="1280;400" Rotation="180.00">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:StretchBehavior="Uniform" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlLinearGradientBrushBlend" Name="GlLinearGradientBrushBlend" dyn:Size="{Vector2 1280;75}" dyn:GradientDirection="{Vector2 0;1}" dyn:PositiveColor="{Color 0;0;0;0}" dyn:NegativeColor="{Color Black}" dyn:AlphaBlendFactorDst="One" dyn:AlphaBlendFactorSrc="InverseDestAlpha" />
+    </RenderNode2D.Effects>
+    <RenderNode2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+    </RenderNode2D.Behaviors>
+  </RenderNode2D>
+  <Group2D Name="BrandBackground" RenderOrderRank="-110" Position="0;0">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="BrandBackgroundImage" RenderOrderRank="0">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Background_GeneralBmp}" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:BlendOptionBehavior" Name="Blend Mode" dyn:Mode="DefaultTransparentLayer" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Alpha">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./BackgroundScene2D/Group2D:BrandBackground/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>0.01</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ImageNum" dyn:BindableProperty="Variant@/HomeScene/Items/Index">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./BackgroundScene2D/Group2D:BrandBackground/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>0.00</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image" dyn:TargetNode="{Ref ./BackgroundScene2D/Group2D:BrandBackground/RenderNode2D:BrandBackgroundImage}">
+        <dyn:Images>
+          <Ref-Array>
+            <Ref>/Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Background_GeneralBmp</Ref>
+            <Ref>/Resources/Bitmaps/BACKGROUNDS_GRAPHICS/ASKO_clock_backgroundBmp</Ref>
+          </Ref-Array>
+        </dyn:Images>
+      </Behavior>
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D Name="BackgroundImage" RenderOrderRank="-127">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="BackgroundImageNode">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1280;400}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+      <RenderNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" dyn:Image="{Ref /Resources/Bitmaps/AUTO_PROGRAMS/Backgrounds/AUTO_PROGRAM_N171_BACKGROUNDBmp}" dyn:BindableProperty="Image@/Background/Image" />
+      </RenderNode2D.Behaviors>
+    </RenderNode2D>
+    <RenderNode2D Name="BackgroundImageOverlayBmp">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/BackgroundImageOverlayBmp}" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+    <Group2D.Behaviors>
+      <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="BackgroundImageAlpha">
+        <dyn:Receivers>
+          <Ref-Array>
+            <Ref>./BackgroundScene2D/Group2D:BackgroundImage/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+          </Ref-Array>
+        </dyn:Receivers>
+        <dyn:Variant>
+          <Variant TypeName="Float">
+            <Variant.Value>
+              <Float>0.01</Float>
+            </Variant.Value>
+          </Variant>
+        </dyn:Variant>
+      </Behavior>
+      <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+    </Group2D.Behaviors>
+  </Group2D>
+  <Group2D Name="Black">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="BlackBackground" IsRenderingEnabled="True" RenderOrderRank="-128">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 1280;400}" dyn:FillColor="{Color BackGround}" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+  </Group2D>
+  <Scene2D.EditorLayouts>
+    <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/HOME/Main" Position="50;50" Name="MainLayout" dyn:TopSCObjectProp="{Ref /Scenes/HOME/Main}" />
+  </Scene2D.EditorLayouts>
+</Scene2D>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="SystemIcon">
+  <Group2D Name="Icon">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 36;36}" dyn:Margin="{MarginI 0;0;4;0}" />
+    </Group2D.LayoutProperties>
+    <RenderNode2D Name="Icon">
+      <RenderNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+      </RenderNode2D.LayoutProperties>
+      <RenderNode2D.Effects>
+        <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+      </RenderNode2D.Effects>
+    </RenderNode2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./SystemIcon/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./SystemIcon/BehaviorCollection:Behaviors/Behavior:Value" SourceProperty="Variant" Name="IconNumber" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./SystemIcon/BehaviorCollection:Behaviors/Behavior:Switch Image</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Minimum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>44</SByte>
+              </Variant.Value>
+            </Variant>
+          </Optional.Value>
+        </Optional>
+      </dyn:Minimum>
+      <dyn:Maximum>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <Variant TypeName="Int8" />
+          </Optional.Value>
+        </Optional>
+      </dyn:Maximum>
+      <dyn:Variant>
+        <Variant TypeName="Int8">
+          <Variant.Value>
+            <SByte>8</SByte>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:SwitchImageProcessValueBehavior" Name="Switch Image" dyn:TargetNode="{Ref ./SystemIcon/Group2D:Icon/RenderNode2D:Icon}">
+      <dyn:Images>
+        <Ref-Array>
+          <Ref>/Resources/Bitmaps/IconEmptyBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/Oven Systems/Icon_HotairBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_EcoHotairBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_DryHotairBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_TopBottomBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_TopBottom3070Bmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_TopBottom7030Bmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_TopBottomFanBmp</Ref>
+          <Ref>/Resources/Bitmaps/IconEmptyBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_HotairBottomBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/GrillplateSystems/Icon_system_grillplateBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_LargeGrillBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_LargeGrillFanBmp</Ref>
+          <Ref>/Resources/Bitmaps/IconEmptyBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/OvenSystems/Icon_BottomHeatBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/SteamSystems/Icon_system_steamBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CombiSteamSystems/Icon_system_hotair_steamBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CombiSteamSystems/Icon_system_top_bottom_steam_fanBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/MicrowaveSystems/Icon_system_mwBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CombiMicrowaveSystems/Icon_system_hotair_mwBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CombiMicrowaveSystems/Icon_system_largegrill_fan_mwBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/DefrostSystems/Icon_system_defrost_steamBmp</Ref>
+          <Ref>/Resources/Bitmaps/IconEmptyBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CleaningSystems/Icon_program_AQUACLEANBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CleaningSystems/Icon_program_MWCLEANBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CleaningSystems/Icon_program_STEAMCLEANBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CleaningSystems/Icon_program_PYROBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/CleaningSystems/Icon_program_DESCALECLEANBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/DefrostSystems/Icon_system_defrost_fanBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/DefrostSystems/Icon_system_defrost_mwBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/DefrostSystems/Icon_system_defrost_steamBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_reheat_hotairBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_reheat_combisteamBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_reheat_steamBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/WarmingSystems/Icon_system_reheat_mwBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/ReheatSystems/Icon_system_keepwarm-83_system_keepwarm-108Bmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/NonfoodSystems/Icon_system_warmplatesBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/NonfoodSystems/Icon_system_hotstonesBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/NonfoodSystems/Icon_system_oshiboriBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/NonfoodSystems/Icon_system_sterilizingBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/PreserveSystems/Icon_system_dryBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/PreserveSystems/Icon_system_dryherbsBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/PreserveSystems/Icon_system_canningBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/PreserveSystems/Icon_system_pasterizationBmp</Ref>
+          <Ref>/Resources/Bitmaps/OvenSystems/FastcoolSystems/Icon_system_fastcoolBmp</Ref>
+          <Ref>/Resources/Bitmaps/IconEmptyBmp</Ref>
+        </Ref-Array>
+      </dyn:Images>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="EggTimerScene">
+  <Camera2D RenderTargetName="../03.Layer3" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="12018" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Name="CleaningWizardPopUp">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D Name="WidePopUpFrame" CompositeName="/Controls/PopUps/WidePopUpFrame">
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ContentAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <Group2D Name="OverlayLayout" Description="Overlay Layout: Arranges objects by laying them out on top of each other or by aligning the nodes according to their general layout properties.">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" />
+          </Group2D.LayoutProperties>
+          <Group2D Position="10;196" Name="StackLayout" Description="Stack Layout: Stacks items either in a horizontal or vertical direction.">
+            <Group2D.Layout>
+              <StackLayout Arrangement="Horizontal" Name="Stack" />
+            </Group2D.Layout>
+            <Group2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Margin="{MarginI 0;20;0;0}" />
+            </Group2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/EggTimers/EggTimer" Name="EggTimer_1">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_4="CurrentValue@/Timers/Timer1/SetTimePicker/Value;Minimum@/Timers/Timer1/SetTimePicker/MinimumValue;Maximum@/Timers/Timer1/SetTimePicker/MaximumValue;Step@/EggTimersManager/EggTimersPickers/EggTimerPicker1/EndTimePicker/Picker/Step" dyn:BindableProperty_5="CurrentValue@/Timers/Timer1/Value;Minimum@/EggTimersManager/EggTimersPickers/EggTimerPicker1/DurationPicker/Picker/MinimumValue;Maximum@/EggTimersManager/EggTimersPickers/EggTimerPicker1/DurationPicker/Picker/MaximumValue;Step@/EggTimersManager/EggTimersPickers/EggTimerPicker1/DurationPicker/Picker/Step" dyn:BindableProperty_10="Variant@/Timers/Timer1/AcceptButton/Clicked" dyn:BindableProperty_12="Variant@/Timers/Timer1/EditButton/Clicked" dyn:BindableProperty_16="Variant@/Timers/Timer1/Value" dyn:BindableProperty_17="Variant@/Timers/Timer1/SetTimePicker/Value" dyn:BindableProperty_6="Variant@/Timers/Timer1/CancelButton/Clicked" dyn:BindableProperty_7="Enabled@/Timers/Timer1/AcceptButton/Enabled" dyn:BindableProperty="Variant@/Timers/Timer1/Active" dyn:BindableProperty_1="Variant@/Timers/Timer1/Type" dyn:BindableProperty_2="Variant@/Timers/Timer1/SetDurationButton/Clicked" dyn:BindableProperty_3="Variant@/Timers/Timer1/SetTimeButton/Clicked" dyn:PopUpIdDuration="SetEggTimer1" dyn:PopUpIdSetTime="SetEggTimer1">
+                  <dyn:Type>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>1.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Type>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 25;0;25;0}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/EggTimers/EggTimer" Name="EggTimer_2">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_4="CurrentValue@/Timers/Timer2/SetTimePicker/Value;Minimum@/Timers/Timer2/SetTimePicker/MinimumValue;Maximum@/Timers/Timer2/SetTimePicker/MaximumValue;Step@/EggTimersManager/EggTimersPickers/EggTimerPicker2/EndTimePicker/Picker/Step" dyn:BindableProperty_5="CurrentValue@/Timers/Timer2/Value;Minimum@/EggTimersManager/EggTimersPickers/EggTimerPicker2/DurationPicker/Picker/MinimumValue;Maximum@/EggTimersManager/EggTimersPickers/EggTimerPicker2/DurationPicker/Picker/MaximumValue;Step@/EggTimersManager/EggTimersPickers/EggTimerPicker2/DurationPicker/Picker/Step" dyn:BindableProperty_10="Variant@/Timers/Timer2/AcceptButton/Clicked" dyn:BindableProperty_12="Variant@/Timers/Timer2/EditButton/Clicked" dyn:BindableProperty_16="Variant@/Timers/Timer2/Value" dyn:BindableProperty_17="Variant@/Timers/Timer2/SetTimePicker/Value" dyn:BindableProperty_6="Variant@/Timers/Timer2/CancelButton/Clicked" dyn:BindableProperty_7="Enabled@/Timers/Timer2/AcceptButton/Enabled" dyn:BindableProperty="Variant@/Timers/Timer2/Active" dyn:BindableProperty_1="Variant@/Timers/Timer2/Type" dyn:BindableProperty_2="Variant@/Timers/Timer2/SetDurationButton/Clicked" dyn:BindableProperty_3="Variant@/Timers/Timer2/SetTimeButton/Clicked" dyn:PopUpIdDuration="SetEggTimer2" dyn:PopUpIdSetTime="SetEggTimer2">
+                  <dyn:Type>
+                    <Variant TypeName="Float">
+                      <Variant.Value>
+                        <Float>2.00</Float>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:Type>
+                  <dyn:IsActive>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </dyn:IsActive>
+                </CompositeProperties>
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 25;0;25;0}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/EggTimers/EggTimer" Name="EggTimer_3">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_4="CurrentValue@/Timers/Timer3/SetTimePicker/Value;Minimum@/Timers/Timer3/SetTimePicker/MinimumValue;Maximum@/Timers/Timer3/SetTimePicker/MaximumValue;Step@/EggTimersManager/EggTimersPickers/EggTimerPicker3/EndTimePicker/Picker/Step" dyn:BindableProperty_5="CurrentValue@/Timers/Timer3/Value;Minimum@/EggTimersManager/EggTimersPickers/EggTimerPicker3/DurationPicker/Picker/MinimumValue;Maximum@/EggTimersManager/EggTimersPickers/EggTimerPicker3/DurationPicker/Picker/MaximumValue;Step@/EggTimersManager/EggTimersPickers/EggTimerPicker3/DurationPicker/Picker/Step" dyn:BindableProperty_10="Variant@/Timers/Timer3/AcceptButton/Clicked" dyn:BindableProperty_12="Variant@/Timers/Timer3/EditButton/Clicked" dyn:BindableProperty_16="Variant@/Timers/Timer3/Value" dyn:BindableProperty_17="Variant@/Timers/Timer3/SetTimePicker/Value" dyn:BindableProperty_6="Variant@/Timers/Timer3/CancelButton/Clicked" dyn:BindableProperty_7="Enabled@/Timers/Timer3/AcceptButton/Enabled" dyn:BindableProperty="Variant@/Timers/Timer3/Active" dyn:BindableProperty_1="Variant@/Timers/Timer3/Type" dyn:BindableProperty_2="Variant@/Timers/Timer3/SetDurationButton/Clicked" dyn:BindableProperty_3="Variant@/Timers/Timer3/SetTimeButton/Clicked" dyn:PopUpIdDuration="SetEggTimer3" dyn:PopUpIdSetTime="SetEggTimer3" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 25;0;25;0}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Group2D>
+          <TextNode2D Style="/Resources/Fonts/TITLE_POPUP_Small" Text="TextId:KITCHEN-TIMERS_TITLE" Name="Title">
+            <TextNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 15;0;0;0}" />
+            </TextNode2D.LayoutProperties>
+            <TextNode2D.Effects>
+              <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+            </TextNode2D.Effects>
+          </TextNode2D>
+        </Group2D>
+      </Anchor2D>
+    </CompositeNode2D>
+    <Group2D.EditorLayouts>
+      <FusionLayout HeaderNodeColor="#FF3C9592" TopSCObjectProp="/Scenes/POPUPS/EggTimerScene/Group2D:CleaningWizardPopUp" Position="0;0" Name="CleaningWizardPopUpLayout" dyn:TopSCObjectProp="{Ref /Scenes/POPUPS/EggTimerScene/Group2D:CleaningWizardPopUp}" />
+    </Group2D.EditorLayouts>
+  </Group2D>
+</Scene2D>

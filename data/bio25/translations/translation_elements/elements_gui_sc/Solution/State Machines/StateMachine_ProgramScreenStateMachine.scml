@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StateMachine xmlns:dyn="dyn" Name="ProgramScreenStateMachine">
+  <InitialState Name="InitialState" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="75;50" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <State Name="Closed" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetStateClosed" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>0</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetStateOpening" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}" dyn:EventDispatchStrategy="DedicatedBehavior">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>2</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="50;200" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition Source="./ProgramScreenStateMachine/InitialState:InitialState" Target="./ProgramScreenStateMachine/State:Closed" Name="Transition" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.5;0.9969317" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.51;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <State Name="Opened" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetStateOpened" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}" dyn:EventDispatchStrategy="DedicatedBehavior">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetStateClosing" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>-1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="50;450" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <Transition Name="Open" Source="./ProgramScreenStateMachine/State:Closed" Target="./ProgramScreenStateMachine/State:Opening" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="ClickedOrChanged" dyn:Operation="Or">
+            <dyn:Conditions>
+              <Ref-Array>
+                <Ref>./ProgramScreenStateMachine/StateTransition:Open/BehaviorCollection:Behaviors/Behavior:ClickConditionBehavior</Ref>
+                <Ref>./ProgramScreenStateMachine/StateTransition:Open/BehaviorCollection:Behaviors/Behavior:ValueChanged</Ref>
+              </Ref-Array>
+            </dyn:Conditions>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="Open" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}">
+            <dyn:Direction>
+              <Optional IsSet="True" />
+            </dyn:Direction>
+            <dyn:SequenceStartTime>
+              <Optional IsSet="True" />
+            </dyn:SequenceStartTime>
+            <dyn:SequenceDurationTime>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Int32>700</Int32>
+                </Optional.Value>
+              </Optional>
+            </dyn:SequenceDurationTime>
+          </Behavior>
+        </BehaviorGroup>
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="ClickConditionBehavior" dyn:Sender="{Ref /Scenes/PROGRAM/ProgramScreen/Group2D:Root/Group2D:BottomMenu/Group2D:Title}" />
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="ValueChanged" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}" dyn:ConditionOperator="Equal">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>2</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0;0.476910353" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.558333337;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="Close" Source="./ProgramScreenStateMachine/State:Opened" Target="./ProgramScreenStateMachine/State:Closing" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:LogicConditionBehavior" Name="ClickedOrChanged" dyn:Operation="Or">
+            <dyn:Conditions>
+              <Ref-Array>
+                <Ref>./ProgramScreenStateMachine/StateTransition:Close/BehaviorCollection:Behaviors/Behavior:Clicked</Ref>
+                <Ref>./ProgramScreenStateMachine/StateTransition:Close/BehaviorCollection:Behaviors/Behavior:Changed</Ref>
+              </Ref-Array>
+            </dyn:Conditions>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Close" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}">
+            <dyn:Direction>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Backward</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Direction>
+            <dyn:SequenceStartTime>
+              <Optional IsSet="True" />
+            </dyn:SequenceStartTime>
+            <dyn:SequenceDurationTime>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Int32>700</Int32>
+                </Optional.Value>
+              </Optional>
+            </dyn:SequenceDurationTime>
+          </Behavior>
+        </BehaviorGroup>
+        <Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Clicked" dyn:Sender="{Ref /Scenes/PROGRAM/ProgramScreen/Group2D:Root/Group2D:BottomMenu/Group2D:Title}" />
+        <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:ConditionOperator="Equal" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}">
+          <dyn:ConditionValue>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>-1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:ConditionValue>
+        </Behavior>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.4934483" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.525;1" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <State Name="Opening" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="-75;325" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetStateOpening" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>2</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+  </State>
+  <State Name="Closing" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.EditorLayouts>
+      <SMItemLayout Width="100" Height="50" Position="175;325" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetStateClosing" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}" dyn:EventDispatchStrategy="DedicatedBehavior">
+          <dyn:Value>
+            <Variant TypeName="Int8">
+              <Variant.Value>
+                <SByte>-1</SByte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Value>
+        </Behavior>
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit" />
+    </State.Behaviors>
+  </State>
+  <Transition Name="ClosingFinished" Source="./ProgramScreenStateMachine/State:Closing" Target="./ProgramScreenStateMachine/State:Closed" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:AnimationStateConditionBehavior" Name="AnimationFinished" dyn:Sender="{Ref /Animations/Program/OpenBottomMenu}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.55;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="1;0.536869" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="OpeningFinished" Source="./ProgramScreenStateMachine/State:Opening" Target="./ProgramScreenStateMachine/State:Opened" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:AnimationStateConditionBehavior" Name="AnimationFinished" dyn:Sender="{Ref /Animations/Program/OpenBottomMenu}" />
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions" />
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.493055552;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.5534069" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="FastOpen" Source="./ProgramScreenStateMachine/State:Closed" Target="./ProgramScreenStateMachine/State:Opened" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:ConditionOperator="Equal" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>3</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="Open" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}" dyn:EventDispatchStrategy="DedicatedBehavior">
+            <dyn:Direction>
+              <Optional IsSet="True" />
+            </dyn:Direction>
+            <dyn:SequenceStartTime>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Int32>700</Int32>
+                </Optional.Value>
+              </Optional>
+            </dyn:SequenceStartTime>
+            <dyn:SequenceDurationTime>
+              <Optional IsSet="True" />
+            </dyn:SequenceDurationTime>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.169537932;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.179531038;0" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition Name="FastClose" Source="./ProgramScreenStateMachine/State:Opened" Target="./ProgramScreenStateMachine/State:Closed" EventName="&lt;empty&gt;" BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" ConnectionType="Polyline">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>-2</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="Close" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}">
+            <dyn:Direction>
+              <Optional IsSet="True" />
+            </dyn:Direction>
+            <dyn:SequenceStartTime>
+              <Optional IsSet="True" />
+            </dyn:SequenceStartTime>
+            <dyn:SequenceDurationTime>
+              <Optional IsSet="True" />
+            </dyn:SequenceDurationTime>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.76912415;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0.799103439;1" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./ProgramScreenStateMachine/State:Opening" EventName="&lt;empty&gt;" Target="./ProgramScreenStateMachine/State:Closing" ConnectionType="Polyline" Name="SwitchToClose">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>-1</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="Close" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}">
+            <dyn:Direction>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Backward</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Direction>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0;0.125850335" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="1;0.147619054" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-165;335" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-165;600" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="360;600" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="360;335" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./ProgramScreenStateMachine/State:Closing" EventName="&lt;empty&gt;" Target="./ProgramScreenStateMachine/State:Opening" ConnectionType="Polyline" Name="SwitchToOpened">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:ConditionOperator="Equal" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>2</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior TemplateName="/#Config/Behavior:AnimationActionBehavior" Name="Open" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}">
+            <dyn:Action>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Resume</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Action>
+            <dyn:Direction>
+              <Optional IsSet="True" />
+            </dyn:Direction>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="1;0.715" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.735" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="325;365" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="325;545" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-130;545" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-130;365" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./ProgramScreenStateMachine/State:Closing" EventName="&lt;empty&gt;" Target="./ProgramScreenStateMachine/State:Opened" ConnectionType="Polyline" Name="FastOpenFromClosing">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ValueBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>3</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Stop" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}">
+            <dyn:Action>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Stop</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Action>
+          </Behavior>
+          <Behavior Name="Open" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}" dyn:EventDispatchStrategy="DedicatedBehavior">
+            <dyn:Direction>
+              <Optional IsSet="True" />
+            </dyn:Direction>
+            <dyn:SequenceStartTime>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <Int32>700</Int32>
+                </Optional.Value>
+              </Optional>
+            </dyn:SequenceStartTime>
+            <dyn:SequenceDurationTime>
+              <Optional IsSet="True" />
+            </dyn:SequenceDurationTime>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.9226257;1" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="1;0.8480447" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="270;490" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+  <Transition BackgroundColor="#FFAAAAAA" TextColor="#FFC8C8C8" TextDetails="True" Source="./ProgramScreenStateMachine/State:Opening" EventName="&lt;empty&gt;" Target="./ProgramScreenStateMachine/State:Closed" ConnectionType="Polyline" Name="FastCloseFromOpening">
+    <Transition.Behaviors>
+      <BehaviorCollection Name="Behaviors">
+        <BehaviorGroup Name="Condition">
+          <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="Changed" dyn:ValueBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuState}" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal">
+            <dyn:ConditionValue>
+              <Variant TypeName="Int8">
+                <Variant.Value>
+                  <SByte>-2</SByte>
+                </Variant.Value>
+              </Variant>
+            </dyn:ConditionValue>
+          </Behavior>
+        </BehaviorGroup>
+        <BehaviorGroup Name="Actions">
+          <Behavior Name="Stop" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}" dyn:EventDispatchStrategy="DedicatedBehavior">
+            <dyn:Action>
+              <Optional IsSet="True">
+                <Optional.Value>
+                  <String>Stop</String>
+                </Optional.Value>
+              </Optional>
+            </dyn:Action>
+          </Behavior>
+          <Behavior Name="Close" TemplateName="/#Config/Behavior:AnimationActionBehavior" dyn:Animation="{Ref /Animations/Program/OpenBottomMenu}" dyn:DedicatedBehavior="{Ref /Scenes/PROGRAM/ProgramScreen/BehaviorCollection:Behaviors/Behavior:BottomMenuStateMachine}" dyn:EventDispatchStrategy="DedicatedBehavior">
+            <dyn:Direction>
+              <Optional IsSet="True" />
+            </dyn:Direction>
+            <dyn:SequenceStartTime>
+              <Optional IsSet="True" />
+            </dyn:SequenceStartTime>
+            <dyn:SequenceDurationTime>
+              <Optional IsSet="True" />
+            </dyn:SequenceDurationTime>
+          </Behavior>
+        </BehaviorGroup>
+      </BehaviorCollection>
+    </Transition.Behaviors>
+    <Transition.EditorLayouts>
+      <SMTransitionLayout Position="0.0483240224;0" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="Target" Position="0;0.198882684" Name="StateMachineTransitionLayout" />
+      <SMTransitionLayout ConnectionType="ConnectionPoint" Position="-70;210" Name="StateMachineTransitionLayout" />
+    </Transition.EditorLayouts>
+  </Transition>
+</StateMachine>

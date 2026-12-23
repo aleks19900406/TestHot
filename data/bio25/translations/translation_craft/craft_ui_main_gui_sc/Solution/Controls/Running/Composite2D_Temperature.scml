@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" Name="Temperature" CreateDefaultEventHandler="False">
+  <Group2D Name="Temperature">
+    <Group2D.Layout>
+      <StackLayout Arrangement="Horizontal" Name="Stack" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HStretch" dyn:Margin="{MarginI 4;0;4;0}" dyn:Collapsible="{Boolean True}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="Icon">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean False}" dyn:Margin="{MarginI 0;12;4;0}" />
+      </Group2D.LayoutProperties>
+      <RenderNode2D Name="Icon">
+        <RenderNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" dyn:Collapsible="{Boolean True}" />
+        </RenderNode2D.LayoutProperties>
+        <RenderNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color White}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </RenderNode2D.Effects>
+        <RenderNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SetImageBehavior" Name="Provide Image" />
+        </RenderNode2D.Behaviors>
+      </RenderNode2D>
+    </Group2D>
+    <Group2D Name="Temp">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;6;0}" dyn:Collapsible="{Boolean True}" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Style="/TextStyles/Numbers_XLarge" Renderer="Bitmap" Name="SteamAlmost100" Text="≤" IsRenderingEnabled="True">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:StretchBehavior="None" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;0;4;-2}" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" dyn:Color="{Color White}" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="RenderAdditionalOption" dyn:EnableRendering="{Boolean False}" />
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Renderer="Bitmap" Position="0;0" Name="Temperature" Style="/TextStyles/Numbers_XLarge">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HLeft" dyn:StretchBehavior="None" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%01d" dyn:Style="{Ref /TextStyles/Numbers_XLarge}" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Temperature">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Temperature/Group2D:Temperature/Group2D:Temp/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="Int32">
+                <Variant.Value>
+                  <Int32>100</Int32>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/TextStyles/P1" Text="ºC" Name="DegreesCelsius">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;0;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+    </Group2D>
+    <Group2D Name="SavedTemp" IsRenderingEnabled="True">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <TextNode2D Renderer="Bitmap" Name="SavedTemperature">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;3;0;0}" dyn:StretchBehavior="None" dyn:Collapsible="{Boolean True}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color D9D9D9}" dyn:AlphaBlendFactorSrc="InverseDestColor" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:TextProcessValueBehavior" Name="Format String" dyn:Text="%01d" dyn:Style="{Ref /TextStyles/Numbers_Large}" />
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="SavedTemperature">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./Temperature/Group2D:Temperature/Group2D:SavedTemp/TextNode2D:SavedTemperature/BehaviorCollection:Behaviors/Behavior:Format String</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+          </Behavior>
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+      <TextNode2D Style="/TextStyles/P1_small" Text="ºC" Name="DegreesCelsius">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;4;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="ShowSavedTemperature" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:Temp/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Temperature" SourceProperty="BindableProperty" Name="BindableProperty" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:SavedTemp/BehaviorCollection:Behaviors/Behavior:ShowSavedTemperature" SourceProperty="BindableProperty" Name="BindableProperty_2" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="BindableProperty" Name="BindableProperty_3" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Temperature/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="BindableProperty" Name="BindableProperty_1" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:SavedTemp/TextNode2D:SavedTemperature/BehaviorCollection:Behaviors/Behavior:SavedTemperature" SourceProperty="BindableProperty" Name="BindableProperty_4" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:Temp/TextNode2D:SteamAlmost100/BehaviorCollection:Behaviors/Behavior:RenderAdditionalOption" SourceProperty="BindableProperty" Name="BindableProperty_5" Description="Define bindings from data items in the model to bindable properties of this widget" />
+    <CompositePropertyDefinition SourceItem="./Temperature/BehaviorCollection:Behaviors/Behavior:Render Node" SourceProperty="EnableRendering" Name="EnableRendering" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:Icon/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Provide Image" SourceProperty="Image" Name="SystemIcon" Description="The image to set on the effect." />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:Temp/TextNode2D:Temperature/BehaviorCollection:Behaviors/Behavior:Temperature" SourceProperty="Variant" Name="Temperature" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:SavedTemp/BehaviorCollection:Behaviors/Behavior:ShowSavedTemperature" SourceProperty="EnableRendering" Name="ShowSavedTemperature" Description="If true, rendering is enabled." />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:SavedTemp/TextNode2D:SavedTemperature/BehaviorCollection:Behaviors/Behavior:SavedTemperature" SourceProperty="Variant" Name="SavedTemperature" Description="Specifies the type and the value to pass onto Process Value Behavior." />
+    <CompositePropertyDefinition SourceItem="./Temperature/Group2D:Temperature/Group2D:Temp/TextNode2D:SteamAlmost100/BehaviorCollection:Behaviors/Behavior:RenderAdditionalOption" SourceProperty="EnableRendering" Name="RenderAdditionalOption" Description="If true, rendering is enabled." />
+  </Composite2D.CompositeProperties>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" />
+  </Composite2D.Behaviors>
+</Composite2D>

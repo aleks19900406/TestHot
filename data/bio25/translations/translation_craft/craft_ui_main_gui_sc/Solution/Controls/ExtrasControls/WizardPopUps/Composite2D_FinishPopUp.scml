@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" CreateDefaultEventHandler="False" Name="FinishPopUp">
+  <CompositeNode2D CompositeName="./PopUpBase" Name="PopUpBase">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Anchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D Name="Icon" RenderOrderRank="127">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockRight" dyn:VerticalAlignment="VCenter" dyn:Margin="{MarginI 8;0;8;0}" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Image="{Ref /Resources/Bitmaps/POPUPS/Icon_ui_OKBmp}" dyn:Color="{Color Lime}" dyn:AlphaBlendFactorSrc="DestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./FinishPopUp/CompositeNode2D:PopUpBase/Anchor2D:Anchor/Group2D:DockLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Send Identifier Message</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:IdentifierMessageActionBehavior" Name="Send Identifier Message" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D Name="StackLayout" RenderOrderRank="127">
+          <Group2D.Layout>
+            <StackLayout Arrangement="Vertical" Name="Stack" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 0;8;0;0}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/Text" Name="Title">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Text="Title" dyn:TextStyle="{Ref /TextStyles/P2}" dyn:TextAlignment="Left" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 685;-1}" dyn:Margin="{MarginI 14;0;-650;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D Name="Text" CompositeName="//ConstructionKit/ConstructionKit/Controls/Text">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:Text="Info" dyn:TextStyle="{Ref /TextStyles/P2}" dyn:TextAlignment="Left" dyn:TextColor="{Color 9B9B9B}" />
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 685;-1}" dyn:Margin="{MarginI 14;0;-650;0}" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+        </Group2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+  <Composite2D.CompositeProperties>
+    <CompositePropertyDefinition SourceItem="./FinishPopUp/CompositeNode2D:PopUpBase/Anchor2D:Anchor/Group2D:DockLayout/Group2D:StackLayout/CompositeNode2D:Text" SourceProperty="BindableText" Name="BindableText" Description="Define bindings from data items in the model to bindable properties of this Control." />
+    <CompositePropertyDefinition SourceItem="./FinishPopUp/CompositeNode2D:PopUpBase/Anchor2D:Anchor/Group2D:DockLayout/Group2D:StackLayout/CompositeNode2D:Title" SourceProperty="BindableText" Name="BindableText_1" Description="Define bindings from data items in the model to bindable properties of this Control." />
+    <CompositePropertyDefinition SourceItem="./FinishPopUp/CompositeNode2D:PopUpBase/Anchor2D:Anchor/Group2D:DockLayout/Group2D:StackLayout/CompositeNode2D:Text" SourceProperty="Text" Name="InfoText" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./FinishPopUp/CompositeNode2D:PopUpBase/Anchor2D:Anchor/Group2D:DockLayout/Group2D:StackLayout/CompositeNode2D:Text" SourceProperty="TextAlignment" Name="TextAlignment" Description="The horizontal text alignment, using the culture text direction, is used to define how text will be horizontally aligned within its layout area." />
+    <CompositePropertyDefinition SourceItem="./FinishPopUp/CompositeNode2D:PopUpBase/Anchor2D:Anchor/Group2D:DockLayout/Group2D:StackLayout/CompositeNode2D:Title" SourceProperty="Text" Name="TitleText" Description="The Text that will be set to the Text Node." />
+    <CompositePropertyDefinition SourceItem="./FinishPopUp/CompositeNode2D:PopUpBase/Anchor2D:Anchor/Group2D:DockLayout/RenderNode2D:Icon/BehaviorCollection:Behaviors/Behavior:Send Identifier Message" SourceProperty="Identifier" Name="FinishButtonIdentifier" Description="The node to be used as an event identifier" />
+  </Composite2D.CompositeProperties>
+</Composite2D>

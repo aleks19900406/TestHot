@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Grid">
+  <Camera2D RenderTargetName="../../01.Layer1" Viewport="210;0;1070;-1" IsColorClearEnabled="False" SequenceNumber="200" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <Group2D Position="0;18" Name="OverlayLayout" Description="Overlay Layout: Arranges objects by laying them out on top of each other or by aligning the nodes according to their general layout properties.">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 1070;372}" />
+    </Group2D.LayoutProperties>
+    <CompositeNode2D CompositeName="/Controls/List" Name="List">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:MaximumSize="{Vector2 1050;-1}" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 1931;-1}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ElementsAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <Group2D Name="StartOffset">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 30;-1}" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+        <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/List" Name="List">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ScrollbarVisibility="Collapsed" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ListContentGroupAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement1/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement1/Description" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement1/Clicked" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement1/Icon" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement1/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement1/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality_1">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement2/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement2/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement2/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement2/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement2/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement2/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality_2">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement3/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement3/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement3/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement3/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement3/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement3/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <RenderNode2D Name="SolidColorNode">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 1;300}" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Enabled" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/List" Name="List_1">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ScrollbarVisibility="Collapsed" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ListContentGroupAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement4/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement4/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement4/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement4/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement4/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement4/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality_1">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement5/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement5/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement5/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement5/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement5/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement5/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality_2">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement6/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement6/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement6/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement6/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement6/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement6/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <RenderNode2D Name="SolidColorNode_1">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 1;300}" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Enabled" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/List" Name="List_2">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ScrollbarVisibility="Collapsed" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ListContentGroupAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement7/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement7/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement7/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement7/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement7/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement7/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality_1">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement8/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement8/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement8/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement8/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement8/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement8/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality_2">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement9/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement9/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement9/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement9/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement9/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement9/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <RenderNode2D Name="SolidColorNode_2">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:Size="{Vector2 1;300}" dyn:StretchBehavior="Fill" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:SolidColorBrushBlend" Name="SolidColorBrushBlend" dyn:Size="{Vector2 50;50}" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:RenderNodeBehavior" Name="Render Node" dyn:BindableProperty="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Enabled" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/List" Name="List_3">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:ScrollbarVisibility="Collapsed" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ListContentGroupAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement10/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement10/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement10/Icon" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement10/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement10/Visible" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement10/ElementEnabled" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality_1">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement11/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement11/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement11/Icon" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement11/ElementEnabled" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement11/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement11/Visible" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+            <CompositeNode2D CompositeName="/Controls/Extras/GridFunctionality" Name="GridFunctionality_2">
+              <CompositeNode2D.CompositeProperties>
+                <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement12/Title" dyn:BindableProperty_2="Text@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement12/Description" dyn:BindableProperty="Image@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement12/Icon" dyn:BindableProperty_6="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement12/ElementEnabled" dyn:BindableProperty_4="Variant@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement12/Clicked" dyn:BindableProperty_5="EnableRendering@/ExtrasMenuBindingSource/ExtrasMenuGrid/Items/GridElement12/Visible" dyn:RenderCheckBox="{Boolean False}" />
+              </CompositeNode2D.CompositeProperties>
+              <CompositeNode2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:Collapsible="{Boolean True}" />
+              </CompositeNode2D.LayoutProperties>
+            </CompositeNode2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <Group2D Name="EndOffset">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 30;-1}" />
+          </Group2D.LayoutProperties>
+        </Group2D>
+      </Anchor2D>
+    </CompositeNode2D>
+  </Group2D>
+  <RenderNode2D Name="Mask" Position="-185;-1" RenderOrderRank="2">
+    <RenderNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </RenderNode2D.LayoutProperties>
+    <RenderNode2D.Effects>
+      <Effect TemplateName="/#Config/Effect:GlBitmapBrushMaskBlend" Name="GlBitmapBrushMaskBlend" dyn:Image="{Ref /Resources/Bitmaps/BACKGROUNDS_GRAPHICS/Icon_Background_GeneralBmp}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" dyn:Mask="{Ref /Resources/Bitmaps/MASKS/Icon_Extras_MaskBmp}" dyn:MaskNode="{Ref ./Grid/Group2D:MaskAnchor}" />
+    </RenderNode2D.Effects>
+  </RenderNode2D>
+  <Group2D Name="MaskAnchor" Position="-1;0">
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+  </Group2D>
+  <Scene2D.Behaviors>
+    <Behavior Name="State Machine" dyn:StateMachine="{Ref /State Machines/EggTimersStateMachine}" TemplateName="/#Config/Behavior:StateMachineBehavior" />
+  </Scene2D.Behaviors>
+</Scene2D>

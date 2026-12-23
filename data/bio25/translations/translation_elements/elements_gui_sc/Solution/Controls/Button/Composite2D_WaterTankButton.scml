@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Composite2D xmlns:dyn="dyn" IsTemplate="True" Name="WaterTankButton">
+  <Group2D Position="0;0" Name="WaterTankButton">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Vertical" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="Icon">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" />
+        </Group2D.LayoutProperties>
+        <RenderNode2D IsRenderingEnabled="True" Name="Icon">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:Color="{Color Steam}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="SetIconImage" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./WaterTankButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider}" dyn:UseAsDefault="{Boolean True}" />
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <RenderNode2D Name="Overlay">
+          <RenderNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HCenter" />
+          </RenderNode2D.LayoutProperties>
+          <RenderNode2D.Effects>
+            <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+          </RenderNode2D.Effects>
+          <RenderNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ImageActionBehavior" Name="SetOverlayImage" dyn:PropertyReference="Other" dyn:PropertyProvider="{Ref ./WaterTankButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/BehaviorCollection:Behaviors/Behavior:Property Provider}" dyn:UseAsDefault="{Boolean True}" />
+            <Behavior TemplateName="/#Config/Behavior:AlphaProcessValueBehavior" Name="Set Alpha Value" />
+            <Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="Interpolate Value" dyn:AnimationMode="TimeBased" dyn:InterpolationTime="{UInt32 100}">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./WaterTankButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Set Alpha Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value">
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./WaterTankButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Interpolate Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+              <dyn:Variant>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>0.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+            </Behavior>
+          </RenderNode2D.Behaviors>
+        </RenderNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:PropertyProviderBehavior" Name="Property Provider" dyn:PropertyDataType="Image" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_OpenCloseBmp}" />
+        </Group2D.Behaviors>
+      </Group2D>
+      <TextNode2D Style="/Resources/Fonts/LABEL_XSmall" IsTextLayoutingEnabled="True" TextAlignment="Center" Name="Text">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 100;-1}" dyn:Margin="{MarginI 0;-6;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect TemplateName="/#Config/Effect:BitmapBrushColorBlend" Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" />
+        </TextNode2D.Effects>
+        <TextNode2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="Switch Text">
+            <dyn:Texts>
+              <String-Array>
+                <String>TextId:BUTTON_WATER-TANK_OPEN</String>
+                <String>TextId:BUTTON_WATER-TANK_CLOSE</String>
+              </String-Array>
+            </dyn:Texts>
+          </Behavior>
+        </TextNode2D.Behaviors>
+      </TextNode2D>
+    </Group2D>
+  </Group2D>
+  <Composite2D.Behaviors>
+    <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" dyn:Enabled="{Boolean True}" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnPressed">
+      <dyn:Type>
+        <Optional IsSet="True" />
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./WaterTankButton/BehaviorCollection:Behaviors/Behavior:Fade</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnPressed" Name="OnReleased">
+      <dyn:Type>
+        <Optional IsSet="True">
+          <Optional.Value>
+            <String>Released</String>
+          </Optional.Value>
+        </Optional>
+      </dyn:Type>
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./WaterTankButton/BehaviorCollection:Behaviors/Behavior:Unfade</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Fade" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./WaterTankButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.50</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Unfade" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./WaterTankButton/Group2D:WaterTankButton/Group2D:StackLayout/Group2D:Icon/RenderNode2D:Overlay/BehaviorCollection:Behaviors/Behavior:Value}">
+      <dyn:Value>
+        <Variant TypeName="Float">
+          <Variant.Value>
+            <Float>0.00</Float>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./WaterTankButton/BehaviorCollection:Behaviors/Behavior:ToggleState</Ref>
+          <Ref>./WaterTankButton/BehaviorCollection:Behaviors/Behavior:Start Timer</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="ToggleState" dyn:ChangeValue="Relative" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./WaterTankButton/BehaviorCollection:Behaviors/Behavior:State}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:TimerActionBehavior" Name="Start Timer" dyn:Delay="{UInt32 2000}" />
+    <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnTimer" Name="OnTimer">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./WaterTankButton/BehaviorCollection:Behaviors/Behavior:SetActiveIfActuallyActive</Ref>
+          <Ref>./WaterTankButton/BehaviorCollection:Behaviors/Behavior:SetInactiveIfNotActuallyActive</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </BehaviorBlock>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetActiveIfActuallyActive" dyn:Condition="{Ref ./WaterTankButton/BehaviorCollection:Behaviors/Behavior:IsActuallyActive}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./WaterTankButton/BehaviorCollection:Behaviors/Behavior:SetActive</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetActive" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./WaterTankButton/BehaviorCollection:Behaviors/Behavior:State}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ConditionalActionBehavior" Name="SetInactiveIfNotActuallyActive" dyn:Condition="{Ref ./WaterTankButton/BehaviorCollection:Behaviors/Behavior:IsNotActuallyActive}">
+      <dyn:Actions>
+        <Ref-Array>
+          <Ref>./WaterTankButton/BehaviorCollection:Behaviors/Behavior:SetInactive</Ref>
+        </Ref-Array>
+      </dyn:Actions>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:NotConditionBehavior" Name="IsNotActuallyActive" dyn:Condition="{Ref ./WaterTankButton/BehaviorCollection:Behaviors/Behavior:IsActuallyActive}" />
+    <Behavior TemplateName="/#Config/Behavior:ValueConditionBehavior" Name="IsActuallyActive" dyn:OperationMode="CompareExternalValueWithConditionValue" dyn:ConditionOperator="Equal" dyn:ValueBehavior="{Ref ./WaterTankButton/BehaviorCollection:Behaviors/Behavior:ActualState}">
+      <dyn:ConditionValue>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:ConditionValue>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ActualState" dyn:BindableProperty="Variant@/Status/WaterTankEjected" dyn:DedicatedBehavior="{Ref ./WaterTankButton/BehaviorCollection:Behaviors/Behavior:State}">
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>True</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="SetInactive" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref ./WaterTankButton/BehaviorCollection:Behaviors/Behavior:State}">
+      <dyn:Value>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Value>
+    </Behavior>
+    <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="State" dyn:BindableProperty="Variant@/DirectAccessMenu/WaterTankButton/State">
+      <dyn:Receivers>
+        <Ref-Array>
+          <Ref>./WaterTankButton/Group2D:WaterTankButton/Group2D:StackLayout/TextNode2D:Text/BehaviorCollection:Behaviors/Behavior:Switch Text</Ref>
+        </Ref-Array>
+      </dyn:Receivers>
+      <dyn:Variant>
+        <Variant TypeName="Bool">
+          <Variant.Value>
+            <Boolean>False</Boolean>
+          </Variant.Value>
+        </Variant>
+      </dyn:Variant>
+    </Behavior>
+  </Composite2D.Behaviors>
+</Composite2D>

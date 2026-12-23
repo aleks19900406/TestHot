@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SubChartState xmlns:dyn="dyn" Name="Active" Description="Subchart" BackgroundColor="#FFF9F9F9">
+  <State Name="Main" Description="State" BackgroundColor="#FFF9F9F9">
+    <State.Behaviors>
+      <BehaviorGroup Name="OnEntry">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:Identifier="{Ref /Scenes/SETTINGS/00_MAIN}" />
+        <Behavior TemplateName="/#Config/Behavior:ScrollableEventActionBehavior" Name="Send Scrollable Event" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}" dyn:Value="{Float 0.00}" dyn:Type="AbsolutePixelwise" dyn:TreatAnimationDurationZeroAsNotSet="{Boolean False}" />
+      </BehaviorGroup>
+      <BehaviorGroup Name="OnExit">
+        <Behavior TemplateName="/#Config/Behavior:TransitionRequestBehavior" Name="Transition Request" dyn:RequestType="Deactivate" dyn:Identifier="{Ref /Scenes/SETTINGS/00_MAIN}" />
+      </BehaviorGroup>
+    </State.Behaviors>
+    <State.EditorLayouts>
+      <SMItemLayout Width="825" Height="50" Position="-125;50" Name="StateMachineItemLayout" />
+    </State.EditorLayouts>
+  </State>
+  <InitialState Name="Initial State" Description="Initial State" BackgroundColor="#FFCCCCCC">
+    <InitialState.EditorLayouts>
+      <SMItemLayout Width="50" Height="50" Position="225;-50" Name="StateMachineItemLayout" />
+    </InitialState.EditorLayouts>
+  </InitialState>
+  <EntryPointState BackgroundColor="#FFF9F9F9" Name="Entry Point" Description="Entry Point">
+    <EntryPointState.EditorLayouts>
+      <SMItemLayout Width="23" Height="23" LayoutType="Internal" Position="-186.75;302" Name="StateMachineItemLayout" />
+      <SMItemLayout Width="23" Height="23" Position="39;376" Name="StateMachineItemLayout" />
+    </EntryPointState.EditorLayouts>
+  </EntryPointState>
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="General" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="Cooking" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="Modes" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="Control" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="Display" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="Sound" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="Light" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="Connectivity" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="InfoSupport" />
+  <SubChartStateRef BackgroundColor="#fff6f6f6" Name="UpdateReset" />
+  <SubChartState.EditorLayouts>
+    <SMItemLayout Width="100" Height="50" Position="50;350" Name="StateMachineItemLayout" />
+    <SMItemLayout Width="925" Height="725" LayoutType="Internal" Position="-175;-75" Name="StateMachineItemLayout" />
+  </SubChartState.EditorLayouts>
+  <SubChartState.Behaviors>
+    <BehaviorGroup Name="OnEntry">
+      <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" dyn:TargetNode="{Ref /Scenes/SETTINGS/00_MAIN/CompositeNode2D:List}" />
+      <Behavior TemplateName="/#Config/Behavior:ChangeValueActionBehavior" Name="Send Value As Event" dyn:EventDispatchStrategy="DedicatedBehavior" dyn:DedicatedBehavior="{Ref /Scenes/DirectAccesMenu/Group2D:Handle/BehaviorCollection:Behaviors/Behavior:DamState}">
+        <dyn:Value>
+          <Variant TypeName="Int8">
+            <Variant.Value>
+              <SByte>-2</SByte>
+            </Variant.Value>
+          </Variant>
+        </dyn:Value>
+      </Behavior>
+    </BehaviorGroup>
+    <BehaviorGroup Name="OnExit" />
+  </SubChartState.Behaviors>
+</SubChartState>

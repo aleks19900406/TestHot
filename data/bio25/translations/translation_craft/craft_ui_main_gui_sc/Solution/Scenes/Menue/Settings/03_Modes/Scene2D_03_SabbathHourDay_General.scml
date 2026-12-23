@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" VerticalGuidelines="62" Name="03_SabbathHourDay_General">
+  <Group2D Position="0;28" Name="OverlayLayout">
+    <Group2D.Layout>
+      <OverlayLayout Name="Overlay" />
+    </Group2D.Layout>
+    <Group2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HCenter" dyn:Size="{Vector2 768;100}" />
+    </Group2D.LayoutProperties>
+    <Group2D Name="StackLayout" Position="61;13">
+      <Group2D.Layout>
+        <StackLayout Arrangement="Horizontal" Name="Stack" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VCenter" dyn:HorizontalAlignment="HLeft" dyn:Margin="{MarginI 61;2;-61;-2}" />
+      </Group2D.LayoutProperties>
+      <Group2D Name="HoursGroup">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="HourPicker" RenderOrderRank="127">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;138}" dyn:Margin="{MarginI 0;-45;0;-45}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 2002}" dyn:ItemSize="{Vector2 100;46}" TemplateName="/#Config/Behavior:PickerBehavior" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}" dyn:BindableProperty="CurrentValue@/SettingsBindingSource/SabbathMode/StartEnd/Hours;Minimum@/SettingsBindingSource/SabbathMode/StartEnd/HoursMinMax/Min;Maximum@/SettingsBindingSource/SabbathMode/StartEnd/HoursMinMax/Max">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>2</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>23</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Text="TextId:TIME_HOURS" Renderer="Bitmap" Name="HoursText" Style="/TextStyles/P2">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+      <TextNode2D Text=":" Renderer="Bitmap" Name="Column" Style="/TextStyles/H1">
+        <TextNode2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;-10;0;0}" />
+        </TextNode2D.LayoutProperties>
+        <TextNode2D.Effects>
+          <Effect Name="BitmapBrushColorBlend" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+        </TextNode2D.Effects>
+      </TextNode2D>
+      <Group2D Name="HoursGroup_1">
+        <Group2D.Layout>
+          <StackLayout Arrangement="Vertical" Name="Stack" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Group2D.LayoutProperties>
+        <Group2D Name="HourPicker" RenderOrderRank="127">
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 100;138}" dyn:Margin="{MarginI 0;-45;0;-45}" />
+          </Group2D.LayoutProperties>
+          <Group2D.Behaviors>
+            <Behavior Name="Picker" dyn:OperationMode="ValueRange" dyn:ItemTypeId="{UInt32 2002}" dyn:ItemSize="{Vector2 100;46}" TemplateName="/#Config/Behavior:PickerBehavior" dyn:ItemTransitionSpeed="{Float 1,000.00}" dyn:PeripheralItemScale="{Float 1.00}" dyn:PeripheralItemAlpha="{Float 1.00}" dyn:DecelerationFactor="{Float 0.20}" dyn:MinSpeed="{Float 500.00}" dyn:BindableProperty="CurrentValue@/SettingsBindingSource/SabbathMode/StartEnd/Minutes;Minimum@/SettingsBindingSource/SabbathMode/StartEnd/MinutesMinMax/Min;Maximum@/SettingsBindingSource/SabbathMode/StartEnd/MinutesMinMax/Max">
+              <dyn:CurrentValue>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>2</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:CurrentValue>
+              <dyn:Minimum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>0</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Minimum>
+              <dyn:Maximum>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>59</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Maximum>
+              <dyn:Step>
+                <Variant TypeName="UInt32">
+                  <Variant.Value>
+                    <UInt32>1</UInt32>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Step>
+            </Behavior>
+          </Group2D.Behaviors>
+        </Group2D>
+        <TextNode2D Text="TextId:TIME_MINUTES" Renderer="Bitmap" Name="HoursText" Style="/TextStyles/P2">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VStretch" dyn:HorizontalAlignment="HCenter" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color 9B9B9B}" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+        </TextNode2D>
+      </Group2D>
+    </Group2D>
+    <CompositeNode2D CompositeName="/Controls/ListControls/List_custom" Name="List_custom">
+      <CompositeNode2D.CompositeProperties>
+        <CompositeProperties Name="CompositeProperties" dyn:AnimationDuration="{UInt32 100}" />
+      </CompositeNode2D.CompositeProperties>
+      <CompositeNode2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:Margin="{MarginI 0;0;5;0}" />
+      </CompositeNode2D.LayoutProperties>
+      <Anchor2D Name="ListContentGroupAnchor">
+        <Anchor2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" />
+        </Anchor2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="Friday">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/SettingsBindingSource/SabbathMode/StartEnd/Day" dyn:OptionText="TextId:DAY_FRIDAY_LOWERCASE">
+              <dyn:Width>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>430.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Width>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="Saturday">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:DAY_SATURDAY_LOWERCASE" dyn:BindableProperty_5="Variant@/SettingsBindingSource/SabbathMode/StartEnd/Day">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>1</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Width>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>430.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Width>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="Sunday">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:DAY_SUNDAY_LOWERCASE" dyn:BindableProperty_5="Variant@/SettingsBindingSource/SabbathMode/StartEnd/Day">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>2</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>2</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Width>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>430.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Width>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="Monday">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:DAY_MONDAY_LOWERCASE" dyn:BindableProperty_5="Variant@/SettingsBindingSource/SabbathMode/StartEnd/Day">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>3</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>3</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Width>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>430.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Width>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="Tuesday">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:DAY_TUESDAY_LOWERCASE" dyn:BindableProperty_5="Variant@/SettingsBindingSource/SabbathMode/StartEnd/Day">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>4</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>4</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Width>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>430.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Width>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="Wednesday">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:DAY_WEDNESDAY_LOWERCASE" dyn:BindableProperty_5="Variant@/SettingsBindingSource/SabbathMode/StartEnd/Day">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>5</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>5</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Width>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>430.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Width>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/ListControls/SpecificListItems/Text_Eco_OkIcon_Item" Name="Thursday">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:OptionText="TextId:DAY_THURSDAY_LOWERCASE" dyn:BottomLineVisibility="{Boolean False}" dyn:BindableProperty_5="Variant@/SettingsBindingSource/SabbathMode/StartEnd/Day">
+              <dyn:Value>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>6</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Value>
+              <dyn:ConditionValue>
+                <Variant TypeName="UInt8">
+                  <Variant.Value>
+                    <Byte>6</Byte>
+                  </Variant.Value>
+                </Variant>
+              </dyn:ConditionValue>
+              <dyn:Width>
+                <Variant TypeName="Float">
+                  <Variant.Value>
+                    <Float>430.00</Float>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Width>
+            </CompositeProperties>
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Size="{Vector2 -1;-1}" dyn:Collapsible="{Boolean True}" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+      </Anchor2D>
+      <CompositeNode2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" dyn:BindableProperty="Variant@/SettingsBindingSource/SabbathMode/StartEnd/DaysBitmask">
+          <dyn:Receivers>
+            <Ref-Array>
+              <Ref>./03_SabbathHourDay_General/Group2D:OverlayLayout/CompositeNode2D:List_custom/BehaviorCollection:Behaviors/Behavior:Render Child Nodes Bitmask</Ref>
+            </Ref-Array>
+          </dyn:Receivers>
+          <dyn:Variant>
+            <Variant TypeName="UInt8">
+              <Variant.Value>
+                <Byte>127</Byte>
+              </Variant.Value>
+            </Variant>
+          </dyn:Variant>
+        </Behavior>
+        <Behavior TemplateName="/#Config/Behavior:RenderChildNodesBitmaskBehavior" Name="Render Child Nodes Bitmask" dyn:Levels="{Byte 1}" />
+      </CompositeNode2D.Behaviors>
+    </CompositeNode2D>
+    <Group2D Name="OverlayLayout">
+      <Group2D.Layout>
+        <OverlayLayout Name="Overlay" />
+      </Group2D.Layout>
+      <Group2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Group2D.LayoutProperties>
+      <Group2D.Behaviors>
+        <Behavior TemplateName="/#Config/Behavior:ControlStateBehavior" Name="Handle Control State" />
+        <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/Focus" Name="Focus">
+          <dyn:Actions>
+            <Ref-Array>
+              <Ref>./03_SabbathHourDay_General/Group2D:OverlayLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Set Focus</Ref>
+            </Ref-Array>
+          </dyn:Actions>
+        </BehaviorBlock>
+        <Behavior TemplateName="/#Config/Behavior:FocusActionBehavior" Name="Set Focus" />
+      </Group2D.Behaviors>
+    </Group2D>
+  </Group2D>
+  <Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" SequenceNumber="32" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="False" IsRenderingEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+</Scene2D>

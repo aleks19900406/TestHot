@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="Home_screen" VerticalGuidelines="383" HorizontalGuidelines="64;50;77">
+	<Camera2D RenderTargetName="/RenderTarget/DisplayRenderTarget" IsSwapEnabled="True" IsRenderingInDisplayDesignEnabled="True" Name="Camera" Viewport="0;0;768;128" SequenceNumber="8" IsColorClearEnabled="False">
+		<Camera2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</Camera2D.LayoutProperties>
+	</Camera2D>
+	<Group2D Name="Dots">
+		<Group2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</Group2D.LayoutProperties>
+		<CompositeNode2D Name="Dot1" CompositeName="/Controls/Dot" Position="338;108">
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/Group2D:Dots/CompositeNode2D:Dot1/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" />
+			</CompositeNode2D.CompositeProperties>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/Dot" Position="358;108" Name="Dot2">
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties" />
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/Group2D:Dots/CompositeNode2D:Dot2/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/Dot" Position="378;108" Name="Dot3">
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties">
+					<dyn:Enable>
+						<Variant TypeName="Bool">
+							<Variant.Value>
+								<Boolean>True</Boolean>
+							</Variant.Value>
+						</Variant>
+					</dyn:Enable>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/Group2D:Dots/CompositeNode2D:Dot3/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/Dot" Position="398;108" Name="Dot4">
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties">
+					<dyn:Enable>
+						<Variant TypeName="Bool">
+							<Variant.Value>
+								<Boolean>False</Boolean>
+							</Variant.Value>
+						</Variant>
+					</dyn:Enable>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/Group2D:Dots/CompositeNode2D:Dot4/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+		<CompositeNode2D CompositeName="/Controls/Dot" Position="418;108" Name="Dot5">
+			<CompositeNode2D.CompositeProperties>
+				<CompositeProperties Name="CompositeProperties">
+					<dyn:Enable>
+						<Variant TypeName="Bool">
+							<Variant.Value>
+								<Boolean>False</Boolean>
+							</Variant.Value>
+						</Variant>
+					</dyn:Enable>
+				</CompositeProperties>
+			</CompositeNode2D.CompositeProperties>
+			<CompositeNode2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</CompositeNode2D.LayoutProperties>
+			<CompositeNode2D.Behaviors>
+				<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/Group2D:Dots/CompositeNode2D:Dot5/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+			</CompositeNode2D.Behaviors>
+		</CompositeNode2D>
+	</Group2D>
+	<CompositeNode2D CompositeName="//ConstructionKit/ConstructionKit/Controls/List" Name="Functions" Position="-357;32">
+		<CompositeNode2D.CompositeProperties>
+			<CompositeProperties Name="CompositeProperties" dyn:ScrollDirection="Horizontal" />
+		</CompositeNode2D.CompositeProperties>
+		<CompositeNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</CompositeNode2D.LayoutProperties>
+		<Anchor2D Name="ListContentGroupAnchor">
+			<Anchor2D.LayoutProperties>
+				<LayoutProperties Name="LayoutProperties" />
+			</Anchor2D.LayoutProperties>
+			<CompositeNode2D CompositeName="/Controls/Function" Name="F_CombiMW">
+				<CompositeNode2D.CompositeProperties>
+					<CompositeProperties Name="CompositeProperties" dyn:FunctionIcon="{Ref /Resources/Bitmaps/HomeFunctionsIcons/CombiMWBmp}" dyn:Image="{Ref /Resources/Bitmaps/Functions/Icon_F_CombiMW_FocusedBmp}" dyn:FunctionName="TextId:789be60a-cbe4-4bf8-99ff-4ed8c0256180" dyn:Style="{Ref /TextStyles/H1}" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_F_CombiMW_FocusedBmp}" />
+				</CompositeNode2D.CompositeProperties>
+				<CompositeNode2D.LayoutProperties>
+					<LayoutProperties Name="LayoutProperties" />
+				</CompositeNode2D.LayoutProperties>
+				<CompositeNode2D.Behaviors>
+					<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/CompositeNode2D:Functions/Anchor2D:ListContentGroupAnchor/CompositeNode2D:F_CombiMW/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+					<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+				</CompositeNode2D.Behaviors>
+			</CompositeNode2D>
+			<CompositeNode2D CompositeName="/Controls/Function" Name="F_MW">
+				<CompositeNode2D.CompositeProperties>
+					<CompositeProperties Name="CompositeProperties" dyn:FunctionIcon="{Ref /Resources/Bitmaps/HomeFunctionsIcons/MW IconBmp}" dyn:Image="{Ref /Resources/Bitmaps/Functions/Icon_F_MW_FocusedBmp}" dyn:FunctionName="TextId:6512dd85-a05b-4686-9049-4b839b98f8fb" dyn:Style="{Ref /TextStyles/H1}" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_F_MW_FocusedBmp}" />
+				</CompositeNode2D.CompositeProperties>
+				<CompositeNode2D.LayoutProperties>
+					<LayoutProperties Name="LayoutProperties" />
+				</CompositeNode2D.LayoutProperties>
+				<CompositeNode2D.Behaviors>
+					<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/CompositeNode2D:Functions/Anchor2D:ListContentGroupAnchor/CompositeNode2D:F_MW/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+					<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+				</CompositeNode2D.Behaviors>
+			</CompositeNode2D>
+			<CompositeNode2D CompositeName="/Controls/Function" Position="576;0" Name="F_Oven">
+				<CompositeNode2D.CompositeProperties>
+					<CompositeProperties Name="CompositeProperties" dyn:Style="{Ref /TextStyles/H1}" dyn:Image="{Ref /Resources/Bitmaps/Functions/Icon_F_Oven_FocusedBmp}" dyn:FunctionName="TextId:85dbd56e-e731-46d9-b938-a7476ac05cc2" />
+				</CompositeNode2D.CompositeProperties>
+				<CompositeNode2D.LayoutProperties>
+					<LayoutProperties Name="LayoutProperties" />
+				</CompositeNode2D.LayoutProperties>
+				<CompositeNode2D.Behaviors>
+					<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+					<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/CompositeNode2D:Functions/Anchor2D:ListContentGroupAnchor/CompositeNode2D:F_Oven/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+				</CompositeNode2D.Behaviors>
+			</CompositeNode2D>
+			<CompositeNode2D CompositeName="/Controls/Function" Position="214;36" Name="F_Steam">
+				<CompositeNode2D.CompositeProperties>
+					<CompositeProperties Name="CompositeProperties" dyn:FunctionIcon="{Ref /Resources/Bitmaps/HomeFunctionsIcons/Steam_FocusedBmp}" dyn:Image="{Ref /Resources/Bitmaps/Functions/Icon_F_Steam_FocusedBmp}" dyn:FunctionName="TextId:e6632475-3fee-4e0b-8a6e-521c24069683" dyn:Style="{Ref /TextStyles/H1}" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_F_Steam_FocusedBmp}" />
+				</CompositeNode2D.CompositeProperties>
+				<CompositeNode2D.LayoutProperties>
+					<LayoutProperties Name="LayoutProperties" />
+				</CompositeNode2D.LayoutProperties>
+				<CompositeNode2D.Behaviors>
+					<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/CompositeNode2D:Functions/Anchor2D:ListContentGroupAnchor/CompositeNode2D:F_Steam/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+					<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+				</CompositeNode2D.Behaviors>
+			</CompositeNode2D>
+			<CompositeNode2D CompositeName="/Controls/Function" RenderOrderRank="127" Name="F_CombiST">
+				<CompositeNode2D.CompositeProperties>
+					<CompositeProperties Name="CompositeProperties" dyn:FunctionIcon="{Ref /Resources/Bitmaps/HomeFunctionsIcons/CombiSTBmp}" dyn:Image="{Ref /Resources/Bitmaps/Functions/Icon_F_CombiST_Focused copyBmp}" dyn:FunctionName="TextId:37e4cc05-ffc0-445b-9ab7-e892747d56c0" dyn:Style="{Ref /TextStyles/H1}" dyn:Icon="{Ref /Resources/Bitmaps/Functions/Icon_F_CombiST_Focused copyBmp}" />
+				</CompositeNode2D.CompositeProperties>
+				<CompositeNode2D.LayoutProperties>
+					<LayoutProperties Name="LayoutProperties" />
+				</CompositeNode2D.LayoutProperties>
+				<CompositeNode2D.Behaviors>
+					<Behavior TemplateName="/#Config/Behavior:TriggerBehavior" Name="Event Handler" dyn:Condition="{Ref ./Home_screen/CompositeNode2D:Functions/Anchor2D:ListContentGroupAnchor/CompositeNode2D:F_CombiST/BehaviorCollection:Behaviors/Behavior:Check Click}" />
+					<Behavior TemplateName="/#Config/Behavior:ClickConditionBehavior" Name="Check Click" />
+				</CompositeNode2D.Behaviors>
+			</CompositeNode2D>
+		</Anchor2D>
+	<CompositeNode2D.Behaviors>
+		<BehaviorGroup Name="AnimationMeter">
+				<Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="ControlValueProvider">
+					<dyn:Minimum>
+						<Optional IsSet="True" />
+					</dyn:Minimum>
+					<dyn:Maximum>
+						<Optional IsSet="True" />
+					</dyn:Maximum>
+					<dyn:Variant>
+						<Variant TypeName="Float">
+							<Variant.Value>
+								<Float>3.00</Float>
+							</Variant.Value>
+						</Variant>
+					</dyn:Variant>
+					<dyn:Receivers>
+						<Ref-Array>
+							<Ref>./Home_screen/CompositeNode2D:Functions/BehaviorCollection:Behaviors/BehaviorGroup:AnimationMeter/Behavior:InterpolateValue</Ref>
+						</Ref-Array>
+					</dyn:Receivers>
+				</Behavior>
+				<Behavior TemplateName="/#Config/Behavior:InterpolateProcessValueBehavior" Name="InterpolateValue" dyn:UnitsPerSecond="{Float 100.00}">
+					<dyn:Receivers>
+						<Ref-Array>
+							<Ref>./Home_screen/CompositeNode2D:Functions/BehaviorCollection:Behaviors/BehaviorGroup:AnimationMeter/Behavior:Map Value</Ref>
+						</Ref-Array>
+					</dyn:Receivers>
+				</Behavior>
+				<Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMax="{Float 1.00}">
+					<dyn:Receivers>
+						<Ref-Array>
+							<Ref>./Home_screen/CompositeNode2D:Functions/BehaviorCollection:Behaviors/BehaviorGroup:AnimationMeter/Behavior:Jump to Animation Keyframe</Ref>
+						</Ref-Array>
+					</dyn:Receivers>
+				</Behavior>
+				<Behavior TemplateName="/#Config/Behavior:AnimationProcessValueBehavior" Name="Jump to Animation Keyframe" />
+			</BehaviorGroup>
+	</CompositeNode2D.Behaviors>
+</CompositeNode2D>
+	<RenderNode2D Position="0;0" Name="Left_gradientBmp" RenderOrderRank="2">
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/Left_gradientBmp}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<RenderNode2D Position="713;0" Name="Right_gradientBmp" RenderOrderRank="2">
+		<RenderNode2D.LayoutProperties>
+			<LayoutProperties Name="LayoutProperties" />
+		</RenderNode2D.LayoutProperties>
+		<RenderNode2D.Effects>
+			<Effect TemplateName="/#Config/Effect:BitmapBrushBlend" Name="BitmapBrushBlend" dyn:Image="{Ref /Resources/Bitmaps/HomeGraphics/Right_gradientBmp}" />
+		</RenderNode2D.Effects>
+	</RenderNode2D>
+	<Scene2D.Behaviors>
+		<Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Value" />
+	</Scene2D.Behaviors>
+</Scene2D>

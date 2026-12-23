@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" VerticalGuidelines="640" Name="SetSystem">
+  <Camera2D RenderTargetName="../../03.Layer3" SequenceNumber="10102" IsRenderingInDisplayDesignEnabled="False" Name="Camera" Viewport="210;0;1070;-1" IsColorClearEnabled="False">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="ProgramSettingsFrame" CompositeName="/Controls/PopUps/ProgramSettingsFrame">
+    <CompositeNode2D.CompositeProperties>
+      <CompositeProperties Name="CompositeProperties" dyn:Text="TextId:PROGRAM_POPUP_SYSTEM_TITLE" />
+    </CompositeNode2D.CompositeProperties>
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="Children">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D RenderOrderRank="127" Name="OverlayLayout">
+        <Group2D.Layout>
+          <OverlayLayout Name="Overlay" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HStretch" dyn:Size="{Vector2 1040;370}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D CompositeName="/Controls/List" Name="List">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:HorizontalAlignment="HRight" dyn:VerticalAlignment="VTop" dyn:Margin="{MarginI 0;41;20;0}" dyn:MaximumSize="{Vector2 -1;325}" dyn:Size="{Vector2 -1;-1}" />
+          </CompositeNode2D.LayoutProperties>
+          <Anchor2D Name="ElementsAnchor">
+            <Anchor2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </Anchor2D.LayoutProperties>
+            <Group2D Name="GridLayout">
+              <Group2D.Layout>
+                <GridLayout RowCount="8" ColumnCount="3" ColumnWidths="-1;-1;-1" Name="Grid">
+                  <GridLayout.RowHeights>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                    <Float>-1.00</Float>
+                  </GridLayout.RowHeights>
+                </GridLayout>
+              </Group2D.Layout>
+              <Group2D.LayoutProperties>
+                <LayoutProperties Name="LayoutProperties" dyn:GridAutoArrangement="GridAutoArrangementHorizontal" dyn:LayoutDirection="LeftToRightDirection" dyn:Size="{Vector2 765;-1}" />
+              </Group2D.LayoutProperties>
+              <Group2D.Behaviors>
+                <Behavior TemplateName="/#Config/Behavior:DynamicNodesForListBehavior" Name="DynamicNodesForList" dyn:BindableProperty="Items@/ProgramManager/ProgramSettings/SystemPicker/Items" dyn:ItemTypeId="{UInt32 1500}" />
+              </Group2D.Behaviors>
+            </Group2D>
+          </Anchor2D>
+        </CompositeNode2D>
+        <CompositeNode2D CompositeName="/Controls/NavigationButton" Position="57;247" Name="CancelButton" IsRenderingEnabled="True">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:Image="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:ButtonName="TextId:BUTTON_CANCEL" dyn:NormalColor="{Color Red}" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 35;0;1104;0}" dyn:VerticalAlignment="VBottom" />
+          </CompositeNode2D.LayoutProperties>
+          <CompositeNode2D.Behaviors>
+            <BehaviorBlock TemplateBlockName="//ConstructionKit/ConstructionKit/BuildingBlocks/OnClick" Name="OnClick">
+              <dyn:Actions>
+                <Ref-Array>
+                  <Ref>./SetSystem/CompositeNode2D:ProgramSettingsFrame/Anchor2D:Children/Group2D:OverlayLayout/CompositeNode2D:CancelButton/BehaviorCollection:Behaviors/Behavior:Pop Up Request</Ref>
+                </Ref-Array>
+              </dyn:Actions>
+            </BehaviorBlock>
+            <Behavior TemplateName="/#Config/Behavior:PopUpRequestActionBehavior" Name="Pop Up Request" dyn:Action="Dismiss" dyn:PopUpId="SystemSelection" />
+          </CompositeNode2D.Behaviors>
+        </CompositeNode2D>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>

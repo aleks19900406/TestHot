@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Scene2D xmlns:dyn="dyn" Name="FillWaterTank">
+  <Camera2D RenderTargetName="../04.Layer4" Viewport="240;0;1040;-1" IsColorClearEnabled="False" SequenceNumber="15150" IsRenderingInDisplayDesignEnabled="False" Name="Camera">
+    <Camera2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </Camera2D.LayoutProperties>
+  </Camera2D>
+  <CompositeNode2D Name="WidePopUpFrame" CompositeName="/Controls/PopUps/WidePopUpFrame">
+    <CompositeNode2D.LayoutProperties>
+      <LayoutProperties Name="LayoutProperties" />
+    </CompositeNode2D.LayoutProperties>
+    <Anchor2D Name="ContentAnchor">
+      <Anchor2D.LayoutProperties>
+        <LayoutProperties Name="LayoutProperties" />
+      </Anchor2D.LayoutProperties>
+      <Group2D Name="DockLayout">
+        <Group2D.Layout>
+          <DockPanelLayout Name="DockPanel" />
+        </Group2D.Layout>
+        <Group2D.LayoutProperties>
+          <LayoutProperties Name="LayoutProperties" dyn:Margin="{MarginI 20;20;20;20}" />
+        </Group2D.LayoutProperties>
+        <CompositeNode2D Name="No" CompositeName="/Controls/Button/BindableHighlightableIconButton">
+          <CompositeNode2D.CompositeProperties>
+            <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_5="Variant@/PopUps/RejectButton/Clicked" dyn:BindableProperty="Enabled@/PopUps/RejectButton/Enabled" dyn:IconImage="{Ref /Resources/Bitmaps/NAVIGATION_KEYS/Icon_Cancel_StopBmp}" dyn:IconColor="{Color Red}" dyn:Label="TextId:BUTTON_CANCEL" />
+          </CompositeNode2D.CompositeProperties>
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockLeft" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <Group2D Name="OverlayLayout">
+          <Group2D.Layout>
+            <OverlayLayout Name="Overlay" />
+          </Group2D.Layout>
+          <Group2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HCenter" dyn:DockSide="DockLeft" dyn:Margin="{MarginI 16;30;16;0}" />
+          </Group2D.LayoutProperties>
+          <CompositeNode2D CompositeName="/Controls/Streaming/SelectivelyReplayableStream" Name="CloseStream">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Status/WaterTankEjected" dyn:VideoSource="asset://Resources#Videos#WaterTank_Close.mp4">
+                <dyn:Selector>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Selector>
+                <dyn:SelectorMatch>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectorMatch>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <CompositeNode2D CompositeName="/Controls/Streaming/SelectivelyReplayableStream" Name="OpenStream">
+            <CompositeNode2D.CompositeProperties>
+              <CompositeProperties Name="CompositeProperties" dyn:BindableProperty_1="Variant@/Status/WaterTankEjected" dyn:VideoSource="asset://Resources#Videos#WaterTank_Open.mp4">
+                <dyn:SelectorMatch>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>True</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:SelectorMatch>
+                <dyn:Selector>
+                  <Variant TypeName="Bool">
+                    <Variant.Value>
+                      <Boolean>False</Boolean>
+                    </Variant.Value>
+                  </Variant>
+                </dyn:Selector>
+              </CompositeProperties>
+            </CompositeNode2D.CompositeProperties>
+            <CompositeNode2D.LayoutProperties>
+              <LayoutProperties Name="LayoutProperties" />
+            </CompositeNode2D.LayoutProperties>
+          </CompositeNode2D>
+          <Group2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="WaterTankOpened" dyn:BindableProperty="Variant@/Status/WaterTankEjected">
+              <dyn:Variant>
+                <Variant TypeName="Bool">
+                  <Variant.Value>
+                    <Boolean>False</Boolean>
+                  </Variant.Value>
+                </Variant>
+              </dyn:Variant>
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./FillWaterTank/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Map Value</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:MapProcessValueBehavior" Name="Map Value" dyn:OutputMin="{Float 1.00}" dyn:OutputMax="{Float 2.00}" dyn:OutputType="Int32Value">
+              <dyn:InputMin>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <Variant TypeName="Bool" />
+                  </Optional.Value>
+                </Optional>
+              </dyn:InputMin>
+              <dyn:InputMax>
+                <Optional IsSet="True">
+                  <Optional.Value>
+                    <Variant TypeName="Bool">
+                      <Variant.Value>
+                        <Boolean>True</Boolean>
+                      </Variant.Value>
+                    </Variant>
+                  </Optional.Value>
+                </Optional>
+              </dyn:InputMax>
+              <dyn:Receivers>
+                <Ref-Array>
+                  <Ref>./FillWaterTank/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/Group2D:OverlayLayout/BehaviorCollection:Behaviors/Behavior:Render Child Nodes</Ref>
+                </Ref-Array>
+              </dyn:Receivers>
+            </Behavior>
+            <Behavior TemplateName="/#Config/Behavior:SwitchRangeProcessValueBehavior" Name="Render Child Nodes" dyn:OperationMode="SingleNode" />
+          </Group2D.Behaviors>
+        </Group2D>
+        <CompositeNode2D Name="WaterTankButton" CompositeName="/Controls/Button/WaterTankButton">
+          <CompositeNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:DockSide="DockBottom" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HRight" />
+          </CompositeNode2D.LayoutProperties>
+        </CompositeNode2D>
+        <TextNode2D Name="Title" Style="/Resources/Fonts/BaseRegular" Text="TextId:WATER-TANK_FILL_TITLE" IsTextLayoutingEnabled="True" WordWrap="True">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VBottom" dyn:HorizontalAlignment="HLeft" dyn:DockSide="DockTop" dyn:Margin="{MarginI 0;20;0;20}" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchTitleText">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:WATER-TANK_FILL_TITLE</String>
+                  <String>TextId:WATER-TANK_OPENED_TITLE</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <TextNode2D IsTextLayoutingEnabled="True" WordWrap="True" TextAlignment="Left" Name="Info" Style="/Resources/Fonts/INFO_Medium" Text="TextId:WATER-TANK_FILL_DESC">
+          <TextNode2D.LayoutProperties>
+            <LayoutProperties Name="LayoutProperties" dyn:VerticalAlignment="VTop" dyn:HorizontalAlignment="HLeft" dyn:Size="{Vector2 -1;-1}" dyn:Margin="{MarginI 0;10;0;0}" dyn:DockSide="DockBottom" />
+          </TextNode2D.LayoutProperties>
+          <TextNode2D.Effects>
+            <Effect Name="BitmapBrushColorBlend" dyn:Color="{Color GreyLight}" dyn:AlphaBlendFactorSrc="InverseDestAlpha" dyn:AlphaBlendFactorDst="One" TemplateName="/#Config/Effect:BitmapBrushColorBlend" />
+          </TextNode2D.Effects>
+          <TextNode2D.Behaviors>
+            <Behavior TemplateName="/#Config/Behavior:SwitchTextProcessValueBehavior" Name="SwitchInfoText">
+              <dyn:Texts>
+                <String-Array>
+                  <String>TextId:WATER-TANK_FILL_DESC</String>
+                  <String>TextId:WATER-TANK_OPENED_DESC</String>
+                </String-Array>
+              </dyn:Texts>
+            </Behavior>
+          </TextNode2D.Behaviors>
+        </TextNode2D>
+        <Group2D.Behaviors>
+          <Behavior TemplateName="/#Config/Behavior:ValueBehavior" Name="Variant" dyn:BindableProperty="Variant@/PopUps/Layer3/Variant">
+            <dyn:Receivers>
+              <Ref-Array>
+                <Ref>./FillWaterTank/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/TextNode2D:Info/BehaviorCollection:Behaviors/Behavior:SwitchInfoText</Ref>
+                <Ref>./FillWaterTank/CompositeNode2D:WidePopUpFrame/Anchor2D:ContentAnchor/Group2D:DockLayout/TextNode2D:Title/BehaviorCollection:Behaviors/Behavior:SwitchTitleText</Ref>
+              </Ref-Array>
+            </dyn:Receivers>
+            <dyn:Variant>
+              <Variant TypeName="UInt8">
+                <Variant.Value>
+                  <Byte>0</Byte>
+                </Variant.Value>
+              </Variant>
+            </dyn:Variant>
+          </Behavior>
+        </Group2D.Behaviors>
+      </Group2D>
+    </Anchor2D>
+  </CompositeNode2D>
+</Scene2D>
